@@ -119,22 +119,27 @@ def extract_json(text: str) -> dict:
     return json.loads(text[text.index("{"): text.rindex("}") + 1])
 
 
-def load_corpus(root: str, min_details: int) -> list[dict]:
+def load_corpus(roots: str, min_details: int) -> list[dict]:
+    """Read every advisory under each comma-separated folder. Folders are worked on in the order given; within a
+    folder the order is a fixed shuffle, the same on every run, so resuming is deterministic."""
     out = []
-    for f in sorted(pathlib.Path(root).rglob("*.json")):
-        try:
-            a = json.loads(f.read_text())
-        except (OSError, ValueError):
-            continue
-        details = (a.get("details") or "").strip()
-        if a.get("withdrawn") or len(details) < min_details:
-            continue
-        meta = a.get("database_specific") or {}
-        cwes = meta.get("cwe_ids") or []
-        sev = (meta.get("severity") or "unknown").lower()
-        text = f"Advisory {a['id']} ({sev}; {', '.join(cwes) or 'no CWE'})\n{(a.get('summary') or '').strip()}\n\n{details[:6000]}"
-        out.append({"id": a["id"], "cwes": cwes, "text": text})
-    random.Random(13).shuffle(out)  # same order on every run, so resuming is deterministic
+    for root in [r for r in roots.split(",") if r]:
+        part = []
+        for f in sorted(pathlib.Path(root).rglob("*.json")):
+            try:
+                a = json.loads(f.read_text())
+            except (OSError, ValueError):
+                continue
+            details = (a.get("details") or "").strip()
+            if a.get("withdrawn") or len(details) < min_details:
+                continue
+            meta = a.get("database_specific") or {}
+            cwes = meta.get("cwe_ids") or []
+            sev = (meta.get("severity") or "unknown").lower()
+            text = f"Advisory {a['id']} ({sev}; {', '.join(cwes) or 'no CWE'})\n{(a.get('summary') or '').strip()}\n\n{details[:6000]}"
+            part.append({"id": a["id"], "cwes": cwes, "text": text})
+        random.Random(13).shuffle(part)
+        out += part
     return out
 
 
@@ -510,7 +515,7 @@ def push(led: Ledger, rnd: int, branch: str) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--corpus", required=True, help="folder of OSV advisory JSON files")
+    ap.add_argument("--corpus", required=True, help="comma-separated folders of advisory JSON files, worked on in that order")
     ap.add_argument("--ledger", default=str(pathlib.Path(__file__).resolve().parent.parent / "ledger"))
     ap.add_argument("--effort", default="max", choices=["low", "high", "max"], help="Savant's reasoning effort")
     ap.add_argument("--round", type=int, default=50, help="advisories per round")

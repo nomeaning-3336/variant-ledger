@@ -20,5 +20,9 @@ proof of concept looks like, so the same kind of bug can be looked for in unrela
 The new entries are candidates written by a model and haven't been reviewed. Entries written in different rounds
 can still duplicate each other.
 
-Source: [GitHub Advisory Database](https://github.com/github/advisory-database), reviewed advisories, licensed
-under CC-BY 4.0.
+Sources, worked on in this order:
+- [HackerOne's disclosed reports](https://huggingface.co/datasets/Hacker0x01/hackerone_disclosed_reports): resolved,
+  non-duplicate reports with a real write-up (7,109 of 12,618), published by HackerOne under its Terms of Service.
+  The ledger keeps only the mechanisms derived from them and their report numbers (`H1-...`), not their text.
+- [GitHub Advisory Database](https://github.com/github/advisory-database): reviewed advisories, licensed under
+  CC-BY 4.0.
