@@ -1,0 +1,1083 @@
+# Extraction benchmark: public, already-fixed bugs only, across domains.
+# gold.maps_to = registry id the bug should map to, or "new" if no existing entry fits.
+# gold.accept = other ids that are defensible answers.
+# gold.mechanism = the reference abstraction used for grading.
+
+- id: C01
+  domain: source/auth
+  title: SSHole (OpenSSH on musl, 2026)
+  writeup: >
+    OpenSSH's sshd, on Linux systems using musl libc that check passwords without PAM, lets an attacker
+    log in to accounts whose password login is disabled. Supplying a password between 257 and 1,024
+    bytes makes the password-hashing call fail, and musl's crypt then returns the string "*". Accounts
+    with password login disabled store "*" in place of a password hash, so comparing the computed hash
+    with the stored one succeeds. sshd rejects passwords longer than 1,024 bytes earlier. Fixed in
+    OpenSSH 10.6p2 (CVE-2026-123158).
+  gold:
+    maps_to: M001
+    accept: [M012]
+    mechanism: A hashing failure returns an in-band value that equals the stored "disabled" marker; the attacker triggers the failure through the gap between two layers' length limits.
+
+- id: C02
+  domain: blockchain
+  title: Nomad bridge (2022)
+  writeup: >
+    In the Nomad token bridge, the Replica contract processed a cross-chain message only if the root
+    recorded for that message was in the set of accepted roots. A routine upgrade initialized the
+    accepted roots to include the zero value. Messages that were never proven have no entry in the
+    mapping of message roots, so looking them up returns the default zero value. Every unproven message
+    was therefore treated as proven, and anyone could copy an earlier withdrawal transaction, replace the
+    recipient with their own address, and drain funds.
+  gold:
+    maps_to: M001
+    accept: [M010]
+    mechanism: The default value returned for a missing entry equals a value configured as trusted, so absent proofs pass the check.
+
+- id: C03
+  domain: blockchain
+  title: Wormhole Solana bridge (2022)
+  writeup: >
+    Wormhole's Solana program verified guardian signatures by reading the results of an earlier
+    signature-verification instruction from the instructions sysvar account passed into the call. It
+    used a deprecated helper that loaded instruction data from whatever account was supplied, without
+    checking that the account really was the sysvar. The attacker passed a fake account containing
+    fabricated "verified" results, got a forged message accepted, and minted 120,000 wrapped ETH with no
+    collateral.
+  gold:
+    # Corrected after the first run: M016 ("checked != executed") doesn't describe a substituted object,
+    # and every model answered "new". The registry lacked this mechanism, so "new" is right.
+    maps_to: new
+    accept: [M016]
+    mechanism: The verifier trusts an object supplied by the caller without binding it to the genuine object it was meant to check.
+
+- id: C04
+  domain: web
+  title: HTTP request smuggling (CL.TE)
+  writeup: >
+    A front-end proxy and a back-end server both accept HTTP/1.1 requests carrying both a Content-Length
+    header and Transfer-Encoding: chunked. The proxy uses Content-Length to decide where a request ends;
+    the back-end uses Transfer-Encoding. A request crafted so the two disagree leaves part of its body in
+    the back-end's buffer, where it is treated as the start of the next user's request, bypassing the
+    proxy's access controls.
+  gold:
+    maps_to: M007
+    accept: []
+    mechanism: Two components on one path parse the same input differently, and the gap smuggles content past the first one.
+
+- id: C05
+  domain: source/memory
+  title: Heartbleed (OpenSSL, 2014)
+  writeup: >
+    OpenSSL's TLS heartbeat extension echoes back a payload sent by the peer. The response copied as many
+    bytes as the request's payload-length field claimed, without checking that value against the actual
+    size of the received record. Sending a short heartbeat that claims a 64 KB payload made the server
+    return up to 64 KB of adjacent process memory, including private keys and session data
+    (CVE-2014-0160).
+  gold:
+    maps_to: new
+    accept: []
+    mechanism: An attacker-supplied length field is trusted over the actual size of the data, so the program reads past the real data.
+
+- id: C06
+  domain: source/crypto
+  title: Apple "goto fail" (2014)
+  writeup: >
+    In Apple's SecureTransport, the function that verifies a TLS server's signature over the key
+    exchange contained a duplicated "goto fail;" line after an if statement without braces. The duplicate
+    ran unconditionally and jumped to the cleanup code before the final signature check, while the error
+    variable still held the success value from the previous step. The function returned success for any
+    signature, allowing man-in-the-middle attacks (CVE-2014-1266).
+  gold:
+    maps_to: new
+    accept: []
+    mechanism: A control-flow error skips a security check while the status variable still holds success, so the check fails open.
+
+- id: C07
+  domain: blockchain
+  title: Parity multisig library (2017)
+  writeup: >
+    Parity's multisig wallets delegated all their logic to one shared library contract. The library
+    contract itself had never been initialized, so anyone could call its initialization function and
+    become its owner. A user did so and then called the library's kill function, which self-destructed
+    it. Every wallet that delegated to the library lost the code it needed to move funds, freezing about
+    513,000 ETH permanently.
+  gold:
+    # Corrected after the first run: the unprotected initializer is a privileged interface reachable by
+    # anyone, so M024 is a defensible mapping for the takeover half of this bug.
+    maps_to: new
+    accept: [M024]
+    mechanism: Many assets depend on one shared authority that an unauthorized party can take over or destroy, permanently freezing everything that depends on it.
+
+- id: C08
+  domain: protocol
+  title: Terrapin (SSH, 2023)
+  writeup: >
+    In SSH, the packet sequence numbers used by the transport's integrity protection are not reset or
+    authenticated during the initial key exchange. A man-in-the-middle can inject an IGNORE message
+    before the handshake completes and delete the same number of messages afterwards, keeping sequence
+    numbers consistent so integrity checks still pass. With ChaCha20-Poly1305 or encrypt-then-MAC modes,
+    this lets the attacker silently remove the extension-negotiation message and downgrade security
+    features (CVE-2023-48795).
+  gold:
+    maps_to: new
+    accept: []
+    mechanism: Integrity protection doesn't cover state the attacker can manipulate earlier (sequence counters during the handshake), so messages can be dropped without detection.
+
+- id: C09
+  domain: source/injection
+  title: Log4Shell (Log4j, 2021)
+  writeup: >
+    Apache Log4j 2 expanded lookup expressions such as ${jndi:ldap://host/x} found inside logged
+    messages. Applications routinely log attacker-controlled strings such as HTTP headers, so an attacker
+    could make the logging library perform a JNDI lookup to a server they control and load a remote Java
+    class, achieving remote code execution (CVE-2021-44228).
+  gold:
+    maps_to: M019
+    accept: []
+    mechanism: A component assumed to be passive (logging) interprets attacker-supplied data as instructions.
+
+- id: C10
+  domain: web/cloud
+  title: Capital One breach (2019)
+  writeup: >
+    A misconfigured web application firewall in front of a bank's AWS-hosted application could be made to
+    send requests to addresses chosen by the requester. The attacker used it to query the EC2 instance
+    metadata service at 169.254.169.254, obtained temporary credentials for the instance's IAM role, and
+    used them to download data on about 100 million customers from S3.
+  gold:
+    maps_to: M018
+    accept: []
+    mechanism: A server-side component fetches an attacker-chosen destination, reaching an internal metadata service that hands out credentials.
+
+- id: C11
+  domain: web
+  title: GitHub mass assignment (2012)
+  writeup: >
+    GitHub's Rails application let users add SSH public keys through a handler that assigned every
+    submitted parameter to the new key record. By including a user_id parameter pointing at the Rails
+    organization's account, a researcher attached his own key to that account and pushed a commit to the
+    rails/rails repository.
+  gold:
+    maps_to: M022
+    accept: []
+    mechanism: Automatic binding of request parameters lets the attacker set an internal ownership field.
+
+- id: C12
+  domain: source/web
+  title: Spring4Shell (2022)
+  writeup: >
+    Spring Framework's data binding mapped request parameters onto nested properties of controller
+    arguments. On JDK 9 and later, parameters such as class.module.classLoader... reached the web
+    server's class loader, letting an attacker change Tomcat's access-log settings to write a JSP web
+    shell into the web root, leading to remote code execution (CVE-2022-22965).
+  gold:
+    maps_to: M022
+    accept: [M019]
+    mechanism: Automatic binding reaches nested internal properties the developer never meant to expose.
+
+- id: C13
+  domain: web/crypto
+  title: JWT algorithm confusion (2015)
+  writeup: >
+    Several JSON Web Token libraries chose the verification algorithm from the token's own header. A
+    token whose header said alg "none" was accepted with no signature at all, and in libraries expecting
+    RSA, a token marked HS256 was verified as an HMAC using the server's public key as the secret, which
+    anyone can obtain.
+  gold:
+    maps_to: new
+    accept: []
+    mechanism: The verifier lets the untrusted input choose how it is verified (algorithm or key type).
+
+- id: C14
+  domain: web
+  title: Web cache poisoning via an unkeyed header
+  writeup: >
+    A site's CDN cached pages using the URL and Host header as the cache key, but the application also
+    used the X-Forwarded-Host header to build the absolute URL of a script tag. An attacker sent a
+    request with a malicious X-Forwarded-Host, the response loading a script from the attacker's domain
+    was cached, and every later visitor to that URL received the poisoned page.
+  gold:
+    maps_to: M020
+    accept: []
+    mechanism: The cache key leaves out an input the application uses to build the response.
+
+- id: C15
+  domain: web/auth
+  title: OAuth redirect_uri prefix match
+  writeup: >
+    An OAuth authorization server accepted any redirect_uri that started with the client's registered URL,
+    https://app.example.com. An attacker used https://app.example.com.attacker.net/callback, a domain they
+    control, so the authorization code for the victim's login was sent to the attacker.
+  gold:
+    maps_to: M021
+    accept: []
+    mechanism: An allowlisted URL is validated by prefix instead of exact parsed comparison, so a lookalike attacker URL passes.
+
+- id: C16
+  domain: web
+  title: Starbucks gift card race (2015)
+  writeup: >
+    Starbucks' website let users transfer balance between their own gift cards. Sending many transfer
+    requests for the same source card at the same moment let each request pass the balance check before
+    any of them deducted the amount, so the same balance was credited several times.
+  gold:
+    maps_to: M023
+    accept: []
+    mechanism: A balance check and the deduction aren't atomic, so concurrent requests spend the same balance repeatedly.
+
+- id: C17
+  domain: mobile
+  title: Android WebView addJavascriptInterface (2012)
+  writeup: >
+    Android apps could expose Java objects to JavaScript running in a WebView with addJavascriptInterface.
+    Before Android 4.2, every public method of the exposed object was callable, including getClass(), so
+    any JavaScript loaded in the WebView, such as an ad or a page fetched over plain HTTP, could use
+    reflection to run arbitrary commands with the app's permissions (CVE-2012-6636).
+  gold:
+    maps_to: M024
+    accept: []
+    mechanism: A bridge intended for trusted page code exposes privileged capabilities to any content loaded into the view.
+
+- id: C18
+  domain: mobile/auth
+  title: Custom URL scheme hijacking in mobile OAuth
+  writeup: >
+    A mobile app received its OAuth authorization code through a redirect to a custom URL scheme,
+    myapp://callback. Custom schemes aren't owned by any one app, so a malicious app installed on the same
+    device registered the same scheme, intercepted the redirect, and exchanged the code for the user's
+    access token.
+  gold:
+    maps_to: new
+    accept: [M024]
+    mechanism: Secrets are delivered over a channel whose endpoint any party can claim, so an attacker registers the same endpoint and receives them.
+
+# ---- Extension to 50 cases (C19-C50) ----
+# Key corrections after the first 50-case run: C38 also accepts M010 (a zero-address deposit is a
+# degenerate input), C42 also accepts M009 (its text covers normalization rewrites).
+
+- id: C19
+  domain: web
+  title: First American Financial document exposure (2019)
+  writeup: >
+    First American Financial's website served customers' documents (bank statements, mortgage records,
+    Social Security numbers) through URLs containing a sequential document number. Anyone with a link to
+    their own document could change the number and view other customers' documents without logging in,
+    exposing about 885 million records.
+  gold: {maps_to: M017, accept: [], mechanism: Objects are fetched by a guessable identifier with no check that the requester may access them.}
+
+- id: C20
+  domain: web/api
+  title: Optus customer data API (2022)
+  writeup: >
+    An Australian telecom exposed an API endpoint that returned customer records without requiring
+    authentication, and the records were addressed by incrementing identifiers. An attacker iterated
+    through the identifiers and downloaded data on about 10 million customers.
+  gold: {maps_to: M017, accept: [new], mechanism: An endpoint returns any record for a caller-supplied sequential identifier without authenticating or authorizing the caller.}
+
+- id: C21
+  domain: web
+  title: ProxyLogon SSRF in Microsoft Exchange (2021)
+  writeup: >
+    Microsoft Exchange's front end proxied requests to back-end services based on a value in a request
+    cookie. By setting that cookie, an unauthenticated attacker made the front end send requests of their
+    choosing to back-end endpoints, authenticated as the Exchange server itself, and chained this with a
+    file-write bug for remote code execution (CVE-2021-26855).
+  gold: {maps_to: M018, accept: [], mechanism: A server-side proxy lets the requester choose the destination of a request that runs with the server's own privileges.}
+
+- id: C22
+  domain: web/injection
+  title: Atlassian Confluence OGNL injection (2022)
+  writeup: >
+    Atlassian Confluence Server evaluated OGNL expressions embedded in the request URI, so an
+    unauthenticated attacker could place an OGNL expression in a URL and execute arbitrary code on the
+    server (CVE-2022-26134).
+  gold: {maps_to: M019, accept: [], mechanism: Request data reaches an expression-language evaluator.}
+
+- id: C23
+  domain: source/injection
+  title: Shellshock (Bash, 2014)
+  writeup: >
+    Bash imported function definitions from environment variables, and while parsing such a definition it
+    also executed any commands placed after the function body. Web servers running CGI scripts pass
+    request headers to the script as environment variables, so an attacker could put a function
+    definition followed by a command in a header such as User-Agent and have the server run the command
+    (CVE-2014-6271).
+  gold: {maps_to: M019, accept: [], mechanism: Data passed through environment variables is parsed by an interpreter that executes trailing content.}
+
+- id: C24
+  domain: source/injection
+  title: ImageTragick (ImageMagick, 2016)
+  writeup: >
+    ImageMagick decided how to process an uploaded file from its content and handed some formats to
+    external programs through "delegate" command templates. A crafted image file could inject shell
+    characters into those commands, so web applications that resized user-uploaded images could be made
+    to run arbitrary commands (CVE-2016-3714).
+  gold: {maps_to: M019, accept: [], mechanism: Values from an uploaded file are substituted into shell command templates without neutralization.}
+
+- id: C25
+  domain: source/injection
+  title: Java deserialization gadget chains (2015)
+  writeup: >
+    Many Java applications deserialized objects received from the network, for example in RMI, JMX or web
+    session data. Classes already on the classpath, such as those in Apache Commons Collections, could be
+    chained so that rebuilding the object graph invoked arbitrary methods, giving remote code execution to
+    anyone who could send a serialized object.
+  gold: {maps_to: M019, accept: [], mechanism: A deserializer reconstructs attacker-chosen object graphs whose construction executes code.}
+
+- id: C26
+  domain: web
+  title: Web cache deception (2017)
+  writeup: >
+    A site's cache stored any response whose URL ended in a static-file extension such as .css. The
+    application itself ignored unknown trailing path segments, so /account/settings/nonexistent.css
+    returned the logged-in user's account page. An attacker lured a victim to that URL, the cache stored
+    the private page as if it were a stylesheet, and the attacker then fetched it from the cache.
+  gold: {maps_to: M007, accept: [M020], mechanism: The cache and the application interpret the same URL differently, so a private response is cached as a public static file.}
+
+- id: C27
+  domain: web
+  title: CORS origin validated by suffix
+  writeup: >
+    An API returned Access-Control-Allow-Origin with credentials allowed for any requesting origin whose
+    domain ended with example.com. An attacker registered attackerexample.com, and a page there could read
+    authenticated API responses for any logged-in visitor.
+  gold: {maps_to: M021, accept: [], mechanism: An allowed-origin check uses a suffix match, so a lookalike attacker domain passes.}
+
+- id: C28
+  domain: source/kernel
+  title: Dirty COW (Linux, 2016)
+  writeup: >
+    A race condition in the Linux kernel's handling of copy-on-write for private memory mappings let an
+    unprivileged process write to read-only file mappings. By racing writes through /proc/self/mem against
+    madvise(MADV_DONTNEED), a local user could modify files they could only read, such as setuid binaries,
+    and gain root (CVE-2016-5195).
+  gold: {maps_to: M023, accept: [new], mechanism: A check-then-act sequence on memory state is not atomic, and racing it bypasses write protection.}
+
+- id: C29
+  domain: protocol/dos
+  title: HTTP/2 Rapid Reset (2023)
+  writeup: >
+    HTTP/2 servers limit how many streams a client may have open at once, but a stream cancelled with
+    RST_STREAM stops counting toward that limit immediately, while the server has already started work for
+    it. A client that opened and immediately cancelled streams in a tight loop made servers do unbounded
+    work, producing record-breaking denial-of-service attacks in 2023 (CVE-2023-44487).
+  gold: {maps_to: M011, accept: [], mechanism: The concurrency limit stops counting cancelled work that the server still performs, so the real work is unbounded.}
+
+- id: C30
+  domain: web/dos
+  title: Cloudflare regular-expression outage (2019)
+  writeup: >
+    A new web application firewall rule contained a regular expression that backtracked catastrophically
+    on some inputs. Once deployed, evaluating it consumed all CPU on Cloudflare's HTTP-serving machines
+    worldwide, causing a global outage of about 27 minutes.
+  gold: {maps_to: new, accept: [M011], mechanism: A pattern matcher's work grows super-linearly with input length, so ordinary-looking input exhausts CPU.}
+
+- id: C31
+  domain: crypto/auth
+  title: SAML comment truncation (Duo Labs, 2018)
+  writeup: >
+    Several SAML libraries verified the signature over a canonicalized form of the XML assertion, in which
+    comments are ignored, but extracted the user's identity with a text-reading function that stopped at
+    the first comment. A user who controlled the account user@example.com.evil.com could insert a comment
+    so the signed name read user@example.com<!---->.evil.com, keep the signature valid, and log in as
+    user@example.com.
+  gold: {maps_to: M016, accept: [M007], mechanism: The signature covers one interpretation of the document while the application acts on a different one.}
+
+- id: C32
+  domain: mobile
+  title: Android "Master Key" (2013)
+  writeup: >
+    When an APK's ZIP archive contained two entries with the same name, Android verified the signature
+    using one entry but the installer loaded the other. An attacker could add a modified classes.dex
+    alongside the original in a legitimately signed app, keep the signature valid, and have the modified
+    code installed with the original app's identity and permissions (CVE-2013-4787).
+  gold: {maps_to: M007, accept: [M016], mechanism: The signature verifier and the installer resolve duplicate archive entries differently.}
+
+- id: C33
+  domain: crypto/pki
+  title: Null-prefix certificates (2009)
+  writeup: >
+    Certificate authorities validated control of the domain at the end of a requested common name, so a
+    certificate for www.paypal.com\0.thoughtcrime.org was issued to the owner of thoughtcrime.org. Browsers
+    compared the name as a C string, which ends at the null byte, and accepted the certificate as valid for
+    www.paypal.com.
+  gold: {maps_to: M007, accept: [M021], mechanism: The issuer and the verifier parse the same name differently around an embedded null byte.}
+
+- id: C34
+  domain: crypto/auth
+  title: Zerologon (Windows Netlogon, 2020)
+  writeup: >
+    Windows Netlogon authenticated clients with a computation based on AES-CFB8 that used an all-zero
+    initialization vector. For one in 256 session keys, an all-zero client challenge encrypts to all
+    zeros, so an attacker could send all-zero credentials repeatedly until one was accepted, authenticate
+    as a domain controller without knowing its password, and reset that password (CVE-2020-1472).
+  gold: {maps_to: M010, accept: [], mechanism: Degenerate all-zero inputs pass the authentication check with non-negligible probability.}
+
+- id: C35
+  domain: crypto
+  title: Psychic Signatures (Java ECDSA, 2022)
+  writeup: >
+    Java 15 through 18 verified ECDSA signatures without rejecting the values r = 0 and s = 0. A signature
+    made of zeros verified for any message under any public key, breaking signed JWTs, SAML assertions
+    and other checks that relied on Java's ECDSA implementation (CVE-2022-21449).
+  gold: {maps_to: M010, accept: [], mechanism: A signature verifier accepts the degenerate zero signature.}
+
+- id: C36
+  domain: mobile
+  title: Android intent redirection
+  writeup: >
+    An Android app's exported activity read an Intent object from an extra supplied by the caller and
+    passed it to startActivity. Because the app launched the nested intent with its own identity, any other
+    app could use it to open the victim app's non-exported components and reach files exposed through its
+    content providers.
+  gold: {maps_to: M024, accept: [], mechanism: An exported component relays caller-supplied requests with its own privileges, exposing internal components.}
+
+- id: C37
+  domain: source/web
+  title: lodash prototype pollution (2019)
+  writeup: >
+    lodash's defaultsDeep merged properties from an untrusted object into a target recursively, following
+    a constructor.prototype path in the input. An attacker who controlled JSON passed to it could add
+    properties to Object.prototype, changing the behaviour of every object in the application, for
+    example making a missing isAdmin property read as true (CVE-2019-10744).
+  gold: {maps_to: M022, accept: [new], mechanism: Merging untrusted keys reaches internal properties shared by all objects.}
+
+- id: C38
+  domain: blockchain
+  title: Qubit bridge (2022)
+  writeup: >
+    Qubit's bridge let users deposit tokens on Ethereum and mint the equivalent on BNB Chain. After an
+    upgrade, a deposit naming the zero address as the token went through the ERC-20 deposit path, where
+    the transferFrom call to the zero address didn't revert, because calls to addresses without code
+    succeed. The bridge recorded deposits that never transferred anything, and the attacker minted about
+    $80 million worth of tokens.
+  gold: {maps_to: M001, accept: [new, M010], mechanism: A call that did nothing returns the same success result as a real transfer, so the caller treats a no-op as payment.}
+
+- id: C39
+  domain: blockchain
+  title: Poly Network (2021)
+  writeup: >
+    Poly Network's cross-chain manager contract executed calls described in cross-chain messages, and it
+    was also the owner of the contract storing the bridge's keeper keys. The function to call was chosen
+    by hashing a method name taken from the message and truncating it to a 4-byte selector. The attacker
+    brute-forced a method name whose selector matched the keeper-update function, so the manager called it
+    for them and replaced the keepers, and the attacker then withdrew about $610 million.
+  gold: {maps_to: M024, accept: [M005, new], mechanism: A privileged relay can be steered, via an identifier collision, into calling an owner-only function for an untrusted caller.}
+
+- id: C40
+  domain: web/auth
+  title: GitLab password reset to an unverified email (2023)
+  writeup: >
+    GitLab's password reset form accepted the email parameter as an array. A request listing the victim's
+    email address and the attacker's own sent the reset link to both addresses, letting the attacker reset
+    the victim's password without access to the victim's inbox (CVE-2023-7028).
+  gold: {maps_to: new, accept: [M016, M022], mechanism: An input arrives as a list where one value was expected; the account is chosen by one element while the secret is delivered to all of them.}
+
+- id: C41
+  domain: source
+  title: Zip Slip (2018)
+  writeup: >
+    Many archive-extraction libraries joined each entry's name to the destination directory without
+    checking the result. An archive containing an entry named ../../../../home/user/.bashrc wrote outside
+    the extraction directory, letting attackers overwrite arbitrary files, including executables, when an
+    application extracted an uploaded archive.
+  gold: {maps_to: new, accept: [], mechanism: A path built from untrusted names is not confined to the intended directory.}
+
+- id: C42
+  domain: web/auth
+  title: Spotify Unicode username takeover (2013)
+  writeup: >
+    Spotify normalized usernames to a canonical form when checking for duplicates at signup, but the
+    normalization function wasn't idempotent: applying it twice could change the result. An attacker
+    registered the username ᴮᴵᴳᴮᴵᴿᴰ, which normalized once to BIGBIRD and twice to bigbird, then requested a
+    password reset, which normalized the name again and reset the password of the existing account bigbird.
+  gold: {maps_to: new, accept: [M007, M009], mechanism: Identifiers are canonicalized a different number of times on different paths, so two distinct names collide.}
+
+- id: C43
+  domain: mobile
+  title: iOS Masque Attack (2014)
+  writeup: >
+    On iOS, an app distributed with an enterprise provisioning profile could use the same bundle identifier
+    as an App Store app already on the device. Installing it replaced the legitimate app, which iOS
+    identified only by bundle identifier, and the replacement could read the original app's local data,
+    such as cached email or banking credentials.
+  gold: {maps_to: new, accept: [], mechanism: An identity is determined by a name any party can claim, not bound to who signed or owns it.}
+
+- id: C44
+  domain: source/supply-chain
+  title: Dependency confusion (2021)
+  writeup: >
+    Companies installed internal packages from private registries by name, but their package managers also
+    checked the public registry and preferred the higher version number. A researcher published packages on
+    public registries under internal package names leaked in public code, with high version numbers, and
+    build systems at dozens of large companies downloaded and executed them.
+  gold: {maps_to: new, accept: [], mechanism: Name resolution across a private and a public namespace lets an attacker claim a private name publicly.}
+
+- id: C45
+  domain: crypto/protocol
+  title: POODLE (SSL 3.0, 2014)
+  writeup: >
+    SSL 3.0's CBC-mode padding wasn't covered by the message authentication code, and receivers only checked
+    the padding's last byte. A man-in-the-middle who could make a browser send many requests could modify
+    ciphertext blocks and learn one byte of a secret, such as a cookie, from whether the server accepted the
+    record, and could force connections down to SSL 3.0 by interfering with newer handshakes (CVE-2014-3566).
+  gold: {maps_to: new, accept: [], mechanism: Integrity protection doesn't cover all of the data the receiver acts on, and the receiver's reaction leaks secrets.}
+
+- id: C46
+  domain: crypto/protocol
+  title: KRACK (WPA2, 2017)
+  writeup: >
+    In WPA2's four-way handshake, a client installs the session key when it receives message 3 and resets
+    its packet nonce. Message 3 is retransmitted if the acknowledgement is lost, so an attacker in the middle
+    could replay it, making the client reinstall the same key and reset its nonce. The resulting nonce reuse
+    let the attacker decrypt or forge traffic.
+  gold: {maps_to: new, accept: [], mechanism: A replayed protocol message resets cryptographic state, causing nonce reuse.}
+
+- id: C47
+  domain: blockchain
+  title: The DAO (2016)
+  writeup: >
+    The DAO's withdrawal function sent ether to the caller before updating the caller's recorded balance.
+    The recipient was a contract whose fallback function called the withdrawal function again during the
+    transfer, and each nested call saw the old balance, draining about 3.6 million ether.
+  gold: {maps_to: new, accept: [M023], mechanism: An external call is made before state is updated, so re-entering the function reuses stale state.}
+
+- id: C48
+  domain: blockchain
+  title: Mango Markets (2022)
+  writeup: >
+    Mango Markets valued collateral using the market price of its own MNGO token, which traded with little
+    liquidity. An attacker bought MNGO perpetual futures with one account and pushed up the spot price on
+    thin markets with another, then borrowed about $110 million of other assets against the inflated
+    collateral and left the debt unpaid.
+  gold: {maps_to: new, accept: [], mechanism: A security decision relies on a reference value (price) that the attacker can manipulate cheaply.}
+
+- id: C49
+  domain: crypto/pki
+  title: CurveBall (Windows CryptoAPI, 2020)
+  writeup: >
+    Windows CryptoAPI checked that an elliptic-curve certificate's public key matched a trusted root's key,
+    but didn't check that the curve parameters matched too. An attacker could supply their own generator
+    point so that a private key they chose produced the same public key value as a trusted root, and sign
+    certificates that Windows trusted for any website or code signature (CVE-2020-0601).
+  gold: {maps_to: new, accept: [M010, M016], mechanism: The verifier compares only part of a key's definition and lets the attacker supply the rest.}
+
+- id: C50
+  domain: web/auth
+  title: Password reset poisoning via the Host header
+  writeup: >
+    A web application built password-reset links from the Host header of the request that triggered the
+    reset. An attacker requested a reset for a victim's account while setting the Host header to a domain
+    they controlled, so the victim received an email linking to the attacker's domain, and clicking it sent
+    the reset token to the attacker.
+  gold: {maps_to: new, accept: [], mechanism: A security-sensitive link is built from an attacker-controlled request header.}
+
+# ---- Extension to 100 cases (C51-C100) ----
+
+- id: C51
+  domain: os/auth
+  title: sudo user ID -1 (2019)
+  writeup: >
+    sudo let administrators write rules such as alice ALL=(ALL, !root) /usr/bin/vim, allowing a user to run
+    a command as any user except root. When the target user was given as a numeric ID, sudo passed it to
+    the setresuid system call. Requesting user ID -1 (sudo -u#-1) passed the "not root" rule, but setresuid
+    treats -1 as "leave this ID unchanged", so the command ran with sudo's own ID, which is root
+    (CVE-2019-14287).
+  gold: {maps_to: M002, accept: [M004, M010], mechanism: A value the policy check treats as an ordinary user ID means "unchanged" to the system call underneath.}
+
+- id: C52
+  domain: web
+  title: HTTP/2 header injection on downgrade (2021)
+  writeup: >
+    A front-end proxy accepted HTTP/2 requests and forwarded them to the back end as HTTP/1.1. HTTP/2 frames
+    carry header values as length-prefixed binary data, so the proxy accepted header values containing
+    carriage-return and line-feed characters. When it rewrote the request as HTTP/1.1, those characters
+    ended the header line, letting an attacker inject extra headers or an entire second request that the
+    back end processed as genuine.
+  gold: {maps_to: M002, accept: [M007], mechanism: Bytes that are ordinary data in one layer are delimiters in the layer it is translated to.}
+
+- id: C53
+  domain: web/source
+  title: Null byte in uploaded file names (PHP)
+  writeup: >
+    Older PHP versions passed file paths to the operating system's C functions, which treat a null byte as
+    the end of a string. An upload handler that only accepted names ending in .jpg checked the full PHP
+    string, so shell.php%00.jpg passed the check, but the file was created as shell.php, which the web
+    server then executed as a script.
+  gold: {maps_to: M002, accept: [M007], mechanism: The check sees the whole name while the layer below stops at a byte it treats as a terminator.}
+
+- id: C54
+  domain: mobile
+  title: WhatsApp View Once (2024)
+  writeup: >
+    WhatsApp's View Once feature was meant to let a photo or video be viewed a single time. The server
+    delivered View Once media to the recipient's linked devices like any other message, with a flag telling
+    the app to restrict it. The restriction was enforced only by the official apps, so a modified client
+    could ignore the flag and save the media indefinitely.
+  gold: {maps_to: M003, accept: [], mechanism: A restriction is enforced only by the honest client while the server hands over the data anyway.}
+
+- id: C55
+  domain: blockchain
+  title: Bitcoin value overflow (2010)
+  writeup: >
+    In August 2010, a Bitcoin transaction created two outputs of about 92 billion bitcoins each. The client
+    checked that the sum of a transaction's outputs didn't exceed its inputs, but the sum overflowed the
+    64-bit integer and wrapped around to a negative value smaller than the inputs, so the check passed and
+    about 184 billion bitcoins were created until a fix and a chain rollback (CVE-2010-5139).
+  gold: {maps_to: M004, accept: [], mechanism: Unchecked arithmetic on attacker-chosen amounts wraps around and defeats a conservation check.}
+
+- id: C56
+  domain: blockchain
+  title: BEC token batchOverflow (2018)
+  writeup: >
+    BeautyChain's token contract had a batchTransfer function that computed the total amount as the number
+    of recipients multiplied by the per-recipient value, then checked the sender's balance against that
+    total. With two recipients and a per-recipient value of 2^255, the multiplication overflowed to zero,
+    the balance check passed, and each recipient was credited 2^255 tokens (CVE-2018-10299).
+  gold: {maps_to: M004, accept: [], mechanism: An overflowing product of attacker inputs turns the amount to check into zero.}
+
+- id: C57
+  domain: cloud/auth
+  title: Storm-0558 token forgery (2023)
+  writeup: >
+    In 2023, a threat actor forged authentication tokens for Microsoft's enterprise email service using a
+    signing key that belonged to Microsoft's consumer account system. Token validation in the enterprise
+    service checked that tokens were signed by a Microsoft key but didn't check that the key was one issued
+    for enterprise tokens, so tokens signed with the consumer key were accepted for enterprise mailboxes.
+  gold: {maps_to: M005, accept: [M015, M016], mechanism: Keys from two trust domains share one namespace, so a key from one domain authorizes tokens in the other.}
+
+- id: C58
+  domain: crypto/web
+  title: AWS signature version 1 (2008)
+  writeup: >
+    Amazon's Signature Version 1 for API requests built the string to sign by sorting the query parameters
+    case-insensitively and concatenating each name and value with no separator. Different sets of
+    parameters could therefore produce identical strings, so a signature for one request could be reused
+    for a different request whose parameters concatenated to the same string.
+  gold: {maps_to: M006, accept: [], mechanism: Fields are concatenated without separators before signing, so different requests share one signature.}
+
+- id: C59
+  domain: blockchain
+  title: Bybit multisig compromise (2025)
+  writeup: >
+    In February 2025, attackers compromised the infrastructure serving the web interface of the
+    multisignature wallet used by the exchange Bybit and injected code targeting Bybit's cold wallet. When
+    signers approved what the interface displayed as a routine transfer, the transaction they actually
+    signed replaced the wallet's implementation contract with one the attackers controlled, and about $1.5
+    billion in assets was drained.
+  gold: {maps_to: M008, accept: [M016], mechanism: Signers approve a displayed summary while a different transaction is signed and executed.}
+
+- id: C60
+  domain: blockchain
+  title: Radiant Capital (2024)
+  writeup: >
+    Attackers infected the computers of several Radiant Capital developers with malware. The developers'
+    multisignature wallet interface showed legitimate transactions for approval, while the malware
+    substituted a malicious transaction that the developers' hardware wallets signed. The signed transaction
+    transferred ownership of the lending pool contracts to the attackers, who drained about $50 million.
+  gold: {maps_to: M008, accept: [M016], mechanism: What the signers see and approve differs from what their devices sign.}
+
+- id: C61
+  domain: web
+  title: Mutation XSS sanitizer bypass (DOMPurify, 2019-2020)
+  writeup: >
+    An HTML sanitizer parsed untrusted markup, removed dangerous elements and attributes, and serialized the
+    result back to a string, which the application then inserted into the page. Certain nestings of elements
+    from different XML namespaces were parsed one way by the sanitizer but differently when the browser
+    parsed the serialized string again, so markup that looked inert during sanitization became an executable
+    script element in the page.
+  gold: {maps_to: M009, accept: [M007], mechanism: Sanitized output is re-serialized and re-parsed, and the round trip changes its meaning.}
+
+- id: C62
+  domain: web/auth
+  title: Django password reset with Unicode emails (2019)
+  writeup: >
+    Django's password reset form looked up the account by comparing the entered email address with stored
+    addresses in a case-insensitive, Unicode-aware way, then sent the reset link to the address as the user
+    typed it. An attacker could enter an address that differs from the victim's only by a Unicode character
+    that case-folds to the same letter; it matched the victim's account, and the reset email went to the
+    attacker's address (CVE-2019-19844).
+  gold: {maps_to: M016, accept: [M009, new], mechanism: The account is selected with a normalized comparison, but the secret is sent to the raw input.}
+
+- id: C63
+  domain: source/dos
+  title: Billion laughs (XML entity expansion)
+  writeup: >
+    An XML document can declare entities that refer to other entities. A tiny document defined ten levels of
+    entities, each expanding to ten copies of the previous one, so expanding the root entity produced about
+    a billion strings. XML parsers that expanded entities without limits exhausted memory and CPU on such
+    documents.
+  gold: {maps_to: M011, accept: [M019], mechanism: Expansion work grows exponentially with input size while the input stays tiny.}
+
+- id: C64
+  domain: web/dos
+  title: Hash-flooding denial of service (2011)
+  writeup: >
+    Many web frameworks stored request parameters in hash tables using predictable hash functions. An
+    attacker who sent one POST request with tens of thousands of parameter names that all hashed to the same
+    bucket turned each insertion into a linear scan, so parsing the request took minutes of CPU, enough to
+    take servers down with little bandwidth (oCERT-2011-003).
+  gold: {maps_to: M011, accept: [], mechanism: Attacker-chosen inputs force a data structure into its worst case, so work is far larger than the input suggests.}
+
+- id: C65
+  domain: web/auth
+  title: Okta bcrypt 72-byte cache key (2024)
+  writeup: >
+    Okta's AD/LDAP delegated authentication cached successful logins under a key generated with bcrypt from
+    the user ID, username and password combined. bcrypt only uses the first 72 bytes of its input, so for
+    usernames of 52 characters or more the password was partly or entirely ignored. If a cached entry
+    existed, a user could log in with any password (October 2024).
+  gold: {maps_to: M012, accept: [M001, M006], mechanism: A primitive silently truncates input beyond a limit the caller doesn't respect, dropping the secret from the check.}
+
+- id: C66
+  domain: blockchain
+  title: Ethereum / Ethereum Classic replay (2016)
+  writeup: >
+    After Ethereum's July 2016 hard fork, the original chain continued as Ethereum Classic. Transactions were
+    signed without any identifier of the chain they were meant for, so a transaction broadcast on one chain
+    could be copied to the other, where it was equally valid, moving the sender's coins on both chains.
+    EIP-155 later added a chain identifier to signed transactions.
+  gold: {maps_to: M015, accept: [], mechanism: Signed messages don't bind the network they're intended for, so they replay on another network.}
+
+- id: C67
+  domain: protocol
+  title: ALPACA cross-protocol attack (2021)
+  writeup: >
+    Servers for different application protocols, such as HTTPS, FTP and email, often share TLS certificates,
+    for example a wildcard certificate. A man-in-the-middle could redirect a browser's HTTPS connection to
+    the victim domain's FTP server, which completed the TLS handshake with a valid certificate and then
+    interpreted the HTTP request as FTP commands, which could be used to reflect content and steal cookies.
+  gold: {maps_to: M015, accept: [M005, M007], mechanism: Authentication proves the right host but not the right protocol, so a connection is accepted by the wrong service.}
+
+- id: C68
+  domain: web/api
+  title: Peloton API (2021)
+  writeup: >
+    Peloton's API returned private profile data, such as age, gender, location and workout statistics, for
+    any user ID passed to it, even when the user's profile was set to private, and some endpoints answered
+    unauthenticated requests (2021).
+  gold: {maps_to: M017, accept: [], mechanism: Records are returned for any caller-supplied user ID without checking the caller's rights to them.}
+
+- id: C69
+  domain: web
+  title: Grafana avatar SSRF (2020)
+  writeup: >
+    Grafana's avatar endpoint fetched profile images from a gravatar service, and its URL handling could be
+    manipulated to make the Grafana server request arbitrary URLs. Because the endpoint required no
+    authentication, anyone could use a Grafana server to send requests into its internal network or to
+    cloud metadata services (CVE-2020-13379).
+  gold: {maps_to: M018, accept: [], mechanism: A server-side fetch can be steered to destinations the attacker chooses.}
+
+- id: C70
+  domain: web
+  title: MOVEit Transfer SQL injection (2023)
+  writeup: >
+    Progress MOVEit Transfer, a managed file transfer product, built SQL queries from values in web requests
+    without proper neutralization. Unauthenticated attackers used it to read and alter the database, deploy a
+    web shell and steal files from thousands of organizations (CVE-2023-34362).
+  gold: {maps_to: M019, accept: [], mechanism: Request data is interpreted as SQL.}
+
+- id: C71
+  domain: ai
+  title: Indirect prompt injection in a chat assistant (2023)
+  writeup: >
+    A chat assistant could read the web page a user had open and answer questions about it. Researchers
+    placed hidden instructions in a web page, and when the assistant processed the page it followed them,
+    for example by asking the user for personal details and sending them to the attacker, because it treated
+    the page's content and its instructions the same way.
+  gold: {maps_to: M019, accept: [new], mechanism: Untrusted content reaches a component that interprets it as instructions.}
+
+- id: C72
+  domain: source/web
+  title: Spring Cloud Function SpEL injection (2022)
+  writeup: >
+    Spring Cloud Function supported a routing feature in which the HTTP header
+    spring.cloud.function.routing-expression selected the function to call. The header's value was evaluated
+    as a Spring Expression Language expression, so an unauthenticated attacker could send a header containing
+    an expression that executed arbitrary code (CVE-2022-22963).
+  gold: {maps_to: M019, accept: [], mechanism: A request header is evaluated by an expression language.}
+
+- id: C73
+  domain: web
+  title: Cache-poisoned denial of service (CPDoS, 2019)
+  writeup: >
+    A CDN cached error responses from the origin server. The CDN accepted request headers larger than the
+    origin's limit, so an attacker sent a request with an oversized header, the origin answered with an
+    error, and the CDN cached that error page under the normal URL and served it to every later visitor,
+    taking the page offline.
+  gold: {maps_to: M020, accept: [M012], mechanism: A cache stores a response caused by an input it doesn't key on, here a size the origin rejects.}
+
+- id: C74
+  domain: source/web
+  title: Kibana prototype pollution to RCE (2019)
+  writeup: >
+    Kibana's Timelion visualizer evaluated user-supplied expressions in a way that let an attacker set
+    properties on JavaScript object prototypes. By polluting the prototype with environment variables used
+    when Kibana spawned a child process, an attacker could make the server execute arbitrary commands
+    (CVE-2019-7609).
+  gold: {maps_to: M022, accept: [M019, new], mechanism: Untrusted input sets properties on shared prototypes, which then reach a process launcher.}
+
+- id: C75
+  domain: cloud
+  title: Tesla Kubernetes console (2018)
+  writeup: >
+    Security researchers found that Tesla's Kubernetes administration console was reachable from the
+    internet without a password. Attackers had used it to obtain cloud credentials stored in a pod and to run
+    cryptocurrency-mining workloads in Tesla's cloud account (2018).
+  gold: {maps_to: M024, accept: [], mechanism: An administrative interface is reachable by anyone.}
+
+- id: C76
+  domain: desktop
+  title: Zoom local web server (2019)
+  writeup: >
+    Zoom's Mac client installed a local web server that listened on localhost and accepted requests from any
+    website. A web page could send it a request to join a meeting, so visiting a malicious page put the user
+    into a call with their camera on, and the server could even reinstall Zoom after it was removed.
+  gold: {maps_to: M024, accept: [], mechanism: A local service with privileged actions accepts commands from any web page.}
+
+- id: C77
+  domain: os
+  title: PrintNightmare (2021)
+  writeup: >
+    The Windows Print Spooler service, which runs as SYSTEM, let authenticated low-privileged users install
+    printer drivers through its remote interface. The driver code was loaded by the service, so an attacker
+    with an ordinary domain account could execute code as SYSTEM on servers running the spooler, including
+    domain controllers (CVE-2021-34527).
+  gold: {maps_to: M024, accept: [new], mechanism: A privileged service exposes an operation that loads caller-supplied code to low-privileged callers.}
+
+- id: C78
+  domain: web
+  title: ProxyShell path confusion (2021)
+  writeup: >
+    Microsoft Exchange's front end treated requests to /autodiscover/autodiscover.json specially and removed
+    part of the path when the request contained an email address in a certain form. A crafted URL made the
+    front end strip the path so that the request reached a different back-end endpoint than the one its
+    access checks had evaluated, giving unauthenticated access to internal Exchange services
+    (CVE-2021-34473).
+  gold: {maps_to: M007, accept: [M009, M016], mechanism: The front end evaluates one path but rewrites it into a different one for the back end.}
+
+- id: C79
+  domain: mobile
+  title: Android Janus (2017)
+  writeup: >
+    Android's APK signature scheme v1 verified the ZIP entries of an app, which are located by reading the
+    archive from its end. A file can be both a valid DEX file at its start and a valid ZIP archive at its
+    end. Android's runtime would execute a DEX file prepended to a signed APK, while signature verification
+    still saw the original, validly signed ZIP, so attackers could modify apps without invalidating their
+    signatures (CVE-2017-13156).
+  gold: {maps_to: M007, accept: [M016], mechanism: The verifier and the runtime read the same file as different formats.}
+
+- id: C80
+  domain: appliance
+  title: Ivanti Connect Secure authentication bypass (2023)
+  writeup: >
+    Ivanti Connect Secure exempted certain API paths, such as /api/v1/totp/user-backup-code, from
+    authentication. A request to that path followed by ../ segments passed the exemption check, and the
+    server then resolved the path to a different, protected API endpoint, so unauthenticated attackers could
+    reach administrative APIs (CVE-2023-46805).
+  gold: {maps_to: M007, accept: [M021, new], mechanism: The authentication exemption checks the raw path while routing uses the resolved path.}
+
+- id: C81
+  domain: os
+  title: polkit error treated as root (2021)
+  writeup: >
+    polkit decides whether a request made over D-Bus is authorized by looking up the requesting process's
+    user ID. If the requesting process was killed at the right moment, the lookup failed with an error, and
+    the error path treated the request as if it came from user ID 0, the root user. A local user could
+    therefore create an administrator account by sending a request and killing it mid-flight
+    (CVE-2021-3560).
+  gold: {maps_to: M001, accept: [M010], mechanism: A failed lookup yields a default value that equals the most privileged identity.}
+
+- id: C82
+  domain: crypto
+  title: GnuTLS certificate check error read as success (2014)
+  writeup: >
+    GnuTLS's certificate verification code had helper functions that returned negative error codes on
+    failure, but their callers treated any non-zero return value as true. Certain malformed certificates
+    triggered an error inside the issuer check, and the error was read as success, so verification accepted
+    forged certificates (CVE-2014-0092).
+  gold: {maps_to: M001, accept: [new], mechanism: An error code is interpreted by the caller as the success value.}
+
+- id: C83
+  domain: source/auth
+  title: MySQL memcmp password bypass (2012)
+  writeup: >
+    MySQL compared password hashes with memcmp and stored the result in a char. On some platforms memcmp
+    returned values outside the range of a char, so the conversion could turn a non-zero "different" result
+    into zero, which meant "equal". Any password was therefore accepted with probability about 1 in 256, and
+    an attacker could log in by retrying a few hundred times (CVE-2012-2122).
+  gold: {maps_to: M001, accept: [M010, new], mechanism: A type conversion turns a mismatch result into the value that means a match.}
+
+- id: C84
+  domain: os
+  title: Dirty Pipe (2022)
+  writeup: >
+    In the Linux kernel, pipe buffers carry a flag indicating that new data may be merged into an existing
+    page. When the kernel spliced a page from a file into a pipe, it didn't reset this flag on the new
+    buffer, so a later write to the pipe was merged directly into the file's page in the page cache. An
+    unprivileged user could overwrite read-only files, such as /etc/passwd or setuid binaries
+    (CVE-2022-0847).
+  gold: {maps_to: new, accept: [], mechanism: A stale flag left on reused state grants a capability that should not carry over.}
+
+- id: C85
+  domain: hardware
+  title: Spectre (2018)
+  writeup: >
+    Modern processors execute instructions speculatively, guessing the outcome of branches before they're
+    resolved. If the guess is wrong, results are discarded, but memory accessed during speculation stays in
+    the cache. By training the branch predictor and measuring cache timing, an attacker could make code
+    speculatively read secrets beyond the bounds it checks and recover them through the timing side channel,
+    across process and sandbox boundaries.
+  gold: {maps_to: new, accept: [], mechanism: Work done speculatively past a security check leaves observable traces that leak secrets.}
+
+- id: C86
+  domain: hardware
+  title: Rowhammer (2015)
+  writeup: >
+    Repeatedly reading the same two rows of DRAM at high frequency causes electrical disturbance that can
+    flip bits in neighbouring rows. Project Zero showed that an unprivileged process could use this to flip
+    bits in its own page-table entries, gaining write access to all physical memory and escalating to kernel
+    privileges.
+  gold: {maps_to: new, accept: [], mechanism: Physical side effects of permitted operations corrupt memory the attacker isn't allowed to write.}
+
+- id: C87
+  domain: protocol/auth
+  title: Kerberos Bronze Bit (2020)
+  writeup: >
+    In Kerberos constrained delegation, a service obtains tickets on behalf of users, and the ticket's
+    forwardable flag decides whether it may be used for further delegation. The flag was inside the
+    encrypted ticket but not covered by the ticket's signature, so a service that knew its own key could
+    decrypt the ticket, set the flag and re-encrypt it, delegating users who were marked as protected from
+    delegation (CVE-2020-17049).
+  gold: {maps_to: new, accept: [M016], mechanism: A security-relevant field is encrypted but not integrity-protected, so a party holding the key can change it.}
+
+- id: C88
+  domain: protocol
+  title: Kaminsky DNS cache poisoning (2008)
+  writeup: >
+    DNS resolvers accepted a response if it matched an outstanding query's 16-bit transaction ID and port. An
+    attacker could make a resolver look up many random subdomains of a target domain and, for each, race the
+    real answer with forged responses carrying guessed IDs and extra records replacing the domain's name
+    servers. A single successful guess poisoned the cache for the whole domain.
+  gold: {maps_to: new, accept: [], mechanism: Responses are authenticated only by a small guessable value, and the attacker can retry the race at will.}
+
+- id: C89
+  domain: supply-chain
+  title: SolarWinds SUNBURST (2020)
+  writeup: >
+    Attackers broke into SolarWinds' build environment and modified the build process of its Orion network
+    monitoring software so that it compiled a backdoor into the product. The resulting updates were signed
+    with SolarWinds' legitimate code-signing certificate and installed by about 18,000 customers, including
+    government agencies.
+  gold: {maps_to: new, accept: [], mechanism: A compromised build step inserts code after review, and signing then vouches for it.}
+
+- id: C90
+  domain: supply-chain
+  title: XZ Utils backdoor (2024)
+  writeup: >
+    Over about two years, an attacker became a trusted co-maintainer of the XZ Utils compression library.
+    They then added obfuscated binary test files and modified the release build scripts so that the release
+    tarballs, but not the source repository, injected a backdoor into liblzma. On some Linux distributions
+    liblzma was loaded by OpenSSH's server, and the backdoor let the attacker execute commands through
+    crafted SSH keys (CVE-2024-3094).
+  gold: {maps_to: new, accept: [], mechanism: Release artifacts differ from the reviewed source because a trusted insider altered the build.}
+
+- id: C91
+  domain: os
+  title: BlueKeep (2019)
+  writeup: >
+    Windows Remote Desktop Services let a client request virtual channels by name during connection setup.
+    A channel named MS_T120 was reserved for internal use and always bound by the server; requesting it again
+    from the client bound a second reference to the same internal object, and closing it freed the object
+    while the other reference remained, leading to remote code execution before authentication
+    (CVE-2019-0708).
+  gold: {maps_to: new, accept: [M002, M024], mechanism: A client can request an internal-only resource by its reserved name, creating a second reference that is later used after free.}
+
+- id: C92
+  domain: appliance
+  title: Citrix Bleed (2023)
+  writeup: >
+    Citrix NetScaler built a response with snprintf and then used snprintf's return value as the number of
+    bytes to send. snprintf returns the length the output would have had, not the length actually written,
+    so a request with a very long Host header made the appliance send memory beyond the buffer, including
+    session tokens that let attackers hijack authenticated sessions (CVE-2023-4966).
+  gold: {maps_to: new, accept: [], mechanism: A length meaning "would have written" is used as "did write", so the response reads past the buffer.}
+
+- id: C93
+  domain: appliance
+  title: Fortinet SSL VPN path traversal (2018)
+  writeup: >
+    Fortinet's FortiOS SSL VPN web portal read language files using a path taken from the request. Including
+    ../ sequences in that parameter let an unauthenticated attacker read arbitrary files, including the file
+    holding the credentials of logged-in VPN users in plain text (CVE-2018-13379).
+  gold: {maps_to: new, accept: [], mechanism: A file path built from request data escapes the intended directory.}
+
+- id: C94
+  domain: web/auth
+  title: Pre-account hijacking (2022)
+  writeup: >
+    Many websites let users sign up with an email and password or with a single sign-on provider. An attacker
+    created an account with the victim's email address and a password before the victim signed up, without
+    verifying the email. When the victim later signed in through single sign-on with the same email, the
+    site merged the two, leaving the attacker's password valid on the victim's account.
+  gold: {maps_to: new, accept: [], mechanism: An unverified claim to an identifier is later merged with a verified one, giving the claimant access.}
+
+- id: C95
+  domain: web/cloud
+  title: Subdomain takeover via a dangling CNAME
+  writeup: >
+    A company's DNS had a CNAME record pointing shop.example.com at a cloud hosting resource that had since
+    been deleted. Because the hosting provider let anyone create a resource with that name, an attacker
+    claimed it and served their own content, including scripts and phishing pages, from shop.example.com,
+    receiving cookies scoped to the parent domain.
+  gold: {maps_to: new, accept: [], mechanism: A trusted reference points at a released name that anyone can claim.}
+
+- id: C96
+  domain: crypto
+  title: HMAC timing attack (Keyczar, 2009)
+  writeup: >
+    Several cryptographic libraries, including Google's Keyczar, checked HMAC signatures by comparing the
+    expected and supplied values with an ordinary string comparison, which stops at the first differing
+    byte. By measuring how long verification took, an attacker could find a valid HMAC for a chosen message
+    one byte at a time.
+  gold: {maps_to: new, accept: [], mechanism: A secret comparison takes time that depends on how much of the guess is right.}
+
+- id: C97
+  domain: crypto
+  title: Debian OpenSSL random numbers (2008)
+  writeup: >
+    In 2006 a Debian maintainer removed two lines from OpenSSL's random number generator to silence a
+    memory-checking tool warning. Those lines mixed entropy into the pool, so on Debian and Ubuntu systems
+    the only remaining variation was the process ID. For two years, every SSH and TLS key generated on those
+    systems came from one of about 32,768 possibilities and could be found by brute force (CVE-2008-0166).
+  gold: {maps_to: new, accept: [], mechanism: Secrets are generated from far less entropy than their size suggests, so they can be enumerated.}
+
+- id: C98
+  domain: blockchain/crypto
+  title: Profanity vanity addresses (2022)
+  writeup: >
+    Profanity, a tool for generating Ethereum vanity addresses, derived private keys from a random seed of
+    only 32 bits. Attackers could recompute the possible keys for addresses generated with the tool, and in
+    September 2022 the market maker Wintermute lost about $160 million from a vanity address created with it.
+  gold: {maps_to: new, accept: [], mechanism: Keys are derived from a seed small enough to enumerate.}
+
+- id: C99
+  domain: blockchain
+  title: Vyper reentrancy lock bug (2023)
+  writeup: >
+    Some Curve Finance pools were written in Vyper and used the compiler's nonreentrant decorator to block
+    reentrancy. A bug in Vyper versions 0.2.15 to 0.3.0 gave each function using the decorator its own lock
+    slot instead of a shared one, so the lock didn't stop a call from re-entering a different protected
+    function. Attackers re-entered the pools during withdrawals and drained about $70 million in July 2023.
+  gold: {maps_to: new, accept: [M023], mechanism: A reentrancy guard protects each function separately, so re-entering a different function still sees stale state.}
+
+- id: C100
+  domain: crypto/protocol
+  title: Logjam (2015)
+  writeup: >
+    TLS let servers support export-grade Diffie-Hellman with 512-bit primes, a legacy of 1990s export rules.
+    A man-in-the-middle could alter the client's handshake to request export-grade parameters, and the
+    server's signature over its key exchange didn't cover which cipher suite had been chosen, so the client
+    accepted the weak parameters. The attacker computed the 512-bit discrete logarithm quickly enough to
+    complete the handshake and read or modify the connection.
+  gold: {maps_to: new, accept: [], mechanism: Unauthenticated negotiation lets an attacker downgrade to a weak option both sides still accept.}

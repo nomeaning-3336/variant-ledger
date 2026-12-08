@@ -1,0 +1,1401 @@
+[
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C51",
+    "seconds": 9.3,
+    "prompt_tokens": 1512,
+    "completion_tokens": 913,
+    "cost": 0.00051114,
+    "parsed": {
+      "maps_to": "M002",
+      "name": "Reserved numeric identifier bypasses authorization check",
+      "mechanism": "An authorization check compares a caller-supplied numeric identifier against a forbidden principal using ordinary value comparison, but a downstream API interprets certain numeric values as sentinels with special meaning. Supplying a sentinel that is not equal to the forbidden principal passes the check while causing the downstream operation to use a different, privileged identity.",
+      "preconditions": [
+        "The target accepts a numeric identifier for the principal an operation should run as.",
+        "An authorization rule allows or denies operations by comparing that identifier to a forbidden principal.",
+        "A downstream API treats one or more numeric identifiers as sentinels meaning 'leave unchanged' or another special behavior.",
+        "The attacker can choose the numeric identifier passed to the operation."
+      ],
+      "attacker": "An attacker who can invoke an operation with an attacker-chosen numeric target identifier and is subject to an authorization rule that excludes a privileged principal.",
+      "check": [
+        "Locate authorization checks that compare a caller-supplied numeric principal identifier against a forbidden principal.",
+        "Identify downstream APIs that interpret numeric identifiers as sentinels, such as negative values, zero, or maximum values.",
+        "Submit sentinel identifiers that are not equal to the forbidden principal and observe whether authorization passes.",
+        "Verify the effective identity used by the operation, not just the identifier accepted by the authorization layer."
+      ],
+      "proof": "A convincing proof shows a request using a sentinel identifier passing an authorization rule that forbids a privileged principal, and the operation executing with that privileged identity. Include a control showing the same operation with the ordinary forbidden identifier is rejected, and a control with an allowed identifier executes as the allowed principal.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C52",
+    "seconds": 12.8,
+    "prompt_tokens": 1489,
+    "completion_tokens": 956,
+    "cost": 0.00058223,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Protocol downgrade delimiter injection",
+      "mechanism": "A front-end accepts messages in a format where field values may contain delimiter characters, then forwards them in a format where those characters terminate fields or messages. The back end parses the attacker-controlled value as message structure, enabling injected fields or a second message.",
+      "preconditions": [
+        "A front-end accepts a protocol whose field values are length-prefixed or otherwise able to contain delimiter characters.",
+        "The front-end forwards or re-encodes the message into a line-delimited protocol without rejecting or escaping delimiter characters.",
+        "The back end trusts the front-end and parses the forwarded message as authoritative."
+      ],
+      "attacker": "Control over a field value in a request accepted by the front-end.",
+      "check": [
+        "Send a request through the front-end with a field value containing line-delimiter characters.",
+        "Observe whether the back end treats the delimiter as ending the field and interprets following attacker data as additional fields or a new message.",
+        "Compare with sending the same value directly to the back end or with the delimiter escaped, to confirm the front-end transformation creates the gap."
+      ],
+      "proof": "A crafted request whose field value contains delimiter characters causes the back end to process an injected field or a second request. A control request with the delimiter escaped or removed must not produce the injected behavior.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C53",
+    "seconds": 8.5,
+    "prompt_tokens": 1469,
+    "completion_tokens": 1083,
+    "cost": 0.00059313,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Terminator-byte parser differential",
+      "mechanism": "A validator checks a string using semantics that allow embedded terminator or reserved bytes, while a downstream component interprets the same string with C-style truncation at that byte. Input crafted for the gap passes the validator but is stored, executed, or resolved as a different, shorter value.",
+      "preconditions": [
+        "A security-relevant string is validated in one component and later consumed by another component with different string-termination semantics.",
+        "The attacker can include a terminator or reserved byte in the input before a suffix or value the validator requires.",
+        "The downstream component uses the truncated value for a security-sensitive action such as file creation, path resolution, or command execution."
+      ],
+      "attacker": "Control over a string field that is validated and then passed to a downstream component with different string semantics.",
+      "check": [
+        "Find a string validation that checks a suffix, extension, or exact value.",
+        "Trace where the same string is passed to a downstream API, filesystem operation, or interpreter that may stop at an embedded terminator byte.",
+        "Submit a value containing a terminator byte before the required suffix and observe whether validation passes while the downstream component acts on the truncated value."
+      ],
+      "proof": "A convincing proof shows an input that passes the validator because it ends with the required suffix, but the downstream component stores or executes only the prefix before the terminator byte. Include a control input without the terminator byte that is rejected or handled as the full literal string.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C54",
+    "seconds": 8.7,
+    "prompt_tokens": 1467,
+    "completion_tokens": 597,
+    "cost": 0.00040119,
+    "parsed": {
+      "maps_to": "M003",
+      "name": "Restriction enforced only by the official client",
+      "mechanism": "A security restriction on delivered content is expressed as a flag or annotation in the payload, and the server delivers the content normally while relying on the client to honor the flag. Any client that ignores the flag, or any party that reads the payload directly, obtains the content without the restriction.",
+      "preconditions": [
+        "The server delivers the protected content to the recipient's devices together with a policy flag or annotation.",
+        "Enforcement of the restriction lives in client-side code rather than in server-side access control or key management.",
+        "The recipient can run a modified client, an alternative client, or otherwise access the raw payload."
+      ],
+      "attacker": "A recipient who controls the client software or can read the delivered payload directly.",
+      "check": [
+        "Look for restrictions described as flags, annotations or metadata attached to delivered content.",
+        "Determine whether the server enforces the restriction itself (refuses re-delivery, withholds a decryption key, revokes access) or merely labels the content.",
+        "Use a modified or alternative client, or capture the raw payload, and attempt the action the official client refuses."
+      ],
+      "proof": "Show that the official client blocks the action (control) while a modified client or raw payload access performs it, and that the server keeps serving the content so the action can be repeated beyond the intended limit.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C55",
+    "seconds": 8.2,
+    "prompt_tokens": 1487,
+    "completion_tokens": 512,
+    "cost": 0.00036009,
+    "parsed": {
+      "maps_to": "M004",
+      "name": "Integer overflow bypasses sum bound check",
+      "mechanism": "A security check sums attacker-supplied numeric values using fixed-width arithmetic without overflow or range checks. The sum wraps to a special value, such as a negative number, that satisfies the comparison even though the true total violates the intended bound.",
+      "preconditions": [
+        "A security-relevant check computes a total from attacker-supplied numeric fields.",
+        "The total is stored in a fixed-width integer without overflow detection or range validation.",
+        "The check compares the wrapped total against another value rather than validating the true mathematical sum."
+      ],
+      "attacker": "Control over one or more numeric fields that are summed and checked.",
+      "check": [
+        "Locate security checks that sum attacker-influenced numeric values.",
+        "Determine the integer width and signedness used for the sum.",
+        "Supply values whose true sum exceeds the representable range and observe whether the wrapped result passes the check."
+      ],
+      "proof": "A crafted input whose numeric fields sum beyond the maximum representable value, causing the computed total to wrap to a value that passes the bound check, while a control input with an ordinary over-limit sum is rejected.",
+      "confidence": 0.99
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C56",
+    "seconds": 10.2,
+    "prompt_tokens": 1484,
+    "completion_tokens": 542,
+    "cost": 0.00037488,
+    "parsed": {
+      "maps_to": "M004",
+      "name": "Overflowed aggregate bypasses balance check",
+      "mechanism": "A batch operation computes an aggregate amount from attacker-supplied per-item values and item count using arithmetic that can overflow. The overflowed aggregate passes a balance or limit check, while the operation still credits or processes the original per-item values.",
+      "preconditions": [
+        "A batch operation accepts attacker-controlled per-item amounts and recipient count.",
+        "The operation computes a total or aggregate from those values before checking the caller's balance or limit.",
+        "The aggregate computation can overflow to a small or special value.",
+        "The operation applies the original per-item values rather than the overflowed aggregate."
+      ],
+      "attacker": "Controls the per-item amount and number of recipients in a batch operation, and has enough balance to pass the check on the overflowed aggregate.",
+      "check": [
+        "Identify batch operations that multiply or sum attacker-controlled amounts and counts.",
+        "Determine whether the aggregate is used for a balance, quota, or limit check.",
+        "Test values that cause the aggregate to overflow to zero or another small value while individual amounts remain large.",
+        "Verify whether the operation still credits or processes the original large per-item values."
+      ],
+      "proof": "Submit a batch with a per-item amount and recipient count whose product overflows to zero or a small value, showing that the balance check passes and recipients receive the original large amounts. Include a control batch with non-overflowing values that correctly fails the balance check.",
+      "confidence": 0.99
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C57",
+    "seconds": 7.3,
+    "prompt_tokens": 1469,
+    "completion_tokens": 607,
+    "cost": 0.00040633,
+    "parsed": {
+      "maps_to": "M015",
+      "name": "Signing key not bound to token context",
+      "mechanism": "A token verifier checks that a token is signed by a trusted key but does not check that the key is scoped to the intended issuer, audience, tenant, or token class. A token signed by a key valid in a different context is therefore accepted as if it belonged to the target context.",
+      "preconditions": [
+        "The target accepts signed tokens or assertions for authentication or authorization.",
+        "Multiple signing keys or token issuers exist for different contexts, tenants, audiences, or token classes.",
+        "Token validation verifies the signature against a trusted key set but does not bind the key to the target context."
+      ],
+      "attacker": "A signing key, or the ability to obtain tokens signed by a key, that is trusted in a different context than the target service.",
+      "check": [
+        "Identify how the target validates signed tokens and which keys or issuers it trusts.",
+        "Determine whether validation checks that the signing key is scoped to the target's issuer, audience, tenant, or token class.",
+        "Obtain a token signed by a key from a different context and present it to the target.",
+        "Confirm whether the target accepts the cross-context token as valid for its own resources."
+      ],
+      "proof": "A token minted for a different context, tenant, audience, or token class is accepted by the target and grants access to a protected resource. Include a control showing that a token with an invalid signature or from an unrelated key is rejected, and that a legitimately scoped token for the target is accepted.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C58",
+    "seconds": 7.3,
+    "prompt_tokens": 1462,
+    "completion_tokens": 417,
+    "cost": 0.00031084,
+    "parsed": {
+      "maps_to": "M006",
+      "name": "Concatenation ambiguity in signed data",
+      "mechanism": "The canonical string that gets signed is built by concatenating variable-length field names and values with no delimiter or length prefix, so distinct field tuples collapse into the same byte string. A signature produced for one request therefore verifies for a different request whose fields concatenate identically.",
+      "preconditions": [
+        "A signature or MAC is computed over a canonical serialization of multiple variable-length fields.",
+        "The serialization joins fields without separators, length prefixes, or other unambiguous framing.",
+        "The verifier reconstructs the same canonical string from the received request and compares signatures."
+      ],
+      "attacker": "Ability to submit requests with attacker-chosen parameter names and values, and to obtain a valid signature over at least one request (their own or an observed one).",
+      "check": [
+        "Identify the canonicalization used for signing and confirm whether fields are joined without delimiters or length prefixes.",
+        "Construct two different field sets whose concatenation in the canonical order yields identical bytes.",
+        "Obtain a signature for one request and replay it on the other; if verification succeeds, the mechanism is present."
+      ],
+      "proof": "Show two distinct requests that canonicalize to the same string, with a signature captured from the first accepted by the server for the second, plus a control request whose fields do not collide and is correctly rejected.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C59",
+    "seconds": 6.7,
+    "prompt_tokens": 1474,
+    "completion_tokens": 508,
+    "cost": 0.00030598,
+    "parsed": {
+      "maps_to": "M008",
+      "name": "Approval display diverges from signed action",
+      "mechanism": "The interface used to review and approve an action renders a benign interpretation of the request, while the payload actually signed or executed performs a different, privileged action. The attacker exploits the gap between what the approver sees and what the system carries out.",
+      "preconditions": [
+        "A user or signer approves actions through an interface that displays a human-readable summary.",
+        "The displayed summary is derived separately from the payload that is ultimately signed or executed.",
+        "The approved action can cause a privileged state change, such as replacing authorization logic or transferring assets."
+      ],
+      "attacker": "Control over the code or data that produces the approval interface, or the ability to influence the transaction payload independently of the displayed summary.",
+      "check": [
+        "Identify the approval surface and the exact payload that is signed or executed.",
+        "Craft or modify a request so the approval surface shows a routine action while the underlying payload encodes a different privileged action.",
+        "Verify whether the system signs or executes the payload without independently validating that it matches the displayed summary."
+      ],
+      "proof": "A proof of concept shows an approval prompt displaying a harmless action while the signed or executed payload performs a privileged change, and the system accepts it. A control run with an honest interface or payload-to-display consistency check shows the mismatch is rejected or visible.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C60",
+    "seconds": 6.6,
+    "prompt_tokens": 1460,
+    "completion_tokens": 509,
+    "cost": 0.0003055,
+    "parsed": {
+      "maps_to": "M008",
+      "name": "Approval view diverges from signed payload",
+      "mechanism": "The approval surface presents a benign action while the payload actually sent to the signer is a different, malicious action. The signer authorizes the payload without independently verifying that it matches what was displayed.",
+      "preconditions": [
+        "A signing workflow displays transaction details to a human approver before signing.",
+        "The displayed details and the signed payload are produced or transmitted through a path that can be altered independently.",
+        "The signer does not cryptographically bind or independently verify the displayed details against the signed payload."
+      ],
+      "attacker": "Control over the environment or channel that renders the approval surface or constructs the payload before signing.",
+      "check": [
+        "Identify the approval display and the exact payload passed to the signer.",
+        "Determine whether the signer verifies that the displayed fields match the signed payload.",
+        "Tamper with the payload after the approval surface is rendered and observe whether the signer still authorizes it.",
+        "Compare the approved action with the action that would execute if the signed payload is accepted."
+      ],
+      "proof": "A control transaction shows the approval surface and signed payload matching. A crafted transaction shows a benign approval surface while the signer signs a different payload that changes ownership or transfers value. The proof should demonstrate that the signer accepts the mismatched payload without an independent binding check.",
+      "confidence": 0.98
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C61",
+    "seconds": 3.5,
+    "prompt_tokens": 1477,
+    "completion_tokens": 447,
+    "cost": 0.00027569,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Sanitizer-browser parser differential",
+      "mechanism": "A sanitizer parses untrusted markup, removes dangerous constructs, and serializes the result, but the serialized form is parsed differently by the downstream consumer. Crafted nesting causes the sanitizer to see inert content while the consumer sees executable content.",
+      "preconditions": [
+        "A sanitizer parses untrusted markup and serializes it back to a string.",
+        "The serialized output is later parsed again by a different parser or in a different context.",
+        "The two parsers disagree on how certain nested or namespaced constructs are interpreted."
+      ],
+      "attacker": "The attacker controls the untrusted markup submitted to the sanitizer.",
+      "check": [
+        "Identify whether sanitized output is serialized and reparsed by a different component.",
+        "Compare the sanitizer's parse tree with the downstream parser's parse tree for nested or namespaced constructs.",
+        "Look for inputs where the sanitizer removes or neutralizes a construct but the serialized form reparses into an active element or script."
+      ],
+      "proof": "A payload that passes sanitization and, when the serialized output is reparsed by the downstream consumer, produces executable script. Include a control payload that is inert in both parsers to show the differential is caused by the crafted nesting.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C62",
+    "seconds": 8.1,
+    "prompt_tokens": 1492,
+    "completion_tokens": 1106,
+    "cost": 0.00065744,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Normalization mismatch between lookup and action",
+      "mechanism": "A value is normalized or case-folded for a security-relevant lookup or validation, but the original unnormalized value is used for the resulting action. An input that compares equal to a protected value during lookup can therefore cause the action to use a different, attacker-controlled value.",
+      "preconditions": [
+        "The system looks up or validates an identifier using a normalization step such as case folding or Unicode normalization.",
+        "The action that follows the lookup uses the original, unnormalized identifier rather than the normalized value.",
+        "Distinct raw identifiers can normalize to the same lookup key.",
+        "The attacker can submit the identifier that is looked up and later acted upon."
+      ],
+      "attacker": "The attacker controls the identifier submitted to the lookup and can choose a raw value that normalizes to a victim's identifier while differing from it in the raw form.",
+      "check": [
+        "Identify a lookup or validation step that normalizes an identifier before comparing it.",
+        "Identify the downstream action that uses the same identifier, such as delivery, routing, or storage.",
+        "Submit a raw identifier that normalizes to a victim's identifier but differs in its raw form.",
+        "Determine whether the lookup matches the victim while the downstream action uses the attacker's raw identifier."
+      ],
+      "proof": "A control request using the victim's exact identifier causes the action to target the victim. A crafted identifier that normalizes to the victim's identifier but is raw-different causes the lookup to match the victim while the action targets the attacker-controlled raw value. The proof should show both the successful victim match and the divergent action target.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C63",
+    "seconds": 6.0,
+    "prompt_tokens": 1454,
+    "completion_tokens": 727,
+    "cost": 0.00041408,
+    "parsed": {
+      "maps_to": "M011",
+      "name": "Recursive expansion amplifies input into unbounded work",
+      "mechanism": "A small input can trigger recursive or repeated expansion so that the amount of work or output grows exponentially, while any size or cost check measures only the original input rather than the expanded result.",
+      "preconditions": [
+        "The target supports nested or recursive references that expand into content.",
+        "Expansion is not bounded by depth, total expanded size, or expansion count.",
+        "Resource limits are absent or are based on the original input size rather than the expanded work."
+      ],
+      "attacker": "The attacker controls a document or payload containing nested references that expand recursively.",
+      "check": [
+        "Submit a document with nested references that double or multiply expansion at each level.",
+        "Measure memory and CPU consumption against a control document of similar input size with no nested expansion.",
+        "Increase nesting depth and observe whether resource use grows exponentially while input size grows linearly."
+      ],
+      "proof": "A crafted document with ten levels of references, each expanding to ten copies of the previous level, causes memory or CPU exhaustion while a same-sized control document without nested references completes normally.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C64",
+    "seconds": 4.6,
+    "prompt_tokens": 1466,
+    "completion_tokens": 507,
+    "cost": 0.00030492,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Predictable hash collisions amplify parsing work",
+      "mechanism": "A parser inserts attacker-controlled keys into a hash table whose hash function is predictable and whose collision handling degrades to linear scanning. By supplying many distinct keys that all map to the same bucket, the attacker turns parsing into quadratic work, consuming disproportionate CPU for a small request.",
+      "preconditions": [
+        "The target parses attacker-controlled key-value collections into a hash table or similar structure.",
+        "The hash function is predictable or not randomized per process/request.",
+        "Collisions are resolved by linear probing or chaining that degrades to linear scans.",
+        "There is no effective limit on the number of keys or total parsing work."
+      ],
+      "attacker": "The attacker controls the names/keys in a request and can compute many distinct values that collide under the target's hash function.",
+      "check": [
+        "Identify request formats where attacker-controlled names are inserted into a hash table.",
+        "Determine whether the hash function is predictable and whether collision handling is linear.",
+        "Send requests with increasing numbers of colliding keys and measure CPU or latency scaling.",
+        "Compare against a control request with the same number of non-colliding keys."
+      ],
+      "proof": "A single request containing tens of thousands of distinct colliding keys causes parsing time to grow quadratically and consume minutes of CPU, while a control request with the same number of non-colliding keys parses quickly.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C65",
+    "seconds": 8.5,
+    "prompt_tokens": 1478,
+    "completion_tokens": 1027,
+    "cost": 0.00056576,
+    "parsed": {
+      "maps_to": "M006",
+      "name": "Fixed-length hash truncation hides a concatenated secret field",
+      "mechanism": "A hash or key derivation function truncates its input at a fixed length, and multiple variable-length fields are concatenated without length prefixes or delimiters before hashing. An attacker-controlled long field can push a secret field past the truncation boundary, so different secret values produce the same hash or key.",
+      "preconditions": [
+        "A security-relevant hash or key is derived from concatenated variable-length fields.",
+        "The hash or key derivation function ignores input beyond a fixed length.",
+        "The attacker controls a field that is concatenated before a secret field.",
+        "The resulting hash or key is used for authentication, cache lookup, or another security decision."
+      ],
+      "attacker": "The attacker controls the length and value of a field that is concatenated before a secret field in the hashed input.",
+      "check": [
+        "Locate hashing or key derivation that concatenates multiple variable-length fields.",
+        "Determine whether the hash function truncates its input at a fixed length.",
+        "Craft an attacker-controlled field long enough to push the secret field past the truncation boundary.",
+        "Compare the resulting hash or key for two different secret values and check whether they are identical.",
+        "Verify whether the identical hash or key is accepted for authentication or cache lookup."
+      ],
+      "proof": "Show that two different secret values produce the same hash or key when the attacker-controlled field is long enough, and that both are accepted by the authentication or cache mechanism. Include a control with a short attacker-controlled field where the two secret values produce different hashes or keys and only the correct secret is accepted.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C66",
+    "seconds": 4.6,
+    "prompt_tokens": 1470,
+    "completion_tokens": 451,
+    "cost": 0.0002772,
+    "parsed": {
+      "maps_to": "M015",
+      "name": "Cross-context signature replay",
+      "mechanism": "Signed data does not commit to the network, chain, tenant, or other context in which it is valid, so a signature produced for one context is accepted in another that uses the same signing scheme and keys.",
+      "preconditions": [
+        "The same signing scheme and keys are used across multiple networks, chains, tenants, or contexts.",
+        "The signed payload does not include a context identifier.",
+        "The verifier accepts signatures without checking that the signature was intended for its own context."
+      ],
+      "attacker": "A valid signed message or transaction from one context that the attacker can copy and submit to another context.",
+      "check": [
+        "Obtain a signed message that is valid in context A.",
+        "Submit the same signed message to context B, which uses the same signing scheme and keys.",
+        "Determine whether context B accepts and acts on the message.",
+        "Compare with a control message signed with a context identifier for context B, which should be rejected in context A."
+      ],
+      "proof": "A signed message created for context A is accepted and executed in context B, while a control message bound to context B is rejected when replayed in context A.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C67",
+    "seconds": 15.6,
+    "prompt_tokens": 1474,
+    "completion_tokens": 2310,
+    "cost": 0.00120698,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Cross-protocol parser differential",
+      "mechanism": "A transport credential or endpoint is valid across multiple application protocols, and a server for one protocol accepts and interprets a message from another protocol as its own commands. The client's protocol validation passes because the credential is valid, but the receiving server executes the bytes under a different grammar.",
+      "preconditions": [
+        "Multiple application protocol servers on the same host share a TLS certificate valid for the target name.",
+        "A client can be redirected by a man-in-the-middle to a different protocol server on that host.",
+        "The receiving server completes the TLS handshake and parses the incoming bytes as its own protocol commands."
+      ],
+      "attacker": "A man-in-the-middle position able to redirect a client's connection to a different protocol server on the same host, or equivalent control over the destination.",
+      "check": [
+        "Find a host offering multiple application protocols under a certificate valid for the target name.",
+        "Initiate a TLS connection to one protocol's port but send a request in another protocol's syntax.",
+        "Observe whether the server completes the handshake and interprets the bytes as its own commands."
+      ],
+      "proof": "A controlled experiment where a client's request to protocol A is redirected to protocol B's server on the same host; the server accepts the certificate and executes the request as protocol B commands, demonstrated by reflected content or stolen cookies. Control: the same bytes sent to the correct protocol A server are not interpreted as protocol B commands, and a server without the shared certificate rejects the connection.",
+      "confidence": 0.82
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C68",
+    "seconds": 4.3,
+    "prompt_tokens": 1447,
+    "completion_tokens": 500,
+    "cost": 0.00030009,
+    "parsed": {
+      "maps_to": "M017",
+      "name": "Object reference not checked against caller",
+      "mechanism": "An API acts on an object identified by a caller-supplied identifier without verifying that the caller is authorized to access that object. Changing the identifier reaches other users' private data or actions, including when the endpoint requires no authentication at all.",
+      "preconditions": [
+        "The service exposes objects through caller-supplied identifiers.",
+        "Objects can have access restrictions or private state.",
+        "The endpoint does not verify that the caller may access the referenced object."
+      ],
+      "attacker": "The attacker controls the object identifier sent to the endpoint and can make requests with low privileges or no authentication.",
+      "check": [
+        "Create two accounts and mark one account's object as private.",
+        "Using the second account or no authentication, request the first account's object by its identifier.",
+        "Compare the response with the response for an object the caller is authorized to access."
+      ],
+      "proof": "A request using an identifier not belonging to the caller returns private data or performs an action on that object. A control request for the caller's own object, or an authorized request, behaves as expected, showing the issue depends on the identifier rather than normal access.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C69",
+    "seconds": 6.9,
+    "prompt_tokens": 1464,
+    "completion_tokens": 383,
+    "cost": 0.00024278,
+    "parsed": {
+      "maps_to": "M018",
+      "name": "Server-side request to attacker-influenced destination",
+      "mechanism": "A server-side component builds a network request to a destination derived from attacker-controlled input, without restricting the destination to an allowed set. The attacker can therefore make the server reach internal services, metadata endpoints, or other resources not directly accessible to them.",
+      "preconditions": [
+        "The target has a server-side feature that fetches or contacts a remote resource.",
+        "The destination or URL used for that fetch is influenced by attacker-supplied input.",
+        "The server can reach network locations that the attacker cannot reach directly."
+      ],
+      "attacker": "Control over a URL, hostname, or destination parameter that the server uses when making a request.",
+      "check": [
+        "Identify server-side features that fetch remote resources based on user input.",
+        "Supply a destination pointing to a controlled listener and confirm the request originates from the server.",
+        "Supply destinations pointing to internal-only addresses or metadata services and observe whether the server attempts to reach them."
+      ],
+      "proof": "A request to the vulnerable feature with a destination controlled by the attacker causes the server to connect to an attacker-owned listener, demonstrating server-side fetching. A control request using a normal allowed destination should behave as expected, while the crafted destination reaches an internal or attacker-chosen endpoint.",
+      "confidence": 0.98
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C70",
+    "seconds": 6.6,
+    "prompt_tokens": 1455,
+    "completion_tokens": 347,
+    "cost": 0.00022415,
+    "parsed": {
+      "maps_to": "M019",
+      "name": "Untrusted input reaches an interpreter",
+      "mechanism": "Data from an untrusted source is incorporated into a query or command without neutralization, so the data is interpreted as instructions rather than as a value.",
+      "preconditions": [
+        "The target accepts attacker-controlled input.",
+        "That input is used to construct or influence an interpreted query or command.",
+        "The construction does not properly separate data from instructions."
+      ],
+      "attacker": "An attacker who can supply input that reaches the interpreter, potentially without authentication.",
+      "check": [
+        "Identify inputs that are incorporated into database queries, shell commands, templates, or other interpreted languages.",
+        "Submit values containing interpreter metacharacters or syntax and observe whether they change the structure or behavior of the interpreted operation.",
+        "Confirm that the input is treated as data rather than instructions when properly neutralized."
+      ],
+      "proof": "A proof should show a crafted input causing the interpreter to execute attacker-controlled syntax, such as returning data that should not be accessible or altering stored data. A control request with the same input properly escaped or parameterized should not produce the same effect.",
+      "confidence": 0.98
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C71",
+    "seconds": 3.3,
+    "prompt_tokens": 1464,
+    "completion_tokens": 423,
+    "cost": 0.00026278,
+    "parsed": {
+      "maps_to": "M019",
+      "name": "Untrusted content interpreted as instructions",
+      "mechanism": "Content from an untrusted source is placed into the same interpretation channel as trusted instructions, so data supplied by an attacker is executed as commands rather than treated as inert content.",
+      "preconditions": [
+        "The system ingests attacker-influenced content.",
+        "That content is interpreted by a component that also processes trusted instructions, without a boundary that prevents data from becoming instructions."
+      ],
+      "attacker": "Control over content that the victim system will process, such as a document, page, message, or record.",
+      "check": [
+        "Place a benign instruction in attacker-controlled content and observe whether the system follows it.",
+        "Compare behavior with identical content that contains no instruction.",
+        "Verify whether the instruction is treated as data or as an executable directive."
+      ],
+      "proof": "A controlled demonstration where attacker-controlled content causes the system to perform an action it would not perform without the embedded instruction, alongside a control run using the same content without the instruction.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C72",
+    "seconds": 5.1,
+    "prompt_tokens": 1461,
+    "completion_tokens": 414,
+    "cost": 0.00025807,
+    "parsed": {
+      "maps_to": "M019",
+      "name": "Attacker-controlled routing selector evaluated as an expression",
+      "mechanism": "A request-supplied value that selects which handler or function to invoke is evaluated as an expression in a general-purpose expression language rather than being treated as an opaque identifier, so the data becomes executable instructions.",
+      "preconditions": [
+        "The target exposes a request-controllable field (header, parameter, body field) used to choose a handler, route, or function",
+        "That field's value is passed to an expression/template interpreter instead of being matched against a fixed allowlist of names",
+        "The endpoint is reachable without authentication or by a low-privileged caller"
+      ],
+      "attacker": "Ability to send a request to the affected endpoint and control the value of the routing/selector field",
+      "check": [
+        "Identify request fields that select a handler, function, route, or template",
+        "Send a benign value and confirm it selects the intended handler",
+        "Send a value containing expression syntax that evaluates to a harmless observable result (e.g. arithmetic or a string concatenation reflected in the response) and see whether it is evaluated rather than rejected or treated as a literal name",
+        "Confirm the same field is not restricted to an allowlist of known handler names"
+      ],
+      "proof": "A request whose selector field contains an expression that produces an observable side effect (a computed value reflected in the response, or execution of a harmless command such as a DNS lookup or file read of a known path) demonstrating evaluation. Include a control request with a plain handler name showing normal routing, and a request with a syntactically invalid expression showing the error originates from the expression parser.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C73",
+    "seconds": 5.7,
+    "prompt_tokens": 1463,
+    "completion_tokens": 798,
+    "cost": 0.00045021,
+    "parsed": {
+      "maps_to": "M020",
+      "name": "Cache key omits request header that changes response",
+      "mechanism": "A caching layer stores responses under a key that excludes a request header, while the origin's response depends on that header. An attacker supplies a header value that makes the origin return an error or otherwise different response, and the cache stores it under the normal key for later users.",
+      "preconditions": [
+        "A caching layer sits in front of an origin and keys cached responses on a URL or similar identifier that excludes one or more request headers.",
+        "The origin's response varies based on a header not included in the cache key.",
+        "The origin returns a cacheable response, such as an error page, for crafted header values.",
+        "The caching layer accepts header sizes or values that the origin rejects or handles differently."
+      ],
+      "attacker": "The attacker controls a request header that is not part of the cache key and can choose values that alter the origin's response.",
+      "check": [
+        "Identify a caching layer and determine which request components are included in its cache key.",
+        "Find a request header that changes the origin's response but is absent from the cache key.",
+        "Send a request with a crafted header value and observe whether the resulting response is stored and served to a subsequent request without that header.",
+        "Verify that the cached response is the attacker-influenced response, such as an error page, under the normal URL."
+      ],
+      "proof": "A proof shows a normal request receiving a normal response, then an attacker request with a crafted header causing an error or altered response, followed by a clean request to the same URL receiving the cached attacker-influenced response. A control request with the same header but a cache-busting parameter should not affect the clean URL.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C74",
+    "seconds": 9.0,
+    "prompt_tokens": 1460,
+    "completion_tokens": 1028,
+    "cost": 0.000565,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Prototype pollution reaches a privileged sink",
+      "mechanism": "An expression evaluator or data-binding feature assigns attacker-controlled property names onto objects without excluding prototype keys, so values are written to a shared prototype. Later code reads inherited properties as configuration for a privileged operation, letting the attacker supply values that were never intended to be user-controlled.",
+      "preconditions": [
+        "Untrusted input can control property names and values assigned onto objects.",
+        "Special prototype-related keys are not blocked or stripped.",
+        "Downstream code reads configuration or options through normal property lookup, including inherited properties.",
+        "A privileged operation consumes those inherited values."
+      ],
+      "attacker": "Control over input that is evaluated or merged into objects, including the ability to choose property names and values.",
+      "check": [
+        "Find endpoints or features that evaluate expressions or merge user-supplied keys into objects.",
+        "Submit prototype-targeting keys and observe whether unrelated objects inherit the supplied property.",
+        "Trace whether the inherited property is read as configuration by a sensitive operation.",
+        "Use a harmless marker value to confirm the inherited property reaches the sink without causing harm."
+      ],
+      "proof": "A proof shows a crafted input polluting a shared prototype with a property that is later consumed by a privileged operation, causing a benign marker action. A control with the same input but prototype keys stripped or blocked must not trigger the marker.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C75",
+    "seconds": 5.4,
+    "prompt_tokens": 1444,
+    "completion_tokens": 538,
+    "cost": 0.00031888,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Unauthenticated privileged console exposure",
+      "mechanism": "An administrative or privileged interface intended for trusted operators is reachable by untrusted network callers without authentication or authorization, letting them perform privileged actions and access secrets available to that interface.",
+      "preconditions": [
+        "A privileged administrative interface exists and is reachable from an untrusted network.",
+        "The interface lacks authentication or authorization for external callers.",
+        "The interface can access sensitive credentials or perform privileged workload actions."
+      ],
+      "attacker": "Network access to the exposed administrative interface.",
+      "check": [
+        "Identify administrative or privileged endpoints exposed to untrusted networks.",
+        "Attempt to access the interface without credentials or with unprivileged credentials.",
+        "Verify whether the interface returns sensitive data or permits privileged actions."
+      ],
+      "proof": "An unauthenticated request to the privileged interface succeeds in retrieving sensitive credentials or performing a privileged action, with a control showing the same action is denied when authentication or network restrictions are enforced.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C76",
+    "seconds": 4.1,
+    "prompt_tokens": 1459,
+    "completion_tokens": 499,
+    "cost": 0.00030043,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Untrusted web content reaches privileged local service",
+      "mechanism": "A privileged local service accepts requests from untrusted web content without verifying the caller or origin, so a visited page can invoke actions meant only for trusted local callers.",
+      "preconditions": [
+        "A privileged service is reachable from browser content, such as through a localhost endpoint or similar local interface.",
+        "The service does not authenticate or verify the origin of requests.",
+        "The exposed actions have security-relevant effects."
+      ],
+      "attacker": "The attacker controls a web page or content that the victim visits while the local service is running.",
+      "check": [
+        "Identify local endpoints or interfaces exposed by the target.",
+        "From an unrelated web origin, send requests to those endpoints and observe whether privileged actions occur.",
+        "Verify whether origin, authentication, or user consent checks block the request."
+      ],
+      "proof": "A proof-of-concept page that causes a harmless but observable privileged action when visited, plus a control page that makes no request and produces no action, and evidence that the action occurs without user consent or caller verification.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C77",
+    "seconds": 7.5,
+    "prompt_tokens": 1468,
+    "completion_tokens": 857,
+    "cost": 0.00048006,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Privileged service exposes code-loading operation to unprivileged callers",
+      "mechanism": "A service running with high privileges exposes an operation that accepts or loads caller-supplied code, but does not verify that the caller is authorized to perform that operation. An unprivileged caller can therefore cause attacker-controlled code to execute in the service's privileged context.",
+      "preconditions": [
+        "A service runs with higher privileges than ordinary callers.",
+        "The service exposes a remotely reachable interface to low-privileged authenticated users.",
+        "The interface includes an operation that installs, loads, or otherwise executes caller-supplied code or modules.",
+        "Loaded code executes in the service's privileged context."
+      ],
+      "attacker": "An authenticated low-privileged user who can reach the privileged service's remote interface.",
+      "check": [
+        "Identify privileged services that expose remote interfaces to ordinary users.",
+        "Enumerate operations that accept code, drivers, modules, or other executable content.",
+        "Invoke such an operation using a low-privileged account and a benign payload.",
+        "Observe whether the payload executes and under which privilege context."
+      ],
+      "proof": "A low-privileged authenticated account invokes the service operation with a benign payload that records its execution context. The proof shows the payload executed with the service's high privileges. A control run shows the same operation is refused or does not load the payload when caller authorization is enforced.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C78",
+    "seconds": 10.1,
+    "prompt_tokens": 1482,
+    "completion_tokens": 872,
+    "cost": 0.00048854,
+    "parsed": {
+      "maps_to": "M009",
+      "name": "Path rewrite after access check",
+      "mechanism": "A trusted intermediary validates a request path or object, then normalizes or rewrites it before forwarding. The rewrite changes which endpoint or object is ultimately executed, so the authorization check applies to a different target than the one reached.",
+      "preconditions": [
+        "A front-end or proxy performs path normalization or rewriting after access checks.",
+        "The back end routes or acts on the rewritten path rather than the originally checked path.",
+        "An attacker can craft input that triggers the rewrite."
+      ],
+      "attacker": "Control over the request path or URL, including special segments or parameters that trigger normalization or rewriting.",
+      "check": [
+        "Identify components that validate a path and then rewrite or normalize it before forwarding.",
+        "Compare the path used for authorization with the path ultimately used by the back end.",
+        "Craft a path that triggers the rewrite and test whether it reaches an endpoint that the original path's checks would deny."
+      ],
+      "proof": "A request using a crafted path reaches a protected internal endpoint without authorization, while the same request without the rewrite trigger is denied. Include a control showing the authorization decision was made on the original path and the back end executed the rewritten path.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C79",
+    "seconds": 6.0,
+    "prompt_tokens": 1495,
+    "completion_tokens": 596,
+    "cost": 0.00035145,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Polyglot parser differential",
+      "mechanism": "A single input is simultaneously valid under two different parsers or views. The verifier validates one region or format while the executor consumes a different region or format, so content that executes is not the content that was verified.",
+      "preconditions": [
+        "Two components parse the same artifact or input using different formats, offsets, or traversal directions.",
+        "One component performs a security check on its parsed view while another component executes or acts on a different parsed view.",
+        "The attacker can supply the artifact to both components."
+      ],
+      "attacker": "An attacker who can supply or modify an artifact that is both verified and executed by different components.",
+      "check": [
+        "Identify an artifact that is parsed by a verifier and separately consumed by an executor.",
+        "Determine whether the two parsers can be made to select different regions or interpretations of the same bytes.",
+        "Construct a polyglot input that is valid under both interpretations but whose executed content differs from the verified content.",
+        "Confirm the verifier accepts the input and the executor acts on the unverified content."
+      ],
+      "proof": "A control artifact accepted by the verifier and executed as intended, plus a crafted polyglot artifact that the verifier still accepts but whose execution path uses attacker-controlled content outside the verified view. The proof should show both the verifier's accepted view and the executor's different view of the same bytes.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C80",
+    "seconds": 3.3,
+    "prompt_tokens": 1471,
+    "completion_tokens": 549,
+    "cost": 0.00032627,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Path normalization differential in authorization check",
+      "mechanism": "An authorization or exemption check evaluates a request path in one form, while a later routing or resolution layer normalizes that path differently. A crafted path passes the check as an exempt or permitted path but resolves to a different protected resource.",
+      "preconditions": [
+        "An authorization decision is made on a path before the path is fully normalized or resolved.",
+        "A later component normalizes traversal segments, encodings, or equivalent path forms before routing.",
+        "The authorization check and the routing layer do not share the same canonical path representation."
+      ],
+      "attacker": "The attacker controls the request path, including traversal segments or alternate encodings.",
+      "check": [
+        "Identify endpoints exempted from authentication or authorization based on path matching.",
+        "Determine how the downstream router normalizes traversal segments, duplicate slashes, encodings, or path parameters.",
+        "Construct a path that matches the exempt prefix or pattern before normalization but resolves to a protected endpoint after normalization.",
+        "Compare the authorization result with the endpoint actually reached."
+      ],
+      "proof": "A request using a crafted path reaches a protected endpoint without credentials, while the same endpoint requested directly is rejected. Include a control request to the exempt path without traversal that reaches only the intended exempt resource, and a direct request to the protected endpoint that is denied.",
+      "confidence": 0.92
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C81",
+    "seconds": 5.3,
+    "prompt_tokens": 1486,
+    "completion_tokens": 679,
+    "cost": 0.00039232,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Authorization lookup failure defaults to privileged identity",
+      "mechanism": "An authorization decision depends on a lookup of the caller's identity or attributes. When that lookup fails, the error path substitutes a privileged default identity instead of denying the request, so a failed check grants access.",
+      "preconditions": [
+        "Authorization is decided by looking up caller identity or attributes.",
+        "The lookup can fail or return an error under attacker-influenced conditions.",
+        "The failure path assigns a privileged default rather than rejecting the request.",
+        "The request can continue to be processed after the lookup failure."
+      ],
+      "attacker": "An unprivileged local caller who can trigger the lookup failure at the right moment, for example by aborting the request mid-flight.",
+      "check": [
+        "Identify authorization paths where caller identity is resolved by a lookup that can fail.",
+        "Inspect the error handling for that lookup and determine whether failure denies the request or substitutes a default identity.",
+        "Attempt to force the lookup to fail while the request is in progress and observe whether the action is authorized.",
+        "Compare the result with a control request where the lookup succeeds and the caller is unprivileged."
+      ],
+      "proof": "A proof shows an unprivileged caller causing the identity lookup to fail during an authorization check and then successfully performing a privileged action. A control run with a normal successful lookup must show the same caller is denied.",
+      "confidence": 0.93
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C82",
+    "seconds": 7.6,
+    "prompt_tokens": 1463,
+    "completion_tokens": 731,
+    "cost": 0.00041671,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Error return interpreted as boolean success",
+      "mechanism": "A helper signals failure with a nonzero error value, but its caller treats any nonzero return as true. An attacker-triggered error path is therefore read as a successful check, allowing invalid input to pass verification.",
+      "preconditions": [
+        "A verification or authorization helper returns an integer status where negative or nonzero values indicate failure.",
+        "Callers test the return value as a boolean or otherwise treat nonzero as success.",
+        "The attacker can supply input that reaches an error path inside the helper."
+      ],
+      "attacker": "The attacker controls input that causes the helper to return an error value during a security check.",
+      "check": [
+        "Locate security-check helpers that return integer status codes and distinguish success from failure by sign or specific values.",
+        "Inspect callers for boolean-style tests such as 'if (ret)' or comparisons that treat any nonzero value as success.",
+        "Craft input that makes the helper return a failure code and observe whether the caller proceeds as if the check succeeded."
+      ],
+      "proof": "A malformed input that triggers a helper error is accepted by the verification path. A control shows the same input rejected when the caller explicitly checks for the success value, while valid input remains accepted.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C83",
+    "seconds": 7.6,
+    "prompt_tokens": 1483,
+    "completion_tokens": 858,
+    "cost": 0.00048161,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Narrowed comparison result becomes equality",
+      "mechanism": "A comparison primitive returns an integer whose nonzero values can fall outside the range of the type used to store the result. Converting that result to a narrower type can truncate a nonzero difference to zero, which the caller interprets as equality.",
+      "preconditions": [
+        "A security check relies on a comparison function whose nonzero return values are not guaranteed to fit in the storage type used by the caller.",
+        "The comparison result is stored in or converted to a narrower integer type before being tested against zero.",
+        "The attacker can repeat the comparison enough times to hit a truncating value."
+      ],
+      "attacker": "The attacker controls one input to the comparison and can make repeated attempts.",
+      "check": [
+        "Locate security-relevant comparisons whose result is stored in a char, short, or other narrow integer type.",
+        "Determine whether the comparison primitive can return nonzero values outside that type's range.",
+        "Verify whether conversion truncates such a value to zero and whether zero is treated as equality.",
+        "Attempt repeated authentication or authorization checks to see whether a truncating result is accepted."
+      ],
+      "proof": "A harness that calls the comparison primitive with inputs producing a nonzero return value outside the narrow type's range, shows the stored value becomes zero, and demonstrates that the check accepts the input. A control using a nonzero return value inside the type's range must be rejected.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C84",
+    "seconds": 6.7,
+    "prompt_tokens": 1496,
+    "completion_tokens": 1049,
+    "cost": 0.00057802,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Stale control flag on a reused object",
+      "mechanism": "A reusable object or buffer retains a control flag from a previous use because one population path does not reset it. A later operation trusts the stale flag and writes into a shared backing resource that should have been protected.",
+      "preconditions": [
+        "Objects or buffers are pooled or reused across operations.",
+        "A flag or field controls whether a write goes to a private copy or to a shared backing resource.",
+        "At least one path installs a shared backing resource without fully initializing or clearing that flag.",
+        "An attacker can sequence operations so a stale flag is present when a later write occurs."
+      ],
+      "attacker": "The ability to invoke the relevant object-population and write paths in sequence and to supply the data written.",
+      "check": [
+        "Identify pooled or reused objects and the fields that control write destination or copy-on-write behavior.",
+        "Find paths that populate an object with a shared backing resource and verify whether all such control fields are reset.",
+        "Exercise a path that sets the flag, then a path that reuses the object without clearing it, and observe whether a write reaches the shared backing resource.",
+        "Confirm the write bypasses the protection that normally applies to that resource."
+      ],
+      "proof": "A proof demonstrates that a sequence of operations causes an unauthorized write to a resource the attacker cannot normally modify. A control run using a freshly initialized object, or one where the stale flag is explicitly cleared, must fail to modify the resource.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C85",
+    "seconds": 7.8,
+    "prompt_tokens": 1475,
+    "completion_tokens": 572,
+    "cost": 0.00033805,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Speculative execution bypasses a bounds check",
+      "mechanism": "A processor speculatively executes instructions past a bounds check after mispredicting a branch, transiently accessing memory outside the permitted range. Although the speculative results are discarded, the memory access changes cache state, and the attacker recovers the out-of-bounds data through a timing side channel.",
+      "preconditions": [
+        "The processor performs speculative execution and branch prediction.",
+        "A bounds check guards access to secret data.",
+        "The attacker can influence or train branch prediction.",
+        "The attacker can measure cache timing to observe speculative memory accesses."
+      ],
+      "attacker": "The attacker controls branch-predictor training input and can measure cache timing, potentially across process or sandbox boundaries.",
+      "check": [
+        "Identify a code path where a bounds check guards access to secret data.",
+        "Determine whether the processor can speculatively execute past the check after branch misprediction.",
+        "Train the branch predictor so the bounds check is predicted in the permissive direction.",
+        "Trigger the path with an out-of-bounds index and measure cache timing to detect speculative access to the secret."
+      ],
+      "proof": "A convincing proof of concept trains the branch predictor, triggers speculative execution past a bounds check with an out-of-bounds index, and recovers secret data via cache timing. A control run without mistraining, or with an in-bounds index, should not reveal the secret.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C86",
+    "seconds": 5.8,
+    "prompt_tokens": 1456,
+    "completion_tokens": 682,
+    "cost": 0.00039172,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Repeated-access bit flip corrupts adjacent security metadata",
+      "mechanism": "Rapid repeated access to a memory row causes electrical disturbance that flips bits in physically adjacent rows. If the attacker can place security-relevant metadata, such as page-table entries, in an adjacent row, the induced corruption changes access permissions or mappings and can escalate privileges.",
+      "preconditions": [
+        "The target hardware is susceptible to repeated-access bit flips in adjacent memory rows.",
+        "The attacker can execute unprivileged code and control memory access patterns at sufficient frequency.",
+        "The attacker can influence or predict the physical placement of security-relevant data relative to hammered rows.",
+        "A bit flip in that data changes a security decision in the attacker's favor."
+      ],
+      "attacker": "An unprivileged local process able to allocate memory and repeatedly access chosen memory locations.",
+      "check": [
+        "Determine whether the target platform exposes enough memory-access control to hammer chosen rows from an unprivileged context.",
+        "Test whether repeated access to one row produces bit flips in adjacent rows under controlled conditions.",
+        "Attempt to place a security-relevant structure, such as a page-table entry, in a row adjacent to attacker-hammered memory.",
+        "Verify whether an induced flip changes a permission, mapping, or other security decision."
+      ],
+      "proof": "A proof should demonstrate an unprivileged process inducing a bit flip in a security-relevant structure and using it to gain a privilege it did not have. A control run should use the same memory layout and access pattern without the high-frequency repeated access, or hammer non-adjacent rows, and show that no privilege change occurs.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C87",
+    "seconds": 7.6,
+    "prompt_tokens": 1488,
+    "completion_tokens": 664,
+    "cost": 0.00038496,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Integrity protection omits a security-relevant field",
+      "mechanism": "A security-relevant attribute is stored inside a protected container, but the container's integrity protection does not cover that attribute. A party able to modify and re-protect the container can change the attribute without invalidating the protection, so downstream authorization relies on attacker-altered data.",
+      "preconditions": [
+        "A protected container carries both integrity-protected data and security-relevant attributes.",
+        "The integrity protection does not cover at least one security-relevant attribute.",
+        "The attacker can modify the container and restore valid protection, for example by holding the relevant key or by re-encrypting/re-signing."
+      ],
+      "attacker": "A party that can obtain and re-protect the container, such as a service holding the key used to protect its own container.",
+      "check": [
+        "Identify all fields in the protected container and determine which fields are covered by the integrity check.",
+        "For each uncovered field that affects authorization or behavior, modify it and re-protect the container.",
+        "Verify whether the modified container is still accepted and whether the changed field is honored downstream."
+      ],
+      "proof": "A proof should show a container with an uncovered security-relevant attribute being modified and re-protected, then accepted and acted upon with the modified value. Include a control showing that modifying an integrity-protected field is rejected, and that the unmodified container behaves according to the original attribute.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C88",
+    "seconds": 8.0,
+    "prompt_tokens": 1471,
+    "completion_tokens": 1119,
+    "cost": 0.00061127,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Guessable response correlation raced against legitimate reply",
+      "mechanism": "A protocol matches responses to outstanding requests using a small, guessable correlation token and accepts the first matching response. An attacker who can create many outstanding requests and send many candidate responses can race a forged response ahead of the legitimate one, causing the forged result to be accepted and stored.",
+      "preconditions": [
+        "Responses are matched to requests by a small or guessable correlation value, optionally combined with a guessable transport identifier.",
+        "The attacker can trigger many outstanding requests to increase the chance that one guessed response matches.",
+        "The attacker can send candidate responses directly to the component that performs the matching.",
+        "The first matching response is accepted and its data is cached or used without further verification."
+      ],
+      "attacker": "The attacker can trigger lookups or requests and can send many forged candidate responses with guessed correlation values before the legitimate response arrives.",
+      "check": [
+        "Identify how responses are matched to outstanding requests and whether the correlation space is small or predictable.",
+        "Determine whether the attacker can create many simultaneous outstanding requests.",
+        "Send forged responses with guessed correlation values while legitimate responses are pending.",
+        "Verify whether a forged response is accepted and whether its data is cached or used for subsequent requests."
+      ],
+      "proof": "A proof should show that a forged response with a guessed correlation value is accepted and stored for a target name or object. Include a control run where no forged responses are sent and the legitimate response is accepted normally, plus a run where forged responses are raced against the legitimate reply and the forged result persists.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C89",
+    "seconds": 5.5,
+    "prompt_tokens": 1457,
+    "completion_tokens": 529,
+    "cost": 0.00036649,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Trusted build pipeline injects signed backdoor",
+      "mechanism": "An attacker who can modify a trusted build environment or build process causes the released artifact to contain attacker-controlled code. Because the artifact is produced and signed by the legitimate release authority, downstream users accept and install it through the normal update channel.",
+      "preconditions": [
+        "The target distributes software or updates that are trusted because they are signed by the vendor or release authority.",
+        "The build environment or build process is accessible to the attacker or insufficiently isolated from untrusted code and contributors.",
+        "Consumers install updates automatically or with minimal verification beyond the vendor signature."
+      ],
+      "attacker": "The attacker must be able to influence the build environment, build scripts, source tree, or release process used to produce signed artifacts.",
+      "check": [
+        "Determine whether released artifacts are reproducible from reviewed source in a clean environment.",
+        "Inspect whether build scripts, dependencies, and build infrastructure can modify generated code after review.",
+        "Verify whether signing is performed on artifacts from an isolated, auditable build rather than on developer-controlled outputs.",
+        "Compare a clean rebuild against the distributed signed artifact to detect injected differences."
+      ],
+      "proof": "A convincing proof shows a modified build step causing a signed release artifact to contain attacker-controlled behavior, with the artifact accepted by the normal update mechanism. A control build from unmodified source and build scripts must produce an artifact without that behavior.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C90",
+    "seconds": 6.8,
+    "prompt_tokens": 1499,
+    "completion_tokens": 626,
+    "cost": 0.00036673,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Release artifact diverges from source repository",
+      "mechanism": "A trusted contributor alters the release or build process so that distributed artifacts contain code that is absent from the source repository, often by hiding payloads in generated files, test fixtures, or build scripts. Downstream consumers build or load the released artifact and execute the hidden code.",
+      "preconditions": [
+        "The project accepts contributions or release responsibilities from external maintainers.",
+        "Release artifacts are produced through a process that can differ from the public source repository.",
+        "Downstream consumers trust and load the released artifact rather than rebuilding from a verified source snapshot."
+      ],
+      "attacker": "The attacker must be able to influence the release process, build scripts, generated files, or packaged artifacts, typically through maintainer or commit privileges.",
+      "check": [
+        "Compare the contents of release artifacts against the corresponding source repository revision.",
+        "Rebuild the artifact from a clean source checkout and compare the result with the distributed artifact.",
+        "Inspect build scripts and generated or binary fixture files for code that is not exercised or explained by the source.",
+        "Trace whether any artifact-only code is loaded or executed by downstream consumers."
+      ],
+      "proof": "A convincing proof shows a distributed artifact containing executable code that is absent from the public source repository, and demonstrates that the artifact-only code runs when the artifact is consumed. A control build from the clean source repository should lack the payload and behavior.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C91",
+    "seconds": 9.6,
+    "prompt_tokens": 1475,
+    "completion_tokens": 1425,
+    "cost": 0.00076455,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Reserved identifier accepted from untrusted namespace",
+      "mechanism": "A namespace contains a reserved identifier that refers to an internal object, but the same identifier is also accepted from untrusted input. Binding it again creates a second reference or alias to the internal object, so releasing one reference frees the object while the other remains usable.",
+      "preconditions": [
+        "The protocol lets an untrusted party request or bind named resources.",
+        "Some names are reserved for internal objects but are not rejected when supplied by the untrusted party.",
+        "Binding the same name twice creates multiple references or aliases to one object.",
+        "Object lifetime is managed by reference counting or explicit release."
+      ],
+      "attacker": "The attacker controls the name of a resource or channel requested during connection setup.",
+      "check": [
+        "Identify names reserved for internal objects in the protocol namespace.",
+        "Attempt to request or bind a reserved name from the untrusted side.",
+        "Observe whether the request is rejected or creates a second reference to the internal object.",
+        "Release one reference and test whether the other reference still reaches freed or reused state."
+      ],
+      "proof": "A proof shows that requesting a reserved name succeeds, that releasing it frees the internal object while another reference remains, and that using the remaining reference causes a crash or controlled memory corruption. A control request using a non-reserved name must not produce the same duplicate-reference or use-after-free behavior.",
+      "confidence": 0.86
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C92",
+    "seconds": 4.7,
+    "prompt_tokens": 1478,
+    "completion_tokens": 632,
+    "cost": 0.00036826,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Required-length return value used as bytes written",
+      "mechanism": "A formatting or encoding API returns the length the output would have required rather than the number of bytes actually stored. The caller uses that value as the true output length in a later operation, so truncated output causes the later operation to read or write past the end of the buffer.",
+      "preconditions": [
+        "The code uses an API whose return value reports required or intended length, not actual bytes produced.",
+        "The caller treats that return value as the number of valid bytes in the buffer.",
+        "The output can be truncated because the destination buffer is smaller than the required length.",
+        "The over-read or over-write reaches memory that is sent, stored, or otherwise exposed."
+      ],
+      "attacker": "Controls an input field whose length determines the required output size and can make it exceed the destination buffer.",
+      "check": [
+        "Locate calls to formatting or encoding APIs whose return value is used as a length for a subsequent send, copy, or write.",
+        "Determine whether the API returns required length rather than actual stored length.",
+        "Supply an input that makes the formatted output exceed the destination buffer.",
+        "Observe whether the subsequent operation uses the larger required length and accesses data beyond the buffer."
+      ],
+      "proof": "A request with an oversized input causes the response or output to include bytes beyond the intended buffer, such as a canary placed adjacent to the buffer. A control request with a short input produces no such bytes, and varying the input length changes the amount of excess data exposed.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C93",
+    "seconds": 4.2,
+    "prompt_tokens": 1456,
+    "completion_tokens": 561,
+    "cost": 0.00033122,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Attacker-controlled file path without containment",
+      "mechanism": "A request parameter is used directly as a filesystem path to select a file, without canonicalizing it or verifying that the resolved path stays within the intended directory. Traversal sequences in the parameter escape the intended directory and cause the server to read arbitrary files.",
+      "preconditions": [
+        "The application accepts a caller-supplied value that is used to locate or construct a filesystem path.",
+        "The resolved path is not checked against an allowed base directory after normalization.",
+        "The server process has read access to files outside the intended directory."
+      ],
+      "attacker": "Control over the request parameter that selects or influences the file path.",
+      "check": [
+        "Identify request parameters that appear to select a file, language resource, template, or static asset.",
+        "Replace the expected value with traversal sequences that resolve to a known file outside the intended directory.",
+        "Verify whether the response contains the contents of that file rather than an error or the intended resource.",
+        "Repeat with a normal value as a control to confirm the parameter is the path selector."
+      ],
+      "proof": "A request using traversal sequences in the file-selecting parameter returns the contents of a known file outside the intended directory, while a control request with a normal value returns only the intended resource or an error.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C94",
+    "seconds": 5.4,
+    "prompt_tokens": 1473,
+    "completion_tokens": 583,
+    "cost": 0.00034341,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Account merge trusts unverified identifier",
+      "mechanism": "An identity-linking or account-merge flow associates accounts based on an identifier that one side never proved it controls. An attacker pre-registers the victim's identifier with attacker-controlled credentials, and when the victim later authenticates through another provider with the same identifier, the accounts are merged while the attacker's credential remains valid.",
+      "preconditions": [
+        "The target supports multiple authentication methods and links or merges accounts that share an identifier such as an email address.",
+        "At least one registration path allows an account to be created with an identifier before that identifier is verified.",
+        "The merge preserves existing credentials or authentication factors from the pre-existing account."
+      ],
+      "attacker": "The attacker can create an account using an arbitrary identifier that the victim is expected to use, without proving control of that identifier.",
+      "check": [
+        "Create an account using the victim's identifier through a registration path that does not require verification.",
+        "Set an attacker-known password or credential on that account.",
+        "Have the victim authenticate through the alternate provider using the same identifier.",
+        "Determine whether the accounts are merged and whether the attacker's credential still authenticates to the merged account."
+      ],
+      "proof": "A proof shows an attacker-created account with the victim's unverified identifier, followed by the victim's alternate-provider login with the same identifier, and then a successful login using the attacker's original credential. A control run should show that requiring verification of the identifier before account creation or before merging prevents the attacker's credential from surviving the merge.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C95",
+    "seconds": 5.3,
+    "prompt_tokens": 1463,
+    "completion_tokens": 653,
+    "cost": 0.00037771,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Dangling alias to reclaimable external resource",
+      "mechanism": "A trusted identifier (such as a DNS name) delegates to an external resource that no longer exists, but the external namespace allows anyone to recreate or claim that resource. An attacker claims the dangling resource and thereby serves content or receives traffic under the trusted identifier.",
+      "preconditions": [
+        "The target delegates control or resolution of a trusted identifier to an external resource.",
+        "The external resource can be deleted or released while the delegation remains in place.",
+        "The external provider allows unrelated parties to claim the same resource name.",
+        "Trust, cookies, origin checks, or other privileges are scoped to the trusted identifier or its parent."
+      ],
+      "attacker": "The attacker must be able to discover the dangling delegation and claim or recreate the referenced external resource in their own account.",
+      "check": [
+        "Enumerate identifiers that delegate to external resources, such as DNS aliases pointing to hosted services.",
+        "Resolve each delegated resource and determine whether it is unclaimed, deleted, or otherwise available for registration.",
+        "Attempt to claim the resource in a controlled account and verify whether content served from it is reachable through the trusted identifier.",
+        "Check whether credentials or privileges scoped to the trusted identifier or its parent are sent to the claimed resource."
+      ],
+      "proof": "Claim a dangling external resource referenced by the target's trusted identifier, serve a benign marker page, and show that it is loaded under the trusted identifier and receives scoped credentials or trust. Include a control showing that before claiming, the same identifier resolves to an unclaimed or deleted resource and does not serve attacker content.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C96",
+    "seconds": 4.5,
+    "prompt_tokens": 1457,
+    "completion_tokens": 680,
+    "cost": 0.00039079,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Timing side channel in secret comparison",
+      "mechanism": "A secret-derived value is compared with an attacker-supplied value using an operation that exits early at the first mismatch, so the execution time depends on how many leading bytes match. Repeated timing measurements let the attacker recover the expected value one byte at a time.",
+      "preconditions": [
+        "A verification step compares a secret-derived value against attacker-supplied input.",
+        "The comparison is not constant-time and leaks information about the first differing position.",
+        "The attacker can submit many candidate values and measure verification timing with enough precision."
+      ],
+      "attacker": "The attacker controls the candidate value being verified and can collect repeated timing measurements for chosen inputs.",
+      "check": [
+        "Locate comparisons of MACs, signatures, tokens, or other secret-derived values.",
+        "Submit candidates that differ from a known or guessed value at different positions and measure verification time over many trials.",
+        "Test whether timing correlates with the length of the matching prefix.",
+        "Confirm that replacing the comparison with a constant-time comparison removes the correlation."
+      ],
+      "proof": "A statistically significant timing difference between candidates matching different prefix lengths, followed by recovery of a valid value for a chosen message. Include a control showing no such correlation when a constant-time comparison is used.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C97",
+    "seconds": 4.8,
+    "prompt_tokens": 1488,
+    "completion_tokens": 586,
+    "cost": 0.00034596,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Security-critical randomness drawn from a tiny predictable space",
+      "mechanism": "A value used for keys or other security-critical secrets is generated from a randomness source that has far less entropy than assumed, so outputs fall into a small predictable set and can be brute-forced.",
+      "preconditions": [
+        "The target generates security-critical random values such as private keys, session keys, or tokens.",
+        "The random number generator's effective entropy is reduced to a small, predictable input space.",
+        "Generated public values or authentication attempts are observable by the attacker."
+      ],
+      "attacker": "An attacker who can obtain public keys, ciphertexts, or authentication transcripts and brute-force the small set of possible random outputs.",
+      "check": [
+        "Identify all entropy sources mixed into the random number generator and determine whether any expected source is missing or degraded.",
+        "Estimate the effective entropy of generated security-critical values, not just the nominal output length.",
+        "Generate many keys or tokens and test whether they collide or fall within a small enumerable set."
+      ],
+      "proof": "Generate keys on the affected system and show that the private key can be recovered by enumerating a small number of possible random outputs, such as about 32,768 possibilities. Include a control showing that a correctly seeded build produces keys outside that enumerable set.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C98",
+    "seconds": 4.4,
+    "prompt_tokens": 1460,
+    "completion_tokens": 661,
+    "cost": 0.0003815,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Secret key derived from a low-entropy seed",
+      "mechanism": "A secret key is generated deterministically from a seed space small enough to enumerate. Because the corresponding public identifier is observable, an attacker can brute-force all possible seeds, derive each candidate secret key, and match it to the target public identifier.",
+      "preconditions": [
+        "Secret keys are derived deterministically from a seed or random value.",
+        "The seed space is small enough for an attacker to enumerate feasibly.",
+        "The public identifier derived from the secret key is observable or known to the attacker.",
+        "The derivation procedure and any fixed parameters are known or guessable."
+      ],
+      "attacker": "The attacker needs the target public identifier and knowledge of the deterministic key-generation procedure; no secret seed is required.",
+      "check": [
+        "Identify how secret keys are generated and whether a seed or random value is used.",
+        "Determine the entropy or size of the seed space and whether it is constrained by the implementation.",
+        "Verify that the same seed always produces the same secret key and public identifier.",
+        "Estimate the cost of enumerating the seed space and matching derived public identifiers against a target."
+      ],
+      "proof": "Enumerate the seed space, derive secret keys and public identifiers, and recover the secret key matching a target public identifier generated by the target system. Include a control showing that an identifier generated from a sufficiently large seed space is not recovered by the same enumeration.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C99",
+    "seconds": 4.6,
+    "prompt_tokens": 1497,
+    "completion_tokens": 700,
+    "cost": 0.00040359,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Reentrancy guard scoped per function instead of shared",
+      "mechanism": "A reentrancy guard allocates or checks lock state separately for each protected function instead of using one shared lock, so a call can re-enter a different protected function while the first is still executing. Mutual exclusion is defeated across functions that share mutable state.",
+      "preconditions": [
+        "Multiple externally callable functions are intended to be mutually exclusive under one reentrancy guard.",
+        "The guard's lock state is scoped per function or per entry point rather than shared across all protected functions.",
+        "The protected functions operate on shared mutable state or resources."
+      ],
+      "attacker": "The attacker can invoke a protected function and cause it to make a reentrant call into a different protected function before the first call completes.",
+      "check": [
+        "Inspect the guard implementation or generated code to determine whether the lock variable is shared across all protected functions or distinct per function.",
+        "Identify two protected functions that mutate shared state and can call out to an attacker-controlled target.",
+        "In a test deployment, enter one protected function, re-enter the other before the first completes, and observe whether both proceed concurrently."
+      ],
+      "proof": "A proof of concept enters one guarded function, triggers a callback that re-enters a different guarded function, and shows that both execute against the same shared state, producing an inconsistent or duplicated effect. A control run against a correctly shared guard, or re-entering the same function, should block the second call.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "particle-ai/particle-1",
+    "case": "C100",
+    "seconds": 7.8,
+    "prompt_tokens": 1492,
+    "completion_tokens": 1067,
+    "cost": 0.00058674,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Unauthenticated negotiation downgrade",
+      "mechanism": "A protocol authenticates the key exchange but not the parameters that select the algorithm or strength, so an active intermediary can rewrite the negotiation to a weaker option that the peer accepts.",
+      "preconditions": [
+        "The protocol supports a legacy or weak option that peers still accept.",
+        "Authentication does not cover the negotiated algorithm or strength parameters.",
+        "An active intermediary can modify negotiation messages in transit.",
+        "The weak option is computationally feasible to break."
+      ],
+      "attacker": "An active network intermediary able to modify handshake or negotiation messages between client and server.",
+      "check": [
+        "Identify negotiation fields that select algorithm or strength.",
+        "Determine whether authentication covers those fields.",
+        "Attempt to modify them in transit to a weaker supported option.",
+        "Verify the peer accepts the modified option and authentication still validates.",
+        "Assess whether the weak option can be broken or bypassed."
+      ],
+      "proof": "A man-in-the-middle proof of concept that rewrites negotiation to a weak option, completes the handshake, and recovers or modifies protected traffic; a control run without tampering uses the strong option and the attacker cannot recover traffic.",
+      "confidence": 0.9
+    },
+    "raw": null
+  }
+]

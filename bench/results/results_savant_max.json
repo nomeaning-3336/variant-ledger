@@ -1,0 +1,553 @@
+[
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C01",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C02",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C03",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C04",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C05",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C06",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C07",
+    "seconds": 10.9,
+    "prompt_tokens": 1425,
+    "completion_tokens": 932,
+    "cost": 0.0006085,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Uninitialized shared implementation contract behind delegatecall",
+      "mechanism": "Many proxies delegate their logic to one shared implementation/library contract, but the implementation itself is left uninitialized. Anyone can call its initialization function directly and become its owner, then invoke privileged functions (such as self-destruct) that destroy or alter the code every dependent proxy relies on.",
+      "preconditions": [
+        "A proxy or delegatecall pattern where multiple instances share one implementation contract",
+        "The implementation contract exposes an initialization function that has never been called on the implementation itself",
+        "Privileged functions (self-destruct, upgrade, sweep) are reachable by the owner of the implementation",
+        "Dependent instances hold funds or state that cannot be recovered without the shared code"
+      ],
+      "attacker": "Any unprivileged caller who can send transactions to the implementation contract directly",
+      "check": [
+        "Identify proxy/delegatecall architectures and the shared implementation address",
+        "Query the implementation contract's owner/admin/initialized state directly (not through a proxy)",
+        "Check whether its initialize or setup function can still be invoked on the implementation",
+        "Enumerate owner-only functions on the implementation, especially self-destruct, upgrade or fund-moving entry points",
+        "Assess how many proxies depend on the implementation and what breaks if it is destroyed or taken over"
+      ],
+      "proof": "On a test deployment, call the shared implementation's initialization function from an unprivileged account, show ownership transfers to the attacker, then invoke a privileged destructive function and demonstrate that every proxy delegating to it becomes unusable. Include a control: the same calls against an already-initialized implementation revert, and an independent non-delegating instance is unaffected.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C08",
+    "seconds": 50.9,
+    "prompt_tokens": 1447,
+    "completion_tokens": 5484,
+    "cost": 0.0028867,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Sequence counter shared across unprotected and protected phases",
+      "mechanism": "A message sequence counter feeds integrity protection but is not reset or authenticated when the connection transitions from unprotected to protected messages. An on-path attacker injects an unprotected no-op before the transition to advance the counter, then deletes one protected message after it, so the remaining messages verify and the deleted message's effect is silently lost.",
+      "preconditions": [
+        "The transport uses a per-direction sequence number as input to MAC or AEAD verification.",
+        "During an initial handshake, some messages are accepted without integrity protection but share the sequence counter with later protected messages.",
+        "The sequence counter is not reset or bound to the handshake transcript when keys are established.",
+        "At least one protected message after the transition is optional, such as a feature negotiation message, so its removal does not break the session.",
+        "The attacker is on-path and can inject messages toward one peer while dropping messages from the other."
+      ],
+      "attacker": "A man-in-the-middle positioned between the peers, able to inject packets toward one endpoint and drop packets from the other.",
+      "check": [
+        "Identify a handshake phase where unprotected messages and later protected messages share one sequence counter.",
+        "Inject one harmless unprotected message toward an endpoint before the protected phase begins.",
+        "After protection starts, drop one protected message, preferably an optional negotiation message.",
+        "Observe whether the endpoint completes the session and whether the dropped message's feature is absent.",
+        "Control: repeat the drop without the injected message; integrity or sequence verification should fail."
+      ],
+      "proof": "A harness with two endpoints and an on-path proxy: in the attack run, inject one ignore/no-op message during the initial handshake and delete one optional negotiation message after the keys change; the session completes with the negotiated feature disabled. In the control run, delete the same message without the injection; the receiver rejects the stream with a sequence or integrity error. Optionally show that resetting or authenticating the counter at the transition blocks the attack.",
+      "confidence": 0.8
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C09",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C10",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C11",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C12",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C13",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C14",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C15",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C16",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C17",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C18",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C19",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C20",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C21",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C22",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C23",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C24",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C25",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C26",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C27",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C28",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C29",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C30",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C31",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C32",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C33",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C34",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C35",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C36",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C37",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C38",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C39",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C40",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C41",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C42",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C43",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C44",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C45",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C46",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C47",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C48",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C49",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C50",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C51",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C52",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C53",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C54",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C55",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C56",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C57",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C58",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C59",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C60",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C61",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C62",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C63",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C64",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C65",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C66",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C67",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C68",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C69",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C70",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C71",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C72",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C73",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C74",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C75",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C76",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C77",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C78",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C79",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C80",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C81",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C82",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C83",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C84",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C85",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C86",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C87",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C88",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C89",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C90",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C91",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C92",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C93",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C94",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C95",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C96",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C97",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C98",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C99",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  },
+  {
+    "model": "subq/subq-savant-1.4@max",
+    "case": "C100",
+    "error": "HTTP 429: b'{\"error\":{\"message\":\"Concurrent requests limit exceeded for model \\'subq-savant-1.4\\'\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}'"
+  }
+]

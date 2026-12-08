@@ -10,6 +10,7 @@ proof of concept looks like, so the same kind of bug can be looked for in unrela
 - `ledger/log.jsonl`: one line per advisory: what SubQ Snap picked, what SubQ Savant decided, and the entry it
   ended up under.
 - `ledger/progress.md`: counts, rate, time left and the newest entries.
+- `bench/`: the 100-case benchmark used to choose the models; see `bench/README.md`.
 - `tools/`: the build. `tools/start.sh` starts or resumes it; `touch ledger/STOP` stops it after the current round.
   It pushes to this branch after every round.
 

@@ -1,0 +1,609 @@
+[
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C01",
+    "seconds": 14.8,
+    "prompt_tokens": 1470,
+    "completion_tokens": 1342,
+    "cost": 0.000818,
+    "parsed": {
+      "maps_to": "M001",
+      "name": "In-band failure value collides with disabled-credential marker",
+      "mechanism": "A dependency signals failure by returning an in-band sentinel value instead of an error. The caller compares that value against stored data in which the same value has a special meaning (for example, 'no credential configured'), so the failed operation is accepted as a successful match.",
+      "preconditions": [
+        "The target relies on a dependency that returns a sentinel value on failure rather than raising an error.",
+        "The target stores that same sentinel to represent a disabled, unset or default credential.",
+        "The comparison treats equality with the stored sentinel as successful authentication.",
+        "Attacker-controlled input can drive the dependency into its failure path (for example, an input length or format it cannot process), and that path is not rejected before the comparison."
+      ],
+      "attacker": "The attacker controls the submitted credential (its content and length) and knows or guesses that an account exists whose stored credential is the sentinel.",
+      "check": [
+        "Enumerate dependencies that return in-band values on failure and list every failure return value.",
+        "Search persisted records for the same values used as disabled, empty or default markers.",
+        "Trace the comparison: can a dependency failure value be compared against stored data and accepted as a match?",
+        "Craft input that forces the dependency to fail (oversized, malformed, unsupported) and test it against an account whose credential is deliberately unset.",
+        "Run the control: an ordinary wrong credential against the same account must fail, and the crafted input must succeed only because of the sentinel collision."
+      ],
+      "proof": "A PoC shows that an account with its credential deliberately unset (stored sentinel) rejects ordinary wrong passwords but accepts a crafted input that forces the credential-checking dependency to fail and return the sentinel. Controls are the same account with a real credential, which rejects the crafted input, and the crafted input against a normal account, which also fails.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C02",
+    "seconds": 44.9,
+    "prompt_tokens": 1445,
+    "completion_tokens": 1753,
+    "cost": 0.001021,
+    "parsed": {
+      "maps_to": "M010",
+      "name": "Default value accepted as verified",
+      "mechanism": "A membership check treats the default value of the key space as trusted. Unset records read back as that default, so items that were never verified satisfy the check and reach a protected action.",
+      "preconditions": [
+        "A verifier decides whether an item is proven by checking a derived key, hash, or root against a set of accepted values.",
+        "The accepted set can contain the default value of the key type, for example after initialization or an upgrade.",
+        "Looking up an unset record returns that same default value.",
+        "Passing the check grants a security-relevant action."
+      ],
+      "attacker": "An attacker who can submit or replay an item and modify its payload, such as the recipient or action, without needing a valid proof.",
+      "check": [
+        "Locate verification paths that compare a derived root, hash, or identifier against a stored set of accepted values.",
+        "Inspect initialization, upgrade, and default-handling code for insertion of zero, empty, or another default into the accepted set.",
+        "Submit an item that was never recorded and observe whether it is accepted.",
+        "Modify a protected field in the accepted item and repeat; confirm a non-default unset key is rejected as a control."
+      ],
+      "proof": "A request or transaction for an item with no recorded proof is accepted and performs a protected action for the attacker, such as releasing funds to an address the attacker chose. Control: the same request using a non-default unset key, or after removing the default from the accepted set, is rejected, while a legitimately proven item still succeeds.",
+      "confidence": 0.96
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C03",
+    "seconds": 14.6,
+    "prompt_tokens": 1434,
+    "completion_tokens": 1416,
+    "cost": 0.0008514,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Trusted data source impersonated through an unverified reference",
+      "mechanism": "A component needs data from a trusted system object (a sysvar, registry, oracle or config store) but takes the reference to that object from the caller and reads from it without verifying that the reference resolves to the real trusted object. An attacker supplies a lookalike object with fabricated contents, and the component treats the data as authoritative.",
+      "preconditions": [
+        "The component reads security-relevant data from a well-known trusted object whose reference is supplied in the call or request.",
+        "The object's identity (address or key) is not compared against the expected trusted value before its data is used.",
+        "The data feeds an authorization or verification decision (signature check, ownership check, configuration lookup)."
+      ],
+      "attacker": "Control over the reference to the object passed into the call, and over the contents of an object they own.",
+      "check": [
+        "Locate code that reads from a trusted system object (sysvar, registry, oracle, config account) referenced from the input.",
+        "Check whether the reference's identity is compared with the expected constant before the data is consumed.",
+        "If not, substitute an attacker-owned object containing plausible fabricated data and observe whether the security decision changes."
+      ],
+      "proof": "A test-harness run where an attacker-controlled object with fabricated 'verified' contents is passed instead of the genuine trusted object, causing a forged message or unauthorized action to be accepted; a control run with the genuine object rejects the same input.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C04",
+    "seconds": 8.1,
+    "prompt_tokens": 1437,
+    "completion_tokens": 841,
+    "cost": 0.0005642,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Message framing parser differential",
+      "mechanism": "Two components parse the same input using different framing rules, so they disagree about where a message ends. Bytes left over by one component are interpreted by the other as the start of a new message.",
+      "preconditions": [
+        "Two components process the same input in sequence or at different layers.",
+        "Each component derives message boundaries from different fields or rules.",
+        "The downstream component accepts or reuses leftover bytes as a new message."
+      ],
+      "attacker": "Ability to send input that both components accept but parse differently.",
+      "check": [
+        "Identify a message format with more than one way to express length or boundaries.",
+        "Send a message with conflicting length indicators and compare how each component delimits it.",
+        "Observe whether leftover bytes from the first component are processed as a separate message by the second."
+      ],
+      "proof": "A crafted message with conflicting framing causes the downstream component to process a trailing message that the upstream component did not authorize. A control message without the conflict is processed as one message and remains subject to the upstream component's checks.",
+      "confidence": 0.96
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C05",
+    "seconds": 18.5,
+    "prompt_tokens": 1428,
+    "completion_tokens": 1707,
+    "cost": 0.0009962999999999999,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Unchecked length field drives out-of-bounds read",
+      "mechanism": "A message carries a length or count field, and the receiver uses that value as the amount of data to copy or return without comparing it with the amount actually received or the capacity of the source buffer. A sender can claim a larger size than it sent, causing the receiver to read and disclose adjacent memory.",
+      "preconditions": [
+        "The protocol has a request or record with an attacker-controlled length or count field.",
+        "The receiver uses that field to size a copy, echo, allocation, or read from a buffer holding the received data.",
+        "The claimed length is not validated against the actual received length or the source buffer bounds.",
+        "The resulting data is returned to the sender or otherwise observable."
+      ],
+      "attacker": "Can send a crafted message whose declared length exceeds the payload actually provided, and can observe or infer the response.",
+      "check": [
+        "Find request parsers where a length field controls a copy, echo, allocation, or index into the received record.",
+        "Send a minimal payload with a declared length much larger than the bytes supplied.",
+        "Measure the response: it should not exceed the supplied payload; if it does, inspect whether it contains bytes outside the sent data.",
+        "Repeat with a declared length equal to the actual payload as a control, and with boundary values such as zero, one, the maximum, and values larger than the buffer.",
+        "Check whether adjacent memory contents such as canaries, known buffers, or secrets appear in the response."
+      ],
+      "proof": "A pair of requests: a well-formed request declaring exactly the payload length returns only that payload, while a malformed request with the same short payload but a much larger declared length returns extra bytes that were never sent, preferably containing a recognizable canary placed adjacent to the receive buffer. A convincing proof shows the leaked region extends past the input buffer and that the control request does not leak it.",
+      "confidence": 0.98
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C06",
+    "seconds": 11.3,
+    "prompt_tokens": 1433,
+    "completion_tokens": 1136,
+    "cost": 0.0007113,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Verification bypassed by control flow, stale success returned",
+      "mechanism": "A verification routine is supposed to run several checks and return success only if all pass, but a control-flow mistake (a duplicated jump, a missing brace, an early exit) skips the final check. The status variable still holds the success value from an earlier step, so the routine reports success without ever verifying the attacker-supplied data.",
+      "preconditions": [
+        "A verification routine accumulates results into a status variable that starts or remains at success.",
+        "One or more checks are guarded by control flow that can be bypassed (unconditional jump, duplicated statement, missing braces, early return).",
+        "The routine returns the status variable rather than a value computed only after all checks.",
+        "The attacker can supply the data being verified and observe whether verification succeeds."
+      ],
+      "attacker": "Can supply the artifact under verification (for example a signature, certificate or token) and interact with the verifier, and needs that artifact to be invalid so it fails the skipped check.",
+      "check": [
+        "Locate verification functions and trace every path that reaches the success return; confirm each path executes every check.",
+        "Look for duplicated statements, missing braces after conditionals, and unconditional jumps into cleanup or success code.",
+        "Check whether the status variable is reset before the final check or retains an earlier success value.",
+        "Feed input that is valid everywhere except the skipped check and see whether verification still returns success.",
+        "Instrument the skipped check to confirm it would have failed for that input."
+      ],
+      "proof": "Submit an artifact that passes the earlier checks but is invalid for the final, skipped check (for example random bytes as a signature) and show the verifier returns success. As a control, show that a valid artifact also succeeds and that an artifact failing an earlier check is still rejected, proving the bypass is specific to the skipped check.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C07",
+    "seconds": 28.9,
+    "prompt_tokens": 1425,
+    "completion_tokens": 3160,
+    "cost": 0.0017225,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Uninitialized shared implementation hijack",
+      "mechanism": "Many client instances delegate their logic to one shared implementation contract, but the implementation's own privileged state is left uninitialized. An attacker calls the initializer directly on the shared implementation, becomes its owner, and invokes a destructive privileged operation, so every client that depends on it loses functionality or funds.",
+      "preconditions": [
+        "Multiple instances (proxies, wallets, tenants) delegate to a single shared implementation or library contract.",
+        "The shared implementation can be called directly, and its initialization or ownership function lacks access control or an already-initialized guard.",
+        "The implementation exposes a privileged destructive or state-changing operation (self-destruct, upgrade, fund transfer) to its owner.",
+        "Dependent instances keep no independent copy of the logic and have no fallback if the shared implementation is destroyed or taken over."
+      ],
+      "attacker": "Ability to submit ordinary calls to the shared implementation contract; no privileged role is needed beforehand.",
+      "check": [
+        "Look for delegatecall or proxy patterns in which many instances share a single implementation address.",
+        "Inspect the implementation's own storage for owner or initialized flags, not just the storage of the instances.",
+        "Call the initializer directly on the implementation from an unprivileged account and check whether it accepts the caller as owner.",
+        "Enumerate owner-only functions on the implementation, especially self-destruct, upgrade and withdrawal.",
+        "Confirm that dependent instances would be affected: they delegate all logic, hold funds, or have no fallback."
+      ],
+      "proof": "On a fork or test deployment, call the initializer on the shared implementation from an unprivileged account, show ownership is now set, then invoke the destructive function and show a dependent instance loses its code or funds. Control: the same calls against an already-initialized implementation revert, and calling through a dependent instance does not change the shared implementation.",
+      "confidence": 0.7
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C08",
+    "seconds": 25.2,
+    "prompt_tokens": 1447,
+    "completion_tokens": 2423,
+    "cost": 0.0013562000000000001,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Unauthenticated message sequence permits stream truncation",
+      "mechanism": "An integrity layer authenticates message contents together with an implicit sequence counter, but the counter is not bound to the handshake transcript or independently authenticated. An intermediary can insert messages that the peer ignores and delete an equal number of later messages, keeping the counter consistent so integrity checks pass while a security-relevant message silently disappears.",
+      "preconditions": [
+        "Integrity protection uses an implicit per-direction message counter that both endpoints track but that is not authenticated against the handshake transcript.",
+        "The protocol accepts filler or ignorable messages that do not change endpoint state.",
+        "At least one later deletable message carries security-relevant negotiation or state, and its absence is not detected.",
+        "The attacker can inject, drop, and reorder messages on the connection."
+      ],
+      "attacker": "A man-in-the-middle positioned on the connection who can add, remove, and reorder protocol messages.",
+      "check": [
+        "Route a target session through an intercepting proxy that can add and remove messages.",
+        "Before the handshake completes, inject an ignorable message; afterwards, delete one message whose loss changes negotiated capabilities.",
+        "Verify that integrity checks still pass and the deleted message's effect is absent, while a control session without manipulation retains it.",
+        "Repeat across supported integrity or encryption modes to identify which ones are affected."
+      ],
+      "proof": "A packet-level proof showing an injected filler message and a deleted negotiation message with the receiver's sequence counter unchanged, integrity verification succeeding, and a downgraded capability. The control run without injection or deletion must negotiate the stronger capability, and the transcript should show the deleted message is not covered by the authenticated handshake transcript.",
+      "confidence": 0.82
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C09",
+    "seconds": 6.5,
+    "prompt_tokens": 1421,
+    "completion_tokens": 550,
+    "cost": 0.0004171,
+    "parsed": {
+      "maps_to": "M019",
+      "name": "Attacker-controlled text evaluated as an expression by an interpreter",
+      "mechanism": "Text from an untrusted source is passed into a component that interprets it as an expression, template or lookup language instead of treating it as literal data, so attacker-supplied content is evaluated and can trigger side effects the interpreter exposes (network access, class loading, command execution).",
+      "preconditions": [
+        "A component in the data path evaluates interpolation, lookup or expression syntax embedded in strings it processes",
+        "Attacker-controlled input (headers, parameters, log messages, filenames) reaches that component",
+        "The expression language exposes capabilities with security impact, such as outbound requests or object loading"
+      ],
+      "attacker": "Control over a string that the target later processes with the interpreting component",
+      "check": [
+        "Identify the interpolation or lookup syntax the component supports and where it is expanded",
+        "Trace whether untrusted input reaches the expansion path, directly or through logging/formatting of request data",
+        "Submit a benign expression (e.g. one that resolves an environment value) and observe whether it is evaluated rather than echoed literally",
+        "Submit an expression that causes an out-of-band interaction with a listener you control and confirm the callback"
+      ],
+      "proof": "A request containing an expression that makes the target contact an attacker-controlled listener (DNS or HTTP callback) demonstrates evaluation; a control request with the same payload escaped or sent to a non-evaluating path shows no callback, proving the interpretation step is what triggers it.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C10",
+    "seconds": 16.2,
+    "prompt_tokens": 1423,
+    "completion_tokens": 1435,
+    "cost": 0.0008598,
+    "parsed": {
+      "maps_to": "M018",
+      "name": "Server-side request forgery to an internal metadata endpoint",
+      "mechanism": "A server-side component accepts or derives the destination address of a request from the requester and performs that request itself. The attacker points it at an address reachable only from the server, such as a link-local metadata endpoint, and receives data or temporary credentials the server holds.",
+      "preconditions": [
+        "A server-side component (proxy, firewall, fetcher, URL previewer) makes network requests to a destination the attacker can influence, directly or through misconfiguration.",
+        "That component has network access to internal or link-local services that are not meant for external callers.",
+        "The internal service answers without the attacker's own credentials and discloses instance or service credentials or configuration.",
+        "The disclosed credentials grant access to further resources such as object storage."
+      ],
+      "attacker": "The ability to influence the host, URL or port that a server-side request targets, for example through a request parameter or a permissive proxy rule.",
+      "check": [
+        "Enumerate request parameters, headers, or configuration that select a URL, host or port for a server-side fetch.",
+        "Point the value at a controlled listener and confirm the connection originates from the target server, not the attacker.",
+        "Point it at loopback and the link-local instance metadata endpoint and observe whether the response is returned or proxied back.",
+        "Try redirects, alternate encodings, and DNS names resolving to the internal address to see whether a host allowlist can be bypassed.",
+        "If credentials are returned, verify their permissions with a read-only identity call and a minimal listing request."
+      ],
+      "proof": "A crafted request causes the server to fetch the link-local metadata endpoint, and the response containing the server's temporary credentials is returned to the attacker; those credentials are then used to list a protected bucket. Control: the same request with the destination fixed to the intended host, or with metadata access blocked, returns no credentials and cannot list the bucket.",
+      "confidence": 0.96
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C11",
+    "seconds": 6.8,
+    "prompt_tokens": 1402,
+    "completion_tokens": 588,
+    "cost": 0.00043420000000000004,
+    "parsed": {
+      "maps_to": "M022",
+      "name": "Mass assignment of privileged fields",
+      "mechanism": "A create or update handler copies every submitted request parameter onto an internal record instead of restricting them to the fields a user may set. The attacker adds a parameter naming a field the application uses for ownership, identity or privilege, and the record is created or modified in another account's context.",
+      "preconditions": [
+        "An endpoint creates or updates a record by binding request parameters to it automatically.",
+        "The record has security-relevant fields (owner identifier, role, flags) that are writable through that binding.",
+        "The attacker can send requests with additional parameters beyond those the interface exposes."
+      ],
+      "attacker": "Control over the request parameters sent to a create or update endpoint, plus knowledge of the identifier of a target account or object.",
+      "check": [
+        "Locate endpoints that create or update records from request parameters.",
+        "Submit the request with extra parameters naming internal fields (owner id, account id, role, status) and inspect the resulting record.",
+        "Confirm whether the extra fields are applied and whether they change which account or object the record belongs to."
+      ],
+      "proof": "Create a record (for example an SSH key) while supplying the owner identifier of a different account, then show that the record is attached to that account and can be used as if it were theirs. Include a control request without the extra parameter showing the record normally belongs to the attacker's own account (or that the parameter is rejected).",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C12",
+    "seconds": 13.9,
+    "prompt_tokens": 1419,
+    "completion_tokens": 1218,
+    "cost": 0.0007509,
+    "parsed": {
+      "maps_to": "M022",
+      "name": "Nested-property mass assignment through class metadata",
+      "mechanism": "A data binder copies attacker-supplied request parameter names onto a server-side object graph, following nested properties instead of restricting binding to the intended fields. The attacker traverses metadata properties to reach a class loader or other privileged object and changes server configuration, which can be used to plant executable content and achieve code execution.",
+      "preconditions": [
+        "A framework or handler automatically binds request parameters to fields or properties of server-side objects.",
+        "Binding follows nested properties, including class or metadata properties, without an allowlist of intended fields.",
+        "A reachable nested property exposes a privileged object such as a class loader or configuration that can alter server behavior.",
+        "The attacker can send requests with arbitrary parameter names and values."
+      ],
+      "attacker": "The attacker controls request parameter names and values sent to an endpoint that performs automatic data binding.",
+      "check": [
+        "Identify endpoints that bind request parameters onto objects.",
+        "Send a parameter naming a nested property outside the intended schema, using a harmless observable target property to detect binding.",
+        "Compare server state or response with a control request that omits the parameter or uses a blocked property name.",
+        "If the nested property is accepted, trace whether it reaches privileged configuration or code-loading facilities."
+      ],
+      "proof": "A request that binds a nested, non-form property changes an observable server-side setting, while an otherwise identical control request with the property name omitted or blocked leaves it unchanged. A convincing proof of concept then uses that changed setting to plant executable content in a served location and invoke it, with the control showing no such change.",
+      "confidence": 0.98
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C13",
+    "seconds": 27.8,
+    "prompt_tokens": 1408,
+    "completion_tokens": 2905,
+    "cost": 0.0015933,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Verification algorithm chosen from attacker-controlled metadata",
+      "mechanism": "The verifier reads the algorithm identifier from the message being verified and uses it to decide how, or whether, to check the signature, instead of enforcing a fixed algorithm. The attacker can name a trivial algorithm that skips verification entirely, or one under which a publicly known value serves as the secret key.",
+      "preconditions": [
+        "Messages carry their own algorithm or scheme identifier, and the verifier honors it",
+        "The verifier supports multiple algorithms, including one that requires no signature or one whose key material is public",
+        "The attacker can craft or modify messages and can obtain the public verification key"
+      ],
+      "attacker": "Anyone who can submit crafted messages to the verifier and knows the public key, or can guess a no-signature algorithm.",
+      "check": [
+        "Find where the verifier selects the signature algorithm; check whether the value comes from the message header or from server-side configuration",
+        "Submit a message whose header names a no-signature algorithm with an empty signature and see if it is accepted",
+        "When an asymmetric key pair is used, submit a message naming a symmetric algorithm and sign it with the public key as the shared secret",
+        "Confirm that messages naming any algorithm other than the configured one are rejected"
+      ],
+      "proof": "A message with altered claims is accepted after its header is changed to a no-signature algorithm, and a second forged message is accepted when signed with a symmetric algorithm using the server's public key as the secret. Control: the same altered message signed correctly under the configured algorithm is accepted, and one with an invalid signature under that algorithm is rejected.",
+      "confidence": 0.85
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C14",
+    "seconds": 11.8,
+    "prompt_tokens": 1424,
+    "completion_tokens": 1474,
+    "cost": 0.0008794,
+    "parsed": {
+      "maps_to": "M020",
+      "name": "Cache key omits an input that changes the response",
+      "mechanism": "A shared cache stores responses under a key that leaves out one or more inputs the application uses to construct the response. An attacker who controls an omitted input gets a response crafted for them stored under a key other users will request, so the poisoned response is served to everyone.",
+      "preconditions": [
+        "A shared cache sits in front of the application and serves responses to multiple users.",
+        "The cache key does not cover every request input that influences the response.",
+        "The application uses the omitted input when generating the response (for example reflecting it into links or script sources).",
+        "The attacker can send requests through the cache and control the value of the omitted input."
+      ],
+      "attacker": "The value of an input that affects the response but is not part of the cache key (for example a request header), plus the ability to send requests through the shared cache.",
+      "check": [
+        "Enumerate the inputs (headers, cookies, parameters) that change the response by sending each with a unique value and diffing the result.",
+        "Compare that set with the cache key the fronting cache actually uses.",
+        "For each unkeyed input, send a request with a distinctive value and then a clean request for the same URL; see whether the clean request returns the earlier response.",
+        "Confirm the clean request without the malicious input receives the poisoned content."
+      ],
+      "proof": "Control: a clean request for the URL returns the legitimate page. Then a request for the same URL carrying an attacker-chosen value in an unkeyed input is stored with a response that embeds attacker-controlled content (for example a script URL pointing at the attacker's domain). A following request for the same URL without that input returns the poisoned response, while the same input on an uncached path affects only that one response.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C15",
+    "seconds": 6.0,
+    "prompt_tokens": 1403,
+    "completion_tokens": 523,
+    "cost": 0.0004018,
+    "parsed": {
+      "maps_to": "M021",
+      "name": "Redirect target validated by prefix",
+      "mechanism": "A redirect or callback target is validated with a prefix match against a registered value instead of being parsed and compared exactly. Any string that begins with the registered value passes, so an attacker-chosen host or path that extends it receives the credential.",
+      "preconditions": [
+        "The server decides where to send a credential or token based on a client-supplied redirect target.",
+        "The check compares the supplied target against the registered one using a prefix, suffix or substring test rather than an exact parsed comparison.",
+        "An attacker can control a host or path whose string starts with the registered value (for example a sibling domain)."
+      ],
+      "attacker": "Can start an authorization flow for a victim and supply an arbitrary redirect target; controls a domain or path that string-extends the registered value.",
+      "check": [
+        "Configure a client with a registered redirect value.",
+        "Send an authorization request with redirect equal to the registered value plus an attacker-controlled suffix (for example .attacker.net/callback).",
+        "Observe whether the request is accepted and the code or token is delivered to the attacker-controlled location.",
+        "Control: an unrelated host is rejected and the exact registered value is accepted."
+      ],
+      "proof": "Show the authorization code or token arriving at a host the attacker controls, reached by extending the registered value, with a control request to an unrelated host being rejected.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C16",
+    "seconds": 8.8,
+    "prompt_tokens": 1396,
+    "completion_tokens": 808,
+    "cost": 0.0005436,
+    "parsed": {
+      "maps_to": "M023",
+      "name": "Non-atomic check-and-spend race",
+      "mechanism": "A limited resource such as a stored balance is validated in one step and debited in a later step, with no lock, transaction or compare-and-set tying them together. Concurrent requests all observe the same sufficient balance before any debit lands, so each one proceeds and the same funds are spent or credited multiple times.",
+      "preconditions": [
+        "An operation validates a balance or quota before mutating it.",
+        "The check and the update are separate, non-atomic steps (read-then-write, no row lock or conditional update).",
+        "The operation can be issued concurrently, or replayed in parallel, against the same source account.",
+        "Each successful request produces an independent credit or side effect."
+      ],
+      "attacker": "An authenticated user who can issue many parallel requests moving or spending the same source balance.",
+      "check": [
+        "Locate endpoints that check a balance or limit and then mutate it.",
+        "Fire many identical requests in parallel against the same source, each near the full balance.",
+        "Sum the resulting credits or side effects and compare against the source balance.",
+        "Repeat the same requests sequentially as a control to confirm the check itself is correct."
+      ],
+      "proof": "A script that sends N concurrent transfers of the full source balance and shows the total credited exceeds the source balance, while the same N transfers run sequentially succeed only once and the rest are rejected for insufficient funds.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C17",
+    "seconds": 9.3,
+    "prompt_tokens": 1427,
+    "completion_tokens": 868,
+    "cost": 0.0005767000000000001,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Exposed bridge leaks inherited/reflection methods to untrusted script",
+      "mechanism": "An object is exposed to untrusted scripting content through a bridge interface that forwards calls to every public method, including inherited ones such as getClass(). The untrusted script uses those unintended entry points (reflection) to reach capabilities the exposed API never meant to grant, running with the host application's privileges.",
+      "preconditions": [
+        "The application exposes a native object to a scriptable environment (JavaScript bridge, plugin interface, embedded interpreter).",
+        "The bridge dispatches to all public methods of the object rather than an explicit allowlist, including methods inherited from a base object.",
+        "Untrusted content (ads, remotely fetched pages, third-party script) can run in that scriptable environment."
+      ],
+      "attacker": "Controls or can inject script that executes inside the scripting environment where the bridge object is exposed.",
+      "check": [
+        "Identify every object exposed to untrusted script and how the bridge resolves method calls (allowlist vs. all public methods).",
+        "Enumerate the reachable methods including inherited ones (getClass, toString, hashCode, wait/notify equivalents) and see whether any yields a reflection handle or otherwise escapes the intended API.",
+        "From the reflection handle, determine what the script can reach (class loaders, runtime/process APIs, file access) under the host's permissions.",
+        "Confirm no caller check or content restriction prevents untrusted script from loading in the environment."
+      ],
+      "proof": "A script running in the exposed environment that calls an inherited method (e.g., getClass()) on the bridge object, reflects its way to a privileged operation, and demonstrates an effect outside the intended API (such as executing a command or reading a file) with the host's permissions. A control shows that only the intended methods are blocked from direct invocation, while the reflection path succeeds.",
+      "confidence": 0.87
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C18",
+    "seconds": 42.2,
+    "prompt_tokens": 1405,
+    "completion_tokens": 4459,
+    "cost": 0.00237,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Callback name claimable by another app",
+      "mechanism": "A sensitive callback is addressed by a name the platform shares among all apps (custom URL scheme, intent action, fixed local port, IPC name). Any co-resident app can register the same name and receive the value intended for the legitimate app. The receiver is never authenticated, so the secret goes to whoever claimed the name first.",
+      "preconditions": [
+        "The platform routes the callback by a globally shared identifier that any app can register (custom URL scheme, intent filter, fixed localhost port, named pipe).",
+        "The callback carries a sensitive value (authorization code, token, magic link) that grants access when redeemed.",
+        "The callback receiver is not authenticated or bound to the legitimate app (no per-request secret such as PKCE, no verified app-link ownership).",
+        "The attacker app can be installed on the same device as the victim app."
+      ],
+      "attacker": "Can install an app on the victim's device and register the same callback identifier; needs no access to the victim app's data or protected storage.",
+      "check": [
+        "List the callback identifiers the client uses for redirects (custom schemes, intent filters, localhost ports, IPC names).",
+        "Build a second app that registers the same identifier and install it alongside the legitimate one.",
+        "Trigger the authorization flow and observe which app receives the code or token.",
+        "Redeem the intercepted value at the token endpoint without any verifier to confirm it is usable."
+      ],
+      "proof": "A second app registering the same custom scheme receives the redirect containing the authorization code and successfully exchanges it for an access token. Control: the same flow with only the legitimate app installed delivers the code to the legitimate app, and a flow using a per-request verifier (PKCE) makes the intercepted code unusable at the token endpoint.",
+      "confidence": 0.75
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C01",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C02",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C03",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C04",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C05",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C06",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C07",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C08",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C09",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C10",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C11",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C12",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C13",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C14",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C15",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C16",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C17",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  },
+  {
+    "model": "subq/subq-snap-latest",
+    "case": "C18",
+    "error": "HTTP 400: b'{\"error\":{\"message\":\"Model \\'subq-snap-latest\\' does not support completions requests.\",\"type\":\"invalid_request_error\",\"code\":\"validation_error\"}}'"
+  }
+]

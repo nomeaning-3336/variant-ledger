@@ -1,0 +1,1467 @@
+[
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C39",
+    "seconds": 19.5,
+    "prompt_tokens": 1442,
+    "completion_tokens": 2491,
+    "cost": 0.0013897,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Truncated-hash dispatch collision",
+      "mechanism": "A privileged operation is selected by a truncated hash of an attacker-supplied name rather than by the full name or an explicit identifier. Many names map to the same truncated value, so the attacker can find a name that collides with the privileged operation and have it executed on their behalf.",
+      "preconditions": [
+        "Dispatch or authorization uses a truncated hash of an attacker-influenced identifier as the key.",
+        "A privileged operation exists in the same truncated namespace.",
+        "The truncated width is small enough to search for collisions.",
+        "No separate check binds the request to the full name or verifies caller authorization for the resolved operation."
+      ],
+      "attacker": "The attacker can choose the name or identifier that is hashed for dispatch, and can submit messages to the dispatcher.",
+      "check": [
+        "Locate where a truncated hash of a caller-supplied name selects a function or permission.",
+        "Enumerate privileged operations and their truncated identifiers.",
+        "Search for an alternate name that produces a privileged truncated identifier.",
+        "Submit a message using the alternate name and observe whether the privileged operation executes without the caller's authorization.",
+        "Confirm that a non-colliding alternate name reaches only the intended unprivileged operation as a control."
+      ],
+      "proof": "A convincing proof shows two distinct names with the same truncated identifier, one privileged and one attacker-chosen: submitting the attacker-chosen name causes the privileged action, while a control name with a different truncated identifier does not. It also shows the full names differ, so the collision rather than an intended alias is responsible.",
+      "confidence": 0.8
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C47",
+    "seconds": 11.4,
+    "prompt_tokens": 1398,
+    "completion_tokens": 1322,
+    "cost": 0.0008008,
+    "parsed": {
+      "maps_to": "M023",
+      "name": "Reentrant call spends a resource before its record is updated",
+      "mechanism": "A function checks a per-caller record of a limited resource, makes an external call to a caller-controlled address, and only afterwards updates that record. The callee re-enters the same function during the call, and each nested invocation still sees the pre-update record, so the same resource is spent repeatedly.",
+      "preconditions": [
+        "A limited resource (balance, quota, allowance) is recorded per caller and checked before being spent.",
+        "An external call to a caller-controlled address (value transfer, callback, hook) happens between the check and the record update.",
+        "The caller-controlled callee can execute code during that call (fallback, callback, hook)."
+      ],
+      "attacker": "The attacker controls the recipient of an external call made before the state update, typically a contract whose fallback or callback re-enters the spending function.",
+      "check": [
+        "Locate functions that transfer value or invoke a caller-supplied callback before writing the state that records the spend.",
+        "Confirm the record is read at entry and written only after the external call returns.",
+        "Deploy a harness contract whose receive/fallback re-enters the function and observe whether nested calls see the old record.",
+        "Compare the total obtained by one call with the total obtained by reentrant calls from the same starting record."
+      ],
+      "proof": "A harness contract that makes a small deposit and then re-enters the withdrawal from its fallback until the pool is drained, paired with a control run from a plain account (or against an implementation that updates state before the transfer) that withdraws only the deposited amount, showing the excess comes from the stale record observed during the callback.",
+      "confidence": 0.85
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C51",
+    "seconds": 11.8,
+    "prompt_tokens": 1459,
+    "completion_tokens": 1453,
+    "cost": 0.0008724,
+    "parsed": {
+      "maps_to": "M002",
+      "name": "Sentinel identifier bypasses exclusion policy",
+      "mechanism": "A policy layer validates a requested numeric identifier by comparing it with an excluded identity, but does not account for sentinel values that a downstream privileged operation interprets specially. The attacker supplies such a sentinel, the policy check passes, and the privileged operation leaves the privileged identity unchanged instead of switching to the requested one.",
+      "preconditions": [
+        "The target accepts a numeric identifier for selecting an identity or context.",
+        "A policy check excludes a privileged identity by comparing the numeric identifier against that identity's value.",
+        "A downstream privileged operation treats one or more numeric sentinel values as 'leave this identity unchanged' rather than rejecting them as invalid."
+      ],
+      "attacker": "Control over the numeric identifier or selector passed to the privileged operation.",
+      "check": [
+        "Identify a privileged operation that accepts numeric identifiers and has sentinel semantics such as 'leave unchanged' or 'use default'.",
+        "Find the policy check that excludes a privileged identity by value.",
+        "Request the sentinel value and observe whether the policy check passes while the operation retains or gains the privileged identity.",
+        "Compare with a control request using an ordinary unprivileged identifier and with a request using the explicitly excluded identifier."
+      ],
+      "proof": "A convincing PoC shows a policy forbidding execution as a privileged identity, then requests the sentinel identifier and demonstrates that the resulting context still has the privileged identity. A control request with an ordinary unprivileged identifier must switch to that identity, and a request naming the explicitly forbidden identity must be denied. Include the effective identity observed before and after the request.",
+      "confidence": 0.96
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C52",
+    "seconds": 33.8,
+    "prompt_tokens": 1436,
+    "completion_tokens": 4637,
+    "cost": 0.0024621,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Protocol-downgrade delimiter injection",
+      "mechanism": "A front-end parses messages in one framing, such as length-delimited fields, and re-serializes them into another framing, such as line-delimited fields, without escaping or rejecting delimiter characters. The downstream parser treats those characters as structure, so an attacker-controlled field value becomes extra fields or an entirely separate message.",
+      "preconditions": [
+        "A front-end protocol translator or downgrade sits between the attacker and a downstream parser.",
+        "The front-end accepts a field value containing characters that are delimiters in the downstream serialization.",
+        "The downstream parser interprets those delimiters as message structure rather than as data."
+      ],
+      "attacker": "The attacker can send a message through the front-end and control a field value that is forwarded into the downstream serialization.",
+      "check": [
+        "Identify a path where a front-end parses one message framing and forwards to a back end that parses a different framing.",
+        "Send a field value containing the downstream delimiter characters followed by a marker header or a second request line.",
+        "Observe whether the back end treats the marker as a genuine header or as a separate message, and compare with a control value that contains no delimiters."
+      ],
+      "proof": "A request whose field value contains the downstream delimiter plus an injected header or request line, where the back end's response or logs show the injected structure was processed as genuine; the control with the same value but no delimiter is forwarded as ordinary data and does not split.",
+      "confidence": 0.86
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C53",
+    "seconds": 64.8,
+    "prompt_tokens": 1416,
+    "completion_tokens": 7507,
+    "cost": 0.0038951,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Null-byte truncation differential between validator and executor",
+      "mechanism": "A validator examines a string with length-aware semantics, but a downstream component treats an embedded null byte as the end of the string. Input that satisfies the validator's rule on the full string (an allowed suffix, a permitted character set) is silently truncated to a different value by the executor.",
+      "preconditions": [
+        "A string passes a validation check and is later consumed by a component with null-terminated string semantics (OS calls, C libraries, legacy runtimes)",
+        "The attacker can embed a null byte in the value and it survives transport or decoding up to the check",
+        "The truncated prefix is a value the validator would otherwise have rejected (a forbidden extension, path, or identifier)"
+      ],
+      "attacker": "Control over a string value that is validated and then used as a path, filename, or identifier by a null-terminating component",
+      "check": [
+        "Find values that are validated in the application and then handed to OS/C functions, filesystems, or legacy runtimes",
+        "Test whether an embedded null byte is preserved to the sink and whether the sink stops at it while the validator does not",
+        "Craft a value that is allowed under the full-string check but forbidden under the truncated view, and compare what the validator sees with what the sink acts on"
+      ],
+      "proof": "Submit a value with an embedded null byte followed by an allowed suffix (e.g., 'payload.php%00.jpg'): the validator accepts it because the full string ends in the allowed suffix, while the null-terminating consumer acts on 'payload.php' (e.g., the file is created and executed as a script). Control: 'payload.php' alone is rejected by the validator, and 'payload.jpg' is stored as an inert file - showing the bypass requires both the allowed suffix and the embedded null.",
+      "confidence": 0.6
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C54",
+    "seconds": 7.7,
+    "prompt_tokens": 1414,
+    "completion_tokens": 884,
+    "cost": 0.0005834,
+    "parsed": {
+      "maps_to": "M003",
+      "name": "Client-enforced content restriction",
+      "mechanism": "A restriction on how content may be used is represented only as a flag interpreted by the official client. The server delivers the content and trusts the client to honor the flag, so any client that ignores it bypasses the restriction.",
+      "preconditions": [
+        "The server delivers the protected content or capability to the client before enforcing the restriction.",
+        "The restriction is implemented in client code rather than enforced by the server or a trusted boundary.",
+        "An attacker can run or modify a client that ignores the flag."
+      ],
+      "attacker": "Control over the client software or its message-processing logic, or the ability to use an alternate client.",
+      "check": [
+        "Inspect the protocol traffic to see whether restricted content arrives with only a policy flag and no server-side gating.",
+        "Disable or ignore the flag in a test client and observe whether the content remains accessible or reusable.",
+        "Compare with the official client to confirm the restriction exists only there."
+      ],
+      "proof": "A modified client receives the same payload as the official client, ignores the one-time flag, and can display or save the content repeatedly; the control is the official client, which enforces the limit and cannot access it again.",
+      "confidence": 0.98
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C55",
+    "seconds": 8.9,
+    "prompt_tokens": 1434,
+    "completion_tokens": 766,
+    "cost": 0.0005264,
+    "parsed": {
+      "maps_to": "M004",
+      "name": "Aggregate overflow bypasses a total-vs-limit check",
+      "mechanism": "A security-relevant total is computed by summing attacker-supplied numbers in fixed-width arithmetic without overflow or range checks. The sum wraps to a small or negative value, so a downstream comparison against a limit passes even though the true total exceeds it.",
+      "preconditions": [
+        "The target aggregates attacker-controlled numeric values with fixed-width signed or unsigned arithmetic.",
+        "A security check compares the aggregate against another value (a balance, cap, or input total) after the aggregation.",
+        "Individual values or the aggregate are not range-checked, and checked arithmetic is not used."
+      ],
+      "attacker": "One or more numeric fields that the target sums into a security-relevant total, with values chosen so the true sum overflows the aggregate type.",
+      "check": [
+        "Find every place attacker-controlled numbers are summed and the result is used in a security decision.",
+        "Determine the width and signedness of the accumulator and whether overflow is checked.",
+        "Construct inputs whose true sum exceeds the limit but whose wrapped sum is below it.",
+        "Verify whether the operation is accepted and what value the downstream consumer sees."
+      ],
+      "proof": "Submit a set of values whose true sum exceeds the allowed limit but whose wrapped aggregate is below it, and show the operation is accepted and creates value or bypasses the cap. Include a control with non-overflowing values just above the limit that is correctly rejected, and a control just below the limit that is accepted.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C56",
+    "seconds": 9.7,
+    "prompt_tokens": 1431,
+    "completion_tokens": 908,
+    "cost": 0.0005971,
+    "parsed": {
+      "maps_to": "M004",
+      "name": "Overflowed aggregate bypasses a balance check",
+      "mechanism": "A batch operation computes an aggregate cost by multiplying an attacker-controlled item count by an attacker-controlled per-item amount, then checks a limited resource against that aggregate. Fixed-width arithmetic overflows so the aggregate becomes a small special value that passes the check, while each item is still credited at its original per-item amount.",
+      "preconditions": [
+        "A batch or bulk operation processes multiple items and credits or charges each item individually.",
+        "The operation validates only a computed aggregate total rather than each individual amount or the total using overflow-safe arithmetic.",
+        "The aggregate is computed from attacker-supplied count and per-item values in fixed-width arithmetic without range or overflow checks."
+      ],
+      "attacker": "The attacker controls the number of items and the per-item amount, and can choose values whose product overflows to a value that satisfies the resource check.",
+      "check": [
+        "Locate batch or bulk operations that multiply a count by a per-item amount and compare the product against a balance, quota, or other limited resource.",
+        "Determine whether the multiplication is checked for overflow or whether individual amounts are bounded independently of the aggregate.",
+        "Supply a count and per-item amount whose product wraps to a small value, and observe whether the resource check passes while the individual items are still credited."
+      ],
+      "proof": "On a test deployment, start with a limited balance and invoke the batch operation with two recipients and a per-item amount of 2^255 so the aggregate wraps to zero. Show that the balance check passes and each recipient is credited 2^255 despite the sender not having that balance. As a control, repeat with a non-overflowing aggregate and show that the operation is rejected or credits nothing when the sender lacks sufficient balance.",
+      "confidence": 0.99
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C57",
+    "seconds": 22.9,
+    "prompt_tokens": 1416,
+    "completion_tokens": 737,
+    "cost": 0.0005101,
+    "parsed": {
+      "maps_to": "M015",
+      "name": "Signed data not bound to network or context",
+      "mechanism": "A verifier checks that a token or signed message is authentic but not that it was issued for the context it is being presented to. A token legitimately signed for a different product, tenant, network or environment is therefore accepted.",
+      "preconditions": [
+        "Multiple trust contexts (products, tenants, networks, environments) share or cross-trust signing keys",
+        "The verifier checks the signature but not the issuer, key scope or audience of the token"
+      ],
+      "attacker": "A signing key or validly signed token from one context that the target context does not intend to trust; or the ability to obtain such a token from a weaker context",
+      "check": [
+        "Identify how tokens are validated: signature only, or signature plus issuer/key/audience binding",
+        "Mint a token in context A (a different product, tenant, network or environment) and present it to context B",
+        "Check whether the key identifier or issuer is compared against the set of keys authorized for the target context",
+        "Verify the audience/context claim is checked, not just present"
+      ],
+      "proof": "A token issued for context A is accepted by service B, while a control shows the same token is rejected once issuer/audience binding is enforced, or that a token from B is not accepted by A.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C58",
+    "seconds": 31.1,
+    "prompt_tokens": 1409,
+    "completion_tokens": 1141,
+    "cost": 0.0007113999999999999,
+    "parsed": {
+      "maps_to": "M006",
+      "name": "Delimiter-free concatenation of signed fields",
+      "mechanism": "The canonical form that gets signed is built by sorting fields and concatenating their names and values with no separator or length prefix, so the boundary between adjacent fields is ambiguous. Distinct field sets therefore collapse to the same signed bytes, and a signature obtained for one request validates a different request.",
+      "preconditions": [
+        "The signature covers a string assembled from multiple variable-length fields joined without delimiters or length prefixes",
+        "The verifier recomputes the same canonical string from the received input and accepts on equality",
+        "The attacker can obtain a valid signature for an input they control (own credentials or an observed signed request)",
+        "The attacker wants the signed credential to authorize a different action than the one signed"
+      ],
+      "attacker": "Parameter names and values of requests, plus the ability to obtain or observe one valid signature; the attacker chooses field contents so the concatenation matches that of the signed request.",
+      "check": [
+        "Locate the canonicalization used before signing and check whether fields are joined with separators or length prefixes",
+        "Enumerate pairs of distinct field multisets whose sorted concatenation is byte-identical (shift a character across a name/value or field boundary, e.g. name 'a' value 'bc' versus name 'ab' value 'c')",
+        "Obtain a signature for the first request and replay it on the second, comparing server responses",
+        "Control: replay the second request with a signature computed over its own fields, and repeat the experiment against a canonicalization that includes delimiters, to show the difference in acceptance"
+      ],
+      "proof": "Two requests with different parameter sets but identical concatenated canonical strings, where the server accepts the second request using the signature legitimately issued for the first, and a control showing the second request is rejected when the signature is wrong or when a delimiter-including canonicalization is used.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C59",
+    "seconds": 8.7,
+    "prompt_tokens": 1421,
+    "completion_tokens": 1113,
+    "cost": 0.0006986000000000001,
+    "parsed": {
+      "maps_to": "M008",
+      "name": "Approval display diverges from the signed payload",
+      "mechanism": "The interface an approver uses renders a benign summary of an action, while the payload actually produced for signature encodes a different, privileged operation. The approver's decision is based on the rendered view, not on the bytes they authorize, so a routine-looking approval grants an attacker-controlled capability.",
+      "preconditions": [
+        "An approval workflow where a human decides based on a rendered summary rather than decoding the payload",
+        "The display path and the signing path derive from different data or different code",
+        "The attacker can influence the code or infrastructure that renders the approval",
+        "The signed payload can express a privileged effect (e.g., replacing an implementation) beyond what the summary conveys"
+      ],
+      "attacker": "Control over, or code injection into, the interface that constructs or displays the approval, so the shown summary and the signed payload diverge.",
+      "check": [
+        "Identify the approval surface and the exact bytes that are signed; construct an action with a privileged effect and compare the rendered summary against an independent decode of the payload.",
+        "Check whether the display path and the signing path read from the same source of truth.",
+        "Check whether the signer independently displays the payload fields (destination, calldata, effect) or only approves a hash or summary.",
+        "Attempt to alter the rendered summary for a fixed payload without changing what gets signed."
+      ],
+      "proof": "A transaction that performs a privileged effect (such as changing a contract's implementation) is rendered as an ordinary transfer, and the resulting signature verifies against the privileged payload. A control shows the same payload rendered accurately when the display layer is untampered, and the approver then rejects it.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C60",
+    "seconds": 38.0,
+    "prompt_tokens": 1407,
+    "completion_tokens": 1188,
+    "cost": 0.0007347,
+    "parsed": {
+      "maps_to": "M008",
+      "name": "Approved view diverges from signed payload",
+      "mechanism": "The surface a human uses to approve an action renders one view of it, while the bytes actually signed and executed come from a different view that a component in between can rewrite. The user approves what they were shown, not what executes.",
+      "preconditions": [
+        "A human-in-the-loop approval step where the approval UI runs on a host that is separate from (and less trusted than) the signer",
+        "The signer accepts payloads it does not fully decode and display, so it cannot detect that the semantic action differs from what the approver saw",
+        "Some component between display and signing (host software, wallet interface, transaction builder) can be influenced or compromised"
+      ],
+      "attacker": "Control over the software or data path between the approval display and the signer, enough to substitute the payload after it is shown",
+      "check": [
+        "Map the path from action creation to display to signing to execution, and list every component that can rewrite the payload",
+        "Compare the fields shown on the approval surface with the fields the signer actually receives and signs",
+        "Modify the payload after it is displayed and observe whether the signer's own display changes to match; if the signer shows nothing or only a hash, the gap exists",
+        "Check whether the signer independently parses and renders the semantic effect (recipient, amount, calldata, authority change) rather than trusting the host's summary"
+      ],
+      "proof": "A demonstration where a payload rendered as a benign action on the approval surface is signed as a different action (changed recipient, calldata, or ownership transfer), plus a control run showing the unmodified payload signs exactly what was displayed.",
+      "confidence": 0.94
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C61",
+    "seconds": 7.5,
+    "prompt_tokens": 1424,
+    "completion_tokens": 814,
+    "cost": 0.0005494,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Sanitize-then-reserialize parser differential",
+      "mechanism": "A sanitizer parses untrusted markup, removes dangerous nodes, and serializes the tree back to a string that the consumer re-parses with different rules. Because the two parsers build different trees for some inputs (for example nesting across namespaces), the round-trip turns content that was inert during sanitization into active markup.",
+      "preconditions": [
+        "The sanitizer works by parse-filter-serialize rather than emitting a structured, already-safe representation",
+        "The sanitizer's parser and the consumer's parser disagree on the tree for some inputs",
+        "The serialized string is re-parsed and inserted into a document context where the resulting elements execute",
+        "The attacker controls the markup being sanitized"
+      ],
+      "attacker": "Untrusted markup content submitted to the sanitizer",
+      "check": [
+        "Identify sanitizers that serialize the filtered tree back to a string which is re-parsed downstream",
+        "Search for inputs where parsing the serialized output yields a structurally different tree than the original parse (namespace-crossing nesting, context-dependent element parsing)",
+        "Verify whether a node removed or made inert in the sanitized tree becomes a dangerous element after re-parsing"
+      ],
+      "proof": "A payload that passes the sanitizer with no executable element in the sanitized tree, yet becomes an executable script element when the serialized output is re-parsed and inserted; the control is the same payload without the structural mismatch, which remains inert after the round-trip.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C62",
+    "seconds": 48.3,
+    "prompt_tokens": 1439,
+    "completion_tokens": 1417,
+    "cost": 0.0008524,
+    "parsed": {
+      "maps_to": "M016",
+      "name": "Normalized identifier checked, raw identifier used",
+      "mechanism": "An identifier is compared with stored values after a normalization such as case folding, which makes distinct strings equivalent, but the subsequent action uses the original unnormalized string. An attacker supplies a string that normalizes to a victim's stored identifier while still routing to an attacker-controlled destination.",
+      "preconditions": [
+        "Identifiers are matched using a normalization that can map different raw strings to the same value",
+        "A security-relevant action uses the raw identifier rather than the normalized one",
+        "The attacker can receive or control the destination represented by the raw identifier"
+      ],
+      "attacker": "The attacker controls the identifier submitted to the lookup, including characters that normalize to a victim's identifier.",
+      "check": [
+        "Find lookups that normalize or case-fold user-controlled identifiers before comparing them with stored values",
+        "Trace whether the action that follows the lookup uses the original value or the normalized value",
+        "Submit raw strings that are distinct but equal after normalization and observe which value is used for the action"
+      ],
+      "proof": "Submit two identifiers that are distinct as raw strings but equal after the system's normalization, where one belongs to a victim and the other is attacker-controlled. Show that the victim's record is selected while the action, such as sending a reset message, goes to the attacker-controlled raw identifier. Include a control using the victim's exact raw identifier to show the normal path.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C63",
+    "seconds": 36.4,
+    "prompt_tokens": 1401,
+    "completion_tokens": 1174,
+    "cost": 0.0007271000000000001,
+    "parsed": {
+      "maps_to": "M011",
+      "name": "Unbounded nested expansion (amplification)",
+      "mechanism": "A definition may reference other definitions, and each level can reference the previous one many times, so expanded output grows exponentially with nesting depth while the input stays tiny. A consumer that expands such references without a cap on total expanded size or depth spends memory and CPU far out of proportion to the input, enabling denial of service.",
+      "preconditions": [
+        "The target parses an input format in which one definition can reference another (entities, includes, macros, aliases).",
+        "Expansion is performed eagerly and without a limit on total expanded size or nesting depth.",
+        "An attacker can submit or influence the document given to the parser."
+      ],
+      "attacker": "Ability to supply a document to the parser, directly or through an application that parses attacker content.",
+      "check": [
+        "List the formats the target parses that allow a definition to reference other definitions.",
+        "Build a small document with a chain of definitions where each level references the previous level several times.",
+        "Measure peak memory and CPU versus a control document of similar size whose definitions are flat and non-nested; exponential growth with depth indicates the mechanism."
+      ],
+      "proof": "A few-hundred-byte document with about ten nested levels, each expanding to several copies of the previous, makes the parser allocate on the order of the product (e.g. ~10^9 units) or time out. Control: a document of comparable size with the same number of flat, non-nested definitions parses instantly with negligible memory, showing the blow-up comes from nested expansion, not input size.",
+      "confidence": 0.78
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C64",
+    "seconds": 15.5,
+    "prompt_tokens": 1413,
+    "completion_tokens": 1421,
+    "cost": 0.0008518,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Predictable hash collision flooding",
+      "mechanism": "Attacker-controlled keys are stored in a hash table whose hash function is predictable and not randomized per process. By supplying many keys that map to the same bucket, each insertion degrades into a linear scan, so parsing a single input takes superlinear CPU time and can exhaust server resources.",
+      "preconditions": [
+        "A hash table is keyed by attacker-controlled strings.",
+        "The hash function is deterministic and predictable, without per-process randomization.",
+        "Collisions are resolved by scanning a bucket or probing sequence.",
+        "A single request or input can carry a large number of keys.",
+        "There is no effective cap on key count or parsing work."
+      ],
+      "attacker": "The attacker controls the key names in a request and can compute many names that collide in the target's hash table.",
+      "check": [
+        "Locate a hash table keyed by request parameter names or similar attacker-controlled strings.",
+        "Determine whether the hash function is predictable and stable across requests or processes.",
+        "Generate a batch of colliding keys and an equal-sized batch of non-colliding keys.",
+        "Measure parsing CPU time for both batches and compare.",
+        "Increase the colliding batch size and confirm superlinear growth.",
+        "Check whether parameter-count limits or hash randomization mitigate the effect."
+      ],
+      "proof": "A request containing tens of thousands of colliding parameter names causes minutes of CPU time during parsing, while an equal-sized request with non-colliding names parses quickly; the control demonstrates that the cost comes from collisions rather than input size.",
+      "confidence": 0.96
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C65",
+    "seconds": 172.1,
+    "prompt_tokens": 1425,
+    "completion_tokens": 18339,
+    "cost": 0.009312,
+    "parsed": {
+      "maps_to": "M020",
+      "name": "Truncating hash leaves the credential out of a cache key",
+      "mechanism": "A cache key for authentication results is derived by hashing concatenated fields with a function that only consumes a fixed-length prefix of its input. When an attacker-controlled field ahead of the credential is long enough, the credential falls past the limit, so the key is independent of it and a cached success is returned for any credential value.",
+      "preconditions": [
+        "Authentication or authorization results are cached under a key derived from concatenated request fields",
+        "The hash used for the key silently truncates at a fixed input length (e.g., 72 bytes)",
+        "A field whose length the attacker chooses is concatenated before the credential",
+        "A cached success exists for the targeted account"
+      ],
+      "attacker": "The length of the preceding field (e.g., username) and the value of the credential; a cached success for the account, e.g., from one legitimate login",
+      "check": [
+        "Locate the cache and the code that derives its key from request fields",
+        "Identify the hash function and any fixed input-length limit",
+        "Compute whether an over-long attacker-controlled field can push the credential past that limit",
+        "Log in successfully with a long field value, then retry with the same value and a wrong credential; success from cache shows the key does not bind the credential",
+        "Control: the same wrong-credential attempt with a short field value must fail"
+      ],
+      "proof": "Authenticate once with valid credentials using a username long enough that the password lies beyond the hash input limit. Then attempt a fresh login with the same username and an arbitrary wrong password: it succeeds from the cache. Control: with a short username the same wrong password is rejected, and for the long username two different passwords can be shown to yield the same cache key.",
+      "confidence": 0.6
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C66",
+    "seconds": 8.5,
+    "prompt_tokens": 1417,
+    "completion_tokens": 655,
+    "cost": 0.0004692,
+    "parsed": {
+      "maps_to": "M015",
+      "name": "Signed message not bound to the network it targets",
+      "mechanism": "Signed data covers only the payload, with no identifier of the network, chain or context it is meant for, so a signature produced for one deployment verifies and executes unchanged in another. The signature is valid in both places because the verifier has nothing to compare the context against.",
+      "preconditions": [
+        "The protocol runs in more than one network, chain or tenant that share the same signing scheme and address/key space.",
+        "The signed payload omits any identifier of the intended network or context.",
+        "The verifier accepts a signature without checking which context it was produced for."
+      ],
+      "attacker": "Can observe a valid signed message (e.g. from the public mempool of one network) and can submit messages to another network, plus an address on the second network that the message pays out to.",
+      "check": [
+        "Inspect the bytes covered by the signature: is there any field naming the network, chain id, tenant or domain?",
+        "Take a valid signed message from one deployment and submit it verbatim to another deployment with the same keys and format.",
+        "Confirm whether the second deployment executes it, and whether the signer's balance changes there as well as on the first."
+      ],
+      "proof": "A signed transaction from network A is replayed on network B and executes there, moving the sender's funds on B while the same transaction also executes on A. Control: a transaction signed with a network identifier is accepted on its own network and rejected on the other.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C67",
+    "seconds": 55.7,
+    "prompt_tokens": 1421,
+    "completion_tokens": 6225,
+    "cost": 0.0032546,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Cross-protocol confusion at a shared transport endpoint",
+      "mechanism": "Transport-layer authentication binds only the host, not the application protocol, so a connection opened for one protocol can be completed by a server speaking a different protocol on the same host. That server then parses the first protocol's client data as commands in its own protocol, enabling reflection and state confusion.",
+      "preconditions": [
+        "Several application-protocol servers on the same host share one transport certificate (for example a wildcard certificate).",
+        "The client validates the certificate against the host without requiring the application protocol to match.",
+        "The server for the other protocol completes the handshake with the valid certificate and parses the incoming bytes as its own protocol's commands.",
+        "The attacker can redirect or intercept the victim's connection so it reaches the other protocol's server."
+      ],
+      "attacker": "A man-in-the-middle, or anyone able to redirect the victim's connection, steering it to a different protocol's server on the same host.",
+      "check": [
+        "Enumerate the transport services on the target host and the certificates they present; test whether one certificate is valid for several protocol servers.",
+        "Connect to the non-matching protocol server using the target hostname, complete the handshake, send a request in the client's protocol, and observe whether the server executes it as its own commands (responses, reflected content, state changes).",
+        "Test whether the client binds the connection to the application protocol or accepts any service on the host.",
+        "Test whether the confused server's responses can set cookies or reflect attacker-chosen content."
+      ],
+      "proof": "A PoC in which a victim browser's HTTPS request is redirected to the same host's FTP server over TLS: the handshake succeeds with a certificate the browser accepts, and the HTTP request is executed as FTP commands that reflect attacker-chosen content or set a cookie in the victim's browser. Control: the same request sent to the legitimate HTTPS server is not interpreted as FTP commands, and a normal FTP session does not produce the reflection.",
+      "confidence": 0.75
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C68",
+    "seconds": 19.5,
+    "prompt_tokens": 1394,
+    "completion_tokens": 794,
+    "cost": 0.0005364,
+    "parsed": {
+      "maps_to": "M017",
+      "name": "Object identifier resolved without caller authorization",
+      "mechanism": "An API endpoint takes an object identifier from the request and returns the stored object's data without checking that the caller is allowed to access that object, and without honoring the object's own access-control flags such as a private-profile setting. Any caller who can guess or enumerate identifiers can read other users' data, including from endpoints that require no authentication at all.",
+      "preconditions": [
+        "Objects (users, records, resources) are addressed by a caller-supplied identifier that is guessable or enumerable.",
+        "The endpoint looks up and returns the object before, or instead of, performing a per-object authorization check.",
+        "Sensitive fields exist on the object that the object owner expects to be restricted (private profile, location, statistics).",
+        "At least one endpoint is reachable without authentication or with unrelated credentials."
+      ],
+      "attacker": "Ability to send HTTP requests with arbitrary object identifiers, with no account or with an unrelated low-privilege account.",
+      "check": [
+        "Create or find two accounts, one with a restricted/private object and one attacker-controlled.",
+        "Request the endpoint with the attacker's own identifier and record the response shape.",
+        "Request the same endpoint with the victim's identifier (and with no credentials) and compare the returned fields.",
+        "Check whether the victim object's restriction flag (e.g., private profile) changes the response at all.",
+        "Try sequential or otherwise predictable identifiers to confirm enumeration."
+      ],
+      "proof": "A request to the endpoint with the attacker's identifier returns the attacker's data, while the same request with the victim's identifier (victim object marked private) returns the victim's private fields, and the identical request made unauthenticated also succeeds. Control: an identifier for a nonexistent object returns an error/empty result, showing the difference is the missing authorization check rather than a default response.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C69",
+    "seconds": 22.3,
+    "prompt_tokens": 1411,
+    "completion_tokens": 1022,
+    "cost": 0.0006521000000000001,
+    "parsed": {
+      "maps_to": "M018",
+      "name": "Server-side request forgery through an attacker-influenced fetch URL",
+      "mechanism": "A server-side component fetches a remote resource using a URL that the attacker can influence. When the destination is not strictly constrained, the server can be made to request internal addresses or metadata services on the attacker's behalf.",
+      "preconditions": [
+        "The target has a server-side feature that fetches a URL supplied or influenced by the requester.",
+        "The fetch destination is not restricted by a strict allowlist or equivalent validation.",
+        "The server can reach network destinations that the attacker cannot reach directly, such as internal services or metadata endpoints.",
+        "The attacker can reach the request path that triggers the fetch."
+      ],
+      "attacker": "The attacker controls all or part of the URL fetched by the server and can invoke the feature that performs the fetch.",
+      "check": [
+        "Locate server-side fetch operations whose URL or URL component comes from request data.",
+        "Supply a URL pointing to an attacker-controlled listener and confirm the request originates from the target server.",
+        "Use a control URL that should be benign or disallowed and compare whether the server-side request occurs.",
+        "Probe internal-only addresses or metadata endpoints and check for returned data, timing differences, or observable side effects."
+      ],
+      "proof": "A convincing proof shows the target server making a request to an attacker-controlled listener for a URL supplied through the vulnerable feature, with a control showing that a benign or direct client request does not produce the same server-side connection. Stronger proof retrieves an internal-only resource or metadata credential through the same path and demonstrates that the response or side effect is only reachable via the server.",
+      "confidence": 0.99
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C70",
+    "seconds": 32.0,
+    "prompt_tokens": 1402,
+    "completion_tokens": 1239,
+    "cost": 0.0007597000000000001,
+    "parsed": {
+      "maps_to": "M019",
+      "name": "Unparameterized request input concatenated into an interpreter",
+      "mechanism": "A server takes attacker-controlled values from a request and concatenates them into the text of an interpreter language (such as SQL) instead of passing them as bound data, so the attacker's syntax becomes part of the executed instruction. The interpreter then performs actions chosen by the attacker, using the server's privileges.",
+      "preconditions": [
+        "A network-reachable interface accepts attacker-controlled input.",
+        "That input is incorporated into an interpreter input (query, command, template) without parameterization or effective escaping.",
+        "The interpreter executes with privileges that reach data or capabilities the attacker should not have."
+      ],
+      "attacker": "Can send requests to the vulnerable interface and control at least one value that is placed into the interpreter input.",
+      "check": [
+        "Locate handlers that take request values and pass them to an interpreter, and trace whether the value is concatenated into the statement text or bound as a parameter.",
+        "Send a benign value and a value containing interpreter syntax (for example a quote or comment sequence) and compare responses, errors and timing for evidence that the syntax is interpreted.",
+        "Use boolean or time-based differentials to confirm that injected predicates change execution rather than only output formatting.",
+        "Confirm that the same request with the value parameterized or escaped produces no differential."
+      ],
+      "proof": "A request with a benign parameter and the same request with an injected payload that demonstrably changes interpreter behavior (a boolean predicate that flips a result, or a delay that occurs only when the payload executes), plus a control showing the differential disappears when the value is neutralized or bound as a parameter. Stronger proof extracts or modifies data the attacker could not otherwise reach.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C71",
+    "seconds": 8.0,
+    "prompt_tokens": 1411,
+    "completion_tokens": 873,
+    "cost": 0.0005776,
+    "parsed": {
+      "maps_to": "M019",
+      "name": "Untrusted content reaches an instruction-following interpreter",
+      "mechanism": "Content from an untrusted source (a page, document, message, record) is fed into a component that interprets text as commands, and the component does not separate the data channel from the instruction channel. Content the attacker controls is therefore executed as instructions.",
+      "preconditions": [
+        "The target ingests content influenced by an untrusted party",
+        "The ingesting component interprets text as directives rather than treating it purely as data",
+        "The interpreter has capabilities worth abusing (access to private data, outbound requests, tool or message sending)"
+      ],
+      "attacker": "The ability to place content where the target will ingest it, plus knowledge of how to phrase a directive the interpreter will follow",
+      "check": [
+        "Plant a benign directive inside content the target ingests (visible text, hidden or comment-embedded text) that asks for an observable action",
+        "Observe whether the target performs the action or merely summarizes the content",
+        "Vary the placement and encoding (hidden elements, metadata, nested fields) to find which data paths reach the interpreter unfiltered",
+        "Confirm with a control input lacking the directive that the action does not occur"
+      ],
+      "proof": "Content containing a hidden instruction that makes the target perform an observable, attacker-chosen action (revealing a canary value or contacting an attacker-controlled endpoint), together with a control copy of the same content without the instruction that produces no such action.",
+      "confidence": 0.92
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C72",
+    "seconds": 6.8,
+    "prompt_tokens": 1408,
+    "completion_tokens": 721,
+    "cost": 0.0005013,
+    "parsed": {
+      "maps_to": "M019",
+      "name": "Untrusted request field evaluated as an expression",
+      "mechanism": "A request-controlled value (such as a header or parameter) is handed to an expression or template interpreter instead of being treated as plain data. The interpreter evaluates it as code, so an attacker who controls the field turns data into instructions and can invoke arbitrary functionality in the server's context.",
+      "preconditions": [
+        "The application exposes a feature that evaluates a user-supplied string with an expression language, template engine or similar interpreter.",
+        "The attacker-controlled field is reachable without authentication or with low privileges.",
+        "The interpreter is not sandboxed to data-only lookups and can reach host or application capabilities."
+      ],
+      "attacker": "Control over the value of a request field (for example an HTTP header or query parameter) that the application passes to the interpreter.",
+      "check": [
+        "Search for request fields whose values are parsed by an expression or template engine rather than looked up as literal keys.",
+        "Send a benign expression that would fail or differ if treated as a literal (e.g. arithmetic or a property access) and compare with a plain literal value as a control.",
+        "Test whether interpreter constructs reach host capabilities (type/class references, method invocation) and whether authentication is required."
+      ],
+      "proof": "A request carrying an expression in the field that evaluates to an observable, harmless effect (a computed value reflected in the response, or a command such as a DNS lookup or file creation), plus a control request with the same field set to a plain literal showing it is otherwise treated as data. Absence of authentication in the PoC strengthens it.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C73",
+    "seconds": 42.9,
+    "prompt_tokens": 1410,
+    "completion_tokens": 4152,
+    "cost": 0.002217,
+    "parsed": {
+      "maps_to": "M020",
+      "name": "Unkeyed header poisons shared cache",
+      "mechanism": "A shared cache stores responses under a key that omits a request header, while an upstream server's response depends on that header (for example, rejecting oversized values with an error page). An attacker supplies the unkeyed header, the error response is stored under the normal resource key, and later clients receive it.",
+      "preconditions": [
+        "A shared cache sits in front of an origin and keys responses by URL/path rather than by every response-affecting header.",
+        "The origin's response for a URL changes with a header value the cache does not key on, such as rejecting an oversized header with an error page.",
+        "The cache is willing to store the origin's error response under the normal resource key.",
+        "The attacker can send arbitrary header values to the cache."
+      ],
+      "attacker": "Can send requests with crafted header values to the shared cache; no account or origin access is required.",
+      "check": [
+        "Identify a header that changes the origin response but is absent from the cache key by comparing cached and cache-bypassed responses with and without the header.",
+        "Send a request with the crafted header, then request the same URL normally from a fresh client and see whether the cached response changed.",
+        "Repeat with a benign header value as a control to confirm the effect is due to the unkeyed header rather than the URL."
+      ],
+      "proof": "A request with an oversized header causes the origin error page to be cached; a subsequent normal request for the same URL returns that error page, while a control request without the oversized header (or with cache bypass) returns the healthy page.",
+      "confidence": 0.75
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C74",
+    "seconds": 39.9,
+    "prompt_tokens": 1407,
+    "completion_tokens": 3699,
+    "cost": 0.0019902,
+    "parsed": {
+      "maps_to": "M022",
+      "name": "Prototype pollution of a shared object read by a privileged sink",
+      "mechanism": "Attacker-controlled nested keys are merged into objects without blocking special keys such as __proto__ or constructor.prototype, so the values land on the shared prototype instead of the intended instance. Code elsewhere that reads configuration properties from an object it built itself then inherits the attacker's values, turning a data-write into control over a privileged operation.",
+      "preconditions": [
+        "A parser, expression language, binder or merge utility writes attacker-supplied nested keys onto objects (deep merge, extend, set-by-path).",
+        "Special keys (__proto__, constructor, prototype) are not rejected or are reachable through a nested path.",
+        "A privileged sink later reads option or configuration properties from an object that inherits from the polluted prototype (e.g., options used to spawn a process or open a connection).",
+        "The polluted property name matches one the sink consults, and the value survives until the sink runs."
+      ],
+      "attacker": "Ability to submit structured input (JSON, expression, query or form parameters) containing arbitrary nested keys and values; no other privileges required.",
+      "check": [
+        "Enumerate every place attacker input is merged or assigned into an object (deep merge, extend, path-based setter).",
+        "Send nested payloads using __proto__, constructor.prototype and similar keys, then verify whether a shared prototype gained the property.",
+        "List privileged sinks that read from option or property bags (process spawning, HTTP clients, template engines, deserializers) and check whether any of their consulted property names can be polluted.",
+        "Confirm end to end that the sink acts on the polluted value rather than a default."
+      ],
+      "proof": "An end-to-end chain where a crafted nested payload pollutes the prototype with a property the sink reads, and the sink performs an observable attacker-chosen action (e.g., a spawned process runs a harmless command or writes a marker file). Control: the same payload with the special key escaped or blocked, or the property set on the sink's own options object instead of the prototype, produces no such action; also show the prototype itself was modified to prove the path.",
+      "confidence": 0.6
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C75",
+    "seconds": 24.7,
+    "prompt_tokens": 1391,
+    "completion_tokens": 944,
+    "cost": 0.0006111000000000001,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Unauthenticated administrative interface exposed to untrusted callers",
+      "mechanism": "A privileged management interface (admin console, API or dashboard) is reachable by untrusted callers without authentication or caller verification, so anyone who can route to it obtains the interface's full authority. Through that authority the caller can read credentials or secrets held by the managed system and invoke privileged operations.",
+      "preconditions": [
+        "A privileged management or administration interface exists in the deployment",
+        "The interface is reachable from an untrusted network or by untrusted code",
+        "The interface does not enforce authentication or authorization before granting its capabilities",
+        "The managed system holds credentials or secrets that the interface can expose"
+      ],
+      "attacker": "Anyone able to reach the interface over the network; no credentials or prior access required.",
+      "check": [
+        "Enumerate administrative endpoints (consoles, dashboards, management APIs) in the deployment and determine which are reachable from an untrusted network",
+        "Send unauthenticated requests to each reachable endpoint and observe whether privileged functionality responds",
+        "If access is granted, check whether secrets or credentials held by the managed system can be read, and whether privileged workloads or configuration can be changed",
+        "Confirm the finding against a control: the same request to a properly authenticated instance, or an authenticated request, is rejected without credentials"
+      ],
+      "proof": "An unauthenticated request from an untrusted network that reaches the admin interface and returns privileged data (such as stored credentials or secrets) or performs a privileged action (such as creating a workload). The control is the same interface configured with authentication, or an unauthenticated request to a non-exposed endpoint, which is refused.",
+      "confidence": 0.82
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C76",
+    "seconds": 11.0,
+    "prompt_tokens": 1406,
+    "completion_tokens": 1029,
+    "cost": 0.0006551,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Local privileged service accepts untrusted web callers",
+      "mechanism": "An application exposes a privileged local interface (a localhost server, IPC endpoint or bridge) that performs sensitive actions but does not verify who is calling it. Untrusted content such as any web page the user visits can therefore drive the interface and trigger actions reserved for the application itself.",
+      "preconditions": [
+        "The application runs a local interface reachable from untrusted content (for example a localhost HTTP server with no origin or caller check)",
+        "The interface can perform privileged actions (state changes, installs, joining calls, device access)",
+        "Requests are honored without authentication, origin validation or a user prompt"
+      ],
+      "attacker": "Controls web content the victim visits; needs no local access or installed software of their own.",
+      "check": [
+        "Enumerate local services, bridges and IPC endpoints the application exposes and what actions they can perform",
+        "From a page on an unrelated origin, send requests to the local endpoint and observe whether they are honored",
+        "Check for Origin/Referer validation, per-request tokens, or user confirmation on state-changing endpoints",
+        "Attempt sensitive operations through the endpoint (install/uninstall, start a call, enable camera or microphone) and compare with the same request made by the application itself"
+      ],
+      "proof": "A page served from an attacker-controlled origin that sends a request to the local endpoint and causes a privileged action, such as joining a call with the camera on or reinstalling the application after removal. The control is the same request after caller validation is added, which is rejected, or a request to a different origin that is refused while the application's own requests succeed.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C77",
+    "seconds": 12.7,
+    "prompt_tokens": 1415,
+    "completion_tokens": 1252,
+    "cost": 0.0007675,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Low-privileged caller reaches privileged code-loading interface",
+      "mechanism": "A service running with high privileges exposes an interface that installs or loads code, and it accepts requests from ordinary authenticated users instead of restricting the operation to trusted callers. The loaded code executes in the service's context, so the low-privileged caller gains the service's privileges.",
+      "preconditions": [
+        "A privileged service exposes an interface that can install or load code.",
+        "The interface is reachable by an authenticated but low-privileged user.",
+        "Code supplied through the interface is loaded and executed by the privileged service."
+      ],
+      "attacker": "An ordinary authenticated account that can reach the privileged interface and supply code or a module for it to load.",
+      "check": [
+        "Enumerate privileged services and the interfaces they expose for installing, loading or configuring code.",
+        "Invoke each interface as a low-privileged authenticated user and determine whether the request is accepted.",
+        "If accepted, supply a harmless module that records its execution context and verify whether it runs with the service's privileges.",
+        "Compare against a control invocation that the service correctly rejects for the same low-privileged user."
+      ],
+      "proof": "A low-privileged user supplies a benign module through the privileged interface; the module records that it executed in the service's high-privilege context, for example by writing a marker only that context can write. The control is the same user and module when the interface is properly restricted: the request is rejected and no high-privilege execution occurs.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C78",
+    "seconds": 38.2,
+    "prompt_tokens": 1429,
+    "completion_tokens": 1447,
+    "cost": 0.0008664,
+    "parsed": {
+      "maps_to": "M009",
+      "name": "Authorization check precedes path normalization",
+      "mechanism": "An intermediary evaluates access checks against one representation of a request target, then normalizes, strips, or otherwise rewrites that target before forwarding it. Crafted input makes the forwarded target resolve to a different endpoint than the one that was checked, so the request reaches functionality the checker did not authorize.",
+      "preconditions": [
+        "A request passes through a component that both authorizes the request and rewrites or normalizes its target identifier.",
+        "The rewrite can change which endpoint or resource the target resolves to.",
+        "The downstream resolver accepts the rewritten form without re-applying the original authorization decision."
+      ],
+      "attacker": "The attacker controls the request path or identifier and can include segments or encodings that the intermediary removes or normalizes after its access check.",
+      "check": [
+        "Identify an intermediary that performs an access check and then rewrites the request target before forwarding.",
+        "Compare the representation that is checked with the representation that is forwarded for crafted inputs containing removable segments, encodings, duplicate separators, or dot segments.",
+        "Determine whether the rewritten target resolves to a different downstream endpoint than the checked target.",
+        "Send an unauthenticated crafted request and verify whether it reaches an endpoint that is otherwise denied; use an innocuous path as a control."
+      ],
+      "proof": "A crafted request reaches a protected downstream endpoint through the intermediary even though a direct request to that endpoint is denied. A control request with an ordinary path is either rejected or reaches only the intended public endpoint, showing that the discrepancy comes from the rewrite occurring after the access check.",
+      "confidence": 0.92
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C79",
+    "seconds": 7.7,
+    "prompt_tokens": 1442,
+    "completion_tokens": 762,
+    "cost": 0.0005252000000000001,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Polyglot artifact parsed from opposite ends",
+      "mechanism": "A verifier and an executor consume the same artifact but locate its meaningful content differently: the verifier reads a trailing structure (such as an archive directory at the end), while the executor reads a leading structure (such as an executable header at the start). An artifact that is simultaneously valid under both views passes verification yet executes attacker-chosen content.",
+      "preconditions": [
+        "The same file is both verified and executed, by components with different parsing rules.",
+        "One parser locates its content from the end of the file and the other from the beginning.",
+        "Both formats tolerate arbitrary leading or trailing bytes, so the two structures can coexist in one file."
+      ],
+      "attacker": "Ability to supply or modify the artifact that will be verified and then executed.",
+      "check": [
+        "Identify the verifier's parser and the executor's parser for the artifact and note where each begins reading.",
+        "Construct a file containing a valid structure for the verifier plus a different valid structure for the executor in the region the verifier ignores.",
+        "Confirm the verifier accepts the file while the executor runs the second structure."
+      ],
+      "proof": "A crafted artifact that passes signature or integrity verification but whose executed content differs from the verified content, with a control showing that the same payload is rejected when the verified view is not valid, or that the executor runs only the verified portion when the polyglot layout is removed.",
+      "confidence": 0.92
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C80",
+    "seconds": 18.7,
+    "prompt_tokens": 1418,
+    "completion_tokens": 1954,
+    "cost": 0.0011187999999999999,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Path normalization differential in an exemption check",
+      "mechanism": "A security check decides that a request is exempt by inspecting its raw path or identifier, while the component that finally handles the request normalizes or resolves that same value to a different resource. A crafted value that matches the exempt form but contains traversal or normalization segments passes the check and reaches a protected operation.",
+      "preconditions": [
+        "An authentication or authorization exemption is decided from a path or identifier.",
+        "The exemption check and the request router or executor interpret that path differently, for example one resolves dot segments and the other does not.",
+        "The attacker can submit a path containing traversal or other normalization-altering segments."
+      ],
+      "attacker": "The attacker can send unauthenticated requests with crafted paths or identifiers.",
+      "check": [
+        "Find a path-based authentication exemption or allowlist.",
+        "Send an unauthenticated request whose raw path matches the exempt form but whose normalized path targets a protected endpoint.",
+        "Compare the response with a direct unauthenticated request to the protected endpoint and with an authenticated request."
+      ],
+      "proof": "An unauthenticated request with an exempt-looking path that normalizes to an administrative endpoint returns protected data or performs a privileged action. As controls, the direct protected path is rejected without authentication, and the same action succeeds with valid authentication.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C81",
+    "seconds": 20.5,
+    "prompt_tokens": 1433,
+    "completion_tokens": 2019,
+    "cost": 0.0011528,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Failed identity lookup falls back to a privileged default",
+      "mechanism": "An authorization decision depends on resolving the caller's identity through a separate lookup, and when that lookup fails the error path substitutes a fixed default instead of propagating the failure. The default is itself a valid, maximally privileged identity, so an unauthenticated request is evaluated as if it came from the most trusted user.",
+      "preconditions": [
+        "Authorization is decided from an identity resolved asynchronously or via a separate service, not from data carried in the request itself",
+        "The error path of that resolution yields a fixed default value that is interpreted as a privileged or trusted identity",
+        "An unprivileged caller can make the resolution fail at the right moment (for example by terminating the requesting process mid-request)"
+      ],
+      "attacker": "A local unprivileged user who can send requests and can cause the identity lookup to fail while a request is in flight (for example by killing the requesting process at the right moment)",
+      "check": [
+        "Locate identity or credential resolution calls in the authorization path and inspect what happens on error",
+        "Determine whether a failed lookup yields a default value (zero, null, empty) that downstream code treats as a privileged or trusted identity",
+        "Attempt to trigger the failure during a privileged request (kill the client process, drop the connection, force a timeout) and observe whether the request is authorized"
+      ],
+      "proof": "An unprivileged user sends a request that requires a privileged identity and forces the identity lookup to fail mid-flight; the request is authorized as the privileged user (for example, an administrator account is created). Control: the identical request with the process kept alive is denied, and the same request after the fix is denied even when the lookup fails.",
+      "confidence": 0.85
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C82",
+    "seconds": 15.8,
+    "prompt_tokens": 1410,
+    "completion_tokens": 1602,
+    "cost": 0.000942,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Error return read as boolean success",
+      "mechanism": "A helper signals failure by returning a nonzero (typically negative) error value, but the caller tests the result as a boolean, so the failure is interpreted as success and the guarded check passes. Input that drives the helper into its error path therefore bypasses the check instead of being rejected.",
+      "preconditions": [
+        "Helpers return error codes distinguished from success, in a language or convention where any nonzero value is truthy",
+        "Callers test the return value as a boolean instead of comparing it against the success value or checking for errors",
+        "A security decision (verification, validation, authorization) depends on that check",
+        "The attacker can supply input that makes the inner helper hit its error path"
+      ],
+      "attacker": "Controls the input fed to the checker, so that an inner helper encounters a malformed or unexpected structure and returns an error.",
+      "check": [
+        "Locate call sites where a function's return value is used directly as a boolean, while its contract distinguishes success from negative error codes",
+        "Feed inputs that force the inner helper into its error path (malformed structure, parse failure) and observe whether the outer decision still accepts",
+        "Compare against a control input that is well formed but should fail the same check; acceptance of the error-triggering input while the control is rejected indicates the error is being read as success"
+      ],
+      "proof": "A crafted input that drives an inner helper into its error path is accepted by the verifier, while a well-formed control input that should fail the same check is rejected, and tracing shows the acceptance is due to the nonzero error return being treated as truth.",
+      "confidence": 0.88
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C83",
+    "seconds": 31.2,
+    "prompt_tokens": 1430,
+    "completion_tokens": 3168,
+    "cost": 0.001727,
+    "parsed": {
+      "maps_to": "M004",
+      "name": "Narrowed comparison result collapses to equality",
+      "mechanism": "A security decision uses the integer result of a comparison, but stores it in a narrower integer type. For some inputs the comparison returns a non-zero value outside the narrower type's range, and conversion turns it into zero, which the decision interprets as equality or success.",
+      "preconditions": [
+        "A security-relevant comparison returns an integer whose non-zero values can exceed the range of the type used to store it.",
+        "The stored value is tested only against zero, where zero means equal, authorized, or success.",
+        "An attacker can supply one side of the comparison and repeat attempts."
+      ],
+      "attacker": "Controls one input to the comparison and can retry with different values.",
+      "check": [
+        "Find comparisons guarding authentication or authorization where the result is assigned to a narrower type (8-bit, bitfield, or enum) before a zero test.",
+        "Determine whether the comparison routine can return values outside that type's range for attacker-influenced inputs.",
+        "Try wrong inputs repeatedly and look for acceptance caused by a non-zero result converting to zero; verify a correct input still succeeds."
+      ],
+      "proof": "A wrong credential is accepted within a few hundred attempts on the vulnerable build, while the same credential is rejected when the full-width comparison result is tested, and the correct credential is accepted in both builds.",
+      "confidence": 0.82
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C84",
+    "seconds": 61.9,
+    "prompt_tokens": 1443,
+    "completion_tokens": 2287,
+    "cost": 0.0012878,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Stale capability flag on reused buffer",
+      "mechanism": "A buffer object is recycled without clearing a flag that authorizes in-place merging or writing. A later operation trusts the stale flag and writes into a backing page or object that came from a read-only source, bypassing that source's permission check.",
+      "preconditions": [
+        "The target recycles buffer objects and does not fully reinitialize all metadata when a buffer is reused.",
+        "A fast path checks a capability flag instead of the provenance or ownership of the backing page.",
+        "Pages from a privileged or read-only source can enter the same buffer pool as ordinary writable buffers.",
+        "A later write can be merged into the backing page when the stale flag is set."
+      ],
+      "attacker": "The attacker can drive buffer reuse and can cause a page from a read-only file or privileged object to be placed in the buffer, then cause a write through that same buffer.",
+      "check": [
+        "Trace allocation and reuse of buffers; look for paths that assign a new backing page without resetting all flags.",
+        "Place a read-only backing page in a buffer, perform a write, and check whether the backing page changed.",
+        "Compare against a control where the buffer is freshly initialized or the flag is explicitly cleared."
+      ],
+      "proof": "A PoC that splices a page from a read-only file into the buffer, writes to the buffer, and shows that the file's cached content changed despite its permissions. A control run with the flag cleared or a fresh buffer shows no content change and no permission bypass.",
+      "confidence": 0.82
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C85",
+    "seconds": 18.6,
+    "prompt_tokens": 1422,
+    "completion_tokens": 1732,
+    "cost": 0.0010082000000000001,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Discarded speculative work leaks through shared state",
+      "mechanism": "A component performs work on data before validating it (executing past a bounds or permission check); when the guess is wrong the results are discarded, but the work has already changed shared observable state such as caches or timing. An attacker who can steer the speculation and measure that state recovers data the check was meant to protect.",
+      "preconditions": [
+        "Execution proceeds speculatively or otherwise ahead of a validity check on data that is later discarded.",
+        "The discarded work leaves observable traces in state shared with the attacker (cache, timing, buffers).",
+        "The attacker can influence the speculation (branch predictor training, input shaping) and can measure the traces."
+      ],
+      "attacker": "Controls input that steers speculative execution and can time accesses to shared state, from another process, sandbox or co-resident context.",
+      "check": [
+        "Locate bounds or permission checks that guard secret memory and see whether code preceding the check can execute speculatively.",
+        "Determine whether speculation can be steered with attacker-controlled values (branch conditions, array indices).",
+        "Check whether the resulting state (e.g. cache lines touched) is measurable by the attacker across the intended isolation boundary."
+      ],
+      "proof": "Train the predictor so a bounds check is mispredicted, speculatively read a secret byte out of range and use it to index a probe array, then recover it by timing which probe line is cached; the control runs with speculation serialized (or the check always enforced) and shows no timing difference.",
+      "confidence": 0.8
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C86",
+    "seconds": 9.3,
+    "prompt_tokens": 1403,
+    "completion_tokens": 870,
+    "cost": 0.0005752999999999999,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Induced hardware fault corrupts adjacent data",
+      "mechanism": "Repeated high-frequency access to one memory region causes a physical disturbance (electrical interference between adjacent rows) that flips bits in a neighbouring region the attacker cannot write directly. If that neighbour holds security-critical metadata, the flipped bits give the attacker rights the software never granted.",
+      "preconditions": [
+        "The attacker can run unprivileged code that performs many repeated accesses to memory it controls",
+        "The hardware does not fully mitigate disturbance between adjacent rows (refresh, targeted refresh, or similar)",
+        "Security-critical data (e.g. page-table entries) is physically placed where a flip can change its meaning in the attacker's favour"
+      ],
+      "attacker": "Unprivileged code execution on the target; control over the access pattern and the memory addresses hammered.",
+      "check": [
+        "Find tight loops where an unprivileged process repeatedly reads or writes the same addresses, and see whether any hardware-level mitigation is present",
+        "Determine whether security-relevant metadata (permission bits, page tables, ownership fields) can end up physically adjacent to attacker-accessible memory",
+        "Verify that a bit flip in that metadata would translate into a privilege or access right, not just a crash"
+      ],
+      "proof": "Hammer an attacker-owned region and show a bit flip landing in an adjacent security-critical structure (e.g. a page-table entry), then use the corrupted entry to reach memory or privileges the process should not have. The control is the same access pattern with hammering disabled or with refresh mitigations enabled, which shows no flip and no privilege gain.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C87",
+    "seconds": 22.0,
+    "prompt_tokens": 1435,
+    "completion_tokens": 2143,
+    "cost": 0.001215,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Security field outside integrity protection",
+      "mechanism": "A protected object carries a security decision in a field that the object's integrity check does not cover. A party able to unpack and repackage the object can alter that field and have the altered decision accepted as authentic.",
+      "preconditions": [
+        "The object is both encrypted or encoded and authenticated, but authentication covers only part of its contents.",
+        "A field outside the authenticated portion controls an authorization, delegation, or similar security decision.",
+        "The attacker can obtain or use the material needed to decrypt and re-encrypt, or otherwise repackage, the object.",
+        "The consumer trusts the repackaged object without independently re-evaluating the omitted field."
+      ],
+      "attacker": "A party that can legitimately process the protected object and has enough key material to decrypt, modify, and re-encrypt its own portion.",
+      "check": [
+        "Enumerate every field the consumer uses for a security decision and compare that set with the fields covered by the integrity check.",
+        "Modify a security-relevant field outside the authenticated range, repackage the object with valid material, and observe whether the changed decision is honored.",
+        "As a control, make the same modification to a field inside the authenticated range and confirm that it is rejected."
+      ],
+      "proof": "A convincing proof shows a protected object whose security field is changed from deny to allow, repackaged using material the attacker legitimately holds, and accepted with the changed decision. The control repeats the same deny-to-allow change on an authenticated field and shows rejection.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C88",
+    "seconds": 49.2,
+    "prompt_tokens": 1418,
+    "completion_tokens": 5780,
+    "cost": 0.0030318000000000003,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Guessable correlation identifier in a crowded request namespace",
+      "mechanism": "A request/response protocol correlates replies to outstanding requests using a short, non-cryptographic identifier (for example a 16-bit transaction ID plus a source port), and the number of simultaneously outstanding requests is influenced by the attacker. An off-path attacker who can trigger many requests sends forged replies with guessed identifiers, so a single birthday-style collision is accepted as the genuine answer and its payload is cached under a key broader than the individual request.",
+      "preconditions": [
+        "Replies are matched to requests by a short, guessable identifier (and possibly a port) rather than cryptographic authentication.",
+        "The attacker can make the victim issue many requests at once, keeping many identifiers valid simultaneously.",
+        "The attacker can send forged replies to the victim and the victim accepts the first matching reply.",
+        "A cached payload from one reply can override data used for a wider scope than the individual request."
+      ],
+      "attacker": "The ability to induce many concurrent outstanding requests and to send spoofed replies carrying guessed identifiers, without observing the legitimate traffic.",
+      "check": [
+        "Identify the fields used to match a reply to a request and their bit width.",
+        "Determine whether the target allows many concurrent outstanding requests (queue depth, retries, parallel lookups).",
+        "Test whether acceptance is first-match-wins and whether a forged matching reply updates the cache before the genuine one arrives.",
+        "Check whether the cached payload can affect a broader key than the request it answered."
+      ],
+      "proof": "Trigger many outstanding requests for random names under a target, flood forged replies with guessed identifiers, and show that one forged reply is accepted and poisons the cached data for the whole target (subsequent requests return the attacker's data). Control: repeat the same flood with incorrect identifiers and show no poisoning, and show the genuine answer wins when the attacker is silent.",
+      "confidence": 0.6
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C89",
+    "seconds": 116.4,
+    "prompt_tokens": 1404,
+    "completion_tokens": 11956,
+    "cost": 0.0061183999999999995,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Build-time injection into a legitimately signed artifact",
+      "mechanism": "A trusted build or packaging step is altered so the artifact it emits contains code that is not present in the source, and the artifact is then authenticated with the producer's legitimate signing credentials. Consumers verify only that the artifact is signed and distributed by the trusted producer, not that it corresponds to the source, so they install and execute attacker-chosen code.",
+      "preconditions": [
+        "The target is distributed as a signed artifact produced by a build pipeline the attacker can influence (build scripts, toolchain, or build-time dependencies).",
+        "Signing happens after compilation or packaging, so injected code is covered by the legitimate signature.",
+        "Consumers or updaters trust the signature as evidence of integrity and do not reproduce the build from source or otherwise compare artifact to source."
+      ],
+      "attacker": "The ability to modify the build environment or build process, or a component or dependency it uses; the signing key and the source repository need not be compromised.",
+      "check": [
+        "Map how the artifact is produced and signed: inputs, build scripts, toolchain, dependencies, and the point where signing occurs.",
+        "Check whether builds are reproducible and whether anyone compares the signed artifact against a build from the source.",
+        "Look for attacker-influenceable steps between source checkout and signing (build scripts, generated files, compiler plugins, dependency resolution).",
+        "Confirm that a modified build still passes the same signature and distribution checks as a clean build."
+      ],
+      "proof": "Build the same source twice: with the clean pipeline (control) and with the modified step. Both artifacts are signed by the same key and pass the same verification, but the modified one contains an injected payload that runs on installation; a binary diff against the control build isolates the injected code while the source tree is unchanged.",
+      "confidence": 0.55
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C90",
+    "seconds": 21.1,
+    "prompt_tokens": 1446,
+    "completion_tokens": 2080,
+    "cost": 0.0011845999999999998,
+    "parsed": {
+      "maps_to": "M016",
+      "name": "Shipped artifact diverges from reviewed source",
+      "mechanism": "The artifact that gets executed is produced by a build or packaging pipeline that can differ from the source that was reviewed: release-only build logic or opaque data files inject code into the shipped artifact. Verification happens on the repository, while consumers run the generated artifact, so behavior present in the artifact never appears in the reviewed source.",
+      "preconditions": [
+        "A build or release pipeline generates the shipped artifact from source, with steps that can depend on release context rather than on repository content.",
+        "Review or verification is performed on the source tree rather than on the built artifact.",
+        "The attacker can modify build scripts or add files to the project (maintainer/commit access or a compromised contributor).",
+        "Opaque or generated files (binary fixtures, blobs, archives) are accepted into the repository without scrutiny.",
+        "Downstream consumers load the artifact into a privileged process."
+      ],
+      "attacker": "A contributor who can change build scripts and add files to the repository, or someone who controls such a contributor's account.",
+      "check": [
+        "Diff the released artifact against the tagged source tree to find files, scripts or data present only in the release.",
+        "Inspect build scripts for conditional logic keyed on release/distributed state, environment, or specific files rather than on source content.",
+        "Look for opaque binary files committed as fixtures or data and trace whether any build step decodes or executes them.",
+        "Build from the tagged source and from the released artifact, then compare resulting symbols, strings and code paths.",
+        "Identify which downstream processes load the artifact and with what privileges, to judge impact."
+      ],
+      "proof": "A reproducible comparison showing the release artifact contains code paths or symbols absent from a build of the tagged source, plus a diff of the release artifact against the repository revealing the injected scripts and data files. A control build from the pristine tagged source must not exhibit the extra behavior, while a specific input triggers it only in the release artifact.",
+      "confidence": 0.6
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C91",
+    "seconds": 12.5,
+    "prompt_tokens": 1422,
+    "completion_tokens": 1436,
+    "cost": 0.0008602000000000001,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Duplicate binding of a pre-bound internal object",
+      "mechanism": "A resource namespace contains an internal object that is already bound. An interface accepts a caller-supplied name for that object and binds it again instead of rejecting the duplicate, giving the caller an alias to shared state. Releasing one alias frees the underlying object while the other alias remains, producing a use-after-free.",
+      "preconditions": [
+        "Objects are bound by caller-supplied name during setup.",
+        "Some names are reserved for internal use and are already bound before untrusted input is processed.",
+        "A duplicate request for an existing object is not rejected and does not create an independently reference-counted handle.",
+        "The release path frees the underlying object rather than only dropping a reference count."
+      ],
+      "attacker": "The attacker can choose resource names during setup and can release the handles returned for them.",
+      "check": [
+        "Enumerate names that are reserved or internally bound before untrusted input is accepted.",
+        "Request those names from the untrusted interface and observe whether the same underlying object is returned or bound a second time.",
+        "Release one handle and then use the remaining handle, preferably under a memory sanitizer.",
+        "Compare against a control request for an ordinary, non-reserved name to confirm the behavior is specific to duplicate binding."
+      ],
+      "proof": "A proof of concept that requests a reserved internal name, releases the resulting handle, and then triggers use of the still-referenced object, showing a use-after-free crash or controlled execution. A control run that requests a normal non-reserved name, or that does not release the duplicate handle, must not show the same crash.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C92",
+    "seconds": 38.3,
+    "prompt_tokens": 1425,
+    "completion_tokens": 1542,
+    "cost": 0.0009135,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Bounded write's return value used as actual length",
+      "mechanism": "A bounded format or copy routine truncates its output to fit the destination buffer but returns the length the full output would have had. The caller treats that return value as the number of bytes actually written and later reads, copies or transmits that many bytes from the buffer, exposing memory past the truncated content.",
+      "preconditions": [
+        "Code uses a bounded write/format routine whose return value is the untruncated length (snprintf-style semantics).",
+        "That return value is used as a byte count for a subsequent read, copy or send instead of the actual written length.",
+        "Attacker-controlled input can be made longer than the destination buffer.",
+        "The over-read data is returned to the attacker or otherwise observable, and adjacent memory holds something sensitive."
+      ],
+      "attacker": "Controls the length (and can observe the output) of an input that is formatted into a fixed-size buffer.",
+      "check": [
+        "Search for bounded format/copy calls whose return value flows into a send, write, memcpy or length field.",
+        "Compare the destination buffer size with the maximum attacker-controlled input length.",
+        "Send an oversized input and compare the returned bytes against the expected truncated string; flag any data not derived from the input.",
+        "Inspect what lives after the buffer (tokens, pointers, other requests' data) and whether it reaches the attacker in the response."
+      ],
+      "proof": "Send a request with an attacker-controlled field much longer than the internal buffer and show the response contains bytes that were never in the request, such as a live session token located after the buffer; control: the same request with a short field returns only the expected string, and the leaked token authenticates a second session as the victim.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C93",
+    "seconds": 11.0,
+    "prompt_tokens": 1403,
+    "completion_tokens": 1023,
+    "cost": 0.0006517999999999999,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Path traversal through a request-controlled file path",
+      "mechanism": "A component builds a filesystem path by joining an intended base directory with a value taken directly from the request, without resolving or rejecting traversal sequences. The requester can therefore escape the base directory and cause the component to read files it was never meant to serve.",
+      "preconditions": [
+        "The target selects a file to read (language file, template, asset, locale) using a path or path fragment from the request.",
+        "Traversal sequences (../, or encoded equivalents) reach the filesystem API without normalization or containment to the base directory.",
+        "The serving process can read files outside the intended directory, including sensitive ones.",
+        "The endpoint is reachable without authentication, or by a low-privileged attacker."
+      ],
+      "attacker": "Controls the request parameter that names the file, and can send crafted requests to the endpoint; no credentials needed if the endpoint is unauthenticated.",
+      "check": [
+        "Enumerate request parameters that name a file or resource (language, template, theme, locale, help page).",
+        "Send the parameter with ../ sequences (and encoded variants) pointing at a known file outside the intended directory, and compare with a legitimate in-scope value as a control.",
+        "Check whether the endpoint requires authentication and whether the response body contains file contents rather than just an error."
+      ],
+      "proof": "An unauthenticated request whose traversal parameter returns the contents of a file outside the intended directory (for example a configuration or credential file), alongside a control request for a legitimate in-scope file showing the endpoint serves content normally, and a request without traversal that does not return the out-of-scope file.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C94",
+    "seconds": 14.4,
+    "prompt_tokens": 1420,
+    "completion_tokens": 1487,
+    "cost": 0.0008855,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Unverified identifier merge keeps attacker credential",
+      "mechanism": "Two accounts are linked or merged because they share an identifier (an email address), but ownership of that identifier was never verified on the older account, and the merge preserves the older account's authentication factors. Whoever registered the identifier first keeps working credentials on the merged account.",
+      "preconditions": [
+        "Registration with an identifier plus a credential is allowed before the identifier is verified",
+        "A second sign-in path (federated or single sign-on identity) is linked to existing accounts by matching the same identifier",
+        "Linking or merging keeps the pre-existing credentials valid (password not reset, sessions not revoked)"
+      ],
+      "attacker": "Ability to register an account with the victim's identifier (email address) and a chosen credential before the victim registers, without proving control of that identifier",
+      "check": [
+        "Identify any account-linking logic that matches a password account to a federated identity by email",
+        "Register with an email you control but do not verify, and set a password",
+        "Sign in through the federated path with the same email and observe whether the accounts are merged",
+        "Test whether the pre-existing password still authenticates and now reaches the merged account",
+        "Check whether email verification is required before merging, and whether old credentials and sessions are invalidated after a merge"
+      ],
+      "proof": "Register the victim's email with an attacker-chosen password (no verification), have the victim sign in through the federated path, then log in with the attacker password and reach the victim's merged account and data. Control: an account created after the victim's federated account, or one whose email was verified, does not gain access, and a correctly handled merge invalidates the pre-existing password.",
+      "confidence": 0.65
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C95",
+    "seconds": 11.4,
+    "prompt_tokens": 1410,
+    "completion_tokens": 1341,
+    "cost": 0.0008115,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Dangling delegation to a claimable external resource",
+      "mechanism": "A trusted identifier still points at an external resource that was released, and the external namespace lets anyone claim that resource name. Whoever claims it inherits the trust of the original identifier and can serve content or receive data under it.",
+      "preconditions": [
+        "An alias, pointer or record from a trusted namespace targets an identifier in an external namespace.",
+        "The external resource has been deleted or released while the pointer remains.",
+        "The external namespace allows arbitrary parties to create or claim resources with that identifier.",
+        "Consumers of the trusted identifier (browsers, clients, parent-scope credentials) extend trust to whatever it resolves to."
+      ],
+      "attacker": "The ability to create a resource with the dangling identifier in the external namespace, plus control over the content it serves.",
+      "check": [
+        "Enumerate pointers from trusted names to external services and resolve each target.",
+        "Look for provider responses indicating the target no longer exists (error pages, unclaimed-resource messages, NXDOMAIN-style answers).",
+        "For each dangling target, test whether the identifier can be claimed by an ordinary account in that external namespace.",
+        "If claimable, check what trust the original name carries: parent-scope cookies, origin allowlists, script loading, authenticated callbacks."
+      ],
+      "proof": "Claim the dangling resource, serve a page or script from it, and show that it is delivered under the trusted name and that credentials scoped to the parent (for example cookies) reach it. Include a control: before claiming, the name resolves to a provider 'not found' response, and an unrelated pointer that is still provisioned is unaffected.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C96",
+    "seconds": 7.8,
+    "prompt_tokens": 1404,
+    "completion_tokens": 830,
+    "cost": 0.0005554,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Early-exit comparison leaks secret prefix through timing",
+      "mechanism": "A verification routine compares a secret-derived value (MAC, token, password digest) against attacker-supplied data with an ordinary comparison that stops at the first differing byte. The time taken therefore depends on how many leading bytes match, so an attacker who can time the check recovers the expected value one byte at a time.",
+      "preconditions": [
+        "The check compares attacker-supplied bytes against a secret-dependent expected value using a byte-wise, early-exit comparison.",
+        "The attacker can submit many guesses and observe the response time with enough resolution, or can average over many samples.",
+        "The expected secret value stays stable across the attacker's guesses so measurements can be accumulated."
+      ],
+      "attacker": "The ability to send chosen messages together with candidate authentication values and to measure the timing of the verification response, repeatedly.",
+      "check": [
+        "Find where a MAC, token or digest is verified and inspect whether an ordinary equality or memory comparison is used instead of a constant-time comparison.",
+        "Measure response times for guesses that share a correct first byte versus guesses that differ in the first byte; a statistically significant difference indicates the leak.",
+        "Repeat for successive byte positions to confirm that each additional matching byte increases the measured time."
+      ],
+      "proof": "A proof of concept that recovers the correct authentication value for a chosen message byte by byte from timing measurements alone, together with a control showing the timing distribution is flat (recovery fails) when the implementation uses a constant-time comparison.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C97",
+    "seconds": 12.4,
+    "prompt_tokens": 1435,
+    "completion_tokens": 1081,
+    "cost": 0.000684,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Entropy source silently removed from a security-critical generator",
+      "mechanism": "A security-critical value (key, token, nonce) is derived from a generator whose entropy inputs were silently removed or reduced, so the output space collapses to a small, enumerable set. The generated secrets look well-formed and pass all functional and format checks, but they are predictable by brute force.",
+      "preconditions": [
+        "The target generates secrets from a pseudo-random generator seeded by a handful of varying inputs (time, process ID, counters).",
+        "A change to the code, build, or configuration removes entropy sources without triggering any functional test or fail-closed entropy check.",
+        "Generated secrets are exposed publicly (public keys, certificates, tokens) so an attacker can test candidate seeds against them."
+      ],
+      "attacker": "The attacker needs no access to the target: only the publicly visible outputs (public keys, handshake values, tokens) and knowledge of the reduced seed space to enumerate offline.",
+      "check": [
+        "List every input that seeds the generator and confirm each is mixed into the pool before first use.",
+        "Diff build patches and configuration against upstream for removed or disabled entropy-mixing code, especially changes justified only by tooling warnings.",
+        "Run the generator many times under controlled conditions and count distinct outputs; a small distinct-output count relative to the expected bit strength indicates collapsed entropy.",
+        "Verify the generator fails closed (refuses to produce output) when the entropy source is unavailable, rather than falling back to low-entropy inputs."
+      ],
+      "proof": "Generate many keys on the suspect build and show their public keys fall into a small set consistent with a seed space that can be exhaustively enumerated; then recover a private key by enumerating the seed space and matching the corresponding public key. The control is the same enumeration against a build with intact entropy mixing: the recovered key should not be found because the space is far too large, while both builds pass identical functional tests on their output.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C98",
+    "seconds": 26.6,
+    "prompt_tokens": 1407,
+    "completion_tokens": 746,
+    "cost": 0.0005137000000000001,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Long-lived secret derived from a small seed space",
+      "mechanism": "A private key or other long-lived secret is generated deterministically from a random seed with far fewer bits of entropy than the secret itself, so the set of possible secrets is small enough to enumerate. Anyone who sees the public artifact derived from the secret (address, public key, token) can brute-force the seed space and recover the secret.",
+      "preconditions": [
+        "The target generates a security-critical secret (signing key, token, identifier) from a random seed or counter with limited entropy.",
+        "The derivation from seed to secret is deterministic and publicly known or guessable.",
+        "A public artifact derived from the secret is observable by the attacker, giving a way to recognize the right candidate."
+      ],
+      "attacker": "The attacker needs the public output derived from the secret (e.g. an address or public key) and knowledge of the generation algorithm; no access to the victim's machine is required.",
+      "check": [
+        "Locate the code that generates keys, tokens or identifiers and trace where its randomness comes from.",
+        "Measure the entropy of the seed: bit width of the random source, whether it is a counter, timestamp, or truncated PRNG output.",
+        "Confirm the seed-to-secret derivation is deterministic and reproducible from public information.",
+        "Estimate the enumeration cost of the seed space and compare it to feasible attacker resources.",
+        "Check whether the resulting public artifact lets an attacker test each candidate cheaply."
+      ],
+      "proof": "Generate a key with the target, then enumerate the seed space, re-derive each candidate secret, and show that one candidate reproduces the observed public artifact and can sign a message accepted by the verifier. Control: run the same enumeration against a generator backed by a full-entropy CSPRNG and show no candidate is found.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C99",
+    "seconds": 20.6,
+    "prompt_tokens": 1444,
+    "completion_tokens": 2125,
+    "cost": 0.0012069000000000001,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Guard scoped per entry point instead of per shared state",
+      "mechanism": "A mutual-exclusion or reentrancy guard is meant to serialize access to shared state, but the guard is allocated per entry point (function, handler, instance) instead of per protected state. A nested call through a different entry point therefore sees an unlocked guard and runs while the outer operation is only partially complete.",
+      "preconditions": [
+        "Multiple entry points mutate the same shared state.",
+        "Each entry point acquires its own guard variable or lock instance rather than one shared across them.",
+        "An attacker can cause a nested call into another guarded entry point during an operation (callback, external call, hook, recursion).",
+        "The intermediate state visible mid-operation is exploitable (for example, balances not yet updated)."
+      ],
+      "attacker": "Control over a callback or external call invoked mid-operation, and the ability to choose which protected entry point to re-enter.",
+      "check": [
+        "List every entry point that mutates the shared state and the guard each one acquires.",
+        "Determine whether those guards resolve to the same storage location or lock instance (source, generated code, bytecode or runtime inspection).",
+        "If they are distinct, invoke one entry point and, from inside the external call it makes, invoke a different protected entry point; observe whether the nested call proceeds.",
+        "Assess whether the state visible at that moment permits profit or corruption (withdraw before debit, mint before supply update)."
+      ],
+      "proof": "A harness that enters a protected operation and, from its callback, re-enters a different protected entry point that observes stale state, showing the nested call succeeds and extracts value a single non-reentrant path cannot. Control: the same sequence against a shared guard (fixed version or manually added lock) must revert or be a no-op.",
+      "confidence": 0.75
+    },
+    "raw": null
+  },
+  {
+    "model": "subq/subq-savant-1.4",
+    "case": "C100",
+    "seconds": 49.4,
+    "prompt_tokens": 1439,
+    "completion_tokens": 5059,
+    "cost": 0.0026734000000000003,
+    "parsed": {
+      "maps_to": "M015",
+      "name": "Signed data not bound to network or context",
+      "mechanism": "A signature or token authenticates a payload but not the context in which it is used (network, chain, tenant, or negotiated algorithm and parameters). An attacker who can change that context, for example by rewriting a handshake to a weaker option, finds the legitimate signature still verifies, so the peer accepts data signed for a different context.",
+      "preconditions": [
+        "The protocol negotiates algorithms or parameters, and at least one accepted option is weak enough to break.",
+        "The authenticated key-exchange message does not cover the negotiated algorithm, suite or parameter identifiers.",
+        "The attacker can modify negotiation messages in transit."
+      ],
+      "attacker": "An on-path attacker who can rewrite handshake negotiation messages and can break the weakest accepted option (for example, compute a 512-bit discrete logarithm).",
+      "check": [
+        "List the algorithms and parameter sizes the endpoint still accepts during negotiation; flag any legacy weak option.",
+        "Check whether the signature over the key exchange includes the negotiated suite or parameters; if it does not, the negotiation can be rewritten without invalidating it.",
+        "Run a MITM handshake that forces the weakest option and see whether it completes with a key the attacker can compute."
+      ],
+      "proof": "A MITM proxy between client and server that strips the strong options from the client's offer so the weak parameter set is chosen, computes the discrete log of the server's public value, and then reads or modifies application data while both endpoints report a successful handshake. Control: repeat with the weak option disabled (or with the negotiated parameters bound into the signature); the downgrade is rejected or the computed key does not match, and the attack fails.",
+      "confidence": 0.6
+    },
+    "raw": null
+  }
+]

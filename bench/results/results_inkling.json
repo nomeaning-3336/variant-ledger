@@ -1,0 +1,532 @@
+[
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C01",
+    "seconds": 8.4,
+    "prompt_tokens": 1630,
+    "completion_tokens": 998,
+    "cost": 0.00107228,
+    "parsed": {
+      "maps_to": "M001",
+      "name": "Failure output collides with a stored marker",
+      "mechanism": "A dependency signals failure by returning an in-band sentinel value instead of a distinct error. The caller compares that returned value with stored data, where the same sentinel has a special meaning such as disabled or unset, so a failed operation can be interpreted as a match.",
+      "preconditions": [
+        "A security-relevant check depends on a library or subsystem that can fail and reports failure only through a normal-looking return value.",
+        "Stored records use that same return value as a marker for a disabled, locked, unset, or otherwise non-authenticating state.",
+        "The caller compares the computed or returned value against the stored value without separately checking whether the operation failed.",
+        "Some attacker-controlled inputs can trigger the failure path while still passing earlier size or format validation."
+      ],
+      "attacker": "The attacker must control input to the failing operation and target a record whose stored value equals the dependency's failure sentinel.",
+      "check": [
+        "Identify what the dependency returns on failure and whether that value is distinguishable from a valid result.",
+        "Search stored data and configuration for the same value used as a disabled, locked, unset, or invalid marker.",
+        "Find input ranges that make the dependency fail but are not rejected by outer validation.",
+        "Trace the comparison logic to confirm it treats equality with the sentinel as success rather than as an error.",
+        "Test whether the failure path can be reached for records marked with the sentinel and whether authentication or authorization then succeeds."
+      ],
+      "proof": "A convincing proof shows the protected action succeeds for a record marked with the sentinel when given an input that forces the dependency's failure path, while a control with an ordinary wrong input fails and an input outside the failure-triggering range also fails. The proof should also show that the dependency returned the sentinel rather than a valid result.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C02",
+    "seconds": 10.6,
+    "prompt_tokens": 1597,
+    "completion_tokens": 1452,
+    "cost": 0.00155094,
+    "parsed": {
+      "maps_to": "M001",
+      "name": "Default lookup value collides with an accepted marker",
+      "mechanism": "A lookup for absent data returns an in-band default instead of an error, and that same default is present in a stored set of accepted values. The caller therefore treats missing or never-validated data as if it had been accepted.",
+      "preconditions": [
+        "A security decision depends on whether a value derived from stored state is in an accepted set",
+        "Looking up an absent entry returns a default value rather than failing closed",
+        "The default value can be present in the accepted set through initialization, upgrade, migration, or configuration"
+      ],
+      "attacker": "The attacker must be able to submit an action or message whose backing entry was never created or proven, and choose the action's parameters.",
+      "check": [
+        "Identify every lookup whose missing-key result is a default value rather than an explicit error",
+        "Check whether that default value is ever inserted into, initialized in, or migrated into an accepted/allowlisted set",
+        "Test an action with no corresponding stored entry and see whether the membership check passes",
+        "Confirm the same action is rejected when the default is absent from the accepted set"
+      ],
+      "proof": "A convincing proof submits a never-proven action with attacker-chosen parameters and shows it is accepted and executed. The control is the identical action after the default value is removed from the accepted set, or with a non-default unproven value, which must be rejected; a genuinely proven action should still be accepted.",
+      "confidence": 0.92
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C03",
+    "seconds": 24.0,
+    "prompt_tokens": 1591,
+    "completion_tokens": 3249,
+    "cost": 0.00331158,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Unauthenticated trusted-source object",
+      "mechanism": "A component treats a caller-supplied object as a canonical trusted source of security-critical facts, such as prior verification results, without verifying that the object is the expected source. The attacker substitutes a forged object containing the desired facts, and the component authorizes the action based on them.",
+      "preconditions": [
+        "The target relies on an external or system-provided source of truth for a security decision",
+        "That source is passed in, selected, or otherwise influenced by the caller rather than fixed or authenticated",
+        "The component does not verify the source's identity or provenance before trusting its contents"
+      ],
+      "attacker": "Control over the supplied source object and its contents, and the ability to invoke the component that consumes it",
+      "check": [
+        "Identify every security decision that reads facts from an external or system-provided source",
+        "Check whether the code authenticates that source before using its contents",
+        "Substitute a lookalike source containing fabricated success, verified, or authorized facts and observe whether the action is accepted",
+        "Repeat with the canonical source or with the source-identity check enforced as a control"
+      ],
+      "proof": "A convincing PoC shows the forged action is accepted when the fake source is supplied and rejected when the canonical source is supplied or the source-identity check is enforced, with identical inputs otherwise.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C04",
+    "seconds": 7.2,
+    "prompt_tokens": 1598,
+    "completion_tokens": 1134,
+    "cost": 0.00119868,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Parser differential",
+      "mechanism": "Two components that consume the same input disagree on where one message ends and the next begins, or on how the input is interpreted. Bytes accepted as part of one message by the first component are treated as a separate message by the second, so controls applied by the first are bypassed.",
+      "preconditions": [
+        "Input passes through at least two components that parse the same message",
+        "The components use different rules to determine message boundaries or interpretation",
+        "The second component treats leftover bytes as the start of a subsequent message",
+        "The first component applies security decisions based on its own parse"
+      ],
+      "attacker": "Control over the raw bytes or fields of a message sent through the chain, including conflicting indicators of message length or encoding.",
+      "check": [
+        "Identify all components that parse the same input before it reaches the sensitive handler",
+        "Compare how each component determines message boundaries and handles conflicting or ambiguous indicators",
+        "Send inputs where the components disagree and observe whether trailing bytes are buffered and interpreted as a new message",
+        "Verify whether the second component executes the smuggled portion without the first component's access controls"
+      ],
+      "proof": "A crafted message that the front component accepts as one unit while the back component processes as two, with the second unit reaching a protected action or another user's context; include a control where both components agree on framing and no extra message is processed.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C05",
+    "seconds": 9.4,
+    "prompt_tokens": 1586,
+    "completion_tokens": 1261,
+    "cost": 0.00132208,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Unvalidated length field drives over-read",
+      "mechanism": "A message carries an attacker-controlled length or count for a payload, and the implementation uses that claimed value to size a copy or response without checking it against the actual size of the received data. The operation therefore reads or returns bytes beyond the intended buffer.",
+      "preconditions": [
+        "The target accepts a structured message containing an explicit payload length or count field.",
+        "The target performs a copy, echo, read, or response whose size is derived from that field.",
+        "The actual received buffer can be smaller than the claimed length.",
+        "The response or copied output is observable by the sender."
+      ],
+      "attacker": "The attacker must control the claimed length/count field and be able to send a message whose actual payload is shorter than that claim, then observe the resulting output.",
+      "check": [
+        "Find code paths where a length or count taken from an untrusted message is used to bound a memory copy, read, or response.",
+        "Verify whether that value is compared against the actual received buffer size before use.",
+        "Send messages with matching, understated, and inflated length fields and compare response sizes.",
+        "Inspect whether inflated-length responses contain bytes beyond the supplied payload."
+      ],
+      "proof": "A convincing proof sends a minimal valid message whose declared length exceeds the actual payload and shows the response contains extra bytes not supplied by the attacker. The control is the same message with a correct length, which returns only the supplied payload, and a fixed or checked implementation, which rejects or truncates the mismatch.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C06",
+    "seconds": 15.7,
+    "prompt_tokens": 1595,
+    "completion_tokens": 1226,
+    "cost": 0.00128978,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Success path bypasses the decisive check",
+      "mechanism": "A verification routine reaches its success/cleanup path through a control-flow path that skips the decisive check, while the status value still carries success from an earlier step. The routine therefore reports success even though the security-relevant condition was never evaluated.",
+      "preconditions": [
+        "A security decision is made by a multi-step verification routine with a status/error variable that can hold success from an earlier step.",
+        "The routine has a cleanup or return path that reports the stored status as the final result.",
+        "A branch, jump, return, break, or fallthrough can reach that path before the decisive check executes.",
+        "No later independent assertion or re-check forces the decisive condition to be evaluated before success is returned."
+      ],
+      "attacker": "The attacker must control the input being verified and be able to get the target to rely on the verification result; the attacker does not need a valid proof, signature, or credential.",
+      "check": [
+        "Enumerate all paths through verification routines to success returns and confirm the decisive check dominates every success path.",
+        "Look for conditionals without braces, duplicated jumps, early returns, breaks, continues, or cleanup labels that can bypass the final check.",
+        "Trace the status variable on each path and verify it cannot remain success when the decisive check is skipped or fails.",
+        "Use coverage or instrumentation to confirm the decisive check is actually executed for accepted inputs.",
+        "Submit an invalid proof/signature/token and observe whether it is accepted."
+      ],
+      "proof": "A convincing proof shows an invalid proof/signature/token being accepted by the unmodified target, with instrumentation or coverage demonstrating the decisive check was not executed while the status variable still held success. The control is the same target with the bypass removed or the decisive check forced to run: valid input is accepted and invalid input is rejected.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C07",
+    "seconds": 26.3,
+    "prompt_tokens": 1585,
+    "completion_tokens": 3253,
+    "cost": 0.00334834,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Privileged interface reachable by untrusted callers",
+      "mechanism": "A privileged setup, teardown or administrative interface intended for trusted callers can be invoked by untrusted callers because the caller or role is not verified, for example because privileged state is unset and can be claimed. Once invoked, the attacker gains the privileged role or triggers a security-relevant change affecting others who rely on the same component.",
+      "preconditions": [
+        "Target exposes a privileged setup, teardown or administrative interface meant for trusted callers",
+        "Caller or role verification is absent, bypassable, or unset so an untrusted caller can claim or invoke it",
+        "The interface can change authorization, availability, or shared state relied on by other users or components"
+      ],
+      "attacker": "Ability to invoke the privileged interface from an untrusted context before legitimate initialization or role claiming occurs",
+      "check": [
+        "Enumerate privileged setup, teardown and administrative interfaces and identify who is supposed to call them",
+        "Inspect initialization or role-claim logic for unset, default or first-caller-wins state",
+        "From an untrusted context, call the setup or claim interface on a fresh or uninitialized instance",
+        "Attempt the privileged teardown or administrative action afterward",
+        "Verify whether other users or dependent components are affected by the change",
+        "Repeat against a properly initialized or legitimately claimed instance as a control"
+      ],
+      "proof": "A convincing proof shows an untrusted caller claiming the privileged role on a fresh instance and then performing the privileged action, while a control instance that was legitimately initialized or claimed rejects the same untrusted caller; dependents lose expected behavior only in the attack case.",
+      "confidence": 0.8
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C08",
+    "seconds": 12.7,
+    "prompt_tokens": 1608,
+    "completion_tokens": 1471,
+    "cost": 0.00157324,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Unauthenticated pre-key phase lets sequence-number compensation hide message deletion",
+      "mechanism": "A channel's integrity protection relies on implicit message ordering/sequence state, but an initial negotiation or key-establishment phase is not bound into that state or is not authenticated. An attacker who can add benign messages before protection is established and remove the same number afterward can keep the integrity state consistent while silently stripping security-relevant negotiation messages.",
+      "preconditions": [
+        "The target uses an integrity mechanism whose verification depends on implicit ordering or sequence state rather than an authenticated transcript of all prior messages.",
+        "Some messages can be sent before integrity protection is fully established or before sequence state is reset/authenticated.",
+        "The pre-protection phase carries security-relevant negotiation or extension messages whose removal changes later behavior.",
+        "The implementation accepts injected benign messages and does not detect a mismatch between sent and received message counts across the transition."
+      ],
+      "attacker": "A man-in-the-middle who can inject messages into the pre-protection phase and drop messages afterward, while observing enough of the exchange to keep ordering/sequence state consistent.",
+      "check": [
+        "Identify whether the target has an initial phase whose messages are not covered by the later integrity check or whose sequence state is not reset/authenticated when protection begins.",
+        "Test whether adding N benign messages before the transition and removing N messages after it leaves integrity verification passing.",
+        "Check whether security-relevant negotiation or extension messages can be removed this way and whether the peers then proceed with weaker or missing features.",
+        "Verify whether the final authenticated state commits to the full prior transcript, including injected and deleted messages."
+      ],
+      "proof": "A convincing proof shows a baseline exchange negotiating a security feature, then an attacked exchange in which the attacker injects benign pre-protection messages and deletes the same number of later messages so integrity checks still pass while the feature negotiation is silently absent. The control is the same exchange with transcript authentication or sequence-state reset enabled, where the deletion is detected and the handshake fails or the feature remains negotiated.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C09",
+    "seconds": 8.6,
+    "prompt_tokens": 1578,
+    "completion_tokens": 1018,
+    "cost": 0.00111124,
+    "parsed": {
+      "maps_to": "M019",
+      "name": "Attacker data reaches an interpreter",
+      "mechanism": "Untrusted input is passed into a component that expands or interprets embedded expressions, lookups, templates, or similar directives rather than treating the input as inert text. Because the interpreter can resolve external references or execute embedded directives, attacker-controlled data becomes instructions with effects beyond the intended data handling.",
+      "preconditions": [
+        "A component interprets embedded expressions or lookup directives inside otherwise ordinary data.",
+        "Attacker-controlled data can reach that component, for example through logged or processed input.",
+        "The interpreter supports dangerous resolution behavior such as remote lookup, resource loading, or code execution."
+      ],
+      "attacker": "The attacker must control strings or data that are later processed by the interpreting component, and must be able to observe or receive the resulting lookup or callback.",
+      "check": [
+        "Identify sinks where untrusted input is logged, rendered, expanded, or otherwise interpreted rather than stored verbatim.",
+        "Probe those sinks with a benign embedded expression that would cause an observable outbound lookup or callback if interpreted.",
+        "Confirm whether the expression is expanded and whether the target can be influenced by the attacker.",
+        "Check whether dangerous lookup or expansion features are enabled by default and whether they can be disabled or restricted."
+      ],
+      "proof": "A convincing proof shows that attacker-controlled input containing an embedded lookup causes the target to contact an attacker-controlled endpoint or load attacker-supplied code, while a control with expansion disabled or with the same input treated as inert text produces no such callback. The proof should distinguish mere string logging from actual interpretation and demonstrate the security impact in a controlled environment.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C10",
+    "seconds": 8.3,
+    "prompt_tokens": 1578,
+    "completion_tokens": 1015,
+    "cost": 0.00110824,
+    "parsed": {
+      "maps_to": "M018",
+      "name": "Server fetches an attacker-influenced URL (SSRF)",
+      "mechanism": "A server-side component makes a network request to a destination influenced by the requester. Because the request originates from the server's network position, it can reach internal or otherwise restricted services that the attacker cannot reach directly, including services that expose credentials or sensitive data.",
+      "preconditions": [
+        "The target has a server-side fetch, proxy, forward, or validation path whose destination is influenced by requester input",
+        "The destination is not constrained to a strict allowlist of safe external hosts",
+        "The server can reach internal, link-local, or otherwise restricted services from its network position",
+        "Those reachable services expose sensitive data or credentials usable elsewhere"
+      ],
+      "attacker": "The attacker must control or influence the destination address, URL, host, or equivalent routing input used by the server-side request.",
+      "check": [
+        "Identify endpoints or features that cause the server to retrieve, forward, validate, or connect to a requester-supplied destination",
+        "Test whether the destination can be set to internal, link-local, loopback, or otherwise non-public addresses",
+        "Observe whether the server returns, reflects, or otherwise reveals the internal response or its effects",
+        "Check whether any reachable internal service exposes credentials, tokens, or sensitive records",
+        "Verify whether egress restrictions, allowlists, or metadata protections block the same request"
+      ],
+      "proof": "A convincing proof shows the server making a request to an internal-only or link-local destination chosen by the attacker and returning or enabling access to data or credentials that are not directly reachable from the attacker's network position. Include a control such as a normal external destination succeeding while direct attacker access to the internal destination fails, or a patched/allowlisted configuration rejecting the internal destination.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C11",
+    "seconds": 8.6,
+    "prompt_tokens": 1559,
+    "completion_tokens": 1204,
+    "cost": 0.00129154,
+    "parsed": {
+      "maps_to": "M022",
+      "name": "Mass assignment of ownership fields",
+      "mechanism": "A create or update handler copies caller-supplied parameters onto an internal object without restricting which fields may be set, so the caller can choose fields that determine ownership, association or privilege. The object is then persisted and used according to that attacker-chosen association, letting the caller attach credentials or actions to another principal.",
+      "preconditions": [
+        "An endpoint creates or updates an internal object from request parameters.",
+        "The handler assigns parameters broadly rather than through an explicit allowlist.",
+        "The object has a sensitive field such as owner, account, principal, organization, role or association that is not meant to be caller-controlled.",
+        "Later authorization or access decisions rely on that field."
+      ],
+      "attacker": "Controls the submitted parameters to the create or update endpoint, including an identifier for another principal or account.",
+      "check": [
+        "Find create or update handlers that bind request parameters directly onto internal objects.",
+        "Inspect the target object for sensitive association, ownership or privilege fields that are not explicitly excluded from binding.",
+        "Submit an extra parameter setting that field to a different principal and observe whether the persisted object is associated with that principal.",
+        "Verify whether the attacker can then perform an action that should require the other principal's authority.",
+        "Repeat without the extra parameter as a control."
+      ],
+      "proof": "A convincing proof creates an object with an added ownership or association parameter naming a victim principal, then shows the object is stored under the victim and enables an action reserved for that victim. The control is the same request without the extra parameter, which creates the object under the attacker and does not grant the victim-scoped action.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C12",
+    "seconds": 7.9,
+    "prompt_tokens": 1578,
+    "completion_tokens": 980,
+    "cost": 0.00103868,
+    "parsed": {
+      "maps_to": "M022",
+      "name": "Automatic nested binding reaches sensitive objects",
+      "mechanism": "A framework automatically copies caller-supplied parameters onto nested properties of bound objects without restricting which properties are writable. If the reachable object graph includes internal or security-relevant objects, the caller can mutate state that was never intended to be user-controlled.",
+      "preconditions": [
+        "The target binds request parameters to nested properties of server-side objects automatically.",
+        "From an intended bound object, nested property traversal can reach internal objects or configuration with security impact.",
+        "The binding layer lacks an effective allowlist, denylist, or type restriction for sensitive nested paths.",
+        "Mutating the reachable internal state can change execution, file output, access control, or other security-relevant behavior."
+      ],
+      "attacker": "Control over request parameter names and values sent to an endpoint that uses automatic data binding.",
+      "check": [
+        "Identify endpoints where request parameters are bound onto objects rather than explicitly mapped field-by-field.",
+        "Enumerate nested property paths reachable from the bound object, including paths that lead to runtime, class-loading, logging, file, or configuration objects.",
+        "Test whether parameters addressing those nested paths are accepted and change the underlying internal state.",
+        "Verify whether the changed state produces a security-relevant effect rather than only an error or no-op.",
+        "Confirm the same effect is not possible when binding is restricted to intended fields."
+      ],
+      "proof": "A convincing proof shows a crafted request mutating an internal, non-intended object through nested binding and causing a concrete unauthorized effect, such as altering server-side output or execution behavior. The control is the same request against a binding configuration limited to intended properties, or against a non-sensitive nested path, showing the mutation and effect do not occur.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C13",
+    "seconds": 22.6,
+    "prompt_tokens": 1562,
+    "completion_tokens": 3263,
+    "cost": 0.00335144,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Attacker-selected verification algorithm",
+      "mechanism": "A verifier derives the algorithm or method used to check an authenticity proof from untrusted metadata carried with the proof instead of from trusted configuration. It then accepts a no-op mode or a different algorithm family for which the attacker can know or derive the key material, so forged proofs verify.",
+      "preconditions": [
+        "The target verifies authenticity proofs such as signatures or MACs.",
+        "The verification algorithm or method is read from attacker-controlled metadata rather than pinned by trusted configuration.",
+        "The verifier supports a no-signature mode or more than one algorithm family.",
+        "For at least one accepted alternative, the attacker can obtain or derive usable key material, or the no-op mode is accepted."
+      ],
+      "attacker": "Control of the metadata that selects the verification algorithm, plus the ability to obtain or derive key material for an accepted alternative algorithm or to use a no-signature mode.",
+      "check": [
+        "Locate where the verifier obtains the algorithm or method: trusted configuration versus metadata carried with the proof.",
+        "Enumerate accepted modes, including no-signature modes and cross-family choices such as asymmetric signature versus symmetric MAC.",
+        "Test whether a proof whose metadata selects a no-signature mode is accepted.",
+        "Test whether a proof made with a symmetric MAC keyed by the public verification key is accepted where an asymmetric signature is expected.",
+        "Control: pin the expected algorithm or reject no-op and cross-family modes, then confirm the forgeries fail while a genuine proof still verifies."
+      ],
+      "proof": "A convincing proof shows a forged proof accepted because its untrusted metadata selects a no-signature mode, and a second forged proof accepted because it uses a symmetric MAC keyed by the public verification key against an asymmetric-signature expectation. The control is the same target with the algorithm pinned or no-op and cross-family modes rejected: both forgeries are refused while a genuine proof under the intended algorithm still verifies.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C14",
+    "seconds": 9.2,
+    "prompt_tokens": 1583,
+    "completion_tokens": 1186,
+    "cost": 0.00128074,
+    "parsed": {
+      "maps_to": "M020",
+      "name": "Unkeyed input poisons shared cache",
+      "mechanism": "A shared cache stores responses under a key that omits an input the application uses to build the response. An attacker supplies a crafted omitted input, causing a harmful response to be stored under a key later reused for other users.",
+      "preconditions": [
+        "A shared cache or intermediary stores responses and serves them to later requests",
+        "The cache key is derived from only some request inputs",
+        "At least one omitted input changes the response content or references",
+        "The cached response can be replayed to users who did not supply the omitted input"
+      ],
+      "attacker": "Control over an omitted request input that influences the response, plus the ability to trigger a cacheable response for the target key",
+      "check": [
+        "Identify which request inputs are included in the cache key and which inputs the application uses to generate the response",
+        "Find response-relevant inputs absent from the key",
+        "Send a request with a crafted omitted input and confirm the response reflects it",
+        "Repeat the same keyed request without the crafted input and check whether the stored response is served",
+        "Verify the effect disappears when the response is not cached or the key includes the omitted input"
+      ],
+      "proof": "A convincing proof shows a crafted request causing the cached response to contain an attacker-controlled reference, followed by a clean request to the same key receiving that same poisoned response. The control is the same request before poisoning, with caching disabled, or with a different key, which returns the normal response.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C15",
+    "seconds": 8.3,
+    "prompt_tokens": 1566,
+    "completion_tokens": 1171,
+    "cost": 0.00126064,
+    "parsed": {
+      "maps_to": "M021",
+      "name": "Identifier validated by prefix or substring",
+      "mechanism": "A security check validates an identifier (such as a URL, domain, path or similar string) with a prefix, suffix or substring match instead of parsing it and comparing the relevant component exactly. A lookalike value that shares the matched portion but differs in the security-relevant component passes the check and is treated as the trusted identifier.",
+      "preconditions": [
+        "The target validates an attacker-supplied identifier against a stored or configured trusted value.",
+        "The validation uses a prefix, suffix or substring comparison rather than exact parsing and comparison of the relevant component.",
+        "The validated identifier is used for a security-relevant destination or reference, such as where a sensitive artifact is sent.",
+        "An attacker can obtain or control a lookalike identifier that shares the matched portion but differs in the component that determines trust."
+      ],
+      "attacker": "Control over the identifier value submitted to the check, and the ability to register or control a lookalike identifier (for example a host whose name begins with the trusted string) that passes the loose comparison.",
+      "check": [
+        "Locate every place the target validates a URL, domain, path or similar identifier against a trusted/registered value.",
+        "Determine whether the comparison is exact after parsing, or a raw prefix/suffix/substring test on the string.",
+        "Submit a lookalike that extends the trusted value with an attacker-controlled component (for example trusted string followed by an extra label, suffix or path) and observe whether it is accepted.",
+        "Submit a clearly unrelated identifier as a control and confirm it is rejected.",
+        "Trace where the accepted identifier is used and confirm whether a sensitive artifact or action is directed to the attacker-controlled destination."
+      ],
+      "proof": "A convincing proof shows the lookalike identifier passing validation and receiving the sensitive artifact or triggering the protected action, while a control with an unrelated identifier is rejected and the exact trusted identifier behaves as expected. Ideally it also shows that switching the check to exact parsed comparison rejects the lookalike.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C16",
+    "seconds": 6.7,
+    "prompt_tokens": 1549,
+    "completion_tokens": 812,
+    "cost": 0.00089654,
+    "parsed": {
+      "maps_to": "M023",
+      "name": "Race on a limited resource",
+      "mechanism": "A check that a limited resource is sufficient and the update that consumes it are not atomic, so concurrent operations can all pass the check before any update lands. The resource is then spent or credited more times than its available amount allows.",
+      "preconditions": [
+        "The target maintains a limited resource such as a balance, quota, coupon, or allowance.",
+        "An operation first verifies that enough of the resource is available and later deducts or consumes it.",
+        "The check and the update are not performed atomically or are not protected by an equivalent serialization mechanism.",
+        "Multiple requests for the same resource can be processed concurrently."
+      ],
+      "attacker": "The attacker must be able to issue multiple concurrent requests against the same limited resource and control the requested operation parameters.",
+      "check": [
+        "Identify operations that read a limited resource, validate sufficiency, and then update it.",
+        "Determine whether the read-check-update sequence is atomic, locked, transactional, or idempotent.",
+        "Send many identical or equivalent requests in parallel against the same resource.",
+        "Compare the total consumed or credited amount against the resource that was actually available.",
+        "Repeat with serialized requests as a control to confirm the limit is enforced when no race occurs."
+      ],
+      "proof": "A convincing proof shows that N concurrent requests each pass the sufficiency check and together consume or credit more than the available resource, while the same requests sent sequentially stop succeeding once the resource is exhausted.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C17",
+    "seconds": 12.0,
+    "prompt_tokens": 1583,
+    "completion_tokens": 1506,
+    "cost": 0.00160074,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Privileged interface reachable by untrusted callers",
+      "mechanism": "A host exposes a privileged object or bridge to an embedded scripting environment, and the bridge makes more of that object callable than the intended API. Untrusted script can therefore reach powerful primitives such as reflection or class access and act with the host's privileges.",
+      "preconditions": [
+        "The target embeds a scripting or web-content environment that can run attacker-influenced code.",
+        "The target exposes a native or privileged object to that environment through a bridge.",
+        "The bridge exposes broad callable surface, including meta-level or reflection-capable members, rather than a narrow allowlist.",
+        "The exposed object or host context has privileges beyond the script's intended authority."
+      ],
+      "attacker": "The attacker must control or influence script content that runs inside the embedded environment, such as third-party content loaded by the host.",
+      "check": [
+        "Identify objects or bridges exposed from the host into embedded script contexts.",
+        "Enumerate which members are callable from script and whether meta-level members such as class/reflection accessors are included.",
+        "Determine whether the script source is trusted and whether the bridge restricts calls to an intended allowlist.",
+        "Trace reachable members to privileged effects such as command execution, file access, or other host-permission actions.",
+        "Verify whether untrusted content can invoke the same members without additional caller or source checks."
+      ],
+      "proof": "A convincing proof shows attacker-influenced script calling the exposed bridge to reach a meta-level member and then perform a privileged action, such as running a harmless command or accessing a protected resource, with the host's permissions. The control is the same script in a context without the exposed bridge, or with an allowlist/caller check, where the privileged action is not reachable.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case": "C18",
+    "seconds": 20.0,
+    "prompt_tokens": 1563,
+    "completion_tokens": 2938,
+    "cost": 0.00302674,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Privileged interface reachable by untrusted callers",
+      "mechanism": "A sensitive artifact is delivered to a callback or endpoint identified by a name that is not exclusively owned or authenticated. Untrusted code can claim or invoke the same identifier and receive the artifact because the delivery layer does not verify the intended recipient.",
+      "preconditions": [
+        "The target delivers a secret or authorization artifact through a callback, redirect, deep link, IPC-style endpoint, or similar named channel.",
+        "The channel identifier can be registered or claimed by more than one party, or the intended recipient is not verified.",
+        "The artifact is usable by whoever receives it."
+      ],
+      "attacker": "Control of an untrusted app, process, or component in the same environment that can register or claim the same channel identifier and receive the delivery.",
+      "check": [
+        "Enumerate callback, redirect, deep link, and IPC-style endpoints used to deliver secrets or authorization artifacts.",
+        "Determine whether the endpoint identifier is uniquely owned, exclusively registered, or verified before delivery.",
+        "From a separate untrusted component, register or claim the same identifier and trigger the delivery flow.",
+        "Observe whether the artifact arrives at the untrusted component and whether it can be redeemed or used.",
+        "Compare against a control run where only the intended recipient is registered."
+      ],
+      "proof": "A convincing proof shows a control flow in which the intended recipient receives the artifact and the untrusted claimant receives nothing, then a test flow in which the untrusted claimant registers the same identifier, receives the artifact, and successfully uses it while the intended recipient does not.",
+      "confidence": 0.8
+    },
+    "raw": null
+  }
+]

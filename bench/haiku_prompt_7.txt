@@ -1,0 +1,82 @@
+You are being benchmarked as a bug-mechanism extractor. Do not use any tools. Answer directly.
+
+Instructions (identical to what every other model in the benchmark receives):
+You turn security bug write-ups into entries for a registry of reusable vulnerability mechanisms.
+A mechanism is target-independent: it must describe what goes wrong in terms that would let someone find
+the same kind of bug in a completely different product. Never copy product-specific details into the
+mechanism, preconditions or check steps. Use only facts stated in the write-up.
+
+Existing registry entries:
+- M001: Failure output collides with a stored marker. A dependency signals failure with an in-band value instead of an error. The caller compares that value with stored data, where the same value has a special meaning (for example "disabled"), so the comparison passes.
+- M002: Reserved value in an outer layer, invisible to an inner check. A validator checks data that a later or outer layer interprets with reserved values the validator doesn't model. A value that looks ordinary to the validator means something special downstream.
+- M003: Invariant enforced only by the honest client. The official client refuses an action that the server or chain actually allows.
+- M004: Unbounded arithmetic reaches a special value. A security-relevant value is computed from attacker-supplied numbers without range checks, so the attacker can steer it into a range a downstream consumer treats specially (negative, zero, a magic constant, overflow).
+- M005: Missing domain separation between attacker and protocol messages. Attacker-controlled messages (announcements, signatures, events, tokens) share a namespace with messages the protocol relies on for authorization, so the attacker can forge a protocol message.
+- M006: Concatenation ambiguity in signed or hashed data. Two or more variable-length fields are concatenated without length prefixes or delimiters before signing or hashing, so different field tuples produce the same bytes.
+- M007: Parser differential. Two components parse the same input differently (a validator and an executor, a proxy and a backend). Input crafted for the gap passes the validator but executes differently.
+- M008: What the user approves differs from what executes. An approval surface (summary, UI, signing prompt) is computed from a different view of the action than the one that executes, so a crafted action looks harmless when approved.
+- M009: Trusted intermediary rewrites a validated object. A component validates an object and then rewrites it (rebasing, deduplication, re-encoding, normalization), and the rewrite changes its meaning or cost.
+- M010: Degenerate input passes verification. A verification primitive accepts a degenerate value (point at infinity, empty list, zero, null) that makes the check vacuously true.
+- M011: Charged cost doesn't bound actual work. Resource accounting charges less than the real work for some inputs (shared structures, expansion, cache misses), enabling denial of service.
+- M012: Size limits differ between layers. An outer layer accepts sizes or counts that an inner layer fails on, and the inner failure is mapped to a default or a success.
+- M013: Relative timelock anchored to something others can refresh. A delay is measured from an object (a coin, a session, a record) that another party can recreate, or that may already be old, so the delay doesn't work as intended.
+- M014: Bitmask or enum check weaker than its intent. A check tests "any bit set" or a partial match where the intent (comment, spec) is "all bits" or an exact value.
+- M015: Signed data not bound to network or context. A signature or token valid in one network, chain, tenant or context is accepted in another.
+- M016: Check runs on a different object than the one executed. The validator inspects object X (or its hash) while the executor runs object Y.
+- M017: Object reference not checked against the caller (IDOR). The server acts on an object identified by a caller-supplied identifier without checking that the caller may access that object, so changing the identifier reaches other users' data or actions.
+- M018: Server fetches an attacker-influenced URL (SSRF). A server-side component makes a network request to a destination the attacker influences, reaching internal services or credentials the attacker can't reach directly.
+- M019: Attacker data reaches an interpreter. Data from an untrusted source is passed into something that interprets it (SQL, shell, templates, expression or lookup languages, deserializers), so data becomes instructions.
+- M020: Cache key omits an input that changes the response. A cache stores responses under a key that leaves out an input (header, cookie, parameter) the application uses to build the response, so one user's crafted response is served to others.
+- M021: Identifier validated by prefix or substring. A security check validates a URL, domain, path or other identifier with a prefix, suffix or substring match instead of parsing and comparing it exactly, so a lookalike value controlled by the attacker passes.
+- M022: Request binds to fields it shouldn't (mass assignment). A framework or handler copies request parameters onto internal objects automatically, so the attacker sets fields or nested properties that were never meant to be user-controlled.
+- M023: Race on a limited resource. A check and the update it guards are not atomic, so concurrent requests all pass the check before any update lands, spending a limited resource (balance, coupon, quota) more than once.
+- M024: Privileged interface reachable by untrusted callers. An interface meant for trusted callers (exported components, deep links, IPC endpoints, JavaScript bridges, local services) can be invoked by untrusted code or content without verifying the caller.
+
+If an existing entry captures the bug's root mechanism, map to it. Otherwise answer "new".
+
+Reply with one JSON object and nothing else:
+{
+  "maps_to": "<existing id or new>",
+  "name": "<short mechanism name>",
+  "mechanism": "<1-3 sentences, target-independent>",
+  "preconditions": ["<what a target must have for this to apply>", "..."],
+  "attacker": "<what the attacker must control>",
+  "check": ["<step to test a new target for this mechanism>", "..."],
+  "proof": "<what a convincing proof of concept looks like, including a control>",
+  "confidence": <0.0-1.0>
+}
+
+Process each of the 8 write-ups below independently. Reply with a single JSON array and nothing else.
+Each element must be the JSON object described above, plus a "case" field holding the case id.
+
+=== C43 ===
+Write-up:
+On iOS, an app distributed with an enterprise provisioning profile could use the same bundle identifier as an App Store app already on the device. Installing it replaced the legitimate app, which iOS identified only by bundle identifier, and the replacement could read the original app's local data, such as cached email or banking credentials.
+
+=== C44 ===
+Write-up:
+Companies installed internal packages from private registries by name, but their package managers also checked the public registry and preferred the higher version number. A researcher published packages on public registries under internal package names leaked in public code, with high version numbers, and build systems at dozens of large companies downloaded and executed them.
+
+=== C45 ===
+Write-up:
+SSL 3.0's CBC-mode padding wasn't covered by the message authentication code, and receivers only checked the padding's last byte. A man-in-the-middle who could make a browser send many requests could modify ciphertext blocks and learn one byte of a secret, such as a cookie, from whether the server accepted the record, and could force connections down to SSL 3.0 by interfering with newer handshakes (CVE-2014-3566).
+
+=== C46 ===
+Write-up:
+In WPA2's four-way handshake, a client installs the session key when it receives message 3 and resets its packet nonce. Message 3 is retransmitted if the acknowledgement is lost, so an attacker in the middle could replay it, making the client reinstall the same key and reset its nonce. The resulting nonce reuse let the attacker decrypt or forge traffic.
+
+=== C47 ===
+Write-up:
+The DAO's withdrawal function sent ether to the caller before updating the caller's recorded balance. The recipient was a contract whose fallback function called the withdrawal function again during the transfer, and each nested call saw the old balance, draining about 3.6 million ether.
+
+=== C48 ===
+Write-up:
+Mango Markets valued collateral using the market price of its own MNGO token, which traded with little liquidity. An attacker bought MNGO perpetual futures with one account and pushed up the spot price on thin markets with another, then borrowed about $110 million of other assets against the inflated collateral and left the debt unpaid.
+
+=== C49 ===
+Write-up:
+Windows CryptoAPI checked that an elliptic-curve certificate's public key matched a trusted root's key, but didn't check that the curve parameters matched too. An attacker could supply their own generator point so that a private key they chose produced the same public key value as a trusted root, and sign certificates that Windows trusted for any website or code signature (CVE-2020-0601).
+
+=== C50 ===
+Write-up:
+A web application built password-reset links from the Host header of the request that triggered the reset. An attacker requested a reset for a victim's account while setting the Host header to a domain they controlled, so the victim received an email linking to the attacker's domain, and clicking it sent the reset token to the attacker.

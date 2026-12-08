@@ -1,0 +1,182 @@
+[
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C01",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M001",
+      "mechanism": "A dependency signals failure with an in-band string value instead of an error. The caller compares the computed result with stored data in which the same string means a disabled or no-credential state, so the failed computation matches the disabled record and the check passes."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C02",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M001",
+      "mechanism": "When an entry is absent, the lookup returns a default in-band zero value instead of signaling absence. The check then compares that value against a set of accepted values in which the zero value was added, so an absent (unproven) item is treated as accepted."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C03",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "new",
+      "mechanism": "A component reads verification results from an account that the caller supplies and assumes it is a trusted system-provided account. It does not check the account's identity or owner, so a caller-supplied account containing fabricated verification results is accepted as proof that the verification happened."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C04",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M007",
+      "mechanism": "Two components parse the same request framing differently: one uses a length header and the other uses a chunked encoding header when both are present."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C05",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "new",
+      "mechanism": "A component echoes back data using a length field supplied by the peer and copies that many bytes without checking the length against the size of the data actually received. The copy reads past the end of the received buffer into adjacent memory, which is then returned to the attacker."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C06",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "new",
+      "mechanism": "A verification routine has a duplicated control-flow statement that jumps to the cleanup path before the final check runs. The function's status variable still holds the success value from an earlier step, so the routine returns success without verifying the signature."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C07",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M024",
+      "mechanism": "A contract or module whose code is shared by many dependents is left uninitialized, and its initialization function is callable by anyone. The first caller becomes the owner and can then invoke a destructive operation (self-destruct or equivalent) that removes the shared code, so every dependent loses the ability to function."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C08",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "new",
+      "mechanism": "A channel's integrity protection relies on per-message sequence counters that are not reset or authenticated during the key exchange phase. An in-path attacker who injects extra messages before the handshake completes and deletes the same number afterwards keeps the counters consistent, so integrity checks still pass while messages are removed or silently inserted."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C09",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M019",
+      "mechanism": "A logging or formatting component expands lookup expressions embedded in the message text it records; untrusted logged data is interpreted as instructions."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C10",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M018",
+      "mechanism": "A component in front of an application issues network requests to destinations the requester influences, reaching internal endpoints such as metadata services that return credentials."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C11",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M022",
+      "mechanism": "A handler copies every submitted request parameter onto an internal record without an allow-list, letting the attacker set an ownership field."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C12",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M022",
+      "mechanism": "A framework maps request parameters onto nested properties by path, reaching runtime objects such as a class loader."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C13",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "new",
+      "mechanism": "A verifier reads the algorithm identifier from the untrusted message itself and uses it to select the verification method. The attacker can select a method that is vacuous (no signature check) or one that interprets a public key as a symmetric secret, so the check passes without the attacker holding the key."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C14",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M020",
+      "mechanism": "A shared cache keys responses on a subset of the request inputs, but the application also builds the response from an input outside that key."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C15",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M021",
+      "mechanism": "The server checks that a caller-supplied redirect target begins with the registered value instead of parsing it and comparing its host exactly."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C16",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M023",
+      "mechanism": "A limited resource is checked and then updated in separate steps with no lock or conditional write between them."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C17",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "M024",
+      "mechanism": "A trusted component is exposed to untrusted script through a bridge that makes all public members callable, including reflective ones."
+    }
+  },
+  {
+    "model": "claude-haiku (subagent)",
+    "case": "C18",
+    "seconds": null,
+    "cost": null,
+    "parsed": {
+      "maps_to": "new",
+      "mechanism": "A sensitive value such as an authorization code is returned through a redirect to an identifier that is not owned exclusively by one application, such as a custom URL scheme. Any other application on the same device can register the same identifier and receive the redirect, then use the value to obtain the user's credential."
+    }
+  }
+]

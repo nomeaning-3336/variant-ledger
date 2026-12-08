@@ -1,0 +1,28 @@
+[
+  {
+    "model": "z-ai/glm-5.3-flash",
+    "case": "C13",
+    "seconds": 11.7,
+    "prompt_tokens": 1395,
+    "completion_tokens": 1016,
+    "cost": 0.00056365,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Verification algorithm chosen from the untrusted artifact",
+      "mechanism": "The verifier reads security-critical verification parameters (algorithm identifier, key type) from the attacker-controlled artifact itself instead of fixing them out-of-band. The attacker can therefore downgrade to a mode with no verification at all, or substitute a different algorithm family whose key material the attacker can obtain or derive (e.g., using public key material as a symmetric secret).",
+      "preconditions": [
+        "The system consumes a self-describing artifact (token, signed message) whose format includes a field selecting the verification algorithm or key type",
+        "The verifier trusts that field rather than pinning the algorithm and key type in server-side configuration"
+      ],
+      "attacker": "Control over the artifact's header/metadata (the algorithm identifier) and its payload, with no need for the private signing key",
+      "check": [
+        "Locate where verification parameters are selected and determine whether they come from the untrusted artifact or from fixed server configuration",
+        "Submit an artifact declaring a no-verification or null algorithm and observe whether it is accepted",
+        "Submit an artifact declaring an algorithm family different from the one the deployed key was generated for (e.g., a symmetric MAC where the key is asymmetric public material) and check whether it verifies"
+      ],
+      "proof": "A forged artifact whose header selects the weak mode verifies and grants access without knowledge of the private key. Control: the same forged payload with the correct, pinned algorithm is rejected, demonstrating the signature check exists but is bypassed purely by attacker-chosen algorithm selection.",
+      "confidence": 0.95
+    },
+    "raw": null
+  }
+]

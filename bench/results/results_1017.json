@@ -1,0 +1,508 @@
+[
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C01",
+    "seconds": 3.5,
+    "prompt_tokens": 1470,
+    "completion_tokens": 490,
+    "cost": 0.00024144,
+    "parsed": {
+      "maps_to": "M001",
+      "name": "Failure sentinel collides with stored disabled marker",
+      "mechanism": "A dependency signals failure by returning an in-band sentinel value instead of raising an error. The caller compares that returned value against stored authentication data, where the same sentinel is used to mark an account as having no usable credential, so the comparison succeeds.",
+      "preconditions": [
+        "The authentication path calls a dependency that returns a sentinel string on failure rather than reporting an error.",
+        "Accounts with the credential method disabled store that same sentinel in place of a real credential.",
+        "The caller compares the dependency output to the stored value without separately checking whether the dependency failed."
+      ],
+      "attacker": "An attacker who can submit a credential value that reliably causes the dependency to fail and return the sentinel.",
+      "check": [
+        "Identify authentication code that compares a dependency-produced credential representation with stored account data.",
+        "Determine whether the dependency returns a fixed in-band value on failure instead of an error.",
+        "Check whether stored records for disabled or unusable credentials contain that same fixed value.",
+        "Submit inputs that force the dependency to fail and observe whether authentication is accepted."
+      ],
+      "proof": "A proof shows a login attempt with a crafted credential that forces the dependency to return the failure sentinel, and the target accepts it for an account whose stored credential is the same sentinel. A control uses a normal account with a real credential and shows the crafted input does not authenticate, or uses a fixed version and shows the failure is handled as an error.",
+      "confidence": 0.99
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C02",
+    "seconds": 3.7,
+    "prompt_tokens": 1445,
+    "completion_tokens": 590,
+    "cost": 0.00039555,
+    "parsed": {
+      "maps_to": "M010",
+      "name": "Default value accepted as proof",
+      "mechanism": "A verification step checks whether a looked-up value belongs to an accepted set, but absent or uninitialized records resolve to a default value that is itself present in the accepted set. This makes an unproven or unauthenticated item indistinguishable from an approved one.",
+      "preconditions": [
+        "The system verifies items by checking membership in an accepted set.",
+        "Looking up an absent or unproven item returns a default value rather than an error.",
+        "The default value is included in the accepted set, often through initialization or upgrade."
+      ],
+      "attacker": "An attacker who can submit or replay an item that has never been proven or approved.",
+      "check": [
+        "Find the verification path that checks whether an item's recorded value is in an accepted set.",
+        "Determine what value is returned when the item has no recorded entry.",
+        "Check whether that default value is present in the accepted set after initialization or upgrade.",
+        "Submit an unproven item and observe whether it passes verification and triggers the protected action."
+      ],
+      "proof": "Show that an unproven item is rejected under normal conditions but accepted after the default value is added to the accepted set. Include a control demonstrating that a genuinely proven item succeeds while an unproven item fails when the default is not accepted.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C03",
+    "seconds": 11.3,
+    "prompt_tokens": 1434,
+    "completion_tokens": 1858,
+    "cost": 0.00096516,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Unauthenticated verification-result source",
+      "mechanism": "A verifier reads a prior verification result from a caller-supplied container and does not authenticate that the container is the trusted system-provided one. The caller substitutes a fake container containing fabricated success results, so the verifier accepts forged data as if it had been verified.",
+      "preconditions": [
+        "The target has a verification step that consumes results produced by an earlier instruction or component.",
+        "The source of those results is passed in as a caller-controlled reference or parameter.",
+        "The code trusts that reference without checking its identity, type, owner, or provenance against the expected trusted source.",
+        "The attacker can supply an arbitrary reference and populate it with fabricated result data."
+      ],
+      "attacker": "The attacker controls the reference to the result container and its contents, and can cause the verifier to read from that container instead of the trusted source.",
+      "check": [
+        "Locate verification routines that read external result records or prior-instruction outputs.",
+        "Determine whether the routine validates the supplied source against the expected trusted account, type, owner, or provenance.",
+        "Attempt to pass a lookalike container populated with fabricated success records.",
+        "Observe whether the verifier accepts the fabricated results and proceeds to a privileged action."
+      ],
+      "proof": "A proof of concept supplies a fake result container with fabricated success records, causing the verifier to accept a forged message and perform a privileged action without the real verification having occurred. A control run using the genuine trusted source, or a build with source authentication enforced, rejects the same fabricated container.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C04",
+    "seconds": 5.5,
+    "prompt_tokens": 1437,
+    "completion_tokens": 480,
+    "cost": 0.00034533,
+    "parsed": {
+      "maps_to": "M007",
+      "name": "Parser differential in message framing",
+      "mechanism": "Two components in a request path parse the same message using different rules for determining its length or boundaries. A crafted message is interpreted by one component as ending at one point and by the other as continuing, so data intended as body is treated as a separate message by the downstream component.",
+      "preconditions": [
+        "A message passes through at least two parsers or processing layers.",
+        "The parsers accept ambiguous or conflicting framing indicators.",
+        "The layers resolve the ambiguity differently.",
+        "The downstream layer reuses the connection or buffer for subsequent messages."
+      ],
+      "attacker": "The attacker can send a message containing conflicting framing indicators that both layers accept.",
+      "check": [
+        "Identify all components that parse the same message before it reaches the protected action.",
+        "Determine how each component decides message boundaries when multiple framing indicators are present.",
+        "Send a message with conflicting indicators and observe whether the downstream component treats trailing bytes as a new message.",
+        "Verify whether the smuggled message bypasses controls enforced by the outer component."
+      ],
+      "proof": "A crafted request with conflicting framing indicators causes the downstream component to process attacker-controlled trailing bytes as a separate request that bypasses the outer component's access controls. A control request without the conflicting indicators is handled normally and does not produce the smuggled request.",
+      "confidence": 0.98
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C05",
+    "seconds": 6.8,
+    "prompt_tokens": 1428,
+    "completion_tokens": 796,
+    "cost": 0.00048672,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Unchecked length field causes out-of-bounds read",
+      "mechanism": "A parser trusts an attacker-supplied length field and copies or returns that many bytes from a buffer whose actual received size is smaller, so adjacent memory is disclosed or corrupted.",
+      "preconditions": [
+        "The protocol message contains a length field describing a payload.",
+        "The implementation uses the claimed length without validating it against the actual received data size.",
+        "The response or processing path copies or returns data based on that claimed length."
+      ],
+      "attacker": "The attacker controls the claimed length field and can send a message whose actual payload is shorter than the claimed length.",
+      "check": [
+        "Send a valid message with a length field matching the actual payload and confirm the response contains only the sent payload.",
+        "Send a message with a length field larger than the actual payload and observe whether the response includes bytes beyond the sent data.",
+        "Vary the claimed length and actual payload size to confirm the response size follows the claimed length rather than the received size."
+      ],
+      "proof": "A proof of concept sends a short payload with an oversized length field and shows the response containing bytes that were never sent. A control request with a correct length field returns only the supplied payload, demonstrating that the extra bytes come from unchecked length handling.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C06",
+    "seconds": 7.2,
+    "prompt_tokens": 1433,
+    "completion_tokens": 712,
+    "cost": 0.00044937,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Verification skipped by early exit with stale success status",
+      "mechanism": "A verification routine can jump to cleanup or return before performing its final check, while the shared status variable still holds a success value from an earlier step. The routine therefore reports success without actually validating the final condition.",
+      "preconditions": [
+        "A verification routine performs multiple checks and stores status in a shared variable.",
+        "A control-flow path can reach cleanup or return before the final verification step.",
+        "The status variable is not reset to failure on that early-exit path.",
+        "The caller trusts the routine's success result for a security decision."
+      ],
+      "attacker": "The attacker supplies the value that should be rejected by the skipped final check, such as an invalid signature or proof.",
+      "check": [
+        "Inspect the verification routine for unconditional jumps, early returns, or cleanup paths that bypass the final check.",
+        "Confirm whether the status variable can retain a success value from an earlier step on that path.",
+        "Exercise the routine with an invalid value and observe whether it returns success.",
+        "Compare against a control run with a valid value and against a corrected routine that performs the final check."
+      ],
+      "proof": "A proof shows the verification routine accepting an invalid signature or proof as valid, while a control implementation that reaches the final check rejects the same input. The demonstration should also show that the accepted invalid input enables the protected action, such as impersonation or bypassing authentication.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C07",
+    "seconds": 8.3,
+    "prompt_tokens": 1425,
+    "completion_tokens": 1313,
+    "cost": 0.0007191,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Uninitialized shared implementation exposes privileged setup",
+      "mechanism": "A shared implementation or service object used by many dependents exposes an initialization or setup routine to any caller and is left uninitialized. An attacker invokes that routine to become the privileged owner/controller, then calls a destructive privileged operation on the shared object, causing every dependent to lose the functionality it relies on.",
+      "preconditions": [
+        "Multiple dependents delegate to or rely on one shared implementation object.",
+        "The shared object has an initialization or setup routine that grants ownership/control and is callable by any caller.",
+        "The shared object is left uninitialized, so the first caller can claim control.",
+        "A privileged destructive operation is available to the owner/controller and affects all dependents."
+      ],
+      "attacker": "Any untrusted caller able to invoke the public initialization routine and then invoke privileged owner-only operations.",
+      "check": [
+        "Identify shared implementation objects that dependents delegate to or rely on.",
+        "Check whether the implementation has an initialization/setup routine and whether it is already initialized.",
+        "Call the initialization routine from an unrelated account and verify whether it grants ownership or control.",
+        "If control is obtained, inspect privileged operations for destructive effects on the shared object and its dependents."
+      ],
+      "proof": "On a test deployment, deploy a shared implementation and dependent instances, call the implementation's initialization routine from an unrelated account, confirm that account becomes owner/controller, then invoke the destructive privileged operation and show that dependent instances stop functioning. Include a control where the implementation is already initialized and the same initialization and destructive calls from the unrelated account are rejected.",
+      "confidence": 0.78
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C08",
+    "seconds": 8.2,
+    "prompt_tokens": 1447,
+    "completion_tokens": 1075,
+    "cost": 0.00061398,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Unauthenticated sequence numbers allow silent message deletion",
+      "mechanism": "A protocol protects messages with integrity checks that include a sequence number, but the sequence number itself is not authenticated or reset at handshake boundaries. An attacker can inject extra messages to advance the sequence and then delete an equal number of real messages, keeping sequence continuity so integrity checks still pass and the deleted messages go unnoticed.",
+      "preconditions": [
+        "The protocol uses sequence numbers as input to message integrity protection.",
+        "Sequence numbers are not covered by the authenticated transcript or otherwise authenticated/reset at handshake or rekey boundaries.",
+        "An attacker can inject messages and drop messages on the connection.",
+        "Deleting a message during or around the handshake causes a security-relevant downgrade or state change."
+      ],
+      "attacker": "A network man-in-the-middle who can inject messages and drop messages in the protected connection.",
+      "check": [
+        "Identify whether sequence numbers are included in the authenticated transcript or reset/authenticated at handshake and rekey boundaries.",
+        "Attempt to inject a benign or ignored message before a handshake completes and delete an equal number of real messages afterwards.",
+        "Verify whether the deletion is detected by the integrity check or whether the connection continues with the deleted message missing."
+      ],
+      "proof": "A man-in-the-middle proof of concept that injects an ignored message before the handshake and deletes a security-relevant negotiation message afterwards, causing a downgrade while integrity checks still pass. Include a control run without the injection/deletion showing the deletion is detected or the downgrade does not occur.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C09",
+    "seconds": 4.2,
+    "prompt_tokens": 1421,
+    "completion_tokens": 460,
+    "cost": 0.00022353,
+    "parsed": {
+      "maps_to": "M019",
+      "name": "Untrusted data evaluated by lookup interpreter",
+      "mechanism": "Data from an untrusted source is passed into an expression or lookup interpreter that resolves embedded references, so attacker-controlled text becomes instructions and can trigger external fetches or code loading.",
+      "preconditions": [
+        "A component evaluates expression or lookup syntax found inside data it processes.",
+        "The evaluated data can originate from an attacker-controlled input path.",
+        "The expression language supports references that perform network access, resource loading, or other dangerous side effects."
+      ],
+      "attacker": "Control over a string that the target will process through the expression or lookup interpreter.",
+      "check": [
+        "Identify inputs that are passed into expression, template, or lookup evaluation.",
+        "Determine whether those inputs can be influenced by an untrusted party.",
+        "Test whether embedded lookup syntax causes observable external resolution or side effects.",
+        "Verify whether disabling lookup evaluation or escaping the input prevents the behavior."
+      ],
+      "proof": "Submit an input containing lookup syntax that points to an attacker-controlled listener and show that the target performs the external request or resolves the reference. Include a control input with the same structure but without executable lookup syntax, or with lookups disabled, showing no external request occurs.",
+      "confidence": 0.98
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C10",
+    "seconds": 6.6,
+    "prompt_tokens": 1423,
+    "completion_tokens": 794,
+    "cost": 0.000610245,
+    "parsed": {
+      "maps_to": "M018",
+      "name": "Server-side request to attacker-chosen destination",
+      "mechanism": "A server-side component makes a network request to a destination the attacker can influence, so the attacker can direct it to internal services or metadata endpoints that are not directly reachable from outside.",
+      "preconditions": [
+        "The target has a server-side component that fetches or forwards requests to a destination derived from attacker input.",
+        "That component can reach internal network addresses, local services, or metadata endpoints.",
+        "The response or side effect of the internal request is observable or usable by the attacker."
+      ],
+      "attacker": "Control over the destination address or URL used by the server-side request.",
+      "check": [
+        "Identify features where the server fetches a URL or forwards a request to a caller-supplied destination.",
+        "Point the destination at an attacker-controlled listener and confirm the request originates from the server.",
+        "Then point it at an internal address or metadata endpoint and determine whether the server returns or acts on the internal response."
+      ],
+      "proof": "A controlled demonstration showing the server fetching an attacker-specified external URL, then fetching an internal-only endpoint through the same path and returning data or credentials that the attacker could not obtain directly. Include a control request to a benign external destination to show normal behavior differs from the internal-target request.",
+      "confidence": 0.99
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C11",
+    "seconds": 3.3,
+    "prompt_tokens": 1402,
+    "completion_tokens": 488,
+    "cost": 0.00034578,
+    "parsed": {
+      "maps_to": "M022",
+      "name": "Mass assignment of ownership field",
+      "mechanism": "A request handler copies all submitted parameters directly onto a new internal object instead of restricting them to an allowlist. The attacker includes a sensitive field, such as an owner or foreign-key identifier, causing the created object to be attached to another account or context.",
+      "preconditions": [
+        "The target automatically binds request parameters to internal object fields.",
+        "A security-sensitive field, such as ownership or a foreign key, is writable through this binding.",
+        "The handler does not enforce an allowlist of user-controlled fields."
+      ],
+      "attacker": "The attacker controls the request parameters submitted to the object-creation or update handler.",
+      "check": [
+        "Identify handlers that create or update objects by copying request parameters onto them.",
+        "Determine whether sensitive fields such as owner identifiers, role flags, or foreign keys are included in the binding.",
+        "Submit a request containing a sensitive field not intended to be user-controlled and verify whether it changes the created object's ownership or privileges."
+      ],
+      "proof": "Create an object through the normal handler while injecting a sensitive ownership field pointing to a victim account. Show that the object is attached to the victim. As a control, repeat the request without the injected field and show that the object is attached to the attacker's own account.",
+      "confidence": 0.99
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C12",
+    "seconds": 6.6,
+    "prompt_tokens": 1419,
+    "completion_tokens": 662,
+    "cost": 0.00031425,
+    "parsed": {
+      "maps_to": "M022",
+      "name": "Nested property mass assignment reaches privileged object graph",
+      "mechanism": "A framework automatically copies request parameters onto nested properties of internal objects, so an attacker can set fields and nested properties that were never meant to be user-controlled. By traversing the object graph, the attacker reaches privileged configuration or class-loading state and changes behavior beyond the intended request schema.",
+      "preconditions": [
+        "The target automatically binds request parameters onto internal objects.",
+        "Binding supports nested property paths rather than only a fixed allowlist of fields.",
+        "A sensitive object, configuration, or class-loading state is reachable through the bound object graph.",
+        "The reached state can influence a security-relevant action such as logging, file writing, or code loading."
+      ],
+      "attacker": "The attacker controls request parameter names and values, including nested property paths, sent to an endpoint that performs automatic binding.",
+      "check": [
+        "Identify endpoints that bind request parameters onto objects or controller arguments.",
+        "Send a request with a benign nested property path that is not part of the intended schema and observe whether it is accepted or reflected in behavior.",
+        "Send a control request with an unknown top-level property and compare rejection or binding behavior.",
+        "Probe whether nested paths can reach sensitive configuration or class-loading state without directly naming target-specific classes."
+      ],
+      "proof": "A convincing proof shows a crafted request setting a nested property outside the intended schema and causing a security-relevant state change, while a control request using an unknown or disallowed property is rejected or has no effect. The proof should demonstrate reachability of the privileged state through the binding path, not merely acceptance of an extra parameter.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C13",
+    "seconds": 11.8,
+    "prompt_tokens": 1408,
+    "completion_tokens": 1791,
+    "cost": 0.00093267,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Attacker-selected verification algorithm",
+      "mechanism": "A verifier reads the algorithm identifier from the untrusted message and uses it to choose how to verify, instead of enforcing a fixed algorithm from local policy. The attacker can select a weaker or different algorithm, including a no-signature mode or one whose key material is public, so verification succeeds without a valid signature under the intended algorithm.",
+      "preconditions": [
+        "The message format carries an algorithm or method identifier that the verifier honors.",
+        "The verifier supports multiple verification algorithms or a no-signature mode.",
+        "The attacker can modify the algorithm identifier and submit the message to the verifier.",
+        "For key-type confusion, key material used by the intended algorithm is public or can be reused as a secret by another supported algorithm."
+      ],
+      "attacker": "The attacker controls the algorithm identifier and payload of a message submitted to the verifier, and may know public key material used by the intended algorithm.",
+      "check": [
+        "Locate the verification path and confirm whether the algorithm is selected from the message or from local configuration.",
+        "Submit a message with the algorithm set to a no-signature or degenerate mode and a modified payload; observe whether it is accepted.",
+        "Submit a message with an alternate algorithm that reuses the intended algorithm's public key as a symmetric secret; observe whether it is accepted.",
+        "Confirm a control message using the intended algorithm with an invalid signature is rejected."
+      ],
+      "proof": "A forged message with a modified payload and an attacker-chosen algorithm is accepted, while the same modified payload under the intended algorithm with an invalid signature is rejected; include a valid control message under the intended algorithm to show the verifier otherwise works.",
+      "confidence": 0.9
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C14",
+    "seconds": 6.6,
+    "prompt_tokens": 1424,
+    "completion_tokens": 693,
+    "cost": 0.00044001,
+    "parsed": {
+      "maps_to": "M020",
+      "name": "Cache key omits an input that shapes the response",
+      "mechanism": "A caching layer stores responses under a key derived from only some of the request inputs, while the application builds the response using an additional input that is not part of the key. An attacker who controls that unkeyed input gets a response containing attacker-chosen content stored under a key that other users will request.",
+      "preconditions": [
+        "A shared cache sits in front of the application and serves responses to multiple users.",
+        "The cache key is computed from a subset of request inputs (for example path plus one host header).",
+        "The application derives part of the response (links, script sources, redirects, absolute URLs) from an input outside that key, such as another header, cookie, or parameter.",
+        "The attacker can cause a response to be stored and later retrieved by other users."
+      ],
+      "attacker": "Control over the unkeyed request input (e.g. a forwarding/host-style header) and the ability to make the poisoned response be cached under a key a victim will request.",
+      "check": [
+        "Enumerate request inputs the application reflects into the response body or headers (host-style headers, cookies, query parameters, language headers).",
+        "Send a request with a unique marker in one such input and inspect whether the marker appears in the response.",
+        "Repeat the same request without the marker (or from a second client) and check whether the cached response still contains the marker.",
+        "Confirm the response is served from cache (cache hit headers, timing, or absence of origin-side effects) and that the marker persists for a different requester."
+      ],
+      "proof": "Request the target URL with the unkeyed input set to an attacker-controlled value and observe the response is cached; then request the same URL without that input from a separate client and show the attacker value is still returned. Include a control: the same URL with a cache-busting parameter, or with the input absent from the start, returns the legitimate value, showing the difference is due to the poisoned cache entry rather than normal reflection.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C15",
+    "seconds": 5.1,
+    "prompt_tokens": 1403,
+    "completion_tokens": 628,
+    "cost": 0.00040887,
+    "parsed": {
+      "maps_to": "M021",
+      "name": "Prefix-matched redirect identifier",
+      "mechanism": "A security check validates a caller-supplied URL or identifier by prefix or substring match instead of parsing it and comparing the exact allowed value. An attacker-controlled lookalike value that begins with the trusted value passes the check and receives data intended for the trusted destination.",
+      "preconditions": [
+        "The target accepts a caller-supplied redirect, callback, or destination identifier.",
+        "The target validates that identifier against an allowed value using a prefix, suffix, or substring match rather than exact parsing and comparison.",
+        "The attacker can control or register a lookalike identifier that contains the trusted value as a prefix or substring.",
+        "Sensitive data or credentials are delivered to the supplied destination."
+      ],
+      "attacker": "The attacker controls the supplied redirect or destination identifier and can host a lookalike domain or path that begins with the trusted value.",
+      "check": [
+        "Locate where a caller-supplied redirect or destination identifier is validated against an allowed value.",
+        "Submit the exact allowed value and confirm it is accepted.",
+        "Submit a lookalike value that starts with the allowed value but resolves to an attacker-controlled destination.",
+        "Observe whether the lookalike is accepted and whether sensitive data is sent to it."
+      ],
+      "proof": "A proof shows the exact registered destination receiving the credential or token as a control, then shows a crafted lookalike destination beginning with the registered value being accepted and receiving the same credential or token at an attacker-controlled endpoint.",
+      "confidence": 0.98
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C16",
+    "seconds": 3.5,
+    "prompt_tokens": 1396,
+    "completion_tokens": 332,
+    "cost": 0.00027504,
+    "parsed": {
+      "maps_to": "M023",
+      "name": "Race on a limited resource",
+      "mechanism": "A balance check and the deduction it guards are not atomic, so concurrent requests for the same source all observe sufficient funds before any deduction lands. The same limited resource is then spent or credited multiple times.",
+      "preconditions": [
+        "A limited resource (balance, quota, coupon) is validated and then decremented in separate, non-atomic steps.",
+        "The operation can be invoked repeatedly and concurrently against the same source object.",
+        "No locking, serialization, or atomic conditional update protects the check-and-deduct sequence."
+      ],
+      "attacker": "Ability to send many simultaneous requests that each draw on the same source resource.",
+      "check": [
+        "Identify an operation that checks a limited resource and then updates it in a later step.",
+        "Send many concurrent requests against the same source object so they all pass the check before any update commits.",
+        "Observe whether the total credited or consumed exceeds the resource's actual amount."
+      ],
+      "proof": "Fire N simultaneous transfers from one source with a balance sufficient for only one, and show that multiple transfers succeed and the destination is credited more than the source held. A control run with the same requests sent sequentially shows only one succeeds and the balance is deducted correctly.",
+      "confidence": 0.97
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C17",
+    "seconds": 3.9,
+    "prompt_tokens": 1427,
+    "completion_tokens": 541,
+    "cost": 0.00037188,
+    "parsed": {
+      "maps_to": "M024",
+      "name": "Privileged bridge exposed to untrusted content",
+      "mechanism": "An interface intended for trusted callers is exposed to untrusted code or content without verifying the caller. The exposed surface includes methods that allow reflection or otherwise reach privileged operations, so untrusted content can invoke capabilities it was never meant to access.",
+      "preconditions": [
+        "A privileged interface or bridge is reachable from untrusted code or content.",
+        "The interface does not verify that the caller is trusted.",
+        "The exposed surface includes methods that permit reflection, object traversal, or other privileged operations."
+      ],
+      "attacker": "Control over content or code executed in the context that can reach the exposed interface.",
+      "check": [
+        "Identify interfaces or bridges exposed to untrusted content.",
+        "Enumerate the methods callable through the exposed interface.",
+        "Determine whether any callable method enables reflection, object traversal, or access to privileged operations.",
+        "Attempt to invoke a benign privileged action through the exposed interface from untrusted content."
+      ],
+      "proof": "A proof of concept loads attacker-controlled content that invokes the exposed interface to perform a harmless privileged action, such as creating a marker file or reading a test value. A control run with the interface absent or with caller verification enforced must fail to perform the same action.",
+      "confidence": 0.95
+    },
+    "raw": null
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "case": "C18",
+    "seconds": 31.4,
+    "prompt_tokens": 1405,
+    "completion_tokens": 3515,
+    "cost": 0.0017082,
+    "parsed": {
+      "maps_to": "new",
+      "name": "Credential delivered to a shared URI scheme",
+      "mechanism": "An authorization flow delivers a credential to a custom URI scheme that the operating system does not bind to a single application. Any app on the device can register the same scheme and receive the redirect, then redeem the credential.",
+      "preconditions": [
+        "The platform allows multiple applications to register the same custom URI scheme.",
+        "The authorization flow uses that custom scheme as the redirect target.",
+        "The delivered credential is redeemable by whoever receives it, without a proof-of-possession check such as PKCE."
+      ],
+      "attacker": "Ability to install an application on the victim's device that registers the target custom URI scheme.",
+      "check": [
+        "Inspect the redirect URI used by the authorization flow; if it is a custom scheme, attempt to register the same scheme from a second app and complete the flow.",
+        "Verify whether the token exchange requires a secret or PKCE verifier that the intercepting app would not have."
+      ],
+      "proof": "A malicious app registers the scheme, the victim completes authorization, the malicious app receives the code and exchanges it for an access token. Control: with the malicious app absent, the legitimate app receives the code; with PKCE enforced, the intercepted code cannot be exchanged.",
+      "confidence": 0.9
+    },
+    "raw": null
+  }
+]

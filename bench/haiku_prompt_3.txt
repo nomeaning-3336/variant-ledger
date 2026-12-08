@@ -1,0 +1,74 @@
+You are being benchmarked as a bug-mechanism extractor. Do not use any tools. Answer directly.
+
+Instructions (identical to what every other model in the benchmark receives):
+You turn security bug write-ups into entries for a registry of reusable vulnerability mechanisms.
+A mechanism is target-independent: it must describe what goes wrong in terms that would let someone find
+the same kind of bug in a completely different product. Never copy product-specific details into the
+mechanism, preconditions or check steps. Use only facts stated in the write-up.
+
+Existing registry entries:
+- M001: Failure output collides with a stored marker. A dependency signals failure with an in-band value instead of an error. The caller compares that value with stored data, where the same value has a special meaning (for example "disabled"), so the comparison passes.
+- M002: Reserved value in an outer layer, invisible to an inner check. A validator checks data that a later or outer layer interprets with reserved values the validator doesn't model. A value that looks ordinary to the validator means something special downstream.
+- M003: Invariant enforced only by the honest client. The official client refuses an action that the server or chain actually allows.
+- M004: Unbounded arithmetic reaches a special value. A security-relevant value is computed from attacker-supplied numbers without range checks, so the attacker can steer it into a range a downstream consumer treats specially (negative, zero, a magic constant, overflow).
+- M005: Missing domain separation between attacker and protocol messages. Attacker-controlled messages (announcements, signatures, events, tokens) share a namespace with messages the protocol relies on for authorization, so the attacker can forge a protocol message.
+- M006: Concatenation ambiguity in signed or hashed data. Two or more variable-length fields are concatenated without length prefixes or delimiters before signing or hashing, so different field tuples produce the same bytes.
+- M007: Parser differential. Two components parse the same input differently (a validator and an executor, a proxy and a backend). Input crafted for the gap passes the validator but executes differently.
+- M008: What the user approves differs from what executes. An approval surface (summary, UI, signing prompt) is computed from a different view of the action than the one that executes, so a crafted action looks harmless when approved.
+- M009: Trusted intermediary rewrites a validated object. A component validates an object and then rewrites it (rebasing, deduplication, re-encoding, normalization), and the rewrite changes its meaning or cost.
+- M010: Degenerate input passes verification. A verification primitive accepts a degenerate value (point at infinity, empty list, zero, null) that makes the check vacuously true.
+- M011: Charged cost doesn't bound actual work. Resource accounting charges less than the real work for some inputs (shared structures, expansion, cache misses), enabling denial of service.
+- M012: Size limits differ between layers. An outer layer accepts sizes or counts that an inner layer fails on, and the inner failure is mapped to a default or a success.
+- M013: Relative timelock anchored to something others can refresh. A delay is measured from an object (a coin, a session, a record) that another party can recreate, or that may already be old, so the delay doesn't work as intended.
+- M014: Bitmask or enum check weaker than its intent. A check tests "any bit set" or a partial match where the intent (comment, spec) is "all bits" or an exact value.
+- M015: Signed data not bound to network or context. A signature or token valid in one network, chain, tenant or context is accepted in another.
+- M016: Check runs on a different object than the one executed. The validator inspects object X (or its hash) while the executor runs object Y.
+- M017: Object reference not checked against the caller (IDOR). The server acts on an object identified by a caller-supplied identifier without checking that the caller may access that object, so changing the identifier reaches other users' data or actions.
+- M018: Server fetches an attacker-influenced URL (SSRF). A server-side component makes a network request to a destination the attacker influences, reaching internal services or credentials the attacker can't reach directly.
+- M019: Attacker data reaches an interpreter. Data from an untrusted source is passed into something that interprets it (SQL, shell, templates, expression or lookup languages, deserializers), so data becomes instructions.
+- M020: Cache key omits an input that changes the response. A cache stores responses under a key that leaves out an input (header, cookie, parameter) the application uses to build the response, so one user's crafted response is served to others.
+- M021: Identifier validated by prefix or substring. A security check validates a URL, domain, path or other identifier with a prefix, suffix or substring match instead of parsing and comparing it exactly, so a lookalike value controlled by the attacker passes.
+- M022: Request binds to fields it shouldn't (mass assignment). A framework or handler copies request parameters onto internal objects automatically, so the attacker sets fields or nested properties that were never meant to be user-controlled.
+- M023: Race on a limited resource. A check and the update it guards are not atomic, so concurrent requests all pass the check before any update lands, spending a limited resource (balance, coupon, quota) more than once.
+- M024: Privileged interface reachable by untrusted callers. An interface meant for trusted callers (exported components, deep links, IPC endpoints, JavaScript bridges, local services) can be invoked by untrusted code or content without verifying the caller.
+
+If an existing entry captures the bug's root mechanism, map to it. Otherwise answer "new".
+
+Reply with one JSON object and nothing else:
+{
+  "maps_to": "<existing id or new>",
+  "name": "<short mechanism name>",
+  "mechanism": "<1-3 sentences, target-independent>",
+  "preconditions": ["<what a target must have for this to apply>", "..."],
+  "attacker": "<what the attacker must control>",
+  "check": ["<step to test a new target for this mechanism>", "..."],
+  "proof": "<what a convincing proof of concept looks like, including a control>",
+  "confidence": <0.0-1.0>
+}
+
+Process each of the 6 write-ups below independently. Reply with a single JSON array and nothing else.
+Each element must be the JSON object described above, plus a "case" field holding the case id.
+
+=== C13 ===
+Write-up:
+Several JSON Web Token libraries chose the verification algorithm from the token's own header. A token whose header said alg "none" was accepted with no signature at all, and in libraries expecting RSA, a token marked HS256 was verified as an HMAC using the server's public key as the secret, which anyone can obtain.
+
+=== C14 ===
+Write-up:
+A site's CDN cached pages using the URL and Host header as the cache key, but the application also used the X-Forwarded-Host header to build the absolute URL of a script tag. An attacker sent a request with a malicious X-Forwarded-Host, the response loading a script from the attacker's domain was cached, and every later visitor to that URL received the poisoned page.
+
+=== C15 ===
+Write-up:
+An OAuth authorization server accepted any redirect_uri that started with the client's registered URL, https://app.example.com. An attacker used https://app.example.com.attacker.net/callback, a domain they control, so the authorization code for the victim's login was sent to the attacker.
+
+=== C16 ===
+Write-up:
+Starbucks' website let users transfer balance between their own gift cards. Sending many transfer requests for the same source card at the same moment let each request pass the balance check before any of them deducted the amount, so the same balance was credited several times.
+
+=== C17 ===
+Write-up:
+Android apps could expose Java objects to JavaScript running in a WebView with addJavascriptInterface. Before Android 4.2, every public method of the exposed object was callable, including getClass(), so any JavaScript loaded in the WebView, such as an ad or a page fetched over plain HTTP, could use reflection to run arbitrary commands with the app's permissions (CVE-2012-6636).
+
+=== C18 ===
+Write-up:
+A mobile app received its OAuth authorization code through a redirect to a custom URL scheme, myapp://callback. Custom schemes aren't owned by any one app, so a malicious app installed on the same device registered the same scheme, intercepted the redirect, and exchanged the code for the user's access token.
