@@ -14,6 +14,6 @@ python3 -c "import yaml, pyarrow" 2>/dev/null || pip install -q pyyaml pyarrow
 [ -d "$H1/reports" ] || python3 -I "$HERE/hackerone_dataset.py" --out "$H1"
 rm -f "$HERE/../ledger/STOP"
 cd "$HERE"
-setsid nohup python3 -I -u ingest.py --corpus "$H1/reports,$CORPUS/advisories/github-reviewed" --effort max --workers 9 "$@" \
+setsid nohup python3 -I -u ingest.py --corpus "$H1/reports,$CORPUS/advisories/github-reviewed" --effort max "$@" \
   >> ../ledger/run.log 2>&1 < /dev/null &
 echo "Ledger build started. Progress: $(cd "$HERE/.." && pwd)/ledger/progress.md"

@@ -34,6 +34,7 @@ import os
 import pathlib
 import random
 import subprocess
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -47,7 +48,8 @@ SNAP_MODEL = "subq-snap-1.3"
 SAVANT_MODEL = "subq-savant-1.4"
 NEW = "new"
 SNAP_OPTIONS = 2400  # SubQ allows 2,500 options in one choice question
-SAVANT_TIMEOUT = 420  # seconds per answer; most take under a minute, and a round waits for its slowest
+SAVANT_TIMEOUT = 420  # seconds to wait for one answer; most take under two minutes, and a round waits for its slowest
+WRITE_BUDGET = 900  # seconds for one advisory, retries included; past that it fails and is retried on the next start
 SAVANT_INDEX = 3000  # registry entries shown to Savant per call, about 200k input tokens at most
 BASE_REGISTRY = pathlib.Path(__file__).resolve().parent / "base_registry.yaml"  # the hand-written starting entries
 ATTRIBUTION = ("Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
@@ -96,18 +98,22 @@ def one_line(s) -> str:
     return " ".join(str(s or "").split())
 
 
-def post(path: str, body: dict, timeout: int, retry_timeouts: bool = True) -> dict:
-    """POST to SubQ, retrying rate limits, server errors and network failures with backoff and jitter.
-    With retry_timeouts=False, a request that gets no answer within the timeout raises TimeoutError at once."""
+def post(path: str, body: dict, timeout: int, retry_timeouts: bool = True, deadline: float | None = None) -> dict:
+    """POST to SubQ, retrying rate limits, server errors and network failures with backoff and jitter, but never
+    past the deadline (a time.time() value), when one is given. With retry_timeouts=False, a request that gets no
+    answer within the timeout raises TimeoutError at once."""
     data = json.dumps(body).encode()
     last = None
     for attempt in range(8):
+        wait = timeout if deadline is None else min(timeout, deadline - time.time())
+        if wait < 1:
+            break
         req = urllib.request.Request(
             SUBQ + path, data=data,
             headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
         )
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with urllib.request.urlopen(req, timeout=wait) as resp:
                 return json.loads(resp.read())
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code}: {e.read()[:300]!r}"
@@ -115,10 +121,13 @@ def post(path: str, body: dict, timeout: int, retry_timeouts: bool = True) -> di
                 raise RuntimeError(last) from None
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, ValueError) as e:
             if not retry_timeouts and (isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError)):
-                raise TimeoutError(f"no answer within {timeout} s") from None
+                raise TimeoutError(f"no answer within {wait:.0f} s") from None
             last = repr(e)[:300]
-        time.sleep(min(300, 4 * 2 ** attempt) * (0.5 + random.random()))
-    raise RuntimeError(f"gave up after retries: {last}")
+        pause = min(300, 4 * 2 ** attempt) * (0.5 + random.random())
+        if deadline is not None and time.time() + pause >= deadline:
+            break
+        time.sleep(pause)
+    raise RuntimeError(f"gave up: {last or 'out of time'}")
 
 
 def extract_json(text: str) -> dict:
@@ -180,7 +189,7 @@ def snap(finding: dict, entries: list[dict]) -> dict:
         }},
     }
     start = time.time()
-    ans = post("/systemone", body, timeout=180)["answers"]["mechanism"]
+    ans = post("/systemone", body, timeout=180, deadline=start + 300)["answers"]["mechanism"]
     probs = ans.get("probabilities") or {}
     return {
         "choice": ans["choice"],
@@ -215,10 +224,11 @@ def write(finding: dict, entries: list[dict], by_id: dict, effort: str) -> dict:
     start, problem = time.time(), None
     for _ in range(3):
         try:
-            resp = post("/chat/completions", body, timeout=SAVANT_TIMEOUT, retry_timeouts=False)
-        except TimeoutError:
+            resp = post("/chat/completions", body, timeout=SAVANT_TIMEOUT, retry_timeouts=False,
+                        deadline=start + WRITE_BUDGET)
+        except TimeoutError as e:
             if body["reasoning_effort"] == "high":
-                return {"error": f"no answer within {SAVANT_TIMEOUT} s", "tokens_in": tokens_in, "tokens_out": tokens_out,
+                return {"error": str(e), "tokens_in": tokens_in, "tokens_out": tokens_out,
                         "seconds": round(time.time() - start, 1)}
             body["reasoning_effort"] = "high"  # an unusually slow answer: try once more with less reasoning
             continue
@@ -249,7 +259,7 @@ def merge_groups(proposals: list[tuple[str, dict]]) -> list[list[str]]:
     body = {"model": SAVANT_MODEL, "reasoning_effort": "high", "max_tokens": 32000,
             "messages": [{"role": "system", "content": MERGE}, {"role": "user", "content": listing}]}
     try:
-        resp = post("/chat/completions", body, timeout=1800)
+        resp = post("/chat/completions", body, timeout=600, deadline=time.time() + 900)
         groups = extract_json(resp["choices"][0]["message"]["content"] or "")["groups"]
         if sorted(t for g in groups for t in g) != sorted(ids) or any(not g for g in groups):
             raise ValueError("groups don't list every candidate exactly once")
@@ -259,10 +269,11 @@ def merge_groups(proposals: list[tuple[str, dict]]) -> list[list[str]]:
 
 
 def safe(fn, *args) -> dict:
+    start = time.time()
     try:
         return fn(*args)
     except Exception as e:  # noqa: BLE001
-        return {"error": repr(e)[:300]}
+        return {"error": repr(e)[:300], "seconds": round(time.time() - start, 1)}
 
 
 class Ledger:
@@ -318,10 +329,13 @@ class Ledger:
         self.records.extend(recs)
 
 
-def run_round(led: Ledger, rnd: int, batch: list[dict], args) -> tuple[list[dict], list[dict], float]:
-    """Decide one batch. Changes nothing in the ledger: apply() does that if the round is kept."""
+def run_round(led: Ledger, rnd: int, batch: list[dict], args) -> tuple[list[dict], list[dict], float, str]:
+    """Decide one batch. Changes nothing in the ledger: apply() does that if the round is kept.
+    Returns the records, the new entries, the share of advisories that failed, and where the time went."""
+    t0 = time.time()
     with cf.ThreadPoolExecutor(16) as pool:
         snaps = list(pool.map(lambda f: safe(snap, f, led.entries), batch))
+    t1 = time.time()
     recs, to_savant = [], []
     for f, s in zip(batch, snaps):
         rec = {"ghsa": f["id"], "round": rnd, "phase": led.phase, "snap": s}
@@ -333,8 +347,19 @@ def run_round(led: Ledger, rnd: int, batch: list[dict], args) -> tuple[list[dict
             to_savant.append((f, rec))
         recs.append(rec)
 
+    streak, lock = [0], threading.Lock()  # failed answers in a row
+
+    def decide(fr):
+        if streak[0] >= 10:  # SubQ is failing: don't spend each advisory's full budget finding that out again
+            return {"error": "skipped: the last 10 Savant calls failed"}
+        out = safe(write, fr[0], led.entries, led.by_id, args.effort)
+        with lock:
+            streak[0] = streak[0] + 1 if "error" in out else 0
+        return out
+
     with cf.ThreadPoolExecutor(args.workers) as pool:
-        outs = list(pool.map(lambda fr: safe(write, fr[0], led.entries, led.by_id, args.effort), to_savant))
+        outs = list(pool.map(decide, to_savant))
+    t2 = time.time()
     proposals = []  # (temp id, entry, finding, record)
     for (f, rec), w in zip(to_savant, outs):
         rec["savant"] = {k: w.get(k) for k in ("tokens_in", "tokens_out", "seconds", "effort", "error") if w.get(k) is not None}
@@ -353,9 +378,10 @@ def run_round(led: Ledger, rnd: int, batch: list[dict], args) -> tuple[list[dict
             rec.update(stage="savant", final=temp)
 
     new_entries = make_entries(led, rnd, proposals, recs)
+    timing = f"Snap {t1 - t0:.0f} s, Savant {(t2 - t1) / 60:.0f} min, merge {time.time() - t2:.0f} s"
     # Snap failures don't count: Savant decides whenever Snap has no answer
     failed = sum(1 for r in recs if r["stage"] == "error")
-    return recs, new_entries, failed / max(1, len(batch))
+    return recs, new_entries, failed / max(1, len(batch)), timing
 
 
 def make_entries(led: Ledger, rnd: int, proposals: list[tuple], recs: list[dict]) -> list[dict]:
@@ -534,8 +560,9 @@ def main() -> None:
     ap.add_argument("--corpus", required=True, help="comma-separated folders of advisory JSON files, worked on in that order")
     ap.add_argument("--ledger", default=str(pathlib.Path(__file__).resolve().parent.parent / "ledger"))
     ap.add_argument("--effort", default="max", choices=["low", "high", "max"], help="Savant's reasoning effort")
-    ap.add_argument("--round", type=int, default=100, help="advisories per round")
-    ap.add_argument("--workers", type=int, default=9, help="parallel Savant calls (SubQ allows 10)")
+    ap.add_argument("--round", type=int, default=200,
+                    help="advisories per round; a round waits for its slowest answer, so bigger rounds idle less")
+    ap.add_argument("--workers", type=int, default=10, help="parallel Savant calls (SubQ allows 10)")
     ap.add_argument("--skip-at", type=float, default=0.85, help="Snap confidence that settles a match in phase B")
     ap.add_argument("--switch-at", type=float, default=0.30, help="new-entry rate at or below which phase B may start")
     ap.add_argument("--audit", type=float, default=0.10, help="share of Snap's confident matches Savant still checks in phase B")
@@ -578,12 +605,12 @@ def main() -> None:
             note = "Stopped: reached the --until time."
             break
         batch, rnd = pending[: args.round], led.round + 1
-        recs, new_entries, failed = run_round(led, rnd, batch, args)
+        recs, new_entries, failed, timing = run_round(led, rnd, batch, args)
         if failed > 0.5:
             # a mostly failed round isn't saved; wait and try the same batch again
             bad_rounds += 1
             errs = collections.Counter(((r.get("savant") or {}).get("error") or "")[:80] for r in recs if r["stage"] == "error")
-            print(f"{now():%H:%M} round {rnd}: {failed:.0%} failed {dict(errs.most_common(3))}", flush=True)
+            print(f"{now():%H:%M} round {rnd}: {failed:.0%} failed {dict(errs.most_common(3))} ({timing})", flush=True)
             if bad_rounds >= 6:
                 note = f"Stopped: six failed rounds in a row; last errors: {dict(errs.most_common(3))}"
                 break
@@ -601,7 +628,7 @@ def main() -> None:
         if args.push_every and rnd % args.push_every == 0:
             push(led, rnd, args.branch)
         c = collections.Counter(r["stage"] for r in recs)
-        print(f"{now():%H:%M} round {rnd}: {dict(c)}; registry {len(led.entries)}; phase {led.phase}", flush=True)
+        print(f"{now():%H:%M} round {rnd}: {dict(c)}; registry {len(led.entries)}; phase {led.phase} ({timing})", flush=True)
     else:
         note = "Finished: every advisory is done."
     write_progress(led, window_stats(led, args), len(corpus), started, done_at_start, args, note)
