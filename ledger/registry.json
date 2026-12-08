@@ -1,0 +1,2408 @@
+{
+ "round": 2,
+ "entries": [
+  {
+   "id": "M001",
+   "name": "Failure output collides with a stored marker",
+   "domains": [
+    "any"
+   ],
+   "mechanism": "A dependency signals failure with an in-band value instead of an error. The caller compares that value with stored data, where the same value has a special meaning (for example \"disabled\"), so the comparison passes.\n",
+   "preconditions": [
+    "a security decision compares a computed value with a stored value",
+    "the computation can fail on attacker-influenced input",
+    "the stored side uses sentinel values (empty, \"*\", \"!\", zero, null, identity element)"
+   ],
+   "attacker": "input that drives the computation into its failure path (often via a size or format limit)",
+   "check": [
+    "list every output of each function feeding the comparison, including failure outputs, on every implementation/platform",
+    "list every special value the stored side can hold",
+    "intersect the two sets; for each overlap, find an attacker-reachable way to trigger that failure"
+   ],
+   "proof": "control = normal wrong input is rejected; attack = failure-triggering input is accepted",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M002",
+   "name": "Reserved value in an outer layer, invisible to an inner check",
+   "domains": [
+    "any"
+   ],
+   "mechanism": "A validator checks data that a later or outer layer interprets with reserved values the validator doesn't model. A value that looks ordinary to the validator means something special downstream.\n",
+   "preconditions": [
+    "layered processing (wrappers, middleware, nested layers) where an inner check runs before outer interpretation",
+    "outer layers define magic values, opcodes or prefixes"
+   ],
+   "attacker": "the data being checked (for example the conditions a restricted key may emit)",
+   "check": [
+    "enumerate reserved values per layer from the target fact sheet",
+    "for each inner check, ask whether a reserved value passes it",
+    "near-miss control: a value adjacent to the reserved one (one more or one less) must be rejected"
+   ],
+   "proof": "control = near-miss value rejected; attack = reserved value accepted and triggers the special behaviour",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M003",
+   "name": "Invariant enforced only by the honest client",
+   "domains": [
+    "web",
+    "mobile",
+    "blockchain",
+    "any"
+   ],
+   "mechanism": "The official client refuses an action that the server or chain actually allows.",
+   "preconditions": [
+    "a client or driver library with guards (raise/throw/disabled buttons) around security-relevant actions",
+    "a separate authority (server, chain, contract) that is the real enforcement point"
+   ],
+   "attacker": "ability to build requests or transactions without the official client",
+   "check": [
+    "grep client code for guards (\"Cannot\", \"not allowed\", raise/throw near actions)",
+    "for each guard that protects a third party, find the matching server/on-chain enforcement"
+   ],
+   "proof": "control = the client refuses; attack = a hand-built request with the same effect is accepted",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M004",
+   "name": "Unbounded arithmetic reaches a special value",
+   "domains": [
+    "any"
+   ],
+   "mechanism": "A security-relevant value is computed from attacker-supplied numbers without range checks, so the attacker can steer it into a range a downstream consumer treats specially (negative, zero, a magic constant, overflow).\n",
+   "preconditions": [
+    "computed amounts, lengths, indices or timestamps derived from attacker input",
+    "downstream consumers with special values or undefined behaviour for some ranges"
+   ],
+   "attacker": "the arithmetic inputs",
+   "check": [
+    "for each computed value, derive its reachable range from the inputs",
+    "intersect that range with every downstream consumer's special values"
+   ],
+   "proof": "control = adjacent value rejected; attack = special value reached and acted on",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M005",
+   "name": "Missing domain separation between attacker and protocol messages",
+   "domains": [
+    "any"
+   ],
+   "mechanism": "Attacker-controlled messages (announcements, signatures, events, tokens) share a namespace with messages the protocol relies on for authorization, so the attacker can forge a protocol message.\n",
+   "preconditions": [
+    "authorization based on messages, announcements, signatures or tokens",
+    "more than one party or layer can emit into the same namespace"
+   ],
+   "attacker": "content of their own messages",
+   "check": [
+    "list every namespace the protocol checks (message prefixes, signature suffixes, topic ids)",
+    "for each, list everyone who can write into it; any untrusted writer is a candidate"
+   ],
+   "proof": "attack = a message from an untrusted writer satisfies the protocol's check",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M006",
+   "name": "Concatenation ambiguity in signed or hashed data",
+   "domains": [
+    "web",
+    "protocol",
+    "any"
+   ],
+   "mechanism": "Two or more variable-length fields are concatenated without length prefixes or delimiters before signing or hashing, so different field tuples produce the same bytes.\n",
+   "preconditions": [
+    "a signature, MAC or hash over concatenated fields, at least two of them variable-length"
+   ],
+   "attacker": "values of the variable-length fields in a second context",
+   "check": [
+    "find concatenations under signatures/hashes; mark variable-length fields",
+    "construct two tuples with equal concatenations and check whether both are meaningful"
+   ],
+   "proof": "attack = a signature produced for tuple A verifies for tuple B",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M007",
+   "name": "Parser differential",
+   "domains": [
+    "web",
+    "protocol",
+    "source"
+   ],
+   "mechanism": "Two components parse the same input differently (a validator and an executor, a proxy and a backend). Input crafted for the gap passes the validator but executes differently.\n",
+   "preconditions": [
+    "two independent parsers or interpreters of the same format on one security path"
+   ],
+   "attacker": "the input format",
+   "check": [
+    "list both parsers; diff their handling of edge cases (duplicates, encodings, limits, unknown fields)",
+    "differential-fuzz them where possible"
+   ],
+   "proof": "control = ordinary input agrees; attack = crafted input diverges with security impact",
+   "count": 2,
+   "examples": [
+    "GHSA-6x96-7vc8-cm3p",
+    "GHSA-97f8-7cmv-76j2"
+   ]
+  },
+  {
+   "id": "M008",
+   "name": "What the user approves differs from what executes",
+   "domains": [
+    "web",
+    "mobile",
+    "blockchain"
+   ],
+   "mechanism": "An approval surface (summary, UI, signing prompt) is computed from a different view of the action than the one that executes, so a crafted action looks harmless when approved.\n",
+   "preconditions": [
+    "a user approves a summary of an action built by another party"
+   ],
+   "attacker": "the action being summarized (for example an offer file or a transaction to co-sign)",
+   "check": [
+    "locate the summary code and the executed artifact; list fields the summary ignores, guesses or normalizes",
+    "check whether execution is atomic: if a wrong guess only makes the action fail, there's no loss"
+   ],
+   "proof": "attack = the summary shows X, execution does Y, and the user loses value",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M009",
+   "name": "Trusted intermediary rewrites a validated object",
+   "domains": [
+    "any"
+   ],
+   "mechanism": "A component validates an object and then rewrites it (rebasing, deduplication, re-encoding, normalization), and the rewrite changes its meaning or cost.\n",
+   "preconditions": [
+    "an intermediary that modifies signed or validated objects after validation"
+   ],
+   "attacker": "objects that are eligible for the rewrite",
+   "check": [
+    "list every rewrite and the invariants it assumes; find objects where an invariant fails"
+   ],
+   "proof": "attack = the rewritten object does something the original couldn't",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M010",
+   "name": "Degenerate input passes verification",
+   "domains": [
+    "crypto",
+    "any"
+   ],
+   "mechanism": "A verification primitive accepts a degenerate value (point at infinity, empty list, zero, null) that makes the check vacuously true.\n",
+   "preconditions": [
+    "cryptographic or multi-party verification with variable inputs"
+   ],
+   "attacker": "one or more of the verified values",
+   "check": [
+    "feed identity elements, empty sets and zero values to every verification primitive and quorum check"
+   ],
+   "proof": "attack = verification passes without the secret",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M011",
+   "name": "Charged cost doesn't bound actual work",
+   "domains": [
+    "source",
+    "protocol",
+    "any"
+   ],
+   "mechanism": "Resource accounting charges less than the real work for some inputs (shared structures, expansion, cache misses), enabling denial of service.\n",
+   "preconditions": [
+    "metered execution or a size-based fee or limit",
+    "compressible or shared input structures"
+   ],
+   "attacker": "input structure",
+   "check": [
+    "for each loop over input, confirm its cost is charged per iteration of the real work",
+    "try maximally shared or expanding structures"
+   ],
+   "proof": "attack = an input within limits takes disproportionate time or memory",
+   "count": 2,
+   "examples": [
+    "GHSA-6q5m-63h6-5x4v",
+    "GHSA-wc83-79hj-hpmq"
+   ]
+  },
+  {
+   "id": "M012",
+   "name": "Size limits differ between layers",
+   "domains": [
+    "any"
+   ],
+   "mechanism": "An outer layer accepts sizes or counts that an inner layer fails on, and the inner failure is mapped to a default or a success.\n",
+   "preconditions": [
+    "the same data passes several layers with different limits"
+   ],
+   "attacker": "size or count of the data",
+   "check": [
+    "list every limit per layer for the same data; test values between consecutive limits"
+   ],
+   "proof": "attack = a value between the limits triggers the inner failure path with security effect",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M013",
+   "name": "Relative timelock anchored to something others can refresh",
+   "domains": [
+    "any"
+   ],
+   "mechanism": "A delay is measured from an object (a coin, a session, a record) that another party can recreate, or that may already be old, so the delay doesn't work as intended.\n",
+   "preconditions": [
+    "relative timelocks or cooldowns",
+    "other parties can touch the anchor object, or it can sit idle"
+   ],
+   "attacker": "ability to refresh the anchor, or patience",
+   "check": [
+    "for each relative lock, list who can recreate the anchor and whether idleness pre-satisfies the lock"
+   ],
+   "proof": "attack = a third party keeps the lock from ever expiring, or the lock is already satisfied when the action starts",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M014",
+   "name": "Bitmask or enum check weaker than its intent",
+   "domains": [
+    "any"
+   ],
+   "mechanism": "A check tests \"any bit set\" or a partial match where the intent (comment, spec) is \"all bits\" or an exact value.\n",
+   "preconditions": [
+    "security decisions on bitfields, flags or modes"
+   ],
+   "attacker": "the flag value",
+   "check": [
+    "grep bitmask operations in security code; compare each with its comment or spec"
+   ],
+   "proof": "attack = a value with a partial mask passes and breaks the stated guarantee",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M015",
+   "name": "Signed data not bound to network or context",
+   "domains": [
+    "web",
+    "mobile",
+    "blockchain",
+    "protocol"
+   ],
+   "mechanism": "A signature or token valid in one network, chain, tenant or context is accepted in another.",
+   "preconditions": [
+    "signatures or tokens used across several networks or contexts"
+   ],
+   "attacker": "a signature observed in another context",
+   "check": [
+    "for each signed message, list the context fields it includes; find contexts that verify it but differ in an omitted field"
+   ],
+   "proof": "attack = a signature from context A is accepted in context B",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M016",
+   "name": "Check runs on a different object than the one executed",
+   "domains": [
+    "any"
+   ],
+   "mechanism": "The validator inspects object X (or its hash) while the executor runs object Y.",
+   "preconditions": [
+    "validation and execution are separate steps that each locate the object independently"
+   ],
+   "attacker": "the mapping between what's checked and what's executed",
+   "check": [
+    "trace the exact bytes validated and the exact bytes executed; confirm they're bound together"
+   ],
+   "proof": "attack = a validated object and an executed object differ",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M017",
+   "name": "Object reference not checked against the caller (IDOR)",
+   "domains": [
+    "web",
+    "mobile",
+    "api"
+   ],
+   "mechanism": "The server acts on an object identified by a caller-supplied identifier without checking that the caller may access that object, so changing the identifier reaches other users' data or actions.\n",
+   "preconditions": [
+    "endpoints or handlers that take object identifiers from the request",
+    "more than one user or tenant"
+   ],
+   "attacker": "the identifier in their own requests",
+   "check": [
+    "for each handler, find where the identifier is resolved and whether ownership or permission is checked on the resolved object",
+    "repeat a request with an identifier belonging to a second test account"
+   ],
+   "proof": "control = own object succeeds and a random nonexistent id fails; attack = the other account's object succeeds",
+   "count": 4,
+   "examples": [
+    "GHSA-f372-9rcj-8w2c",
+    "GHSA-c36x-h252-g9x2",
+    "GHSA-6pcv-j4jx-m4vx",
+    "GHSA-qrh6-cwg3-343x"
+   ]
+  },
+  {
+   "id": "M018",
+   "name": "Server fetches an attacker-influenced URL (SSRF)",
+   "domains": [
+    "web",
+    "cloud",
+    "api"
+   ],
+   "mechanism": "A server-side component makes a network request to a destination the attacker influences, reaching internal services or credentials the attacker can't reach directly.\n",
+   "preconditions": [
+    "server-side fetching (webhooks, previews, importers, proxies, PDF renderers)",
+    "internal services or metadata endpoints reachable from the server"
+   ],
+   "attacker": "the URL, host, redirect target or DNS answer used for the fetch",
+   "check": [
+    "list every server-side fetch and how its destination is chosen and validated (including redirects and DNS rebinding)"
+   ],
+   "proof": "attack = the server returns or acts on data from an internal-only address",
+   "count": 2,
+   "examples": [
+    "GHSA-x92v-xv3x-9v29",
+    "GHSA-26hw-262c-g9gc"
+   ]
+  },
+  {
+   "id": "M019",
+   "name": "Attacker data reaches an interpreter",
+   "domains": [
+    "web",
+    "source",
+    "any"
+   ],
+   "mechanism": "Data from an untrusted source is passed into something that interprets it (SQL, shell, templates, expression or lookup languages, deserializers), so data becomes instructions.\n",
+   "preconditions": [
+    "an interpreter or expansion feature anywhere on the data's path, including components assumed to be passive"
+   ],
+   "attacker": "data that eventually reaches the interpreter",
+   "check": [
+    "trace untrusted inputs to every interpreter, template, lookup or deserializer they can reach"
+   ],
+   "proof": "control = plain data is treated as data; attack = an interpreter construct is executed",
+   "count": 16,
+   "examples": [
+    "GHSA-58vj-cv5w-v4v6",
+    "GHSA-58x9-vjvp-6mx8",
+    "GHSA-fm6c-f59h-7mmg",
+    "GHSA-q8cm-3v62-jj79",
+    "GHSA-cxqq-w3x5-7ph3"
+   ]
+  },
+  {
+   "id": "M020",
+   "name": "Cache key omits an input that changes the response",
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A cache stores responses under a key that leaves out an input (header, cookie, parameter) the application uses to build the response, so one user's crafted response is served to others.\n",
+   "preconditions": [
+    "a shared cache (CDN, reverse proxy, application cache) in front of dynamic responses"
+   ],
+   "attacker": "an unkeyed input in their own request",
+   "check": [
+    "find inputs that change the response; check which are part of the cache key"
+   ],
+   "proof": "attack = a response poisoned through an unkeyed input is served to a clean request",
+   "count": 1,
+   "examples": [
+    "GHSA-p84g-j2gh-83g3"
+   ]
+  },
+  {
+   "id": "M021",
+   "name": "Identifier validated by prefix or substring",
+   "domains": [
+    "web",
+    "mobile",
+    "any"
+   ],
+   "mechanism": "A security check validates a URL, domain, path or other identifier with a prefix, suffix or substring match instead of parsing and comparing it exactly, so a lookalike value controlled by the attacker passes.\n",
+   "preconditions": [
+    "allowlists of redirect URIs, origins, hosts, paths or package names"
+   ],
+   "attacker": "the identifier value",
+   "check": [
+    "find allowlist comparisons; try values that share the allowed prefix or suffix but resolve elsewhere"
+   ],
+   "proof": "control = an unrelated value is rejected; attack = a lookalike value is accepted",
+   "count": 1,
+   "examples": [
+    "GHSA-7cc2-r658-7xpf"
+   ]
+  },
+  {
+   "id": "M022",
+   "name": "Request binds to fields it shouldn't (mass assignment)",
+   "domains": [
+    "web",
+    "source",
+    "api"
+   ],
+   "mechanism": "A framework or handler copies request parameters onto internal objects automatically, so the attacker sets fields or nested properties that were never meant to be user-controlled.\n",
+   "preconditions": [
+    "automatic binding of request data to models or objects"
+   ],
+   "attacker": "extra or nested parameters in their request",
+   "check": [
+    "list bindable fields and nested paths for each bound object; try setting privileged or internal ones"
+   ],
+   "proof": "control = normal fields update; attack = a privileged or internal field changes",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M023",
+   "name": "Race on a limited resource",
+   "domains": [
+    "web",
+    "api",
+    "blockchain",
+    "any"
+   ],
+   "mechanism": "A check and the update it guards are not atomic, so concurrent requests all pass the check before any update lands, spending a limited resource (balance, coupon, quota) more than once.\n",
+   "preconditions": [
+    "check-then-act logic on balances, counters, one-time tokens or limits"
+   ],
+   "attacker": "timing of concurrent requests",
+   "check": [
+    "find check-then-act sequences without locks or transactions; send concurrent requests"
+   ],
+   "proof": "control = sequential requests are limited correctly; attack = concurrent requests exceed the limit",
+   "count": 0,
+   "examples": []
+  },
+  {
+   "id": "M024",
+   "name": "Privileged interface reachable by untrusted callers",
+   "domains": [
+    "mobile",
+    "source",
+    "any"
+   ],
+   "mechanism": "An interface meant for trusted callers (exported components, deep links, IPC endpoints, JavaScript bridges, local services) can be invoked by untrusted code or content without verifying the caller.\n",
+   "preconditions": [
+    "inter-process or cross-context interfaces exposing privileged actions"
+   ],
+   "attacker": "ability to invoke the interface from another app, page or local process",
+   "check": [
+    "enumerate exposed interfaces and what each lets a caller do; check caller verification"
+   ],
+   "proof": "attack = an untrusted caller performs a privileged action",
+   "count": 5,
+   "examples": [
+    "GHSA-8ghr-w65f-j3qr",
+    "GHSA-mrf6-4gw6-65v3",
+    "GHSA-955m-rr6m-2f9v",
+    "GHSA-wvpv-ffcv-r6cw",
+    "GHSA-wmj8-9953-vff5"
+   ]
+  },
+  {
+   "id": "N00001",
+   "name": "Unnormalized user-controlled path component reaches a filesystem operation",
+   "parent": null,
+   "domains": [
+    "path traversal",
+    "filesystem",
+    "input validation"
+   ],
+   "mechanism": "A user-controlled value is concatenated into a filesystem path without normalization or confinement to an intended base directory. Path separators or traversal sequences in the value redirect a read, write, or delete outside that directory, giving the attacker control over arbitrary files accessible to the process.",
+   "preconditions": [
+    "The attacker can influence a value that becomes part of a filesystem path.",
+    "The value is concatenated with a base path rather than validated as a single safe path component.",
+    "The resulting path is used for a filesystem operation such as deletion, reading, or writing.",
+    "The process has permissions on files outside the intended directory."
+   ],
+   "attacker": "A caller who can supply a parameter value to an exposed API, including traversal sequences or an absolute path if accepted.",
+   "check": [
+    "Locate API parameters that flow into filesystem path construction.",
+    "Supply traversal sequences, encoded variants, and absolute paths; observe whether operations occur outside the intended directory.",
+    "Place a sentinel file outside the intended directory and confirm it can be deleted, read, or overwritten through the API.",
+    "Confirm the value is normalized and constrained to the base directory in the fixed behavior."
+   ],
+   "proof": "A working proof of concept invokes the exposed API with a traversal value that deletes a sentinel file outside the intended directory, plus a control invocation with a benign value that leaves the sentinel intact; the difference shows the path escapes confinement.",
+   "cwes": [
+    "CWE-22",
+    "CWE-29"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-4qcx-jx49-6qrh",
+   "count": 8,
+   "examples": [
+    "GHSA-4qcx-jx49-6qrh",
+    "GHSA-6x8c-mvpv-5366",
+    "GHSA-8pjx-jj86-j47p",
+    "GHSA-qgq7-7hm3-q39j",
+    "GHSA-7jqv-fw35-gmx9"
+   ]
+  },
+  {
+   "id": "N00002",
+   "name": "Inherited property returned for attacker-controlled dictionary key",
+   "parent": "M002",
+   "domains": [
+    "web",
+    "http",
+    "availability",
+    "object-property-lookup"
+   ],
+   "mechanism": "A string from an untrusted source is used directly as a key into an ordinary object-backed map. Keys that name members inherited from the object prototype (such as constructor, toString, or __proto__) return inherited values instead of the expected absent value, and the caller treats those values as legitimate entries.",
+   "preconditions": [
+    "The lookup key is attacker-controlled or attacker-influenced.",
+    "The map is an ordinary object that inherits from a prototype, and the lookup does not require an own property.",
+    "The returned value is used as a trusted entry without a type or ownership check."
+   ],
+   "attacker": "Ability to choose the string used as the map key, for example an HTTP method token.",
+   "check": [
+    "Find untrusted strings used as keys into object-backed maps.",
+    "Try prototype member names such as constructor, toString, __proto__, valueOf, and hasOwnProperty.",
+    "Observe whether inherited values are treated as entries (crash, type confusion, bypass) instead of being rejected as absent."
+   ],
+   "proof": "A request whose key is an ordinary unknown value receives the normal not-found behavior as a control, while the same request with a prototype member name as the key reaches an inherited value and causes the caller to crash or misbehave.",
+   "cwes": [
+    "CWE-1321"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-c96f-x56v-gq3h",
+   "count": 1,
+   "examples": [
+    "GHSA-c96f-x56v-gq3h"
+   ]
+  },
+  {
+   "id": "N00003",
+   "name": "Port-only traffic dispatch when destination address is unset",
+   "parent": null,
+   "domains": [
+    "networking",
+    "load-balancing",
+    "operating-system"
+   ],
+   "mechanism": "A node-local traffic proxy forwards traffic for a service using only the port when the service's external ingress address has not been published. Any local process bound to that same port then receives traffic intended for the service, because the destination address discriminator is missing from the forwarding decision.",
+   "preconditions": [
+    "A local proxy forwards service traffic on the host.",
+    "The service's external ingress address field is unset.",
+    "A local process listens on the same port as the service.",
+    "Traffic is directed at the service."
+   ],
+   "attacker": "A local process able to listen on the port used by the service; no special privilege beyond binding that port is stated.",
+   "check": [
+    "Find where a local proxy decides the destination for service traffic and whether it uses the port alone when an address field is empty.",
+    "Create a service without an external ingress address, start a local listener on its port, and send traffic to the service.",
+    "Observe whether the local listener receives the traffic, then repeat with the ingress address set and confirm the behavior changes."
+   ],
+   "proof": "A test showing a local listener receives traffic meant for the service only when the ingress address is unset, plus a control run with the address set where the local listener receives nothing.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-35c7-w35f-xwgh",
+   "count": 1,
+   "examples": [
+    "GHSA-35c7-w35f-xwgh"
+   ]
+  },
+  {
+   "id": "N00004",
+   "name": "Local-only service defaults to a wildcard listen address",
+   "parent": "M024",
+   "domains": [
+    "network",
+    "configuration",
+    "web"
+   ],
+   "mechanism": "A service meant to be reachable only from the local host builds its listen address from a default host value that is empty or platform-dependent. An empty host resolves to the wildcard interface, so the listener accepts connections on every interface, while a platform branch using a loopback name hides the exposure on one OS.",
+   "preconditions": [
+    "The service provides sensitive data or actions without authentication, or with a permissive cross-origin policy",
+    "The default listen address uses an empty host or another wildcard value on at least one platform",
+    "Other hosts can reach the victim machine (same LAN or routed network)"
+   ],
+   "attacker": "Network reachability to the victim host; no credentials and no interaction from the local user are required",
+   "check": [
+    "Enumerate services intended for local-only use (development servers, event streams, admin endpoints) and locate how their default listen address is constructed.",
+    "Grep the defaults for empty-host concatenation, bare port forms, wildcard literals, and platform conditionals around the host default.",
+    "Start the service with default options and inspect the listening socket table: a wildcard address versus a loopback address is the whole difference.",
+    "From a second host, connect to the port and check whether the service returns data or accepts commands without any local interaction."
+   ],
+   "proof": "With default options the listening socket shows a wildcard address on the service port; a peer on the same subnet connects and receives the stream or response with no interaction from the local user. Control: run with an explicit loopback bind (or on the platform whose default is loopback); the socket shows a loopback address and the same remote request fails.",
+   "cwes": [
+    "CWE-1188",
+    "CWE-668"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-gj84-924c-48fx",
+   "count": 1,
+   "examples": [
+    "GHSA-gj84-924c-48fx"
+   ]
+  },
+  {
+   "id": "N00005",
+   "name": "Native parser reads out of bounds on untrusted source",
+   "parent": null,
+   "domains": [
+    "memory-safety",
+    "parsing",
+    "denial-of-service"
+   ],
+   "mechanism": "A parser implemented in native code consumes untrusted source text and, while handling a particular grammar construct (here, argument definitions), indexes or walks a structure using values derived from the input without verifying them against the buffer or node list actually present, so it reads past the end. Because parsing happens in-process, the out-of-bounds read can crash the whole interpreter or worker.",
+   "preconditions": [
+    "The attacker can cause the target to parse source text, even if it is never executed (for example a service that only analyzes code).",
+    "The parser performs unchecked memory access, typically because it is written in a native extension rather than a safe language.",
+    "The parser runs in a process whose crash matters (the interpreter itself or a long-lived worker)."
+   ],
+   "attacker": "Control over the source text handed to the parser.",
+   "check": [
+    "Build the target parser with AddressSanitizer and feed it malformed variants of the suspect grammar construct (truncated, empty or unusual argument lists, defaults and annotations).",
+    "Compare well-formed and malformed inputs to see whether malformed ones trigger reads past the allocated node list or buffer.",
+    "Determine whether the fault is contained as a language exception or takes down the whole process, which decides the severity."
+   ],
+   "proof": "A minimal source snippet that, when parsed by a sanitizer-instrumented build, reports an out-of-bounds read in the argument-parsing routine and crashes the process; the control is a well-formed snippet using the same construct that parses without any sanitizer report.",
+   "cwes": [
+    "CWE-125"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-7xxv-wpxj-mx5v",
+   "count": 1,
+   "examples": [
+    "GHSA-7xxv-wpxj-mx5v"
+   ]
+  },
+  {
+   "id": "N00006",
+   "name": "Validation before defaulting",
+   "parent": "M009",
+   "domains": [
+    "configuration",
+    "sandboxing",
+    "access control"
+   ],
+   "mechanism": "A security check inspects a raw option before a default is applied. The default maps an omitted or undefined value onto the sentinel the check rejects, so the check passes while the effective configuration matches the blocked one.",
+   "preconditions": [
+    "A security-sensitive option is checked against a literal sentinel.",
+    "A later default or normalization can produce that sentinel from another input value such as omitted, undefined, null, or empty.",
+    "The attacker can cause the option to be omitted or supplied in the alternate representation."
+   ],
+   "attacker": "Controls the configuration input, or code running under a configuration where the security-sensitive option is omitted.",
+   "check": [
+    "Find security guards that compare configuration fields to literal sentinels.",
+    "Check whether defaults, destructuring, or normalization run after the guard.",
+    "Enumerate omitted, undefined, null, empty, and type-coerced variants and compute the effective configuration.",
+    "Verify whether any variant passes the guard but normalizes to the blocked value."
+   ],
+   "proof": "A control with the explicitly blocked value is rejected, while the same effective configuration reached by omitting the option is accepted and enables the protected dangerous behavior. Show that no bypass occurs when the option is explicitly set.",
+   "cwes": [
+    "CWE-913"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-m4wx-m65x-ghrr",
+   "count": 1,
+   "examples": [
+    "GHSA-m4wx-m65x-ghrr"
+   ]
+  },
+  {
+   "id": "N00007",
+   "name": "Externally held lock blocks recovery past the deadline",
+   "parent": "M011",
+   "domains": [
+    "filesystem",
+    "locking",
+    "denial-of-service",
+    "concurrency"
+   ],
+   "mechanism": "A library recovering a stale lock renames a marker file, but the rename blocks while another local process holds an opportunistic lock on that file. The caller's acquisition timeout is checked around the attempt rather than bounding the blocking operation, so a party with only read access can stretch the wait past the deadline. The fix bounds the rename wait and treats a canceled rename as contention.",
+   "preconditions": [
+    "Stale-lock recovery renames or deletes a marker file that other local principals can open.",
+    "The platform blocks the rename while another handle holds an opportunistic lock or an incompatible sharing mode.",
+    "The acquisition timeout is not enforced over the blocking filesystem call.",
+    "The attacker can obtain read access to the marker, for example through the parent directory's permissions."
+   ],
+   "attacker": "A local account with read access to the lock marker, able to open it and request an opportunistic lock or hold it open in a mode that blocks rename or delete.",
+   "check": [
+    "Create a stale lock marker and have a helper process open it read-only while requesting an opportunistic lock (or using a sharing mode that blocks rename/delete).",
+    "Attempt lock acquisition with a short timeout and measure elapsed wall time; repeat with a nonblocking attempt.",
+    "Run the same attempt without the helper as a control: only the run with the held handle should exceed the configured timeout.",
+    "Trace the recovery path to confirm it renames or deletes the marker while the handle is held."
+   ],
+   "proof": "A script where a helper holds a read handle with an opportunistic lock on the stale marker while the victim requests the lock with a short timeout: the victim's call takes substantially longer than the timeout, whereas the control run without the held handle returns within the timeout. Releasing the handle and observing that the victim's wait ends then makes the causal link convincing.",
+   "cwes": [
+    "CWE-412"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-6hxh-7x44-pwfg",
+   "count": 1,
+   "examples": [
+    "GHSA-6hxh-7x44-pwfg"
+   ]
+  },
+  {
+   "id": "N00008",
+   "name": "Output buffer sized by an estimate that doesn't bound variable-length encoded output",
+   "parent": "M011",
+   "domains": [
+    "memory-safety",
+    "encoding",
+    "media-processing"
+   ],
+   "mechanism": "A variable-length encoder allocates its output buffer from a simple input-size formula (dimensions times rows per strip) instead of a worst-case bound on encoded output. Writes of individual codes into that buffer are unchecked, so a minimal crafted input emits more bits than the allocation holds. A checked slice only detects the excess afterward, by which point the out-of-bounds writes have already happened.",
+   "preconditions": [
+    "Attacker-influenced input selects the encoder path, for example compression metadata inherited from a decoded file during re-encoding",
+    "The output buffer is allocated from width/height/rows rather than a worst-case encoded length",
+    "Bit or code writes do not verify remaining capacity",
+    "Capacity enforcement exists only on a final slice or after the writes"
+   ],
+   "attacker": "Controls the crafted input's dimensions, bit depth and compression setting, so both the encoder path and the undersized allocation are attacker-chosen",
+   "check": [
+    "Locate encoder or compressor output allocations computed from width, height or rows-per-strip rather than a worst-case bound.",
+    "Trace every write into that buffer and determine whether capacity is checked per write or only after the fact.",
+    "Craft the smallest valid input that selects the encoder (for example 1x1 at 1 bit) and observe whether writes exceed the allocation before any exception is raised.",
+    "Run a control with a safe encoder setting to confirm the failure disappears and the output is valid."
+   ],
+   "proof": "A minimal crafted input (1x1, 1-bit, fax-style compression) that is decoded and re-encoded, producing writes past the allocated span and an unhandled exception or process termination. Control: the same decoded image re-encoded without that compression succeeds and yields valid output.",
+   "cwes": [
+    "CWE-787"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-jjfr-hcj7-qf5w",
+   "count": 1,
+   "examples": [
+    "GHSA-jjfr-hcj7-qf5w"
+   ]
+  },
+  {
+   "id": "N00009",
+   "name": "Client-controlled forwarding header trusted as peer identity",
+   "parent": null,
+   "domains": [
+    "web",
+    "network",
+    "access-control"
+   ],
+   "mechanism": "The application derives the client's address from a request header any client can set, rather than from the transport-level peer address, and does not verify that the immediate peer is an authorized proxy. Security decisions keyed to the derived address can then be steered by the attacker.",
+   "preconditions": [
+    "The application reads a forwarding header (for example X-Forwarded-For) to determine the client address",
+    "The derived address feeds a security-relevant decision such as an allowlist, rate limit, or audit attribution",
+    "The attacker can reach the application directly or through a path where the immediate peer is not a trusted proxy"
+   ],
+   "attacker": "The attacker controls request headers and can send requests whose transport peer is not an authorized proxy.",
+   "check": [
+    "Send a request with a forged forwarding header from a host that is not in the trusted-proxy list and observe whether the application adopts the forged value",
+    "Compare the transport peer address with the address the application reports or uses for decisions",
+    "Inspect whether the trusted-proxy list is consulted for the immediate peer before the header is honored",
+    "Look for security decisions keyed to the derived address: allowlist bypass, rate-limit evasion, spoofed audit entries, or trust escalation"
+   ],
+   "proof": "A request from an untrusted peer carrying a forged forwarding header that makes the application treat the request as coming from a trusted or privileged address (for example bypassing an address allowlist), together with a control request lacking the header that is handled according to the real peer address.",
+   "cwes": [
+    "CWE-601"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-xffp-6w68-4775",
+   "count": 2,
+   "examples": [
+    "GHSA-xffp-6w68-4775",
+    "GHSA-gvh9-xgrq-r8hw"
+   ]
+  },
+  {
+   "id": "N00010",
+   "name": "Code or resource fetched over an unauthenticated channel",
+   "parent": null,
+   "domains": [
+    "network",
+    "supply-chain",
+    "code-execution"
+   ],
+   "mechanism": "A component downloads an executable or other security-relevant resource over a transport that provides no authenticity or integrity protection, then uses it. An attacker positioned on the network path can replace the response with a malicious payload, which the victim then executes.",
+   "preconditions": [
+    "The download uses an unencrypted or otherwise unauthenticated channel",
+    "The fetched content is executed or trusted after download",
+    "The attacker can intercept or modify network traffic on the path"
+   ],
+   "attacker": "Control of a privileged network position on the path between the victim and the download source",
+   "check": [
+    "Search the code and configuration for resource URLs using plain HTTP or for fetches with no signature or hash verification",
+    "Trace what happens to the downloaded bytes: are they executed, imported, or trusted?",
+    "Proxy the traffic and modify the response to see whether the modified payload is accepted and used"
+   ],
+   "proof": "Intercept the download response, substitute a harmless marker payload, and show the marker is executed by the victim; a control run over an authenticated channel (or with verification enabled) must reject the substituted payload.",
+   "cwes": [
+    "CWE-311"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-hjgp-8ffr-hwwr",
+   "count": 1,
+   "examples": [
+    "GHSA-hjgp-8ffr-hwwr"
+   ]
+  },
+  {
+   "id": "N00011",
+   "name": "Empty value overloaded as no-update defeats invalidation",
+   "parent": null,
+   "domains": [
+    "web",
+    "authentication",
+    "session management"
+   ],
+   "mechanism": "An invalidation path clears security state by writing an empty value, but the backing store interprets that same empty value as 'nothing to save' and keeps the previous entry. A later request reloads the stale state from the store, so logout or revocation silently fails and the user remains authenticated.",
+   "preconditions": [
+    "Security state is persisted outside the request (serialized session, cache, database) and reloaded on later requests.",
+    "The persistence API uses the empty or null value to mean 'leave unchanged' rather than 'store empty'.",
+    "The clearing code neither deletes the stored entry nor uses an explicit invalidation signal."
+   ],
+   "attacker": "The attacker holds or obtains the session credential (cookie, token) of a user who logs out, or is a user on a shared device who expects logout to end the session; the flaw lets that credential keep working.",
+   "check": [
+    "Locate logout, revoke or reset paths and the repository or store they write through.",
+    "Determine whether the store accepts an explicit empty/null state or silently treats it as a no-op or absent.",
+    "After the clear, force the state to be reloaded from the store (new request, replay the session cookie) and test whether protected access is still possible.",
+    "Repeat against the serialized or persistent variant of the repository, since in-memory variants can mask the bug."
+   ],
+   "proof": "Log in, trigger logout, then replay the session credential (or force the context to reload from the persistent repository) and reach a protected resource as the same user. Control: the same flow with an in-memory store, or a store that deletes the entry, shows access denied after logout.",
+   "cwes": [
+    "CWE-459"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-x873-6rgc-94jc",
+   "count": 1,
+   "examples": [
+    "GHSA-x873-6rgc-94jc"
+   ]
+  },
+  {
+   "id": "N00012",
+   "name": "Account existence leaks through response timing",
+   "parent": null,
+   "domains": [
+    "web",
+    "authentication",
+    "side-channel"
+   ],
+   "mechanism": "The time a server takes to handle a request depends on whether the supplied account identifier exists (for example, an expensive credential hash or extra lookup runs only for real accounts), so an attacker can infer account existence from measured response times even when the visible response is identical.",
+   "preconditions": [
+    "An endpoint accepts an account identifier from an unauthenticated caller",
+    "Handling time differs measurably between existing and non-existing accounts",
+    "The attacker can send many requests and measure response times, and no rate limiting or added noise hides the difference"
+   ],
+   "attacker": "An unauthenticated remote attacker who can send requests naming an account and measure their response times.",
+   "check": [
+    "Find endpoints that take an account identifier (login, password reset, registration) and measure response time for a known-existing account versus many random non-existing identifiers.",
+    "Repeat each measurement many times and compare distributions (median and high percentiles) to see whether the difference consistently exceeds network jitter.",
+    "Confirm no other observable difference (status code, body, headers, cookies) already distinguishes the cases, so timing is the only channel."
+   ],
+   "proof": "A statistical experiment over many samples showing that responses for existing accounts are consistently slower or faster than for non-existing ones, with a control group of two sets of random non-existing identifiers showing no such separation, reported with effect size and confidence.",
+   "cwes": [
+    "CWE-203"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-qm43-g2xj-hvg5",
+   "count": 1,
+   "examples": [
+    "GHSA-qm43-g2xj-hvg5"
+   ]
+  },
+  {
+   "id": "N00013",
+   "name": "Name-based access policy bypassed through alias or indirection",
+   "parent": "M016",
+   "domains": [
+    "access-control",
+    "authorization",
+    "search",
+    "data-store"
+   ],
+   "mechanism": "A security policy (document-level or field-level filtering) is evaluated against the index name or pattern in the request, while the data layer resolves that name through an alias to a different underlying index. The policy is never applied to the data actually returned, so documents and fields it was meant to hide are exposed.",
+   "preconditions": [
+    "Access control filters are keyed by index name or pattern",
+    "An alias resolves to an index containing protected data",
+    "The requester can address the index through the alias"
+   ],
+   "attacker": "Ability to submit queries to the service, plus knowledge of an existing alias (aliases may be created by default tooling).",
+   "check": [
+    "Enumerate aliases that resolve to indices covered by name-based access controls",
+    "Issue the same query through the alias and directly against the concrete index, and compare which documents or fields are filtered",
+    "Try wildcard patterns that match the alias name but not the target index, and vice versa"
+   ],
+   "proof": "A query through an alias returns documents or fields that are filtered when the identical query targets the concrete index directly (control), together with the policy configuration that should have applied.",
+   "cwes": [
+    "CWE-612"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-f4qr-f4xx-hjxw",
+   "count": 1,
+   "examples": [
+    "GHSA-f4qr-f4xx-hjxw"
+   ]
+  },
+  {
+   "id": "N00014",
+   "name": "Case-insensitive alias bypasses canonical-key validation",
+   "parent": "M007",
+   "domains": [
+    "web",
+    "parsing",
+    "input validation"
+   ],
+   "mechanism": "A validator checks a fixed set of canonical parameter names for forbidden content, but values are later stored through a container that resolves keys case-insensitively or through aliases. An alternate spelling of a protected key reaches the same field without validation, so delimiters or independent attributes can be injected.",
+   "preconditions": [
+    "The sink normalizes keys case-insensitively or maps aliases to the same field.",
+    "Validation is applied only to canonical spellings or only to one entry path.",
+    "An attacker can influence the value, the key spelling, or the legacy variadic path."
+   ],
+   "attacker": "Control over an attribute value written through an alternate key spelling or legacy variadic path, directly or via an application that forwards user input.",
+   "check": [
+    "Find validation that enumerates parameter names and a later write into a case-insensitive map or object.",
+    "For each protected field, try alternate casing and aliases through every entry path, using forbidden delimiters such as semicolon, whitespace, and control characters.",
+    "Compare the serialized output to confirm the alternate key reached the same field and injected independent attributes.",
+    "Repeat with the canonical spelling as a control to confirm it is rejected."
+   ],
+   "proof": "A call using a capitalized alias through the legacy path (for example Domain=evil.example; Secure; SameSite=None) produces output containing the injected attributes, while the canonical lowercase spelling is rejected with a validation error; a control shows the same value without delimiters is accepted and does not add attributes.",
+   "cwes": [
+    "CWE-74"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-wwv5-g3v4-889x",
+   "count": 1,
+   "examples": [
+    "GHSA-wwv5-g3v4-889x"
+   ]
+  },
+  {
+   "id": "N00015",
+   "name": "Delimiter scan loop without a progress guarantee",
+   "parent": "M011",
+   "domains": [
+    "parsing",
+    "denial-of-service"
+   ],
+   "mechanism": "A parser scans a content stream for the terminator of an inline binary image, but when the terminator is absent the loop has no exit condition tied to consumed input, so it iterates forever. Parsing the crafted document (for example during page text extraction) hangs, exhausting the worker.",
+   "preconditions": [
+    "The attacker can get a crafted document parsed (upload, automated text extraction, or any background processing).",
+    "The parser handles inline binary images or similar delimited blocks inside content streams.",
+    "The terminator scan is not bounded by an iteration or input-length limit."
+   ],
+   "attacker": "The attacker controls the document bytes, in particular whether an inline image's terminator appears in the content stream.",
+   "check": [
+    "Locate parser loops that scan attacker-supplied content for a delimiter or terminator (inline image data, string literals, comments).",
+    "Remove or truncate the terminator and parse the document under a timeout.",
+    "Instrument an iteration counter to confirm the loop neither exits nor advances its position when the terminator never appears.",
+    "Audit sibling delimiter-scanning loops for the same missing progress guarantee."
+   ],
+   "proof": "A minimal document containing an unterminated inline image that makes parsing or text extraction hang until a timeout, plus a control document identical except that the terminator is present, which parses and returns promptly.",
+   "cwes": [
+    "CWE-400",
+    "CWE-835"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-5xf7-4p34-54qr",
+   "count": 1,
+   "examples": [
+    "GHSA-5xf7-4p34-54qr"
+   ]
+  },
+  {
+   "id": "N00016",
+   "name": "Normalization before assumed prefix strip",
+   "parent": "M007",
+   "domains": [
+    "web",
+    "http",
+    "filesystem"
+   ],
+   "mechanism": "A request path is normalized while an outer layer still tolerates a target without the leading delimiter the handler assumes, then a fixed one-character prefix is stripped blindly. Input that omits the delimiter keeps a leading `..` through normalization, the strip rewrites `../` as `./`, and the result is joined to a base directory without re-normalization or a containment check, so it escapes the root.",
+   "preconditions": [
+    "The attacker can send a raw request-target that omits the leading slash; ordinary HTTP libraries normalize it away",
+    "The handler assumes every target starts with `/` and removes one character unconditionally",
+    "The stripped value is joined to a base directory without a second normalization or a starts-with-base check",
+    "Hidden-file filtering, if present, applies only to the final path component"
+   ],
+   "attacker": "Control of the raw HTTP request-target on an unauthenticated endpoint",
+   "check": [
+    "Send a raw request-target without a leading slash containing `../` and compare with the same target prefixed by `/` as a control",
+    "Try encoded dot segments (`%2e%2e/`) and mixed encodings, still without a leading slash",
+    "Vary traversal depth to show arbitrary depth, not one fixed escape",
+    "Request a file whose final component does not start with a dot to test whether hidden-file filtering covers the whole resolved path"
+   ],
+   "proof": "A raw-socket request such as `GET ../../<outside-file> HTTP/1.1` returns the contents of a file outside the served directory, while `GET /../../<outside-file>` returns 404; a canary file placed outside the root demonstrates arbitrary read and the leading-slash control confirms the root cause.",
+   "cwes": [
+    "CWE-200",
+    "CWE-22",
+    "CWE-522"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-5g75-477j-2c2f",
+   "count": 1,
+   "examples": [
+    "GHSA-5g75-477j-2c2f"
+   ]
+  },
+  {
+   "id": "N00017",
+   "name": "Per-node copy of accumulated inherited scope",
+   "parent": "M011",
+   "domains": [
+    "denial-of-service",
+    "resource-exhaustion",
+    "parsing",
+    "algorithmic-complexity"
+   ],
+   "mechanism": "A processor walking a nested structure copies the entire accumulated inherited state (such as the in-scope namespace map or environment) at every node instead of pushing and popping only the entries introduced locally. Work grows with depth times accumulated entries, so it is quadratic in depth, and the per-level contribution can be unbounded even when tree depth is capped. A small attacker-controlled input then forces enormous allocation.",
+   "preconditions": [
+    "Untrusted nested input reaches the processor before authentication or signature verification.",
+    "The processor maintains accumulated inherited state across nesting levels and copies it per node.",
+    "Per-level additions are unbounded or uncapped while depth is capped.",
+    "The failure mode is allocation or exhaustion rather than a rejected input."
+   ],
+   "attacker": "Can submit a document with many nested elements, each declaring many unused namespace prefixes or otherwise adding many entries to inherited scope.",
+   "check": [
+    "Find a processor that carries inherited scope across a nested structure and runs on attacker input before validation.",
+    "Craft input with d levels each adding m entries; vary d and m independently and measure time and peak allocation.",
+    "Confirm allocation grows about 4x when d doubles at fixed m (quadratic in depth) and roughly linearly with m, while payload size stays small.",
+    "Check whether any limit caps the product of depth and in-scope entries, and whether exceeding it returns an error instead of exhausting memory."
+   ],
+   "proof": "Benchmark peak allocation at depths 250/500/1000 with fixed m and at fixed depth with m=5 and m=100, showing ~4x growth per depth doubling, linear growth in m, and multi-gigabyte peak from a roughly 1 MB payload. Control: the same document with declarations concentrated at a single level, or a build that pushes and pops only local entries, stays bounded and near-linear.",
+   "cwes": [
+    "CWE-400",
+    "CWE-407",
+    "CWE-770"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-5588-rp99-5fjh",
+   "count": 1,
+   "examples": [
+    "GHSA-5588-rp99-5fjh"
+   ]
+  },
+  {
+   "id": "N00018",
+   "name": "Catastrophic backtracking in pattern matching on attacker-controlled input",
+   "parent": "M011",
+   "domains": [
+    "denial of service",
+    "pattern matching",
+    "input parsing"
+   ],
+   "mechanism": "A pattern containing ambiguous repetition, overlapping alternation, or greedy/non-greedy wildcards wrapped in repeated groups is matched against a string whose length and structure the attacker controls. For inputs that almost match, the matcher explores exponentially many ways to split the input before failing, so matching time blows up while the work is never bounded by any length limit or cost charge.",
+   "preconditions": [
+    "Attacker can influence the text passed to the pattern matcher (request field, generated output, file content, header) or at least its length and structure",
+    "The pattern has nested or overlapping quantifiers, alternation with shared prefixes, or `.*`/`.*?` inside a repeated group, optionally with a required suffix or DOTALL",
+    "No input length cap, match timeout, or non-backtracking engine is applied on that path"
+   ],
+   "attacker": "Control over the string matched against the pattern, or the ability to make it long and adversarial in structure",
+   "check": [
+    "Inventory every pattern applied to untrusted text; flag those with nested quantifiers, `(.*?)` inside a group, `.*` followed by a required suffix, or alternations sharing a prefix.",
+    "For each candidate, craft near-miss inputs (a long run of a repeated token followed by one failing character, nested or unbalanced delimiters, unbalanced braces or quotes) and measure match time as length grows; look for super-linear growth.",
+    "Check whether DOTALL or other modes widen what each repetition can consume across the whole input.",
+    "Confirm there is no length limit, timeout, or linear-time engine guarding the reachable path."
+   ],
+   "proof": "Timing measurements on the real code path showing match time growing super-linearly (e.g., each doubling of input length multiplies time by a constant factor > 2) for a crafted near-miss string, compared against a benign string of equal length as control, ideally with one request that keeps a worker busy for seconds.",
+   "cwes": [
+    "CWE-1333"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-j828-28rj-hfhp",
+   "count": 1,
+   "examples": [
+    "GHSA-j828-28rj-hfhp"
+   ]
+  },
+  {
+   "id": "N00019",
+   "name": "Authorization scope not validated at OAuth callback",
+   "parent": "M003",
+   "domains": [
+    "web",
+    "authentication",
+    "authorization"
+   ],
+   "mechanism": "The callback that completes an external authorization flow trusts the scope value carried in the authorization request instead of verifying the scope actually granted to the returned token. An authenticated user can widen the scope parameter and obtain access to resources outside the intended grant.",
+   "preconditions": [
+    "The application initiates an OAuth-style authorization flow.",
+    "The callback accepts or acts on a client-supplied scope parameter.",
+    "The external provider grants the widened scope.",
+    "No server-side check maps the granted scope to the resources the user may access."
+   ],
+   "attacker": "An authenticated user who can modify the authorization URL or redirect parameters before completing the callback.",
+   "check": [
+    "Start the flow with the minimum scope and record the authorization URL and callback parameters.",
+    "Modify the scope parameter to include a privileged scope, complete the callback, and compare access with the unmodified flow.",
+    "Inspect the token's actual granted scope and verify whether the application independently enforces the intended scope rather than relying on the request parameter.",
+    "Repeat with a scope value the provider does not grant to distinguish application trust from provider enforcement."
+   ],
+   "proof": "A control run with the original scope is denied access to a private resource, while the same user with only the scope parameter widened is allowed. Include the modified request, callback response, token scope introspection, and resource access result; show the application never compares granted scope to an allowlist.",
+   "cwes": [
+    "CWE-863"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-r5vf-grcx-5vqp",
+   "count": 1,
+   "examples": [
+    "GHSA-r5vf-grcx-5vqp"
+   ]
+  },
+  {
+   "id": "N00020",
+   "name": "Predictable shared temporary path pre-created by an attacker",
+   "parent": null,
+   "domains": [
+    "local",
+    "filesystem",
+    "confidentiality",
+    "integrity"
+   ],
+   "mechanism": "A component uses a predictable, world-writable location for its temporary files or directories and creates them without exclusive creation or ownership verification. A local attacker can pre-create that path (as a directory, file, or symlink), so the victim process reads from or writes to a location the attacker controls.",
+   "preconditions": [
+    "Attacker has local access and can write to the shared temporary parent",
+    "Victim runs the component with default temporary path settings",
+    "The component does not create the path exclusively or verify ownership and permissions before use"
+   ],
+   "attacker": "Write access to the shared temporary parent directory before the victim runs",
+   "check": [
+    "Identify the default temporary directory or file paths used by the target.",
+    "As a lower-privileged user, pre-create those paths, including as symlinks, before the target runs.",
+    "Run the target and observe whether it follows the pre-created path for reads or writes.",
+    "Check whether it verifies ownership and permissions or uses exclusive creation."
+   ],
+   "proof": "A run showing the victim process reading private data from, or writing its files into, an attacker-pre-created path, with a control run using a freshly created private directory that does not touch the attacker's path.",
+   "cwes": [
+    "CWE-276"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-wwch-cmqr-hhrm",
+   "count": 1,
+   "examples": [
+    "GHSA-wwch-cmqr-hhrm"
+   ]
+  },
+  {
+   "id": "N00021",
+   "name": "Security control gated on a misread property",
+   "parent": null,
+   "domains": [
+    "web",
+    "http",
+    "security headers",
+    "configuration"
+   ],
+   "mechanism": "A security feature is enabled only when a condition compares a value taken from the wrong accessor or representation (for example, the HTTP protocol version instead of the URL scheme). In real deployments that value can never equal the expected token, so the control is silently dead code even though it is configured.",
+   "preconditions": [
+    "A security control (header emission, redirect, cookie attribute, access decision) is guarded by a runtime condition",
+    "The condition reads a property whose name or type resembles the intended one but whose value domain is different",
+    "The expected token is not in the actual value domain of the wrong property, so the branch never executes",
+    "Tests or configuration give the illusion that the control works, e.g. a test forces the internal field to the expected token"
+   ],
+   "attacker": "Usually no attacker input is needed to trigger the defect; the missing protection is then exploited by someone positioned on the network path (downgrade or stripping) or by anyone relying on the control.",
+   "check": [
+    "Enumerate security-relevant conditionals and resolve which accessor feeds each comparison",
+    "Determine the real value domain of each accessor in deployment by logging or enumerating actual values",
+    "Check whether the expected token is reachable from that domain; an empty intersection means dead code",
+    "Exercise the feature in a realistic environment (real TLS termination, real proxy) instead of forcing internal fields in a unit test",
+    "Verify the control's observable effect (header present, redirect issued, cookie flagged) under those conditions"
+   ],
+   "proof": "Show that with the feature configured and realistic conditions (e.g. a genuine TLS connection) the control's observable effect is absent, while the same setup wired to the correct property produces it. Include a control case showing the test harness previously forced the wrong field to the expected token, masking the defect.",
+   "cwes": [
+    "CWE-319"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-gv83-gqw6-9j2c",
+   "count": 1,
+   "examples": [
+    "GHSA-gv83-gqw6-9j2c"
+   ]
+  },
+  {
+   "id": "N00022",
+   "name": "Inbound webhook accepted without sender authentication",
+   "parent": "M024",
+   "domains": [
+    "web",
+    "integrations",
+    "workflow automation"
+   ],
+   "mechanism": "A receiver endpoint accepts inbound requests that drive actions but never verifies the authentication tag (HMAC, signature or shared secret) the legitimate sender attaches to its messages. Any party that learns the endpoint URL can therefore submit forged payloads that are indistinguishable from the real sender's.",
+   "preconditions": [
+    "The attacker can reach the receiver endpoint (URL known, leaked or guessable)",
+    "The legitimate sender signs its messages, but the receiver does not check the signature",
+    "Fields from the payload influence downstream actions, data or side effects"
+   ],
+   "attacker": "Network access to the endpoint and knowledge of its URL; no credentials or sender-side secrets.",
+   "check": [
+    "Locate inbound webhook/task endpoints and the handler that processes their payloads",
+    "Send a request with no signature header and one with a deliberately wrong signature",
+    "Observe whether the workflow or action executes with attacker-supplied fields",
+    "Compare behavior with a request carrying a correctly computed signature"
+   ],
+   "proof": "An unsigned POST to the webhook URL triggers the connected workflow with attacker-chosen data. Controls: a request with a wrong signature is also accepted, while a correctly signed request is accepted as expected, showing the check is absent rather than merely lenient.",
+   "cwes": [
+    "CWE-290"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-38c7-23hj-2wgq",
+   "count": 1,
+   "examples": [
+    "GHSA-38c7-23hj-2wgq"
+   ]
+  },
+  {
+   "id": "N00023",
+   "name": "Quadratic normalization of combining marks",
+   "parent": "M011",
+   "domains": [
+    "denial-of-service",
+    "unicode",
+    "parsing",
+    "web"
+   ],
+   "mechanism": "A normalization routine reorders combining marks after a base character with a loop that is quadratic in the number of marks, so attacker-controlled text burns CPU time disproportionate to its length. An encoding layer such as percent-encoding lets ASCII-only input carry the same payload past filters that only inspect raw bytes.",
+   "preconditions": [
+    "The target normalizes, compares, matches or expands attacker-influenced text (paths, URIs, hostnames, identifiers, template variables).",
+    "The normalization implementation's canonical ordering is superlinear in the length of a combining-mark run.",
+    "Decoding (percent-decoding, IDNA, unescaping) happens before normalization, so the payload can be encoded.",
+    "No bound on combining-mark run length or decoded length before normalization."
+   ],
+   "attacker": "Ability to submit or influence a string that the target normalizes, compares, matches or expands.",
+   "check": [
+    "Find normalization, canonicalization, case-folding, IDNA or template-expansion paths that consume attacker-controlled strings.",
+    "Submit runs of combining marks of increasing length, raw and percent-encoded, and time the operation; quadratic scaling shows as roughly a 4x time increase when the run doubles.",
+    "Mix mark classes and base characters, and interleave encoded and raw bytes, to see whether filters count bytes instead of decoded marks.",
+    "Exercise implicit normalization through equality checks, routing, display and matching, not just explicit normalize calls."
+   ],
+   "proof": "A timing harness that runs the same operation on inputs with n and 2n combining marks (raw and encoded) and shows quadratic growth, alongside a control of equal byte length made of ordinary characters or a short mark run that stays flat, plus the capped/fixed behavior if a fixed version is available.",
+   "cwes": [
+    "CWE-407"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-v6hg-69pc-4f3f",
+   "count": 1,
+   "examples": [
+    "GHSA-v6hg-69pc-4f3f"
+   ]
+  },
+  {
+   "id": "N00024",
+   "name": "Compromised publisher identity ships code under a trusted name",
+   "parent": null,
+   "domains": [
+    "software supply chain",
+    "package registries",
+    "browser"
+   ],
+   "mechanism": "Consumers and mirrors resolve an artifact by its name and version and trust that the publisher identity behind them is the legitimate maintainer. When a publishing account is taken over (for example through phishing), the attacker can release a version that looks like a routine patch while carrying malicious code, so every resolver, lockfile range and cache that fetches by name/version receives attacker content. The registry itself stays honest, which is why normal transport and version checks do not distinguish the malicious release.",
+   "preconditions": [
+    "Artifacts are resolved by mutable name/version metadata rather than end-to-end verified content hashes or signatures.",
+    "The attacker can obtain publishing credentials or tokens for a trusted package (phishing, token theft, session hijacking).",
+    "Consumers, lockfiles or mirrors accept patch-level updates automatically, or retain previously downloaded artifacts in caches.",
+    "The payload runs where valuable capabilities exist (browser wallet APIs, build environment, credentials)."
+   ],
+   "attacker": "Control of a package publisher's registry account or publishing token; no access to the registry or to consumers is required.",
+   "check": [
+    "Determine whether the ecosystem signs published artifacts and verifies them against a transparency log, or whether installs trust registry metadata and integrity hashes alone.",
+    "Diff each patch release against its predecessor, including bundled artifacts and install scripts, for obfuscated code, new network calls or hooks into wallet/browser APIs.",
+    "Check whether private mirrors and package-manager caches can still serve yanked or unpublished versions, and whether a fresh install bypasses them.",
+    "Check whether the dependency is embedded in browser bundles and whether a rebuild from a clean cache is required to remove it."
+   ],
+   "proof": "In a controlled registry, publish a patch version of a test package from a compromised test account whose payload exfiltrates a canary secret, then show that a consumer installing the declared version range receives and executes it. Control: installing the pinned previous version with integrity verification does not execute the payload, and rebuilding the bundle from a clean cache removes it.",
+   "cwes": [
+    "CWE-506"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-5fvm-p68v-5wmh",
+   "count": 3,
+   "examples": [
+    "GHSA-5fvm-p68v-5wmh",
+    "GHSA-gcfc-mgg3-8j2c",
+    "GHSA-85q4-v37c-wfpc"
+   ]
+  },
+  {
+   "id": "N00025",
+   "name": "Narrowing conversion truncates size before bounds check",
+   "parent": "M004",
+   "domains": [
+    "memory-safety",
+    "integer-truncation",
+    "bounds-checking",
+    "parsing"
+   ],
+   "mechanism": "A length, index, offset or capacity value is converted from a wider integer type to a narrower one with a truncating (wrapping) conversion before it is validated. The bounds or safety check then runs on the truncated value, so an attacker-supplied value above the narrower type's range appears small and passes, and a later operation uses the truncated value to compute an offset or pointer, producing an out-of-bounds access.",
+   "preconditions": [
+    "The component stores sizes, indices or capacities in a narrower integer type than the values it accepts.",
+    "A wider-to-narrower conversion truncates instead of trapping or being range-checked, especially in optimized builds.",
+    "Bounds or safety checks are evaluated after the conversion, on the already-truncated value.",
+    "Attacker input can reach the converted index, offset, length or capacity, directly or through arithmetic."
+   ],
+   "attacker": "Control over an index, offset, length or capacity argument (or over values from which they are computed), with the ability to supply a value greater than the narrower type's maximum.",
+   "check": [
+    "Locate narrowing integer conversions (casts, truncating initializers, implicit conversions) applied to values used as sizes, indices, offsets, lengths or capacities.",
+    "Determine whether range or bounds checks run before or after the conversion, and whether they inspect the original or the converted value.",
+    "For each affected API, pass the narrower type's maximum plus one (and other multiples of its range) and observe whether the check passes and the wrapped value is used in a subsequent access.",
+    "Repeat in an optimized build, since assertions may be absent or may check only the already-truncated value."
+   ],
+   "proof": "A minimal program that passes a length or index of 2^32 (narrower maximum + 1) to the affected API, shows the precondition accepting it, and demonstrates a write or read outside the intended buffer region (for example via a canary or sanitizer report). Include a control: a value just below the narrower maximum is handled correctly, and the same input on the fixed version traps or is rejected.",
+   "cwes": [
+    "CWE-787"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-r3rc-9hpw-54v9",
+   "count": 1,
+   "examples": [
+    "GHSA-r3rc-9hpw-54v9"
+   ]
+  },
+  {
+   "id": "N00026",
+   "name": "Raw-text element contents re-emitted unescaped",
+   "parent": "M007",
+   "domains": [
+    "web",
+    "html-sanitization",
+    "xss"
+   ],
+   "mechanism": "A sanitizer's input parser treats the contents of a raw-text element as inert text, and when the wrapper tag is disallowed the sanitizer keeps that text but appends it to the output without escaping. A browser re-parsing the sanitized output then interprets the text as live markup, so attacker markup that was inert inside the raw-text element becomes executable HTML or script. The gap is between the set of elements the parser treats as raw text and the set the sanitizer drops entirely or escapes.",
+   "preconditions": [
+    "Attacker-controlled HTML passes through the sanitizer and the result is rendered as trusted HTML.",
+    "The wrapper element is parsed as raw text (or RCDATA), so embedded markup arrives as a text node rather than as sanitized tags.",
+    "The sanitizer neither drops the entire contents of that element nor escapes the text node on output (for example, in its default discard mode)."
+   ],
+   "attacker": "Controls the markup submitted for sanitization that is later rendered as trusted HTML.",
+   "check": [
+    "Enumerate the elements the underlying parser treats as raw text or RCDATA (for example script, style, textarea, title, xmp, iframe, noembed, noframes, plaintext) and compare with the sanitizer's drop-contents list and its text-escaping rules.",
+    "For each mismatch, submit a disallowed wrapper containing a script or event-handler payload and inspect whether the sanitized output still contains unescaped markup.",
+    "Re-parse or render the output in a browser and confirm the payload becomes live; repeat with the same payload inside a non-raw-text disallowed wrapper as a control."
+   ],
+   "proof": "A minimal input whose sanitized output still contains an executable script or event handler because it was carried through a raw-text wrapper, plus a control showing the same payload inside a normal disallowed element is escaped or removed, and a browser render demonstrating execution.",
+   "cwes": [
+    "CWE-79"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-rpr9-rxv7-x643",
+   "count": 1,
+   "examples": [
+    "GHSA-rpr9-rxv7-x643"
+   ]
+  },
+  {
+   "id": "N00027",
+   "name": "Unbounded request body buffered before size validation",
+   "parent": "M011",
+   "domains": [
+    "web",
+    "api",
+    "file upload",
+    "resource exhaustion"
+   ],
+   "mechanism": "A request handler reads an entire attacker-supplied upload or request body into memory before any size limit is applied. A body larger than available memory exhausts the process, so the operating system kills it (OOM) or the host becomes unresponsive through swap thrashing. Any size cap exists only in an outer layer such as a web server or proxy, not at the point where the data is buffered.",
+   "preconditions": [
+    "An endpoint reachable by the attacker accepts file uploads or other large request bodies.",
+    "The handler buffers the complete body in memory (read-all) before validating its size or streaming it elsewhere.",
+    "No effective size cap is enforced at the buffering point by the application or an outer layer."
+   ],
+   "attacker": "Can send requests to the affected endpoint (possibly needing credentials or an API key) and chooses the size and content of the uploaded body.",
+   "check": [
+    "Identify handlers that read uploads or request bodies fully into memory and check whether a maximum size is enforced before the read.",
+    "Inspect outer layers for a body-size cap and determine whether it covers this route.",
+    "Send increasingly large bodies while measuring the process's memory usage and comparing it with configured limits."
+   ],
+   "proof": "A request carrying a body much larger than the process's memory allowance is sent to the endpoint; memory grows with the body size until the process is killed. Control: a small upload to the same endpoint succeeds without abnormal memory growth, and/or the same oversized request is rejected once an outer size limit is configured.",
+   "cwes": [
+    "CWE-20",
+    "CWE-400"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-vq8p-m3wm-gv5f",
+   "count": 2,
+   "examples": [
+    "GHSA-vq8p-m3wm-gv5f",
+    "GHSA-28xm-prxc-5866"
+   ]
+  },
+  {
+   "id": "N00028",
+   "name": "Feature-gate bypass via object annotation",
+   "parent": "M002",
+   "domains": [
+    "network routing",
+    "configuration",
+    "access control"
+   ],
+   "mechanism": "A per-object annotation activates a privileged behavior even though the corresponding feature is disabled, because the annotation is processed without checking feature enablement. An attacker who can set the annotation gains the behavior on an object they control.",
+   "preconditions": [
+    "The attacker can create or modify an object that accepts annotations.",
+    "A controller or data plane interprets a specific annotation as a request for the privileged behavior.",
+    "Feature enablement is tracked separately and is not consulted when that annotation is processed."
+   ],
+   "attacker": "A user who can set annotations on workload objects but cannot enable the feature.",
+   "check": [
+    "With the feature disabled, apply the activating annotation to an object and observe whether the privileged behavior occurs.",
+    "Compare against an object without the annotation and against the feature-enabled case to isolate the annotation's effect.",
+    "Trace admission and controller paths to see whether any check binds the annotation to the feature state."
+   ],
+   "proof": "A convincing proof disables the feature, creates an object carrying only the activating annotation, and shows the privileged effect (for example, traffic being redirected or intercepted) still occurs. Controls without the annotation and with the feature enabled distinguish the annotation from baseline behavior.",
+   "cwes": [
+    "CWE-20",
+    "CWE-200"
+   ],
+   "status": "candidate",
+   "created_round": 1,
+   "source": "GHSA-9394-xfq9-6qrp",
+   "count": 1,
+   "examples": [
+    "GHSA-9394-xfq9-6qrp"
+   ]
+  },
+  {
+   "id": "N00029",
+   "name": "Unsynchronized shared state across concurrent request handlers",
+   "parent": null,
+   "domains": [
+    "web",
+    "concurrency",
+    "denial-of-service"
+   ],
+   "mechanism": "A server keeps per-request state (login/state tokens, sessions, caches) in a process-wide map that handlers read, write and delete without synchronization. Because handlers run concurrently, parallel requests race on the map; a runtime that detects concurrent map access aborts the process, and even without detection the entries can be corrupted, so an unauthenticated caller can crash or confuse the service.",
+   "preconditions": [
+    "The route that touches the shared state is reachable without authentication",
+    "State lives in a shared mutable structure with no lock",
+    "Handlers execute concurrently (thread- or goroutine-per-request server)",
+    "Many requests can be in flight at once"
+   ],
+   "attacker": "Network access to the public endpoint; no credentials required.",
+   "check": [
+    "Enumerate unauthenticated routes that read or write process-global state (login/callback, nonce/state maps, sessions).",
+    "Send one request to establish the normal response and confirm the service is healthy.",
+    "Send many parallel requests to the same route from multiple workers while polling a health endpoint.",
+    "Inspect logs and exit status for a runtime abort on concurrent map access, or for corrupted state (e.g. a state value wrongly accepted).",
+    "Restart and repeat sequentially as a control to show the failure depends on concurrency, and retest a build with locking."
+   ],
+   "proof": "A script opening many concurrent connections to the unauthenticated endpoint while a health check is polled: the process exits with a nonzero status and its log shows the runtime's concurrent map access fatal error. Control: the same request count sent sequentially, or the same burst against a locked build, leaves the service healthy.",
+   "cwes": [
+    "CWE-362",
+    "CWE-400",
+    "CWE-662"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-45m3-398w-m2m9",
+   "count": 1,
+   "examples": [
+    "GHSA-45m3-398w-m2m9"
+   ]
+  },
+  {
+   "id": "N00030",
+   "name": "Byte-granular buffer written by word-granular copy",
+   "parent": null,
+   "domains": [
+    "compilers",
+    "memory-safety",
+    "code-generation"
+   ],
+   "mechanism": "A code generator sizes a scratch buffer for the exact byte length of the data (plus a header word) but fills it with a copy primitive that transfers whole machine words. The destination offset advances by arbitrary byte lengths, so it can be misaligned relative to the copy unit; the final whole-word store then extends past the end of the allocation and overwrites adjacent live memory. The overflow is length-dependent, so it corrupts data only for particular input lengths and can escape testing.",
+   "preconditions": [
+    "A temporary buffer is allocated from a byte-length computation without rounding up to the copy unit.",
+    "The destination offset is incremented by byte lengths derived from the copied values, so it can be non-aligned to the copy unit.",
+    "The copy primitive stores whole words regardless of the byte count it was asked to copy.",
+    "Security-relevant data (locals, constants, return values) is adjacent to the buffer in the same memory region."
+   ],
+   "attacker": "Controls the lengths and contents of the values combined by the operation, directly or through program inputs, and therefore the alignment of the final destination offset.",
+   "check": [
+    "Locate code that allocates a temporary buffer from a sum of lengths and copies into it with a fixed-width load/store primitive.",
+    "Confirm the offset is advanced by arbitrary byte lengths and that no remaining-space bound or word padding is applied at the write.",
+    "Compute when the offset modulo the word size is nonzero and the distance from the destination to the buffer end is smaller than one word.",
+    "Craft inputs achieving that combination inside a nested scope and observe whether a neighboring value changes."
+   ],
+   "proof": "A program that sets a sentinel value, performs the concatenation with lengths chosen so the destination offset is misaligned and within one word of the buffer end inside a nested function scope, and returns the sentinel. Show the sentinel is corrupted for the crafted lengths but unchanged for a control with aligned lengths or a word-padded buffer, and derive the overlapping addresses from the generated intermediate representation.",
+   "cwes": [
+    "CWE-120",
+    "CWE-787"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-2q8v-3gqq-4f8p",
+   "count": 1,
+   "examples": [
+    "GHSA-2q8v-3gqq-4f8p"
+   ]
+  },
+  {
+   "id": "N00031",
+   "name": "Workflow-definition script executes with server authority",
+   "parent": "M019",
+   "domains": [
+    "workflow",
+    "scripting",
+    "code-execution",
+    "server-side"
+   ],
+   "mechanism": "A workflow engine executes scripts or expressions embedded in process definitions inside the server process, where they can reach the host environment, application objects, and process-execution APIs. A user who can create or modify process definitions can therefore turn a definition into arbitrary code execution; definition-management permission is the only gate, and the script is not confined to a sandbox.",
+   "preconditions": [
+    "The attacker is authenticated.",
+    "The attacker can create, modify, deploy, or execute process definitions, for example through an administrative role.",
+    "The workflow engine resolves and runs scripts for definition-embedded script tasks or expressions.",
+    "The attacker can supply or modify a definition containing such a script."
+   ],
+   "attacker": "An authenticated user with permission to manage process definitions; host-level access is not required beforehand.",
+   "check": [
+    "Identify whether the workflow engine supports script tasks or expression evaluation and whether a script engine is configured.",
+    "Map which roles can create, modify, deploy, or execute process definitions and whether that permission is intended to imply host-level code execution.",
+    "Deploy a definition containing a benign script that reads a unique marker from a server-only environment variable or application object and stores it in a process variable or log.",
+    "Verify that the script runs in the server process and can reach environment variables, application objects, filesystem, or process-execution APIs.",
+    "Repeat the deployment as a user without definition-management permission and with scripting disabled; both should fail to execute the script."
+   ],
+   "proof": "A process definition whose script writes a unique marker derived from a server-only value into a process variable or log, with a control run of the same definition by an unprivileged user or with scripting disabled producing no marker. A stronger proof runs a harmless command that creates a uniquely named file in a controlled directory and shows the file exists.",
+   "cwes": [
+    "CWE-200",
+    "CWE-78"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-w48j-pp7j-fj55",
+   "count": 1,
+   "examples": [
+    "GHSA-w48j-pp7j-fj55"
+   ]
+  },
+  {
+   "id": "N00032",
+   "name": "Quadratic string extraction over untrusted entry table",
+   "parent": "M011",
+   "domains": [
+    "resource-exhaustion",
+    "binary-parser",
+    "container-runtime"
+   ],
+   "mechanism": "A parser of an attacker-supplied binary file trusts an entry-count field read from that file and, for each entry, extracts a null-terminated string by scanning forward and appending one byte at a time. When the file contains a large region without a terminator, every scan traverses the remaining buffer and immutable-string concatenation makes each scan quadratic, so total work grows with the square of file size. The loop is bounded only by file length, so a modest crafted file burns seconds of CPU in whatever path parses it.",
+   "preconditions": [
+    "The attacker can control the contents and size of a file that the victim process parses (for example a file inside an untrusted container image, a mounted volume, or an upload).",
+    "The parser derives the number of entries to process from the file itself rather than from a trusted bound.",
+    "String extraction scans to a terminator and builds the result by repeated concatenation, so a missing terminator makes each entry cost proportional to the remaining file.",
+    "Parsing runs synchronously in a path shared with other operations (container startup, gadget attach, request handling), so the CPU burn blocks them."
+   ],
+   "attacker": "Control over the contents and size of a file that the victim service reads, with no special privileges required.",
+   "check": [
+    "List files read from untrusted sources (container filesystems, mounted volumes, uploads) during startup, attach, or request paths.",
+    "For each parser, check whether entry counts and offsets come from the file and whether loops are bounded by file size rather than a small constant.",
+    "Inspect string-reading helpers for byte-at-a-time concatenation and for scans that lack a terminator cap.",
+    "Feed crafted files of increasing size with a high entry count and a long terminator-free region; measure CPU time to confirm super-linear growth.",
+    "Confirm the parse blocks a shared resource (other container starts, request handling) rather than running asynchronously under a limit."
+   ],
+   "proof": "A crafted file (for example 16 MB with an inflated entry count and a long region lacking null terminators) that makes the victim burn tens of seconds of CPU in a startup path and blocks unrelated operations. Control: a benign file of the same size, with valid entries and proper terminators, parses in milliseconds, and timing across sizes (1/4/16 MB) shows quadratic scaling.",
+   "cwes": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-vjhx-2cqw-3q6q",
+   "count": 1,
+   "examples": [
+    "GHSA-vjhx-2cqw-3q6q"
+   ]
+  },
+  {
+   "id": "N00033",
+   "name": "Uninitialized pointer dereference on malformed record",
+   "parent": null,
+   "domains": [
+    "memory-safety",
+    "parsing",
+    "native-code"
+   ],
+   "mechanism": "A native parser processes a record-based format and keeps an object pointer in local state that is supposed to be initialized from record fields. A malformed record omits or corrupts the initializing field, and a later access dereferences the pointer without checking whether it was initialized. The uninitialized pointer can point anywhere, so the parser crashes or accesses memory outside the intended object.",
+   "preconditions": [
+    "The target parses untrusted record-based input in-process.",
+    "A record can be malformed such that the field that initializes an object pointer is missing or invalid.",
+    "The parser uses the pointer before verifying that initialization succeeded."
+   ],
+   "attacker": "Supplies a crafted input file to the parser.",
+   "check": [
+    "Locate record parsers that build objects field by field and store pointers in local or object state.",
+    "Craft a record that omits, duplicates, or gives an invalid type for a field that initializes such a pointer.",
+    "Run the parser under MemorySanitizer or Valgrind, not only ASAN/UBSAN, and look for use-of-uninitialized-value or an invalid dereference.",
+    "Repeat with all required fields present as a control to confirm the malformed record is the trigger."
+   ],
+   "proof": "A minimized malformed record that produces a use-of-uninitialized-value or invalid-pointer report under MemorySanitizer or Valgrind, with a stack showing the dereference in the record-to-object conversion. The same record with the missing field supplied parses without the report, demonstrating the field is the cause.",
+   "cwes": [
+    "CWE-824"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-jr2x-6qf6-q5mc",
+   "count": 1,
+   "examples": [
+    "GHSA-jr2x-6qf6-q5mc"
+   ]
+  },
+  {
+   "id": "N00034",
+   "name": "Special key in dynamic assignment reaches prototype accessor",
+   "parent": "M002",
+   "domains": [
+    "prototype pollution",
+    "object property assignment",
+    "untrusted parameter mapping"
+   ],
+   "mechanism": "Untrusted key/value pairs are copied onto an object with bracket assignment, and a key such as __proto__ (possibly produced by stripping a prefix or resolving an alias) is interpreted by the object model as an accessor that replaces the object's prototype instead of creating an own property. Attacker data then becomes inherited by every property lookup and for..in enumeration on the returned object.",
+   "preconditions": [
+    "An application forwards attacker-influenced key names into a function that assigns them to object slots via obj[key] = value.",
+    "The code does not reject or define special keys (__proto__, constructor, prototype) as own data properties.",
+    "Downstream code reads the result with for..in, inherited lookups, or merges it into other objects."
+   ],
+   "attacker": "Controls the key names (and values) in a parameters or options object that reaches the mapper, for example request parameters forwarded by a proxy, BFF, or gateway.",
+   "check": [
+    "Locate code that copies caller-supplied key/value pairs onto a plain object slot with bracket assignment.",
+    "Craft a key that becomes __proto__ after the code's own prefix stripping, normalization, or alias resolution.",
+    "Call the mapper with a legitimate key plus the crafted key and inspect Object.getPrototypeOf(result) and for..in enumeration.",
+    "Confirm Object.prototype itself is unchanged, to distinguish local prototype substitution from global pollution."
+   ],
+   "proof": "A script that calls the mapper with a legitimate field and a crafted key resolving to __proto__ whose value is {isAdmin:true}, then prints that Object.getPrototypeOf(result) is the attacker object and that for..in yields isAdmin while Object.keys does not. Control: the same call with an ordinary unknown key leaves the prototype at Object.prototype, and Object.prototype remains unmodified.",
+   "cwes": [
+    "CWE-1321"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-hhx9-57xq-r5rw",
+   "count": 1,
+   "examples": [
+    "GHSA-hhx9-57xq-r5rw"
+   ]
+  },
+  {
+   "id": "N00035",
+   "name": "User render data overrides engine security options",
+   "parent": "M022",
+   "domains": [
+    "web",
+    "template engines",
+    "server-side rendering"
+   ],
+   "mechanism": "A template engine builds its render context by merging caller-supplied template data with engine configuration into a single option object, so keys intended only as configuration can be supplied as data. Overriding an escaping flag disables output sanitization, and overriding helper functions substitutes attacker-chosen behavior into template evaluation.",
+   "preconditions": [
+    "The application passes user-influenced objects as render data or locals.",
+    "Engine configuration and template data share one merged namespace, flat or nested.",
+    "Security-relevant options such as the auto-escaping flag or helper functions are looked up from that namespace during rendering."
+   ],
+   "attacker": "Control over the keys and values of the object passed to the template render call, for example request query or body fields forwarded as locals.",
+   "check": [
+    "Find the render entry point and trace how request data reaches it.",
+    "Enumerate option keys the engine reads during rendering: escaping flag, helper names, delimiters, filters.",
+    "Supply those keys as template data and compare output against a control render that omits them.",
+    "If the merge is recursive, try nested keys and inherited or prototype keys as well."
+   ],
+   "proof": "A template that interpolates an attacker-supplied string. A request that adds the escaping option as data returns raw markup which executes in a browser, while the same request without that key is escaped. If helper functions are overridable, a request naming a helper changes evaluation output relative to the control.",
+   "cwes": [
+    "CWE-79"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-m7mf-vm62-7x3q",
+   "count": 1,
+   "examples": [
+    "GHSA-m7mf-vm62-7x3q"
+   ]
+  },
+  {
+   "id": "N00036",
+   "name": "Permission editor can grant itself higher privilege",
+   "parent": "M014",
+   "domains": [
+    "authorization",
+    "role management",
+    "privilege escalation"
+   ],
+   "mechanism": "A role-management interface authorizes a caller to edit role permissions but does not constrain the permissions it may grant to the caller's own current privilege set, nor block self-modification. The caller adds a higher-privileged permission to its own role and thereby acquires capabilities it was never granted.",
+   "preconditions": [
+    "An authenticated principal whose role includes permission-editing access",
+    "The role update endpoint accepts arbitrary permission identifiers for the caller's own role",
+    "No check that granted permissions are a subset of the caller's permissions and no prohibition on self-edits"
+   ],
+   "attacker": "An authenticated user with a low-privileged role that nevertheless has edit access to role permissions.",
+   "check": [
+    "Identify the role or permission update endpoint and confirm a low-privileged role can reach it.",
+    "Submit an update to the caller's own role that adds a permission the caller does not already hold, such as the highest administrative permission.",
+    "Refresh the session and test whether the new capability is enforced by the server, not merely displayed by the client.",
+    "Repeat with a permission outside the caller's own set and with a different target role to distinguish a missing subset check from a missing self-edit check."
+   ],
+   "proof": "A low-privileged user cannot perform an admin-only action before the change. After adding the admin permission to their own role, the same action succeeds. Control: the same grant is rejected for a user without permission-edit access, while granting a permission the caller already holds is allowed, showing the missing restriction is the privilege bound rather than authentication.",
+   "cwes": [
+    "CWE-284"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-5263-pm2h-m7hw",
+   "count": 1,
+   "examples": [
+    "GHSA-5263-pm2h-m7hw"
+   ]
+  },
+  {
+   "id": "N00037",
+   "name": "Persistence round-trip drops a scope restriction",
+   "parent": "M009",
+   "domains": [
+    "web",
+    "authentication",
+    "persistence"
+   ],
+   "mechanism": "An object's scope restriction is encoded only implicitly, as the absence of an optional field (for example a host-only cookie has no domain attribute), so serializing the object's effective fields loses the restriction. The restore path reconstructs the object from those fields and applies the permissive interpretation of a present field, widening the object's scope. The restored object is then used outside the boundary it was confined to.",
+   "preconditions": [
+    "The restriction is implicit (absence of a field or a default value) rather than an explicit serialized flag.",
+    "The save and load paths share a format that has no representation for the restriction.",
+    "The loaded object feeds matching or dispatch logic that grants broader scope when the field is present.",
+    "An attacker controls or can observe a destination within the widened scope."
+   ],
+   "attacker": "An attacker who controls or can observe a destination in the widened scope (a subdomain, sibling tenant, path, or audience) and receives the credential or data that was meant to stay within the narrower scope.",
+   "check": [
+    "Identify credentials or objects whose scope is limited by an implicit attribute (host-only, origin, path, tenant, audience) rather than an explicit stored flag.",
+    "Persist and restore them, then inspect the restored object for the restricting attribute.",
+    "Drive the matching or dispatch logic with a destination just outside the original scope and compare with the in-memory object's behavior.",
+    "Use a control: an object that was legitimately broader should behave identically before and after the round-trip, while the narrow one must not widen."
+   ],
+   "proof": "Set a narrowly scoped credential for a parent host, save and restore the state, and show that a request to an attacker-controlled subdomain carries it. The control is the same credential before persistence (or an already broader-scoped one), which is not sent to the subdomain; a listener on the subdomain logs the leaked value.",
+   "cwes": [
+    "CWE-665"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-2fqr-mr3j-6wp8",
+   "count": 1,
+   "examples": [
+    "GHSA-2fqr-mr3j-6wp8"
+   ]
+  },
+  {
+   "id": "N00038",
+   "name": "Sandbox enforced only on the test path",
+   "parent": "M016",
+   "domains": [
+    "code execution",
+    "sandboxing",
+    "authorization"
+   ],
+   "mechanism": "A feature that accepts executable artifacts applies sandboxing and validation on its test or dry-run path, but the production create/update path persists and executes the same artifact without those checks. Code that testing would reject or confine therefore runs with the service's privileges.",
+   "preconditions": [
+    "The target offers both a test/validation path and a production persistence path for the same executable artifact.",
+    "The production path executes the persisted artifact in the service process or in an environment that holds secrets.",
+    "The caller can reach the create/update path, for example because the administrative interface does not require an effective credential."
+   ],
+   "attacker": "An attacker who can submit or update the executable artifact; when administrative authentication is absent, any caller who can reach the interface.",
+   "check": [
+    "Find features that accept code, templates, scripts, or expressions and expose both a test/validate operation and a create/update operation.",
+    "Submit an artifact that the test path rejects or confines, then determine whether the production path stores and executes it.",
+    "Repeat the create/update request without the expected administrative credential to see whether the caller is still treated as privileged.",
+    "If execution occurs, check whether the artifact can read process secrets, write outside its intended directory, or otherwise act beyond the sandbox."
+   ],
+   "proof": "A PoC submits an artifact that the test path refuses, such as one that reads a known secret or creates a marker, then creates it through the production path and shows the secret or marker is produced. A control submits the same artifact through the test path and shows it is blocked or sandboxed; a second control uses a correctly configured deployment and shows the create/update request is rejected without the administrative credential.",
+   "cwes": [
+    "CWE-94"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-72m8-9m7m-h278",
+   "count": 1,
+   "examples": [
+    "GHSA-72m8-9m7m-h278"
+   ]
+  },
+  {
+   "id": "N00039",
+   "name": "Optional-section length confusion in frame parser",
+   "parent": "M004",
+   "domains": [
+    "network protocol parsing",
+    "denial of service"
+   ],
+   "mechanism": "A frame parser accounts for an optional fixed-size priority section without handling the case where that section is present and no other payload follows. The resulting size confusion produces a parse error, and the error path terminates the entire process rather than rejecting only the frame or connection.",
+   "preconditions": [
+    "The target parses a framed protocol where a frame header declares a payload length and a flag enables an optional fixed-size section.",
+    "A peer can send frames without special permission.",
+    "A parsing error on this frame shape aborts the process instead of being contained."
+   ],
+   "attacker": "Any party able to establish a connection and send a crafted frame to the target.",
+   "check": [
+    "Locate a framed-protocol parser with an optional fixed-size section and a declared payload length.",
+    "Send a frame with the optional section enabled and a payload containing only that section, then vary the declared length around that boundary.",
+    "Observe whether the target returns a clean protocol error or terminates the process.",
+    "Repeat with the optional section disabled and with one extra payload byte as controls to confirm the boundary is specific to the optional-section case."
+   ],
+   "proof": "A single minimal frame with the optional section present and no remaining payload causes immediate process termination, while the same frame without the optional section or with one extra payload byte is handled without termination. Demonstrating repeatability from one connection is convincing.",
+   "cwes": [
+    "CWE-130"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-ccw9-q5h2-8c2w",
+   "count": 1,
+   "examples": [
+    "GHSA-ccw9-q5h2-8c2w"
+   ]
+  },
+  {
+   "id": "N00040",
+   "name": "Secret cleared from runtime view but retained in process memory",
+   "parent": null,
+   "domains": [
+    "sandboxing",
+    "process isolation",
+    "information disclosure",
+    "credential handling"
+   ],
+   "mechanism": "A sandbox removes secrets from the process's runtime environment table, but the original bytes remain in the process address space. An interface that exposes the initial environment block still returns the secret, so the confidentiality guarantee only holds once the process image is replaced.",
+   "preconditions": [
+    "The secret is present in the process environment when the process starts.",
+    "The mitigation clears or filters the runtime environment lookup instead of overwriting the backing memory or re-executing.",
+    "The attacker can read a process-introspection interface or process memory that exposes the initial environment block."
+   ],
+   "attacker": "Code executing inside the sandboxed process (including the sandboxed application itself) after the sandbox is engaged.",
+   "check": [
+    "Launch a process with a distinctive secret in its environment, engage the sandbox, and confirm the ordinary environment lookup no longer returns it.",
+    "Read the kernel-exposed initial environment block (or process memory) for the same process and search for the secret.",
+    "Repeat after forcing a fresh process image (exec or a newly spawned child) to confirm the secret disappears; if it does, the lingering copy in the original process is the bug."
+   ],
+   "proof": "A program that receives a secret environment variable, locks the sandbox, asserts the normal lookup is empty, then reads the process-introspection interface and finds the secret. Control: the same read performed by a child started after the environment is cleared (or after exec) does not contain the secret.",
+   "cwes": [
+    "CWE-200"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-wj7f-468m-6mv8",
+   "count": 1,
+   "examples": [
+    "GHSA-wj7f-468m-6mv8"
+   ]
+  },
+  {
+   "id": "N00041",
+   "name": "Attacker-selected class or behavior instantiated from request configuration",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "object-instantiation",
+    "gadget-chain",
+    "unsafe-reflection"
+   ],
+   "mechanism": "A configuration surface accepts a class or behavior name together with its property values from an untrusted request and instantiates it without restricting the name to an allowlist. Any autoloadable class can be selected with attacker-chosen properties, so existing gadget chains in the application's dependencies run during construction or later use, turning a configuration privilege into code execution.",
+   "preconditions": [
+    "The attacker can reach the configuration surface that accepts the class/behavior selector (for example an authenticated administrator on a panel whose configuration-changes feature is enabled)",
+    "The runtime autoloads dependency classes whose constructors, setters, or magic methods have exploitable side effects"
+   ],
+   "attacker": "A user able to submit the class or behavior name and its configuration to the instantiation surface",
+   "check": [
+    "Find request parameters that name a class, type, behavior, or component and are passed to an object factory, a behavior-attachment call, or reflection.",
+    "Check whether the value is restricted to a fixed allowlist or may name any autoloadable class.",
+    "Check whether properties of the instantiated object are also taken from the request.",
+    "Inspect accepted classes' constructors, setters, and magic methods for side effects reachable with controlled properties (file writes, callbacks, process execution)."
+   ],
+   "proof": "Using the configuration privilege, select a non-allowlisted class with an observable side effect (for example one that writes a marker file or sleeps) and show the effect occurs; repeat with an allowlisted value as a control to show the allowlist is what blocks it. Then use a known gadget chain to demonstrate code execution.",
+   "cwes": [
+    "CWE-470"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-4484-8v2f-5748",
+   "count": 1,
+   "examples": [
+    "GHSA-4484-8v2f-5748"
+   ]
+  },
+  {
+   "id": "N00042",
+   "name": "Alternate accessor skips policy-checked attribute lookup",
+   "parent": null,
+   "domains": [
+    "template engines",
+    "sandboxes",
+    "code execution"
+   ],
+   "mechanism": "A sandboxed runtime denies dangerous attributes by intercepting attribute lookup in its environment. A filter or helper that accepts an attribute name resolves it with a raw lookup instead of the intercepted one, so an attribute the sandbox explicitly blocks (for example a string's format method) is returned unchecked and can be invoked to escape the sandbox.",
+   "preconditions": [
+    "The attacker controls template or expression content executed inside the sandbox.",
+    "The sandbox relies on intercepting attribute access to deny dangerous attributes.",
+    "At least one filter, test, or function accepts an attribute name and resolves it without going through the intercepted lookup."
+   ],
+   "attacker": "Control over the template source executed by the sandboxed environment.",
+   "check": [
+    "Enumerate every construct that resolves an attribute from a name supplied in the template (filters, tests, global functions) and determine whether each delegates to the environment's checked lookup or performs a raw attribute fetch.",
+    "In a sandboxed environment, attempt to reach an attribute the sandbox explicitly denies through each such construct, using ordinary attribute access on the same object as a control that should be denied.",
+    "If a denied attribute is returned, invoke it and try to walk from it to globals or arbitrary callables to confirm code execution."
+   ],
+   "proof": "A template that obtains an attribute blocked by the sandbox through the alternate accessor and uses it to execute code or read a file, plus a control showing the same attribute via ordinary lookup raises the sandbox's security error.",
+   "cwes": [
+    "CWE-1336"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-cpwx-vrp4-4pq7",
+   "count": 1,
+   "examples": [
+    "GHSA-cpwx-vrp4-4pq7"
+   ]
+  },
+  {
+   "id": "N00043",
+   "name": "Sandbox confinement bypass via repository path indirection",
+   "parent": "M016",
+   "domains": [
+    "sandboxing",
+    "filesystem",
+    "path-resolution",
+    "repository-tooling",
+    "code-execution"
+   ],
+   "mechanism": "A sandbox limits filesystem operations to a base directory but validates a checkout path before repository metadata and symlinks are resolved. A worktree name that collides with the repository's metadata directory, or a path that resolves through a symlink, makes the effective location fall outside the sandbox. A repository-configured hook then runs during the checkout operation and writes a shell startup file in the user's home directory, so attacker code executes outside the sandbox when a shell starts.",
+   "preconditions": [
+    "The victim opens or clones an attacker-controlled repository and runs a sandboxed tool that performs checkout or worktree operations on it.",
+    "The sandbox check is applied to the requested path or name before symlink and repository-metadata resolution, with no containment check on the resolved path.",
+    "Repository configuration can cause a hook command to run during those operations.",
+    "The hook runs with write access outside the sandbox, such as to the user's home directory.",
+    "A later shell or login session reads the written startup file."
+   ],
+   "attacker": "Controls the repository contents, including worktree names, symlinks, and hook configuration, and can induce the sandboxed tool to run a worktree operation (for example through instructions embedded in the repository).",
+   "check": [
+    "Run the sandboxed tool against a benign repository and record the sandbox root, the resolved checkout path, and whether repository hooks execute.",
+    "Build a repository with a worktree named like the repository metadata directory, or a worktree path containing a symlink to a directory outside the sandbox, and configure a hook that records its resolved working directory and writes a harmless marker file.",
+    "Trigger the checkout or worktree operation and inspect where the hook ran and where the marker was written.",
+    "Repeat with the crafted name or symlink removed as a control; the hook should remain inside the sandbox or not run.",
+    "If the marker lands outside, replace it with a shell startup file write and start a new shell to confirm code execution outside the sandbox."
+   ],
+   "proof": "A crafted repository that causes a repository hook to write a marker outside the sandbox after a worktree-name or symlink path confusion, together with a control repository identical except for the crafted name or symlink where no outside write occurs; showing a newly started shell executes the written command makes it conclusive.",
+   "cwes": [
+    "CWE-22",
+    "CWE-59",
+    "CWE-78"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-7835-87q9-rgvv",
+   "count": 1,
+   "examples": [
+    "GHSA-7835-87q9-rgvv"
+   ]
+  },
+  {
+   "id": "N00044",
+   "name": "Request parameter reflected into HTML without context-aware encoding",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "browser"
+   ],
+   "mechanism": "A request parameter is embedded into a generated HTML response without escaping suited to the context where it lands, so markup and script supplied in the parameter are parsed as live content by the victim's browser. The resulting script runs in the origin of the vulnerable application, giving it access to the victim's session and page data in that origin.",
+   "preconditions": [
+    "The application reflects an attacker-controlled request parameter into an HTML response.",
+    "The reflection is not encoded for its parsing context (element text, attribute value, script block, or URL).",
+    "A victim can be induced to request the crafted URL, typically while holding a session on the application."
+   ],
+   "attacker": "The attacker controls the value of a request parameter, delivered to the victim through a crafted link or form submission.",
+   "check": [
+    "Enumerate parameters that appear in the response body, headers, or inline scripts, including prefixed framework or portlet parameter names.",
+    "Submit probe values containing HTML metacharacters and context-specific payloads, then inspect the raw response to see whether they are returned unescaped.",
+    "Identify the parsing context of each reflection (HTML text, attribute, JavaScript string, URL) and craft a payload valid for that context.",
+    "Confirm execution in a browser with a benign marker such as an alert or a callback to a controlled listener, noting the origin in which it runs.",
+    "Check whether the endpoint requires a session and whether cookies are HttpOnly or SameSite-restricted to judge impact."
+   ],
+   "proof": "A crafted URL whose parameter value executes script in the victim's browser in the vulnerable origin, demonstrated with a benign marker or a request to a controlled listener. Control: the same request with the payload HTML-entity-encoded, or with a parameter that is not reflected, shows no execution, establishing that the effect comes from the unescaped reflection rather than from pre-existing page script.",
+   "cwes": [
+    "CWE-79"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-73x3-8mrg-5r93",
+   "count": 1,
+   "examples": [
+    "GHSA-73x3-8mrg-5r93"
+   ]
+  },
+  {
+   "id": "N00045",
+   "name": "Plaintext credential retained on the persisted user record",
+   "parent": null,
+   "domains": [
+    "authentication",
+    "credential-storage",
+    "web"
+   ],
+   "mechanism": "An authentication path receives the user's plaintext password to verify it against an external identity provider, and the same value is assigned onto the user object that is then persisted. The field is never cleared after the check, so the reusable plaintext password is written to the backing store instead of being discarded once authentication completes.",
+   "preconditions": [
+    "An alternate authentication flow obtains the plaintext password (for example to bind to a directory service)",
+    "The flow assigns that password to a persisted user object",
+    "The object is saved before the field is stripped, and the store or its backups are readable by a third party"
+   ],
+   "attacker": "An attacker who can read the datastore, its backups, dumps or logs, or who later gains such read access; the user's password is then recovered directly rather than needing to be cracked from a hash",
+   "check": [
+    "Locate authentication adapters that receive a plaintext credential and trace every assignment to fields on the user object",
+    "After a successful login through each path, read the persisted record directly from the store and inspect serialized responses and logs for the credential",
+    "Check whether the field is cleared before the save, and whether a fix strips it only after authentication versus before persistence"
+   ],
+   "proof": "Authenticate once through the alternate provider using a unique known password, then show the same string recoverable verbatim from the persisted user record (or a dump/log). Control: run the same flow against the fixed version and show the field is absent or cleared, while the login still succeeds.",
+   "cwes": [
+    "CWE-312"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-4w46-w44m-3jq3",
+   "count": 1,
+   "examples": [
+    "GHSA-4w46-w44m-3jq3"
+   ]
+  },
+  {
+   "id": "N00046",
+   "name": "Stale pointer left by conditional reset",
+   "parent": null,
+   "domains": [
+    "memory-safety",
+    "native-code",
+    "document-processing"
+   ],
+   "mechanism": "A pointer or size variable is reset only on some code paths. When the memory it refers to is freed and reused, a later bounds computation evaluates the stale value instead of the current buffer, so an out-of-range write can occur or uninitialized data can be disclosed.",
+   "preconditions": [
+    "Native code processes attacker-supplied documents or text",
+    "A buffer is freed or reallocated while a pointer or length referring to it survives on some path",
+    "The stale value is used in a bounds or length check before being refreshed"
+   ],
+   "attacker": "Controls the document or input that drives the vulnerable copy/transform path.",
+   "check": [
+    "Locate native copy or transform routines that cache pointers or lengths across allocations while handling untrusted input.",
+    "Trace paths where the cached value is not reset after the underlying buffer is freed or replaced.",
+    "Craft input that forces free and reuse before the stale value is consumed, then run under a sanitizer to observe the out-of-bounds access or uninitialized read."
+   ],
+   "proof": "A crafted document that triggers the stale-pointer path, with a sanitizer (AddressSanitizer or MemorySanitizer) reporting an out-of-bounds write or uninitialized-value use; a control document exercising the same routine without the free/reuse shows no report.",
+   "cwes": [
+    "CWE-416",
+    "CWE-908"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-242x-7cm6-4w8j",
+   "count": 1,
+   "examples": [
+    "GHSA-242x-7cm6-4w8j"
+   ]
+  },
+  {
+   "id": "N00047",
+   "name": "Egress filter scoped to the in-process client",
+   "parent": "M018",
+   "domains": [
+    "web",
+    "ssrf",
+    "document-conversion"
+   ],
+   "mechanism": "A service restricts outbound requests only inside its own HTTP client, then delegates document conversion or rendering to a separate process that resolves embedded external references using its own network stack. Attacker-supplied document content therefore reaches arbitrary destinations even though the service's own fetches are filtered.",
+   "preconditions": [
+    "The application accepts attacker-supplied documents and converts or renders them.",
+    "Conversion runs in a separate process, worker or service that has network access.",
+    "The document format can carry external references (remote images, linked parts, external relationships) that the converter resolves during processing.",
+    "Egress restrictions are enforced only in the application's own HTTP client, not at the process or network boundary, and uploaded content is not inspected for external references."
+   ],
+   "attacker": "Ability to upload a document to the conversion endpoint and choose the URLs embedded in it.",
+   "check": [
+    "List every component that performs network requests while processing an upload, including subprocesses and external converters, and compare that list with where egress policy is enforced.",
+    "Embed an external reference to a tester-controlled canary in a document the converter accepts, submit it, and inspect canary logs for requests whose user agent or timing matches the converter rather than the application.",
+    "Vary the embedding (linked image, external relationship part, remote template) and the reference scheme to find paths the converter resolves.",
+    "Check whether the converter runs with network isolation or a restricted network namespace; if it does, the mechanism is not present."
+   ],
+   "proof": "A document carrying an external reference to a canary server is submitted to the conversion endpoint, and the canary records requests (including preflight requests and the converter's user agent) that arrive even though the application's own client would have rejected the same destination. Control: the same document without the external reference, or the converter run under network isolation, produces no canary traffic.",
+   "cwes": [
+    "CWE-918"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-rm4c-xj6x-49mw",
+   "count": 1,
+   "examples": [
+    "GHSA-rm4c-xj6x-49mw"
+   ]
+  },
+  {
+   "id": "N00048",
+   "name": "Pointer cast assumes unspecified memory layout",
+   "parent": null,
+   "domains": [
+    "memory safety",
+    "type confusion",
+    "unsafe code"
+   ],
+   "mechanism": "Code treats one type as having the same memory layout as another and casts pointers between them instead of converting fields explicitly. The language does not guarantee that layout, so a change in either type's representation silently turns the cast into invalid memory access.",
+   "preconditions": [
+    "The code performs a pointer or reference cast between distinct types.",
+    "The target type's layout is not guaranteed by the language or is an implementation detail.",
+    "No compile-time or runtime layout check guards the cast."
+   ],
+   "attacker": "The advisory describes a latent compatibility hazard rather than attacker-controlled input; an attacker would need to influence which implementation or representation is used, or otherwise trigger the changed layout.",
+   "check": [
+    "Search for pointer casts, transmutes, or reinterpretation between a library type and a system or foreign structure.",
+    "Check whether the code asserts or verifies size, alignment, and field offsets before the cast.",
+    "Determine whether the layout is specified by the language or only observed on one platform or version.",
+    "If unspecified, construct or obtain a representation change and test whether the cast leads to out-of-bounds or misaligned access."
+   ],
+   "proof": "A minimal program that performs the cast and demonstrates a mismatch in size, alignment, or field offsets under a changed representation, producing an invalid access. A control run with matching layouts should behave correctly, showing the failure depends on the unverified layout assumption.",
+   "cwes": [
+    "CWE-188"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-pf3p-x6qj-6j7q",
+   "count": 1,
+   "examples": [
+    "GHSA-pf3p-x6qj-6j7q"
+   ]
+  },
+  {
+   "id": "N00049",
+   "name": "Subscription event delivery bypasses per-object permission filters",
+   "parent": "M016",
+   "domains": [
+    "web-api",
+    "authorization",
+    "realtime-events",
+    "access-control"
+   ],
+   "mechanism": "A subscription stream is authorized when it is opened, but the events pushed to it are produced by a separate data path that does not re-evaluate the per-object or per-field permission filters against each event payload, especially filters that depend on the current user. The subscriber then receives data for objects and fields that a normal read request from the same user would be denied.",
+   "preconditions": [
+    "A subscription or push transport is enabled for a resource",
+    "Read permissions include filters that depend on the requesting user (for example an owner-equals-current-user rule) or field-level restrictions",
+    "Pushed events carry object data instead of only an opaque notification",
+    "The event path does not run the same permission evaluation as the query path"
+   ],
+   "attacker": "An authenticated low-privileged user who can open a subscription on a collection and wait for events about objects they cannot read",
+   "check": [
+    "Create two accounts, A and B, where A's read permission on a collection is filtered to records owned by A (a current-user-dependent rule) and B owns separate records.",
+    "As A, open a subscription to the collection, then as B create or modify a record and a restricted field.",
+    "Observe whether A receives the event and whether the payload contains data or fields A could not obtain with a normal query.",
+    "Use A's ordinary query for the same object as a control: it should return nothing or redacted fields while the subscription leaks them.",
+    "Repeat after revoking A's permission while the subscription is open, and with field-level restrictions, to see whether authorization is only evaluated at subscribe time."
+   ],
+   "proof": "A scripted PoC with two users: A subscribes; B mutates an object outside A's read filter; A's subscription receives the event with the object data and a field A cannot query. The control is the same read as A returning nothing or redacted fields, plus showing an unrestricted user receives the event normally and that disabling the subscription transport stops the leak.",
+   "cwes": [
+    "CWE-200",
+    "CWE-863"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-gggm-66rh-pp98",
+   "count": 1,
+   "examples": [
+    "GHSA-gggm-66rh-pp98"
+   ]
+  },
+  {
+   "id": "N00050",
+   "name": "State-changing action authorized only by ambient session credential",
+   "parent": null,
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A state-changing endpoint authenticates a request solely from a cookie the browser attaches automatically, with no per-request proof of intent (CSRF token, origin check, or re-confirmation). Any page the authenticated victim visits can therefore submit the action with the victim's authority.",
+   "preconditions": [
+    "The victim holds a valid session cookie for the target",
+    "The endpoint performs a state change via a request a cross-site page can issue (form POST, GET, or an unblocked fetch)",
+    "No server-side CSRF token, Origin/Referer validation, or restrictive SameSite attribute protects the endpoint",
+    "The attacker can make the victim load attacker-controlled content"
+   ],
+   "attacker": "A low-privileged account plus the ability to host or inject a page an administrator will visit; the attacker controls the parameters of the forged request.",
+   "check": [
+    "Enumerate state-changing endpoints and confirm they authorize on the session cookie alone",
+    "Replay the request cross-origin without a CSRF token, and with a token minted for the attacker's own session",
+    "Check the cookie's SameSite attribute and whether the endpoint accepts simple cross-site content types (form-encoded, multipart, text/plain)",
+    "Test whether assigning a role or permission to the attacker's account can be triggered from a third-party page"
+   ],
+   "proof": "A page on a different origin that, when opened by an authenticated admin, silently assigns a privileged role to the attacker's account; the control shows no role is assigned when a CSRF token is required, SameSite blocks the cookie, or the admin never visits the page.",
+   "cwes": [
+    "CWE-352"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-fmxq-v8mg-qh25",
+   "count": 2,
+   "examples": [
+    "GHSA-fmxq-v8mg-qh25",
+    "GHSA-f5ch-36rg-vfcc"
+   ]
+  },
+  {
+   "id": "N00051",
+   "name": "Metadata-only operand exemption admits null-backed data",
+   "parent": "M010",
+   "domains": [
+    "memory safety",
+    "machine learning",
+    "native code"
+   ],
+   "mechanism": "A validator rejects operands whose data buffer is null while their byte count is nonzero, but exempts one operand position on the grounds that it carries only shape or metadata. The consumer reads those shape values from the same buffer, so the null pointer the validator accepted is dereferenced.",
+   "preconditions": [
+    "The serialized input can declare an operand with a null data buffer and a nonzero byte count",
+    "Validation special-cases that operand position as metadata-only and skips the null-buffer rejection",
+    "The operator consuming the operand reads values from its data buffer rather than treating it as opaque metadata"
+   ],
+   "attacker": "Controls the serialized model or graph, including per-operand buffer references and shape declarations.",
+   "check": [
+    "Find validation exemptions that skip a null-buffer or data-presence check for a specific operand role",
+    "For each exemption, trace every consumer of that operand and test whether it reads the buffer contents",
+    "Build an input where the exempted operand is null-backed and run the consumer under a null-pointer sanitizer"
+   ],
+   "proof": "The crafted input crashes with a null-pointer dereference in the code that reads the exempted operand's values; the same input with a populated buffer for that operand runs to completion.",
+   "cwes": [
+    "CWE-476"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-jjr8-m8g8-p6wv",
+   "count": 1,
+   "examples": [
+    "GHSA-jjr8-m8g8-p6wv"
+   ]
+  },
+  {
+   "id": "N00052",
+   "name": "Second decode after routing diverges from the path middleware checked",
+   "parent": "M007",
+   "domains": [
+    "web",
+    "http",
+    "path-parsing"
+   ],
+   "mechanism": "The framework decodes the request path once for routing, and a downstream handler such as static file serving decodes it again. A malformed or double percent-encoded sequence survives the first decode, so the router and prefix middleware match the encoded form while the handler resolves the decoded form. Middleware mounted on the prefix never runs for the resource that is actually served.",
+   "preconditions": [
+    "The request path is decoded or normalized before routing or middleware matching.",
+    "A downstream component decodes or normalizes the same path again before resolving a resource.",
+    "Security middleware is mounted on a prefix that overlaps the resources served by the downstream component.",
+    "The attacker can send a path containing a percent-encoded sequence that survives the first decode."
+   ],
+   "attacker": "Control over the request path sent to the server.",
+   "check": [
+    "Locate handlers that decode or normalize the path after the router has already matched it (static file serving, proxies, file resolution).",
+    "Request a protected resource using a double-encoded or malformed sequence in the path segment and observe whether the prefix middleware executes (log entry, auth challenge, redirect).",
+    "Compare with the same resource requested via the plain path; a response that returns the resource without the middleware's effect indicates the divergence.",
+    "Confirm the resolved resource stays inside the intended root, to distinguish this from path traversal."
+   ],
+   "proof": "A request for a static file under a middleware-protected prefix using a double-encoded path returns the file without the middleware's effect (for example, no authentication challenge), while the same file requested with the plain path is rejected. The plain-path request is the control showing the middleware is active.",
+   "cwes": [
+    "CWE-174"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-5r4p-p66f-jhc7",
+   "count": 1,
+   "examples": [
+    "GHSA-5r4p-p66f-jhc7"
+   ]
+  },
+  {
+   "id": "N00053",
+   "name": "Unconditional thread-safety trait implementation on a generic wrapper",
+   "parent": null,
+   "domains": [
+    "concurrency",
+    "memory safety",
+    "type-system soundness"
+   ],
+   "mechanism": "A wrapper type that is generic over an inner type implements a thread-safety auto trait (Sync or Send) for every instantiation without requiring the inner type to implement that trait. The wrapper also exposes the inner value through an accessor, so safe code can construct a wrapper around a non-thread-safe inner value and share or move it across threads, bypassing the compiler's thread-safety checks and causing data races.",
+   "preconditions": [
+    "The wrapper has a blanket implementation of Sync or Send that does not constrain the generic inner type.",
+    "Safe code can construct the wrapper around an inner type that is not itself thread-safe.",
+    "An accessor or conversion exposes the inner value so it can be used from another thread.",
+    "No runtime synchronization (lock, atomic) protects access to the inner value."
+   ],
+   "attacker": "An attacker (or merely buggy safe code) chooses an inner type without thread safety and uses the wrapper's safe API from multiple threads concurrently.",
+   "check": [
+    "Locate generic wrapper types and enumerate their auto-trait implementations (Sync/Send) and any trait bounds on the inner type parameters.",
+    "Check whether each implementation is conditional on the inner type implementing the same trait; an unconditional impl is suspect.",
+    "Check whether the wrapper exposes the inner value via a getter, Deref, or conversion that lets safe code use it on another thread.",
+    "Write a compile-time assertion that the wrapper is Sync for an inner type that is not Sync, and confirm it compiles.",
+    "Exercise the wrapper from two threads with a non-atomic inner type under a race detector or an interpreter that detects data races."
+   ],
+   "proof": "A safe program that wraps a non-atomic, non-Sync inner value (for example a shared counter with unsynchronized interior mutability) in the wrapper, shares it across two threads, and mutates it concurrently, producing a data race reported by a race detector or an undefined-behavior checker. Control: the same program with a wrapper whose impl is conditioned on the inner type fails to compile, and a properly synchronized variant runs without a race report.",
+   "cwes": [
+    "CWE-362"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-rmff-f8w9-c9rm",
+   "count": 1,
+   "examples": [
+    "GHSA-rmff-f8w9-c9rm"
+   ]
+  },
+  {
+   "id": "N00054",
+   "name": "Stored secret attached to caller-controlled outbound request",
+   "parent": "M018",
+   "domains": [
+    "web application",
+    "credential handling",
+    "SSRF",
+    "access control"
+   ],
+   "mechanism": "An endpoint that tests or validates connectivity accepts both a destination URL and a credential reference from the caller. It performs the outbound request to that destination authenticated with the referenced stored secret, without checking that the caller may use that credential and without restricting where the request may go. A caller with minimal access who knows a credential identifier captures the secret by pointing the destination at a server they control.",
+   "preconditions": [
+    "The caller can reach the endpoint with only low privileges (for example read-only access).",
+    "The endpoint accepts a caller-supplied destination and a caller-supplied credential identifier, and the destination is not restricted to trusted hosts.",
+    "At least one stored credential exists and its identifier can be learned through another leak or guessed.",
+    "No permission check ties the referenced credential to the caller."
+   ],
+   "attacker": "The destination URL and the credential identifier; the attacker also operates a server that receives the outbound connection.",
+   "check": [
+    "Enumerate endpoints that accept both a URL or host parameter and a credential or secret identifier (test-connection, validate, import, webhook, sync).",
+    "Call the endpoint with a listener you control as the destination and a known credential identifier, then inspect the listener for the secret in headers or body.",
+    "Repeat with an invalid or unauthorized credential identifier as a control: it should fail rather than fall back to a globally configured credential.",
+    "Check whether the endpoint accepts GET or another simple request, so the same call can be forged cross-site without a token."
+   ],
+   "proof": "A request to the endpoint with the destination set to an attacker-controlled listener and a credential identifier causes the listener to receive the stored secret text in the authentication header or body. Controls: the same request with an invalid credential identifier fails, a caller without permission over that credential is rejected after the fix, and the endpoint rejects GET or tokenless requests once CSRF protection is added.",
+   "cwes": [
+    "CWE-352"
+   ],
+   "status": "candidate",
+   "created_round": 2,
+   "source": "GHSA-v7xh-h48c-xw5f",
+   "count": 1,
+   "examples": [
+    "GHSA-v7xh-h48c-xw5f"
+   ]
+  }
+ ]
+}
