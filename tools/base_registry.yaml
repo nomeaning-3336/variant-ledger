@@ -1,0 +1,384 @@
+# The hand-written starting entries (M001-M024). The build adds N... entries in ledger/registry.json.
+- id: M001
+  name: Failure output collides with a stored marker
+  domains:
+  - any
+  mechanism: 'A dependency signals failure with an in-band value instead of an error. The caller compares that value
+    with stored data, where the same value has a special meaning (for example "disabled"), so the comparison passes.
+
+    '
+  preconditions:
+  - a security decision compares a computed value with a stored value
+  - the computation can fail on attacker-influenced input
+  - the stored side uses sentinel values (empty, "*", "!", zero, null, identity element)
+  attacker: input that drives the computation into its failure path (often via a size or format limit)
+  check:
+  - list every output of each function feeding the comparison, including failure outputs, on every implementation/platform
+  - list every special value the stored side can hold
+  - intersect the two sets; for each overlap, find an attacker-reachable way to trigger that failure
+  proof: control = normal wrong input is rejected; attack = failure-triggering input is accepted
+- id: M002
+  name: Reserved value in an outer layer, invisible to an inner check
+  domains:
+  - any
+  mechanism: 'A validator checks data that a later or outer layer interprets with reserved values the validator
+    doesn''t model. A value that looks ordinary to the validator means something special downstream.
+
+    '
+  preconditions:
+  - layered processing (wrappers, middleware, nested layers) where an inner check runs before outer interpretation
+  - outer layers define magic values, opcodes or prefixes
+  attacker: the data being checked (for example the conditions a restricted key may emit)
+  check:
+  - enumerate reserved values per layer from the target fact sheet
+  - for each inner check, ask whether a reserved value passes it
+  - 'near-miss control: a value adjacent to the reserved one (one more or one less) must be rejected'
+  proof: control = near-miss value rejected; attack = reserved value accepted and triggers the special behaviour
+- id: M003
+  name: Invariant enforced only by the honest client
+  domains:
+  - web
+  - mobile
+  - blockchain
+  - any
+  mechanism: The official client refuses an action that the server or chain actually allows.
+  preconditions:
+  - a client or driver library with guards (raise/throw/disabled buttons) around security-relevant actions
+  - a separate authority (server, chain, contract) that is the real enforcement point
+  attacker: ability to build requests or transactions without the official client
+  check:
+  - grep client code for guards ("Cannot", "not allowed", raise/throw near actions)
+  - for each guard that protects a third party, find the matching server/on-chain enforcement
+  proof: control = the client refuses; attack = a hand-built request with the same effect is accepted
+- id: M004
+  name: Unbounded arithmetic reaches a special value
+  domains:
+  - any
+  mechanism: 'A security-relevant value is computed from attacker-supplied numbers without range checks, so the
+    attacker can steer it into a range a downstream consumer treats specially (negative, zero, a magic constant,
+    overflow).
+
+    '
+  preconditions:
+  - computed amounts, lengths, indices or timestamps derived from attacker input
+  - downstream consumers with special values or undefined behaviour for some ranges
+  attacker: the arithmetic inputs
+  check:
+  - for each computed value, derive its reachable range from the inputs
+  - intersect that range with every downstream consumer's special values
+  proof: control = adjacent value rejected; attack = special value reached and acted on
+- id: M005
+  name: Missing domain separation between attacker and protocol messages
+  domains:
+  - any
+  mechanism: 'Attacker-controlled messages (announcements, signatures, events, tokens) share a namespace with messages
+    the protocol relies on for authorization, so the attacker can forge a protocol message.
+
+    '
+  preconditions:
+  - authorization based on messages, announcements, signatures or tokens
+  - more than one party or layer can emit into the same namespace
+  attacker: content of their own messages
+  check:
+  - list every namespace the protocol checks (message prefixes, signature suffixes, topic ids)
+  - for each, list everyone who can write into it; any untrusted writer is a candidate
+  proof: attack = a message from an untrusted writer satisfies the protocol's check
+- id: M006
+  name: Concatenation ambiguity in signed or hashed data
+  domains:
+  - web
+  - protocol
+  - any
+  mechanism: 'Two or more variable-length fields are concatenated without length prefixes or delimiters before signing
+    or hashing, so different field tuples produce the same bytes.
+
+    '
+  preconditions:
+  - a signature, MAC or hash over concatenated fields, at least two of them variable-length
+  attacker: values of the variable-length fields in a second context
+  check:
+  - find concatenations under signatures/hashes; mark variable-length fields
+  - construct two tuples with equal concatenations and check whether both are meaningful
+  proof: attack = a signature produced for tuple A verifies for tuple B
+- id: M007
+  name: Parser differential
+  domains:
+  - web
+  - protocol
+  - source
+  mechanism: 'Two components parse the same input differently (a validator and an executor, a proxy and a backend).
+    Input crafted for the gap passes the validator but executes differently.
+
+    '
+  preconditions:
+  - two independent parsers or interpreters of the same format on one security path
+  attacker: the input format
+  check:
+  - list both parsers; diff their handling of edge cases (duplicates, encodings, limits, unknown fields)
+  - differential-fuzz them where possible
+  proof: control = ordinary input agrees; attack = crafted input diverges with security impact
+- id: M008
+  name: What the user approves differs from what executes
+  domains:
+  - web
+  - mobile
+  - blockchain
+  mechanism: 'An approval surface (summary, UI, signing prompt) is computed from a different view of the action
+    than the one that executes, so a crafted action looks harmless when approved.
+
+    '
+  preconditions:
+  - a user approves a summary of an action built by another party
+  attacker: the action being summarized (for example an offer file or a transaction to co-sign)
+  check:
+  - locate the summary code and the executed artifact; list fields the summary ignores, guesses or normalizes
+  - 'check whether execution is atomic: if a wrong guess only makes the action fail, there''s no loss'
+  proof: attack = the summary shows X, execution does Y, and the user loses value
+- id: M009
+  name: Trusted intermediary rewrites a validated object
+  domains:
+  - any
+  mechanism: 'A component validates an object and then rewrites it (rebasing, deduplication, re-encoding, normalization),
+    and the rewrite changes its meaning or cost.
+
+    '
+  preconditions:
+  - an intermediary that modifies signed or validated objects after validation
+  attacker: objects that are eligible for the rewrite
+  check:
+  - list every rewrite and the invariants it assumes; find objects where an invariant fails
+  proof: attack = the rewritten object does something the original couldn't
+- id: M010
+  name: Degenerate input passes verification
+  domains:
+  - crypto
+  - any
+  mechanism: 'A verification primitive accepts a degenerate value (point at infinity, empty list, zero, null) that
+    makes the check vacuously true.
+
+    '
+  preconditions:
+  - cryptographic or multi-party verification with variable inputs
+  attacker: one or more of the verified values
+  check:
+  - feed identity elements, empty sets and zero values to every verification primitive and quorum check
+  proof: attack = verification passes without the secret
+- id: M011
+  name: Charged cost doesn't bound actual work
+  domains:
+  - source
+  - protocol
+  - any
+  mechanism: 'Resource accounting charges less than the real work for some inputs (shared structures, expansion,
+    cache misses), enabling denial of service.
+
+    '
+  preconditions:
+  - metered execution or a size-based fee or limit
+  - compressible or shared input structures
+  attacker: input structure
+  check:
+  - for each loop over input, confirm its cost is charged per iteration of the real work
+  - try maximally shared or expanding structures
+  proof: attack = an input within limits takes disproportionate time or memory
+- id: M012
+  name: Size limits differ between layers
+  domains:
+  - any
+  mechanism: 'An outer layer accepts sizes or counts that an inner layer fails on, and the inner failure is mapped
+    to a default or a success.
+
+    '
+  preconditions:
+  - the same data passes several layers with different limits
+  attacker: size or count of the data
+  check:
+  - list every limit per layer for the same data; test values between consecutive limits
+  proof: attack = a value between the limits triggers the inner failure path with security effect
+- id: M013
+  name: Relative timelock anchored to something others can refresh
+  domains:
+  - any
+  mechanism: 'A delay is measured from an object (a coin, a session, a record) that another party can recreate,
+    or that may already be old, so the delay doesn''t work as intended.
+
+    '
+  preconditions:
+  - relative timelocks or cooldowns
+  - other parties can touch the anchor object, or it can sit idle
+  attacker: ability to refresh the anchor, or patience
+  check:
+  - for each relative lock, list who can recreate the anchor and whether idleness pre-satisfies the lock
+  proof: attack = a third party keeps the lock from ever expiring, or the lock is already satisfied when the action
+    starts
+- id: M014
+  name: Bitmask or enum check weaker than its intent
+  domains:
+  - any
+  mechanism: 'A check tests "any bit set" or a partial match where the intent (comment, spec) is "all bits" or an
+    exact value.
+
+    '
+  preconditions:
+  - security decisions on bitfields, flags or modes
+  attacker: the flag value
+  check:
+  - grep bitmask operations in security code; compare each with its comment or spec
+  proof: attack = a value with a partial mask passes and breaks the stated guarantee
+- id: M015
+  name: Signed data not bound to network or context
+  domains:
+  - web
+  - mobile
+  - blockchain
+  - protocol
+  mechanism: A signature or token valid in one network, chain, tenant or context is accepted in another.
+  preconditions:
+  - signatures or tokens used across several networks or contexts
+  attacker: a signature observed in another context
+  check:
+  - for each signed message, list the context fields it includes; find contexts that verify it but differ in an
+    omitted field
+  proof: attack = a signature from context A is accepted in context B
+- id: M016
+  name: Check runs on a different object than the one executed
+  domains:
+  - any
+  mechanism: The validator inspects object X (or its hash) while the executor runs object Y.
+  preconditions:
+  - validation and execution are separate steps that each locate the object independently
+  attacker: the mapping between what's checked and what's executed
+  check:
+  - trace the exact bytes validated and the exact bytes executed; confirm they're bound together
+  proof: attack = a validated object and an executed object differ
+- id: M017
+  name: Object reference not checked against the caller (IDOR)
+  domains:
+  - web
+  - mobile
+  - api
+  mechanism: 'The server acts on an object identified by a caller-supplied identifier without checking that the
+    caller may access that object, so changing the identifier reaches other users'' data or actions.
+
+    '
+  preconditions:
+  - endpoints or handlers that take object identifiers from the request
+  - more than one user or tenant
+  attacker: the identifier in their own requests
+  check:
+  - for each handler, find where the identifier is resolved and whether ownership or permission is checked on the
+    resolved object
+  - repeat a request with an identifier belonging to a second test account
+  proof: control = own object succeeds and a random nonexistent id fails; attack = the other account's object succeeds
+- id: M018
+  name: Server fetches an attacker-influenced URL (SSRF)
+  domains:
+  - web
+  - cloud
+  - api
+  mechanism: 'A server-side component makes a network request to a destination the attacker influences, reaching
+    internal services or credentials the attacker can''t reach directly.
+
+    '
+  preconditions:
+  - server-side fetching (webhooks, previews, importers, proxies, PDF renderers)
+  - internal services or metadata endpoints reachable from the server
+  attacker: the URL, host, redirect target or DNS answer used for the fetch
+  check:
+  - list every server-side fetch and how its destination is chosen and validated (including redirects and DNS rebinding)
+  proof: attack = the server returns or acts on data from an internal-only address
+- id: M019
+  name: Attacker data reaches an interpreter
+  domains:
+  - web
+  - source
+  - any
+  mechanism: 'Data from an untrusted source is passed into something that interprets it (SQL, shell, templates,
+    expression or lookup languages, deserializers), so data becomes instructions.
+
+    '
+  preconditions:
+  - an interpreter or expansion feature anywhere on the data's path, including components assumed to be passive
+  attacker: data that eventually reaches the interpreter
+  check:
+  - trace untrusted inputs to every interpreter, template, lookup or deserializer they can reach
+  proof: control = plain data is treated as data; attack = an interpreter construct is executed
+- id: M020
+  name: Cache key omits an input that changes the response
+  domains:
+  - web
+  mechanism: 'A cache stores responses under a key that leaves out an input (header, cookie, parameter) the application
+    uses to build the response, so one user''s crafted response is served to others.
+
+    '
+  preconditions:
+  - a shared cache (CDN, reverse proxy, application cache) in front of dynamic responses
+  attacker: an unkeyed input in their own request
+  check:
+  - find inputs that change the response; check which are part of the cache key
+  proof: attack = a response poisoned through an unkeyed input is served to a clean request
+- id: M021
+  name: Identifier validated by prefix or substring
+  domains:
+  - web
+  - mobile
+  - any
+  mechanism: 'A security check validates a URL, domain, path or other identifier with a prefix, suffix or substring
+    match instead of parsing and comparing it exactly, so a lookalike value controlled by the attacker passes.
+
+    '
+  preconditions:
+  - allowlists of redirect URIs, origins, hosts, paths or package names
+  attacker: the identifier value
+  check:
+  - find allowlist comparisons; try values that share the allowed prefix or suffix but resolve elsewhere
+  proof: control = an unrelated value is rejected; attack = a lookalike value is accepted
+- id: M022
+  name: Request binds to fields it shouldn't (mass assignment)
+  domains:
+  - web
+  - source
+  - api
+  mechanism: 'A framework or handler copies request parameters onto internal objects automatically, so the attacker
+    sets fields or nested properties that were never meant to be user-controlled.
+
+    '
+  preconditions:
+  - automatic binding of request data to models or objects
+  attacker: extra or nested parameters in their request
+  check:
+  - list bindable fields and nested paths for each bound object; try setting privileged or internal ones
+  proof: control = normal fields update; attack = a privileged or internal field changes
+- id: M023
+  name: Race on a limited resource
+  domains:
+  - web
+  - api
+  - blockchain
+  - any
+  mechanism: 'A check and the update it guards are not atomic, so concurrent requests all pass the check before
+    any update lands, spending a limited resource (balance, coupon, quota) more than once.
+
+    '
+  preconditions:
+  - check-then-act logic on balances, counters, one-time tokens or limits
+  attacker: timing of concurrent requests
+  check:
+  - find check-then-act sequences without locks or transactions; send concurrent requests
+  proof: control = sequential requests are limited correctly; attack = concurrent requests exceed the limit
+- id: M024
+  name: Privileged interface reachable by untrusted callers
+  domains:
+  - mobile
+  - source
+  - any
+  mechanism: 'An interface meant for trusted callers (exported components, deep links, IPC endpoints, JavaScript
+    bridges, local services) can be invoked by untrusted code or content without verifying the caller.
+
+    '
+  preconditions:
+  - inter-process or cross-context interfaces exposing privileged actions
+  attacker: ability to invoke the interface from another app, page or local process
+  check:
+  - enumerate exposed interfaces and what each lets a caller do; check caller verification
+  proof: attack = an untrusted caller performs a privileged action
