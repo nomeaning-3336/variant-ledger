@@ -1,6 +1,6 @@
 # Ledger build progress
 
-Updated 2026-12-08 20:57 UTC, round 19, phase A (Savant decides every advisory).
+Updated 2026-12-08 20:57 UTC, round 19, phase A (Savant decides every advisory). Stopped: STOP file found.
 
 - Advisories done: 1,269 of 33,404 (3.8%), 118 per hour this run, about 273 hours to go
 - Registry: 24 starting entries + 477 new
