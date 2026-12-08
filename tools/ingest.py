@@ -543,6 +543,9 @@ def main() -> None:
             pending = [f for f in pending if f["id"] not in done]
             c = collections.Counter(r["stage"] for r in imported)
             print(f"{now():%H:%M} round {led.round}: imported {dict(c)} from the inbox; registry {len(led.entries)}", flush=True)
+            write_progress(led, window_stats(led, args), len(corpus), started, done_at_start, args)
+            if args.push_every:
+                push(led, led.round, args.branch)  # don't leave the import unpushed for a whole Savant round
             if not pending:
                 note = "Finished: every advisory is done."
                 break
