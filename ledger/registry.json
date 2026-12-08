@@ -1,5 +1,5 @@
 {
- "round": 8,
+ "round": 9,
  "entries": [
   {
    "id": "M001",
@@ -41,8 +41,10 @@
     "near-miss control: a value adjacent to the reserved one (one more or one less) must be rejected"
    ],
    "proof": "control = near-miss value rejected; attack = reserved value accepted and triggers the special behaviour",
-   "count": 0,
-   "examples": []
+   "count": 1,
+   "examples": [
+    "GHSA-mwr2-wmgp-crj6"
+   ]
   },
   {
    "id": "M003",
@@ -86,10 +88,13 @@
     "intersect that range with every downstream consumer's special values"
    ],
    "proof": "control = adjacent value rejected; attack = special value reached and acted on",
-   "count": 2,
+   "count": 8,
    "examples": [
     "GHSA-rcf8-g8jv-vg6p",
-    "GHSA-mr6r-mvw4-736g"
+    "GHSA-mr6r-mvw4-736g",
+    "GHSA-w5p8-4jcx-2j6r",
+    "GHSA-x5mv-8wgw-29hg",
+    "GHSA-jfp7-4j67-8r3q"
    ]
   },
   {
@@ -153,7 +158,7 @@
     "differential-fuzz them where possible"
    ],
    "proof": "control = ordinary input agrees; attack = crafted input diverges with security impact",
-   "count": 7,
+   "count": 10,
    "examples": [
     "GHSA-6x96-7vc8-cm3p",
     "GHSA-97f8-7cmv-76j2",
@@ -198,8 +203,11 @@
     "list every rewrite and the invariants it assumes; find objects where an invariant fails"
    ],
    "proof": "attack = the rewritten object does something the original couldn't",
-   "count": 0,
-   "examples": []
+   "count": 2,
+   "examples": [
+    "GHSA-x378-rg7m-2c49",
+    "GHSA-mqvr-2rp8-j7h4"
+   ]
   },
   {
    "id": "M010",
@@ -217,12 +225,13 @@
     "feed identity elements, empty sets and zero values to every verification primitive and quorum check"
    ],
    "proof": "attack = verification passes without the secret",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-hxhc-wmg8-xrqf",
     "GHSA-jqh4-m9w3-8hp9",
     "GHSA-fgw4-v983-mgp8",
-    "GHSA-fwcm-rqvw-j3p7"
+    "GHSA-fwcm-rqvw-j3p7",
+    "GHSA-49cg-279w-m73x"
    ]
   },
   {
@@ -326,10 +335,13 @@
     "for each signed message, list the context fields it includes; find contexts that verify it but differ in an omitted field"
    ],
    "proof": "attack = a signature from context A is accepted in context B",
-   "count": 2,
+   "count": 5,
    "examples": [
     "GHSA-cc7p-2j3x-x7xf",
-    "GHSA-gp3q-wpq4-5c5h"
+    "GHSA-gp3q-wpq4-5c5h",
+    "GHSA-rq6g-px6m-c248",
+    "GHSA-hffm-fqv4-w27r",
+    "GHSA-cg6c-q2hx-69h7"
    ]
   },
   {
@@ -373,7 +385,7 @@
     "repeat a request with an identifier belonging to a second test account"
    ],
    "proof": "control = own object succeeds and a random nonexistent id fails; attack = the other account's object succeeds",
-   "count": 16,
+   "count": 19,
    "examples": [
     "GHSA-f372-9rcj-8w2c",
     "GHSA-c36x-h252-g9x2",
@@ -400,7 +412,7 @@
     "list every server-side fetch and how its destination is chosen and validated (including redirects and DNS rebinding)"
    ],
    "proof": "attack = the server returns or acts on data from an internal-only address",
-   "count": 9,
+   "count": 11,
    "examples": [
     "GHSA-x92v-xv3x-9v29",
     "GHSA-26hw-262c-g9gc",
@@ -426,7 +438,7 @@
     "trace untrusted inputs to every interpreter, template, lookup or deserializer they can reach"
    ],
    "proof": "control = plain data is treated as data; attack = an interpreter construct is executed",
-   "count": 48,
+   "count": 51,
    "examples": [
     "GHSA-58vj-cv5w-v4v6",
     "GHSA-58x9-vjvp-6mx8",
@@ -473,12 +485,13 @@
     "find allowlist comparisons; try values that share the allowed prefix or suffix but resolve elsewhere"
    ],
    "proof": "control = an unrelated value is rejected; attack = a lookalike value is accepted",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-7cc2-r658-7xpf",
     "GHSA-6jrf-rcjf-245r",
     "GHSA-5q7p-7jgv-ww56",
-    "GHSA-pjp7-q6wp-97qx"
+    "GHSA-pjp7-q6wp-97qx",
+    "GHSA-376h-93r7-7g6f"
    ]
   },
   {
@@ -582,7 +595,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-4qcx-jx49-6qrh",
-   "count": 26,
+   "count": 37,
    "examples": [
     "GHSA-4qcx-jx49-6qrh",
     "GHSA-6x8c-mvpv-5366",
@@ -899,11 +912,13 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-hjgp-8ffr-hwwr",
-   "count": 3,
+   "count": 5,
    "examples": [
     "GHSA-hjgp-8ffr-hwwr",
     "GHSA-5m9c-634g-47vq",
-    "GHSA-362x-34h3-h6h6"
+    "GHSA-362x-34h3-h6h6",
+    "GHSA-62rc-f4v9-h543",
+    "GHSA-432j-4fw9-2g6f"
    ]
   },
   {
@@ -1185,7 +1200,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-j828-28rj-hfhp",
-   "count": 11,
+   "count": 13,
    "examples": [
     "GHSA-j828-28rj-hfhp",
     "GHSA-8fg9-p83m-x5pq",
@@ -1298,10 +1313,12 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-gv83-gqw6-9j2c",
-   "count": 2,
+   "count": 4,
    "examples": [
     "GHSA-gv83-gqw6-9j2c",
-    "GHSA-72q8-jcmc-97wx"
+    "GHSA-72q8-jcmc-97wx",
+    "GHSA-hh3m-g4qj-4835",
+    "GHSA-h46v-rmh6-fq4f"
    ]
   },
   {
@@ -1776,11 +1793,13 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-hhx9-57xq-r5rw",
-   "count": 3,
+   "count": 6,
    "examples": [
     "GHSA-hhx9-57xq-r5rw",
     "GHSA-4vjr-hfpp-2m7w",
-    "GHSA-ch82-gqh6-9xj9"
+    "GHSA-ch82-gqh6-9xj9",
+    "GHSA-325j-mg25-8q58",
+    "GHSA-c4c3-pg64-4m4v"
    ]
   },
   {
@@ -2166,10 +2185,12 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-4w46-w44m-3jq3",
-   "count": 2,
+   "count": 4,
    "examples": [
     "GHSA-4w46-w44m-3jq3",
-    "GHSA-hr74-2j5v-ghfv"
+    "GHSA-hr74-2j5v-ghfv",
+    "GHSA-93j6-jcjw-3rwp",
+    "GHSA-xcj6-xpjg-c4xr"
    ]
   },
   {
@@ -2201,9 +2222,10 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-242x-7cm6-4w8j",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-242x-7cm6-4w8j"
+    "GHSA-242x-7cm6-4w8j",
+    "GHSA-r6c9-g6q5-qrf9"
    ]
   },
   {
@@ -2565,7 +2587,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-ph3v-2hq5-5qfq",
-   "count": 6,
+   "count": 8,
    "examples": [
     "GHSA-ph3v-2hq5-5qfq",
     "GHSA-7f2v-3qq3-vvjf",
@@ -2786,7 +2808,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-gp8p-49gr-jv8j",
-   "count": 6,
+   "count": 9,
    "examples": [
     "GHSA-gp8p-49gr-jv8j",
     "GHSA-8pv9-qh96-9hc6",
@@ -2860,12 +2882,13 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-f97c-ph8j-8vff",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-f97c-ph8j-8vff",
     "GHSA-mm2q-qcmx-gw4w",
     "GHSA-vgx7-c78r-69w9",
-    "GHSA-wpg8-mf6h-gm92"
+    "GHSA-wpg8-mf6h-gm92",
+    "GHSA-xg82-2hrv-hf64"
    ]
   },
   {
@@ -3210,7 +3233,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-58h5-h554-429q",
-   "count": 17,
+   "count": 18,
    "examples": [
     "GHSA-58h5-h554-429q",
     "GHSA-4xg4-54hm-9j77",
@@ -3499,10 +3522,11 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-xjgh-84hx-56c5",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-xjgh-84hx-56c5",
-    "GHSA-mcxq-54f4-mmx5"
+    "GHSA-mcxq-54f4-mmx5",
+    "GHSA-f6g2-h7qv-3m5v"
    ]
   },
   {
@@ -8021,6 +8045,392 @@
    "count": 1,
    "examples": [
     "GHSA-j73w-8hfr-4gc9"
+   ]
+  },
+  {
+   "id": "N00215",
+   "name": "Framing character in attacker value splits an output record",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "logging",
+    "serialization"
+   ],
+   "mechanism": "An untrusted value that contains a framing character of the output format (a carriage return or line feed in a header or log line, or the terminator byte of a NUL-terminated name) is written without neutralizing that character. The consumer treats the character as a record boundary, so the rest of the value is read as a new header, log record or field that the application did not intend to emit.",
+   "preconditions": [
+    "An attacker-influenced string is written into a header, log record or serialized field without removing or escaping framing characters.",
+    "The consumer of the output splits records or fields on that framing character."
+   ],
+   "attacker": "Controls a string value that the application embeds in an output record, such as a header value, a log property or key, or a field name.",
+   "check": [
+    "List every place where request data or stored data is written into response headers, log lines, or record-framed or terminator-delimited output.",
+    "Submit values containing carriage return, line feed, NUL and the closing delimiters of the format, then read the raw output the way the consumer parses it.",
+    "Check whether the injected text appears as a separate record, header or field that the consumer accepts."
+   ],
+   "proof": "One submitted value that makes the raw output contain a second, complete record or header which the consumer parses as separate. Control: the same value with the framing characters removed, which yields exactly one record with the full value intact.",
+   "cwes": [
+    "CWE-113",
+    "CWE-20"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-2q8v-qx2x-hxjx",
+   "count": 3,
+   "examples": [
+    "GHSA-2q8v-qx2x-hxjx",
+    "GHSA-8h6h-x5pq-56fq",
+    "GHSA-f6mq-5m25-4r72"
+   ]
+  },
+  {
+   "id": "N00216",
+   "name": "Pushback moves the read position past the end of the buffered data",
+   "parent": null,
+   "domains": [
+    "native"
+   ],
+   "mechanism": "A pushback (unread) operation on a buffered stream that is backed by a string or byte buffer does not keep the read position and the pushed-back length inside the data. A later read returns bytes beyond the logical end of the data, which can be memory outside the buffer.",
+   "preconditions": [
+    "The stream is backed by a buffer that native code manages and does not bound-check on pushback.",
+    "The pushback is applied at or near the end of the data, and a read follows."
+   ],
+   "attacker": "Controls the data the application pushes back and the reads that follow. The advisory does not give the exact trigger.",
+   "check": [
+    "Find pushback, unread or unget operations on buffered stream objects.",
+    "Apply them at the start, at the end and after the end of the data, then read.",
+    "Compare every returned byte with the logical data; any byte beyond the data, or a value that changes between runs, shows the defect."
+   ],
+   "proof": "A read that returns bytes beyond the length of the data, shown by a memory-checking tool or by a value that changes between runs. Control: the same sequence with the pushback kept inside the data, which returns exactly the expected bytes with no error.",
+   "cwes": [
+    "CWE-120",
+    "CWE-126"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-v5h6-c2hv-hv3r",
+   "count": 1,
+   "examples": [
+    "GHSA-v5h6-c2hv-hv3r"
+   ]
+  },
+  {
+   "id": "N00217",
+   "name": "Encryption key is a constant or derived directly from a password",
+   "parent": null,
+   "domains": [
+    "crypto"
+   ],
+   "mechanism": "Sensitive data is encrypted with a key that is fixed in the program or computed directly from a user-chosen password, without a random key or a proper key-derivation step. The key carries far less entropy than its length suggests, so anyone who learns the constant, or guesses the password, can derive the key and decrypt the stored or transmitted data.",
+   "preconditions": [
+    "The key is a literal constant, a configuration default, or a direct function of a password or other low-entropy value.",
+    "Ciphertext protected by that key is stored or sent where an attacker can obtain it."
+   ],
+   "attacker": "Obtains the ciphertext, and either reads the constant from the program or configuration, or can guess the password the key is derived from.",
+   "check": [
+    "Find every symmetric key that encrypts stored or transmitted data and trace where its bytes come from.",
+    "Flag keys that are literals, configuration defaults, or direct transformations (hashing, encoding, truncation) of a user-chosen secret.",
+    "Try to decrypt captured ciphertext with the constant, and with a short list of likely passwords run through the same derivation."
+   ],
+   "proof": "Captured ciphertext decrypted to readable plaintext using only the constant or a guessed password. Control: the same ciphertext with a random key or a wrong password, which must fail to decrypt.",
+   "cwes": [
+    "CWE-1240"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-3hg2-rh4r-8qf6",
+   "count": 1,
+   "examples": [
+    "GHSA-3hg2-rh4r-8qf6"
+   ]
+  },
+  {
+   "id": "N00218",
+   "name": "Repeated match calls rescan the input from its start",
+   "parent": "M011",
+   "domains": [
+    "parser"
+   ],
+   "mechanism": "An iterative matching API (find in a loop, match-all, split, replace-all) restarts the scan at offset zero for every match when a pattern feature or mode disables the early exit. Each call walks the whole input again, so k matches over n characters cost about k times n work, which is quadratic when matches are dense.",
+   "preconditions": [
+    "The application runs an iterative matching API over untrusted text.",
+    "The pattern uses a feature or mode that forces the scan to restart at the beginning, so the early exit never fires."
+   ],
+   "attacker": "Supplies a long text with many matches, such as alternating characters, to input that the application matches with the affected pattern.",
+   "check": [
+    "Identify pattern features or flags that force a restart at offset zero or disable the early exit.",
+    "Time the complete iteration over inputs of doubling length and compare the time ratio per doubling.",
+    "Repeat with an equivalent pattern that lacks the feature; linear growth there isolates the restart as the cause."
+   ],
+   "proof": "Time per doubling of the input length roughly quadruples for the affected pattern on dense matches. Control: the same input and loop with a pattern that lacks the feature, which scales linearly.",
+   "cwes": [
+    "CWE-1333",
+    "CWE-407"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-gg6h-894w-4m9c",
+   "count": 1,
+   "examples": [
+    "GHSA-gg6h-894w-4m9c"
+   ]
+  },
+  {
+   "id": "N00219",
+   "name": "Arbitrary-precision parse of an attacker-sized numeric field",
+   "parent": "M011",
+   "domains": [
+    "parser"
+   ],
+   "mechanism": "A parser converts an attacker-supplied numeric field into an arbitrary-precision decimal without a limit on its digit count or exponent. Conversion and later arithmetic cost grows superlinearly with the number of digits, so a short field with a very long fraction or a huge exponent keeps the processor busy for a long time.",
+   "preconditions": [
+    "An attacker-controlled numeric string, such as a timestamp field, is converted with arbitrary-precision arithmetic.",
+    "No maximum length or exponent range is enforced before the conversion."
+   ],
+   "attacker": "Supplies the numeric text in a file or record field that the parser reads.",
+   "check": [
+    "List every numeric field the parsers read and convert with arbitrary-precision types.",
+    "Supply values with very long fractions and with large exponents, and time the conversion at doubling sizes.",
+    "Check whether a length or exponent bound is enforced before the conversion."
+   ],
+   "proof": "Conversion time that grows superlinearly with the digit count, reaching seconds or more at a modest size. Control: a field of the same form with a normal, short value, which converts in negligible time.",
+   "cwes": [
+    "CWE-20",
+    "CWE-400"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-cgwf-w82q-5jrr",
+   "count": 1,
+   "examples": [
+    "GHSA-cgwf-w82q-5jrr"
+   ]
+  },
+  {
+   "id": "N00220",
+   "name": "Unhandled error on a file-serving route logs a full traceback per request",
+   "parent": "M011",
+   "domains": [
+    "web",
+    "logging"
+   ],
+   "mechanism": "A route that needs no authentication maps a caller-chosen sub-path to a file-serving response. The existence check accepts directories, so the request reaches a response step that raises an error, and the framework writes a full traceback to the log for every such request. Cheap requests therefore produce large log volume that the request cost does not reflect.",
+   "preconditions": [
+    "The route is reachable without authentication",
+    "The caller-chosen sub-path can resolve to a directory or another non-file object",
+    "Unhandled errors are logged with full tracebacks in the default configuration"
+   ],
+   "attacker": "Unauthenticated HTTP requests whose sub-path resolves to a directory.",
+   "check": [
+    "List unauthenticated routes that turn a path segment into a file or resource response.",
+    "Request a path that resolves to a directory and count the log lines written for that request.",
+    "Compare with a valid file request, then send a sustained series of directory requests and measure log growth."
+   ],
+   "proof": "A series of directory requests writes a traceback for each request while valid file requests write none; control: the same series against a route whose check rejects non-regular files writes no tracebacks.",
+   "cwes": [
+    "CWE-248",
+    "CWE-770"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-pq7c-x8g4-rvp6",
+   "count": 1,
+   "examples": [
+    "GHSA-pq7c-x8g4-rvp6"
+   ]
+  },
+  {
+   "id": "N00221",
+   "name": "Login issues a credential with more privilege than the user's role",
+   "parent": "M024",
+   "domains": [
+    "auth",
+    "web"
+   ],
+   "mechanism": "At login, the credential issued to a user, such as an API key, is built from a broader privilege set than the user's role. Administrative endpoints then accept that credential, so their checks pass for a low-privilege user.",
+   "preconditions": [
+    "Credential issuance at login maps the user's role to a privilege or scope set",
+    "The mapping for a low-privilege role includes administrative scope",
+    "Administrative endpoints accept the issued credential"
+   ],
+   "attacker": "A low-privilege account that logs in and uses the credential issued to it.",
+   "check": [
+    "Log in with each role and record the scopes of the credential issued.",
+    "Call administrative endpoints with the credential issued to the lowest role.",
+    "Compare the issued scopes with the permissions documented for that role."
+   ],
+   "proof": "A lowest-role account lists or changes users through an administrative endpoint using its own issued credential; control: the same call with a credential for a role that lacks the permission is refused.",
+   "cwes": [
+    "CWE-266",
+    "CWE-285"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-fjcf-3j3r-78rp",
+   "count": 1,
+   "examples": [
+    "GHSA-fjcf-3j3r-78rp"
+   ]
+  },
+  {
+   "id": "N00222",
+   "name": "Authenticated encryption without key commitment opens under a second key",
+   "parent": "M015",
+   "domains": [
+    "crypto"
+   ],
+   "mechanism": "The authenticated encryption scheme does not commit to its key, so one ciphertext can be built that validates under a second key while the stored identifiers and version stay the same.",
+   "preconditions": [
+    "The scheme is authenticated encryption without key commitment",
+    "A ciphertext can be crafted that validates under a different key",
+    "The attacker can write the crafted ciphertext to the backing store"
+   ],
+   "attacker": "Read access to an existing ciphertext and its identifiers, plus write access to the backing store.",
+   "check": [
+    "Determine whether the authenticated encryption mode in use commits to its key.",
+    "Try to build a ciphertext that validates under two different keys, and check whether the decryptor accepts both.",
+    "Check whether the decryptor relies only on the authentication tag to bind the key to the record."
+   ],
+   "proof": "A crafted ciphertext decrypts to an attacker-chosen value under the second key and is accepted as the stored secret; control: an unmodified ciphertext decrypts correctly and a ciphertext with a wrong key is rejected.",
+   "cwes": [
+    "CWE-269"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-mhgm-52vg-pvvc",
+   "count": 1,
+   "examples": [
+    "GHSA-mhgm-52vg-pvvc"
+   ]
+  },
+  {
+   "id": "N00223",
+   "name": "Protection applied on one entry point to an operation but missing on a sibling entry point",
+   "parent": "M016",
+   "domains": [
+    "auth",
+    "cli",
+    "logging"
+   ],
+   "mechanism": "The same privileged operation or sensitive output can be reached through two or more entry points, such as alternate authentication mechanisms, command routes, or output modes. An authorization check, server guard, or redaction is implemented on only some of them, so the sibling path performs the effect without the protection.",
+   "preconditions": [
+    "The operation or output is reachable through two or more entry points or modes",
+    "The protection runs on at least one of them and is absent from another",
+    "The attacker can choose the unprotected entry point, route, or mode"
+   ],
+   "attacker": "A request, credential exchange, command, or configuration choice that selects the sibling entry point or mode.",
+   "check": [
+    "List every entry point, route, authentication mechanism, and output mode that reaches the same privileged operation or sensitive output.",
+    "For each one, confirm the same check or redaction runs on equivalent input.",
+    "Exercise the operation or output through each path that skips the protection, using a low-privilege identity or a non-default mode."
+   ],
+   "proof": "Through the unprotected path, a restricted identity performs the privileged action, or a secret appears unredacted in the output; control: the same action through the protected path is refused, or the same secret is masked there.",
+   "cwes": [
+    "CWE-285",
+    "CWE-639"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-p279-2cqp-84jg",
+   "count": 3,
+   "examples": [
+    "GHSA-p279-2cqp-84jg",
+    "GHSA-5qw8-f2g9-ff29",
+    "GHSA-v5hq-cqqr-6w4g"
+   ]
+  },
+  {
+   "id": "N00224",
+   "name": "Request injected into a session during login completion (session fixation)",
+   "parent": null,
+   "domains": [
+    "auth",
+    "session"
+   ],
+   "mechanism": "The login flow does not correctly relate the authentication requirement to the session, so a request sent while the login form is being completed is injected into the session the victim then authenticates into. This is a session-fixation pattern in which the attacker places a request into a session the victim will use.",
+   "preconditions": [
+    "The session used before login is still in use when login completes",
+    "A request sent during login completion is processed within that session",
+    "The attacker can later use the same session"
+   ],
+   "attacker": "A request sent during the victim's login completion, from a session the attacker can use later.",
+   "check": [
+    "Record the session identifier before and after login completes, and check whether it changes.",
+    "Send a request in the window between form submission and completion, and check whether it lands in the authenticated session.",
+    "Check whether a pending request or saved state can be carried into another session."
+   ],
+   "proof": "A request the attacker sends during login completion appears in the victim's authenticated session; control: the same request sent outside the completion window is not attached to that session, and a rotated identifier stops the injection.",
+   "cwes": [
+    "CWE-287"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-6m48-jxwx-76q7",
+   "count": 1,
+   "examples": [
+    "GHSA-6m48-jxwx-76q7"
+   ]
+  },
+  {
+   "id": "N00225",
+   "name": "Fallback authentication path taken after the configured authenticator fails",
+   "parent": null,
+   "domains": [
+    "auth"
+   ],
+   "mechanism": "When the configured authenticator call fails, the code falls back to a built-in check that verifies only the stored password. Extra checks the configured authenticator would enforce, such as second-factor, directory, or custom backend checks, are skipped on the fallback path, so a user with valid credentials gets in without them.",
+   "preconditions": [
+    "A configured authenticator enforces checks beyond the base password check",
+    "The configured authenticator call can fail or raise an error",
+    "The fallback path verifies the password and grants access without the configured checks"
+   ],
+   "attacker": "A user who has the valid password but does not pass the configured extra check.",
+   "check": [
+    "Find the authentication call and the code that runs when it returns a failure or raises an error.",
+    "Determine whether the fallback path verifies the password without calling the configured authenticator or its extra checks.",
+    "Authenticate with valid credentials that fail the extra check through each path, and compare the results."
+   ],
+   "proof": "Valid credentials that fail the extra check are accepted on the fallback path while the normal path refuses them; control: wrong passwords are refused on both paths.",
+   "cwes": [
+    "CWE-287",
+    "CWE-295"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-v49p-m6gh-747c",
+   "count": 1,
+   "examples": [
+    "GHSA-v49p-m6gh-747c"
+   ]
+  },
+  {
+   "id": "N00226",
+   "name": "Brute-force lockout not re-armed when its period expires",
+   "parent": null,
+   "domains": [
+    "auth"
+   ],
+   "mechanism": "A lockout blocks login attempts for a fixed period. When the period ends, the protection stays disabled until a successful login re-enables it, so later failed attempts are no longer throttled or blocked.",
+   "preconditions": [
+    "Password login uses a lockout or throttling module with a timed lockout",
+    "The protection is disabled when the lockout period ends",
+    "Only a successful login re-enables the protection"
+   ],
+   "attacker": "A remote client that submits repeated password guesses for an account.",
+   "check": [
+    "Trigger the lockout by submitting failed attempts up to the threshold.",
+    "Wait past the lockout period and submit more failed attempts.",
+    "Check whether failed attempts after expiry are still throttled or blocked, with no successful login in between."
+   ],
+   "proof": "After the period ends, failed attempts beyond the threshold are not refused or delayed; control: during the lockout period attempts are refused, and after one successful login the threshold blocks guessing again.",
+   "cwes": [
+    "CWE-307"
+   ],
+   "status": "candidate",
+   "created_round": 9,
+   "source": "GHSA-jc8m-cxhj-668x",
+   "count": 1,
+   "examples": [
+    "GHSA-jc8m-cxhj-668x"
    ]
   }
  ]
