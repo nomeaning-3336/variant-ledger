@@ -1,5 +1,5 @@
 {
- "round": 14,
+ "round": 15,
  "entries": [
   {
    "id": "M001",
@@ -66,7 +66,7 @@
     "for each guard that protects a third party, find the matching server/on-chain enforcement"
    ],
    "proof": "control = the client refuses; attack = a hand-built request with the same effect is accepted",
-   "count": 6,
+   "count": 7,
    "examples": [
     "GHSA-2mwc-h2mg-v6p8",
     "GHSA-qmg5-v42x-qqhq",
@@ -390,7 +390,7 @@
     "repeat a request with an identifier belonging to a second test account"
    ],
    "proof": "control = own object succeeds and a random nonexistent id fails; attack = the other account's object succeeds",
-   "count": 28,
+   "count": 32,
    "examples": [
     "GHSA-f372-9rcj-8w2c",
     "GHSA-c36x-h252-g9x2",
@@ -417,7 +417,7 @@
     "list every server-side fetch and how its destination is chosen and validated (including redirects and DNS rebinding)"
    ],
    "proof": "attack = the server returns or acts on data from an internal-only address",
-   "count": 14,
+   "count": 16,
    "examples": [
     "GHSA-x92v-xv3x-9v29",
     "GHSA-26hw-262c-g9gc",
@@ -443,7 +443,7 @@
     "trace untrusted inputs to every interpreter, template, lookup or deserializer they can reach"
    ],
    "proof": "control = plain data is treated as data; attack = an interpreter construct is executed",
-   "count": 54,
+   "count": 55,
    "examples": [
     "GHSA-58vj-cv5w-v4v6",
     "GHSA-58x9-vjvp-6mx8",
@@ -467,12 +467,13 @@
     "find inputs that change the response; check which are part of the cache key"
    ],
    "proof": "attack = a response poisoned through an unkeyed input is served to a clean request",
-   "count": 4,
+   "count": 6,
    "examples": [
     "GHSA-p84g-j2gh-83g3",
     "GHSA-3g8h-86w9-wvmq",
     "H1-1795197",
-    "H1-921704"
+    "H1-921704",
+    "H1-1173153"
    ]
   },
   {
@@ -602,7 +603,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-4qcx-jx49-6qrh",
-   "count": 43,
+   "count": 45,
    "examples": [
     "GHSA-4qcx-jx49-6qrh",
     "GHSA-6x8c-mvpv-5366",
@@ -742,12 +743,13 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-7xxv-wpxj-mx5v",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-7xxv-wpxj-mx5v",
     "GHSA-3w9w-9833-gcpv",
     "H1-675578",
-    "H1-12297"
+    "H1-12297",
+    "H1-503208"
    ]
   },
   {
@@ -2162,7 +2164,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-73x3-8mrg-5r93",
-   "count": 25,
+   "count": 27,
    "examples": [
     "GHSA-73x3-8mrg-5r93",
     "GHSA-p9qw-fh38-x37f",
@@ -2384,7 +2386,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-fmxq-v8mg-qh25",
-   "count": 11,
+   "count": 12,
    "examples": [
     "GHSA-fmxq-v8mg-qh25",
     "GHSA-f5ch-36rg-vfcc",
@@ -2828,7 +2830,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-gp8p-49gr-jv8j",
-   "count": 11,
+   "count": 12,
    "examples": [
     "GHSA-gp8p-49gr-jv8j",
     "GHSA-8pv9-qh96-9hc6",
@@ -3659,10 +3661,11 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-3x9g-8vmp-wqvf",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-3x9g-8vmp-wqvf",
-    "GHSA-9jh5-qf84-x6pr"
+    "GHSA-9jh5-qf84-x6pr",
+    "H1-2390009"
    ]
   },
   {
@@ -5178,11 +5181,12 @@
    "status": "candidate",
    "created_round": 5,
    "source": "GHSA-6q4m-7476-932w",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-6q4m-7476-932w",
     "GHSA-5c46-x3qw-q7j7",
-    "H1-2471956"
+    "H1-2471956",
+    "H1-1609965"
    ]
   },
   {
@@ -7796,12 +7800,13 @@
    "status": "candidate",
    "created_round": 8,
    "source": "GHSA-jp55-vvmf-63mv",
-   "count": 4,
+   "count": 6,
    "examples": [
     "GHSA-jp55-vvmf-63mv",
     "GHSA-r726-vmfq-j9j3",
     "H1-2622",
-    "H1-320376"
+    "H1-320376",
+    "H1-22142"
    ]
   },
   {
@@ -8514,11 +8519,13 @@
    "status": "candidate",
    "created_round": 10,
    "source": "GHSA-xxrg-mg63-qfpj",
-   "count": 3,
+   "count": 5,
    "examples": [
     "GHSA-xxrg-mg63-qfpj",
     "H1-82725",
-    "H1-212721"
+    "H1-212721",
+    "H1-164039",
+    "H1-196846"
    ]
   },
   {
@@ -10519,11 +10526,12 @@
    "status": "candidate",
    "created_round": 12,
    "source": "H1-229511",
-   "count": 3,
+   "count": 4,
    "examples": [
     "H1-229511",
     "H1-1173684",
-    "H1-249319"
+    "H1-249319",
+    "H1-145612"
    ]
   },
   {
@@ -10840,11 +10848,12 @@
    "status": "candidate",
    "created_round": 12,
    "source": "H1-1165225",
-   "count": 3,
+   "count": 4,
    "examples": [
     "H1-1165225",
     "H1-922470",
-    "H1-1069189"
+    "H1-1069189",
+    "H1-1435392"
    ]
   },
   {
@@ -11411,9 +11420,10 @@
    "status": "candidate",
    "created_round": 13,
    "source": "H1-119220",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-119220"
+    "H1-119220",
+    "H1-171942"
    ]
   },
   {
@@ -12218,9 +12228,10 @@
    "status": "candidate",
    "created_round": 14,
    "source": "H1-158554",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-158554"
+    "H1-158554",
+    "H1-181810"
    ]
   },
   {
@@ -12255,6 +12266,737 @@
    "count": 1,
    "examples": [
     "H1-288966"
+   ]
+  },
+  {
+   "id": "N00334",
+   "name": "Executable content loaded from an unclaimed third-party storage namespace",
+   "parent": "N00309",
+   "domains": [
+    "web",
+    "cloud-storage",
+    "supply-chain"
+   ],
+   "mechanism": "A page or script references executable content (a JavaScript file, or JSON data consumed by script) from a third-party storage bucket or similar namespace that no one has claimed. Because the namespace is globally unique and handed out first-come, an attacker registers it and serves content under the trusted URL, so the attacker's script runs in the application's origin and the attacker also controls the data the dashboard displays.",
+   "preconditions": [
+    "The application ships a hardcoded reference to a third-party storage namespace for script or data it loads at runtime.",
+    "The namespace is unclaimed at the time of the attack and can be registered by anyone holding an account with the provider.",
+    "The loaded content is not integrity-pinned (no hash or subresource integrity check) and is executed or trusted as data in the application origin."
+   ],
+   "attacker": "An attacker who can register the referenced unclaimed storage namespace, plus a victim who opens the page that loads from it.",
+   "check": [
+    "Search source and built assets for cloud storage or CDN URLs that are loaded as script or fetched as data.",
+    "For each referenced namespace, request a known-nonexistent object and distinguish an 'unclaimed bucket' error from an access-denied response of a bucket that has an owner.",
+    "Confirm the fetched resource is executed as script or consumed as trusted data by the page, and that no hash or integrity attribute verifies its content."
+   ],
+   "proof": "Register the unclaimed bucket and serve a harmless marker script (for example one that sets a global or inserts a DOM node), then show the dashboard loads and executes it, and that its JSON fetch returns attacker-controlled data. Include a control: before registration the bucket URL returns an unclaimed/NoSuchBucket error, and a different, legitimately owned bucket serves its own distinct content.",
+   "cwes": [
+    "CWE-284",
+    "H1:Improper Access Control - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-1398706",
+   "count": 1,
+   "examples": [
+    "H1-1398706"
+   ]
+  },
+  {
+   "id": "N00335",
+   "name": "Stored author content rendered unescaped in an administrative listing",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "browser"
+   ],
+   "mechanism": "An authenticated author stores markup in a persisted content field (for example a post body entered through a plain-text editor). An administrative listing page later emits that stored value into HTML without context-appropriate escaping, so the markup executes as script in the dashboard origin of every user who views the listing.",
+   "preconditions": [
+    "The attacker holds an authenticated account that can create or edit persisted content",
+    "The stored content is displayed on an administrative listing page",
+    "The listing outputs the stored field without context-aware escaping"
+   ],
+   "attacker": "An authenticated low-privileged author who controls a persisted content field such as a post title or body.",
+   "check": [
+    "Store a unique script payload in each persisted field (title, body, excerpt) through the plain-text editor, then load the administrative listing and see which payload fires.",
+    "Inspect the listing's HTML output and check whether the stored value is entity-encoded in its rendering context.",
+    "Try context-breaking payloads (text, attribute, script) to identify which context is unescaped.",
+    "Determine whether execution is limited to the author or reaches other users of the dashboard."
+   ],
+   "proof": "A single stored payload that executes when the administrative listing is loaded in a fresh session, with a control showing the same value rendered inert when escaping is applied (or in a field that is correctly escaped).",
+   "cwes": [
+    "CWE-79",
+    "H1:Cross-site Scripting (XSS) - Stored"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-881918",
+   "count": 1,
+   "examples": [
+    "H1-881918"
+   ]
+  },
+  {
+   "id": "N00336",
+   "name": "Client-side script writes URL-derived input into a DOM HTML sink",
+   "parent": "N00044",
+   "domains": [
+    "web",
+    "browser",
+    "javascript"
+   ],
+   "mechanism": "A client-side script reads an attacker-controlled value from the URL (query string or fragment, including a search field populated from it) and inserts it into the document through an HTML-parsing sink such as innerHTML or an append of markup, without context-aware encoding. The browser parses the injected text as live content in the application origin, so script carried in the value executes with the victim's session.",
+   "preconditions": [
+    "The page's JavaScript reads a URL-controlled value and concatenates it into a DOM HTML sink",
+    "No encoding or sanitization is applied for the HTML context before the sink",
+    "The victim loads the crafted URL in a browser"
+   ],
+   "attacker": "Controls the URL query parameter or fragment consumed by the page script (or the search field value derived from it)",
+   "check": [
+    "Find client-side scripts that read location.search, location.hash, document.referrer or window.name and assign the result to innerHTML, outerHTML, insertAdjacentHTML, or document.write",
+    "Trace the value from source to sink and check whether it is encoded for the HTML context",
+    "Load the crafted URL in a browser and confirm script execution in the page's origin via the DOM, not merely the presence of the payload in the server response",
+    "Repeat without authentication and with an inert value to confirm the sink is the cause"
+   ],
+   "proof": "A browser request to the crafted URL fires the injected script (for example an alert showing document.domain equal to the target origin), while the same URL with an inert value shows no injected element in the DOM, demonstrating that execution comes from the unsanitized sink rather than an unrelated page script.",
+   "cwes": [
+    "CWE-79",
+    "H1:Cross-site Scripting (XSS) - DOM"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-708592",
+   "count": 1,
+   "examples": [
+    "H1-708592"
+   ]
+  },
+  {
+   "id": "N00337",
+   "name": "Re-emitted request parameter names trusted as safe identifiers",
+   "parent": "N00044",
+   "domains": [
+    "web",
+    "input handling"
+   ],
+   "mechanism": "A form or login handler preserves submitted parameters by re-emitting each one into the response as a hidden input, escaping the parameter value but writing the parameter name verbatim into the attribute-name position. The name is assumed to be a harmless identifier, so a made-up parameter whose name contains a quote and markup closes the attribute and executes as live content in the page origin.",
+   "preconditions": [
+    "The endpoint echoes submitted parameter names back into the generated page (for example to preserve form state across a failed login)",
+    "Only parameter values are escaped or validated; names are concatenated into the markup"
+   ],
+   "attacker": "Ability to send a request with arbitrary, made-up parameter names to a reflected endpoint.",
+   "check": [
+    "Send a request carrying an extra parameter whose name contains a quote and a tag, such as x\"><script>alert(1)</script>",
+    "Inspect the response for that name echoed unescaped inside an attribute or tag position",
+    "Repeat with the same payload as a parameter value to confirm values are escaped while names are not"
+   ],
+   "proof": "A crafted HTML form (or raw request) that posts a bogus parameter named x<script>alert(1)</script> to the endpoint; the response embeds the script in the generated hidden input and it executes in the browser. Control: the identical payload sent as a parameter value comes back escaped and does not execute.",
+   "cwes": [
+    "CWE-79",
+    "H1:Cross-site Scripting (XSS) - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-963798",
+   "count": 1,
+   "examples": [
+    "H1-963798"
+   ]
+  },
+  {
+   "id": "N00338",
+   "name": "Reflected input compiled as a client-side template expression",
+   "parent": "M019",
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A request value is reflected into a page region that a client-side template framework compiles, so text carrying the framework's expression delimiters is evaluated as an expression instead of being displayed literally. The expression language can reach host constructors through reflection, so a crafted expression escapes the framework's expression sandbox and executes arbitrary script in the page origin.",
+   "preconditions": [
+    "Attacker-controlled input is reflected into a DOM region inside the template framework's compilation scope",
+    "The framework's expression delimiters survive the output encoding applied to the value",
+    "The expression sandbox is escapable, for example host constructors remain reachable through reflection"
+   ],
+   "attacker": "Control over a request parameter that is reflected into the compiled page, delivered to the victim as a crafted link",
+   "check": [
+    "Submit a benign arithmetic expression wrapped in the framework's delimiters and observe whether the rendered output contains the computed result rather than the literal text",
+    "If it evaluates, submit an expression that reaches a host constructor through reflection and check whether script executes",
+    "Re-submit the same value with the delimiters entity-encoded to confirm the difference between literal display and template compilation"
+   ],
+   "proof": "A crafted URL whose reflected parameter renders a computed arithmetic result in the page, with a control URL where the identical input is displayed literally; escalating the first payload to execute script that reveals the document origin.",
+   "cwes": [
+    "CWE-79",
+    "H1:Cross-site Scripting (XSS) - Reflected"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-230234",
+   "count": 1,
+   "examples": [
+    "H1-230234"
+   ]
+  },
+  {
+   "id": "N00339",
+   "name": "Persistent per-install extension origin identifier readable by page scripts",
+   "parent": null,
+   "domains": [
+    "browser extensions",
+    "web privacy",
+    "tracking"
+   ],
+   "mechanism": "A browser platform assigns each installation of an extension a unique origin identifier instead of a fixed shared one, and the extension injects its own UI or resources into arbitrary web pages under that origin. Any script running on the page can observe the extension-origin URL and thus the identifier. Because the identifier is stable across private and normal windows, containers, restarts, updates and storage clearing, a third-party script present on many unrelated sites can correlate the same user everywhere, acting as a cross-site supercookie that defeats cookie and tracking protections.",
+   "preconditions": [
+    "The platform derives a per-installation identifier for the extension origin rather than one identifier shared by all users.",
+    "The extension injects content or resource references from its own origin into pages it does not control.",
+    "The injected URL or origin is observable by page scripts (DOM, resource timing, error output).",
+    "The identifier survives private browsing, restarts, updates and storage clearing.",
+    "The same third-party script runs across multiple sites where the extension injects."
+   ],
+   "attacker": "A script running on pages where the extension injects its UI, typically a third-party script embedded on many sites; it needs to read the extension-origin URL from the page and persist the observed value server-side.",
+   "check": [
+    "Install the extension and trigger its injected UI on a page that includes a script you control.",
+    "From that script, enumerate resource URLs and DOM nodes to recover the extension-origin identifier.",
+    "Record the value, then repeat in a private window, a separate container, after a browser restart, after an extension update, and after clearing history and storage; compare the values.",
+    "Embed the same script on two unrelated origins and verify the recovered identifier is identical, then reinstall the extension or use a fresh profile and verify it changes."
+   ],
+   "proof": "A page, or one script served on two unrelated origins, that prints the extension-origin identifier read from the injected resource and shows it unchanged across private/normal mode, containers, restart and storage clearing, changing only after reinstall or in a fresh profile. Control: ordinary cookies and local storage cleared at the same time do change, demonstrating the identifier bypasses normal tracking protections.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-337189",
+   "count": 1,
+   "examples": [
+    "H1-337189"
+   ]
+  },
+  {
+   "id": "N00340",
+   "name": "Unguarded console paste enables self-XSS",
+   "parent": "M008",
+   "domains": [
+    "web"
+   ],
+   "mechanism": "The application provides no self-XSS protection: a browser surface that executes user-pasted JavaScript (such as the developer console) accepts attacker-supplied code without a blocking warning or explicit confirmation. A user who is tricked into pasting the code runs it in the page's origin with their own session, so the attacker needs only a communication channel to the victim, not any access to the application.",
+   "preconditions": [
+    "The victim can be persuaded to open the executing surface (for example the developer console) and paste attacker-supplied text.",
+    "That surface does not block paste or require an explicit acknowledgement before executing it.",
+    "The pasted script runs with the victim's authenticated session and the application's origin."
+   ],
+   "attacker": "Control over the text the victim reads (chat, forum, email, support ticket) and the JavaScript it asks them to paste; no direct access to the victim's browser or network.",
+   "check": [
+    "Open the application, open the developer console, and paste a benign script; observe whether it executes immediately or whether a warning/confirmation is required.",
+    "Check whether any warning can be dismissed trivially and whether paste remains blocked until the user types an acknowledgement.",
+    "Determine what the pasted script can reach (non-HttpOnly cookies, local storage, same-origin authenticated actions) to judge impact."
+   ],
+   "proof": "A recording of a victim pasting attacker-provided code that performs a visible action as the victim (for example changing their account email or exfiltrating a session value), together with a control on a console that enforces paste protection, where the same paste is refused until the user confirms.",
+   "cwes": [
+    "CWE-79",
+    "H1:Cross-site Scripting (XSS) - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-76307",
+   "count": 1,
+   "examples": [
+    "H1-76307"
+   ]
+  },
+  {
+   "id": "N00341",
+   "name": "Unmediated device-access API in an unprivileged renderer",
+   "parent": "M024",
+   "domains": [
+    "browser-runtime-security",
+    "permissions",
+    "sandboxing",
+    "device-access"
+   ],
+   "mechanism": "An embedded browser runtime exposes a privileged device-access API to renderer content that is supposed to have no system privileges. The permission broker neither prompts nor denies the request, so the call resolves to a live device handle and untrusted content gains read/write access to nearby devices.",
+   "preconditions": [
+    "The application loads remote or untrusted content in a renderer process.",
+    "The runtime exposes a device-access API to that renderer.",
+    "Default permission mediation for that API is absent or permissive, so the request is not denied.",
+    "A compatible nearby device is present for the access to have impact."
+   ],
+   "attacker": "Script execution in the renderer, achieved by loading remote or untrusted content or injecting script into it; proximity to a target device for the impact.",
+   "check": [
+    "Identify an embedded browser runtime and confirm that renderer content is intended to be unprivileged.",
+    "Load attacker-controlled content in a renderer and call the device request API with an accept-all filter.",
+    "Observe whether the call rejects with a permission error or resolves to a device object.",
+    "If it resolves, enumerate services and attempt a characteristic read and write to confirm real access.",
+    "Repeat against a control configuration in which the runtime's permission handler denies the request, and confirm the control rejects while the target does not."
+   ],
+   "proof": "A minimal page in the renderer calls the device request API with an accept-all filter, receives a device object, and completes a characteristic read or write. The control run, with permission mediation set to deny or on a fixed runtime, rejects the same call with a permission error and returns no device handle.",
+   "cwes": [
+    "CWE-284",
+    "H1:Improper Access Control - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-1519099",
+   "count": 1,
+   "examples": [
+    "H1-1519099"
+   ]
+  },
+  {
+   "id": "N00342",
+   "name": "Partially escaped stored URL reaches innerHTML",
+   "parent": "N00044",
+   "domains": [
+    "web",
+    "browser"
+   ],
+   "mechanism": "Data derived from an attacker-controlled source is persisted and later rendered into a page. The escaping pass covers most fields but omits a URL-valued field, which is assigned through innerHTML, so HTML markup carried in the URL is parsed as live markup and script runs in the application origin.",
+   "preconditions": [
+    "The application stores or processes a URL (or similar field) whose value the attacker can choose and which can contain HTML metacharacters",
+    "The value is later rendered on a page that other users may load",
+    "Rendering assigns that field through innerHTML or an equivalent raw-HTML sink while escaping is applied only to other fields"
+   ],
+   "attacker": "The attacker controls the stored URL (for example the target of a scan or fetch); the victim only has to open the stored result page.",
+   "check": [
+    "Enumerate stored records whose fields derive from attacker-controlled input and are later rendered in HTML",
+    "Diff the escaping: determine which fields pass through the encoder and which are interpolated directly",
+    "Search render code for innerHTML/outerHTML/insertAdjacentHTML/document.write receiving those fields",
+    "Submit a URL containing markup in its path and reload the page that renders the stored result"
+   ],
+   "proof": "Storing a URL whose path contains `<img src=x onerror=alert(1)>` executes the handler when the result page loads. Control: the same markup placed in a field that is escaped does not execute, and the URL with entity-encoded markup does not execute, showing the gap is specific to the unescaped field.",
+   "cwes": [
+    "CWE-79",
+    "H1:Cross-site Scripting (XSS) - Stored"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-390728",
+   "count": 1,
+   "examples": [
+    "H1-390728"
+   ]
+  },
+  {
+   "id": "N00343",
+   "name": "Path parameter echoed in breadcrumb UI",
+   "parent": "M007",
+   "domains": [
+    "web application",
+    "UI",
+    "path handling"
+   ],
+   "mechanism": "A navigation UI builds breadcrumb text from a caller-supplied path parameter and displays it even when the path is invalid or does not resolve, so attacker-chosen text appears in a trusted area as if it were an application message. The fallback that would replace an invalid path with the root is performed only by client-side script, and it can be suppressed by a value that makes the underlying request fail (a null byte causing a content-security error) or by pointing at a path that answers with a redirect. URL-encoded dot segments bypass traversal checks that inspect the still-encoded form, keeping the crafted value in the parameter.",
+   "preconditions": [
+    "A UI element (breadcrumb or path display) is derived from a request-controlled path parameter.",
+    "The parameter is rendered without escaping or allowlisting, and invalid values are reset only by client-side logic.",
+    "The attacker can get a victim to open a crafted URL, or the spoofed content is otherwise reflected."
+   ],
+   "attacker": "Controls the path parameter in a URL that a victim opens; needs no privileges beyond the victim's trust of the application UI.",
+   "check": [
+    "Find path or directory parameters that feed breadcrumb/navigation UI; send an invalid value and see whether it is echoed.",
+    "Try encoded dot segments (%2E%2E) to evade traversal stripping and target a path that returns a redirect so the value is retained.",
+    "Try a null byte (%00) and observe whether the client-side request that would reset the path to the root fails (for example a content-security error), leaving the text visible.",
+    "Check whether the injected text is styled like a system message and can impersonate errors or instructions."
+   ],
+   "proof": "A crafted URL whose path parameter carries traversal segments plus a fake message renders that message in the breadcrumb area; a control URL with a valid path shows normal breadcrumbs, and removing the null byte or the redirecting target lets the fallback reset run so the message disappears.",
+   "cwes": [
+    "CWE-657",
+    "H1:Violation of Secure Design Principles"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-154827",
+   "count": 1,
+   "examples": [
+    "H1-154827"
+   ]
+  },
+  {
+   "id": "N00344",
+   "name": "Fetch bounded only by a wall-clock timeout",
+   "parent": "M011",
+   "domains": [
+    "web",
+    "http-client",
+    "resource-exhaustion"
+   ],
+   "mechanism": "A server-side component fetches a URL chosen by an untrusted user and bounds the download only with a wall-clock timeout, not with a maximum byte count or storage quota. The amount transferred is the attacker's bandwidth times the timeout, so a large, fast resource fills disk and saturates bandwidth for the whole window, and each additional message repeats the fetch.",
+   "preconditions": [
+    "The server fetches links or references embedded in user-supplied content",
+    "The fetch enforces a time limit but no size limit, disk quota, or rate limit",
+    "The attacker can trigger multiple fetches (for example by posting several messages)",
+    "The attacker can point the fetch at a large, high-bandwidth resource"
+   ],
+   "attacker": "Ability to submit content containing URLs that the service fetches server-side",
+   "check": [
+    "Locate features that fetch user-supplied URLs server-side (link previews, unfurling, imports)",
+    "Determine whether the fetch is bounded by byte count, disk quota, or only a timeout",
+    "Point it at a large, high-bandwidth file and measure bytes written and elapsed time",
+    "Trigger several fetches concurrently and observe disk and network saturation"
+   ],
+   "proof": "A single message containing a link to a multi-gigabyte high-speed file makes the server download gigabytes and write them to disk for the full timeout, while a link to a small file downloads completely and stops at once; repeating the message multiplies the effect.",
+   "cwes": [
+    "CWE-400",
+    "H1:Uncontrolled Resource Consumption"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-1806223",
+   "count": 1,
+   "examples": [
+    "H1-1806223"
+   ]
+  },
+  {
+   "id": "N00345",
+   "name": "Temporary sibling name exceeds filesystem component limit",
+   "parent": "M012",
+   "domains": [
+    "filesystem",
+    "data-integrity",
+    "security-configuration"
+   ],
+   "mechanism": "A state file is updated by writing a temporary sibling whose name is the supplied path plus a fixed-length suffix and extension, without checking the final component against the filesystem's maximum name length. When the supplied component is already near that limit, temporary file creation fails, and the error or fallback path truncates or replaces the original file instead of preserving it.",
+   "preconditions": [
+    "The application persists security-relevant state by creating a temporary sibling and renaming it over the original.",
+    "The final path component is user- or deployment-controlled and can approach the filesystem name limit.",
+    "The temporary name adds a suffix without validating the resulting component length.",
+    "The failure path opens the original for writing, truncates it, or reports the failed save as success."
+   ],
+   "attacker": "Influences or knows the configuration or cache path so its final component is within the appended suffix length of the filesystem limit, and can cause the state to be saved.",
+   "check": [
+    "Locate persistence code that creates a temporary sibling and renames it over the original.",
+    "Compute the filesystem maximum component length and the length added by the temporary suffix.",
+    "Set the state path to a component just below the maximum so the temporary name would exceed it, populate known state, and trigger a save.",
+    "Observe whether the original file is preserved, truncated, or reported as successfully saved; compare with a shorter-path control.",
+    "If truncated, verify whether the lost state disables a security policy for later operations."
+   ],
+   "proof": "With a populated state file at a path whose component length is within the filesystem limit but greater than the limit minus the temporary suffix, trigger a save. Show that the original becomes empty or loses entries while the operation reports success or a generic error, and that a shorter-path control keeps its entries. Then show a subsequent request that should be restricted by the cached policy is allowed, proving the data loss has a security effect.",
+   "cwes": [
+    "H1:Missing Encryption of Sensitive Data"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-2236133",
+   "count": 1,
+   "examples": [
+    "H1-2236133"
+   ]
+  },
+  {
+   "id": "N00346",
+   "name": "User-selected sender address on application-generated mail",
+   "parent": null,
+   "domains": [
+    "email",
+    "web"
+   ],
+   "mechanism": "A feature that sends mail on a user's behalf takes the sender address from request input and passes it to the mail transport instead of using the application's configured address or the authenticated user's own address. The message is delivered through the application's mail infrastructure, so the recipient attributes it to whatever address the attacker typed, enabling impersonation and phishing.",
+   "preconditions": [
+    "The application exposes a mail-sending feature (for example sharing an item by e-mail) to the attacker.",
+    "A sender/from address is accepted from the request and is not constrained to the configured address or the caller's verified address.",
+    "The application's mail transport actually delivers the message, so the forged sender is displayed to the recipient."
+   ],
+   "attacker": "Anyone able to submit the mail form; authentication may not be required.",
+   "check": [
+    "Enumerate endpoints that generate outbound mail and trace request parameters into sender-related headers (From, Reply-To, Return-Path).",
+    "Submit a sender address the tester does not own, including the application's own domain and a lookalike domain, then inspect the delivered headers to see which values are preserved.",
+    "Check whether the sender is validated against the configured address or the authenticated user's address, and whether recipient, subject and body are also free-form.",
+    "Check whether the sending endpoint applies any rate limit or challenge."
+   ],
+   "proof": "A message delivered to a tester-controlled inbox whose sender fields equal the forged address, showing the request parameter decides the sender, with a control showing the default value is the application's configured address. If only a display name is attacker-chosen while the envelope sender stays fixed, the proof should state that the impact is limited to display-name phishing rather than full address spoofing.",
+   "cwes": [
+    "CWE-840",
+    "H1:Business Logic Errors"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-1083923",
+   "count": 1,
+   "examples": [
+    "H1-1083923"
+   ]
+  },
+  {
+   "id": "N00347",
+   "name": "Development build artifacts and source maps served in production",
+   "parent": null,
+   "domains": [
+    "web",
+    "information-disclosure",
+    "build-and-deployment"
+   ],
+   "mechanism": "A deployed client asset is served in its development form: unminified or uncompiled output, embedded original sources, a source map, comments, version banners or a style guide. The build step that would compile and strip these artifacts was not applied, or the development artifacts were published alongside the production bundle, so anyone who can request the asset recovers internal source structure and whatever comments or metadata the developers treated as private.",
+   "preconditions": [
+    "The asset is reachable without authentication.",
+    "The deployment ships unminified/uncompiled output, original sources, or a source map.",
+    "The source, comments, or embedded metadata contain internal notes, paths, tickets, or versioning that developers assumed were not public."
+   ],
+   "attacker": "Only the ability to request the public asset URL and to follow the references it contains.",
+   "check": [
+    "Request the production asset and inspect it for unminified formatting, a sourceMappingURL directive, comments, or a version banner.",
+    "Fetch the referenced source map and check whether it embeds original sources or resolves to them.",
+    "Search the recovered source and comments for internal hostnames, filesystem paths, ticket references, credentials, or version strings.",
+    "Compare against a minified/compiled build of the same asset to confirm the extra material is not intentionally public."
+   ],
+   "proof": "Show that the publicly served asset yields original source or comments and at least one piece of non-public internal information, for example an internal path, ticket, or version string recovered from the source map. Control: the minified production bundle (or another asset from the same deployment) does not contain that information, confirming the leak comes from the shipped development artifact rather than from material meant to be public.",
+   "cwes": [
+    "CWE-200",
+    "H1:Information Disclosure"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-90367",
+   "count": 1,
+   "examples": [
+    "H1-90367"
+   ]
+  },
+  {
+   "id": "N00348",
+   "name": "OAuth redirect URI extended with traversal segments",
+   "parent": "M021",
+   "domains": [
+    "auth",
+    "web",
+    "url-parsing"
+   ],
+   "mechanism": "An authorization server approves a redirect_uri that is the client's registered callback with relative path segments appended, because the registered value is still matched (prefix or origin comparison) and the segments are not rejected or normalized. The user agent collapses the dot segments when following the redirect, and the authorization code appended to the URI is delivered to a different path on the same origin, where the page's analytics or logs expose it to the attacker.",
+   "preconditions": [
+    "The client has a registered redirect URI whose path lives on an origin shared with other pages.",
+    "The authorization server compares the supplied redirect_uri against the registered value without normalizing it or rejecting dot-dot segments.",
+    "The browser follows the redirect and resolves dot segments before requesting the page.",
+    "The authorization code is appended to the redirect target as a query parameter.",
+    "The destination page forwards its query string to a party the attacker can read (analytics, referrer, logs) or is controlled by the attacker."
+   ],
+   "attacker": "Can place a page on the same origin as the registered callback and read the request URLs it receives (for example via analytics), and can get a victim to open the authorize link and log in.",
+   "check": [
+    "Send an authorize request whose redirect_uri is the registered callback followed by enough '../' segments to reach a different path on the same origin; see whether the server rejects it.",
+    "If it redirects, confirm the authorization code arrives at the normalized path rather than at the registered callback.",
+    "Check whether the destination page leaks its query string to a third party or writes it to a log.",
+    "Control: a redirect_uri pointing at a different origin should be rejected, showing the bypass depends on the registered prefix plus traversal rather than a fully open redirect."
+   ],
+   "proof": "A victim logs in through the crafted authorize URL and lands on an attacker-controlled page on the registered origin with the authorization code in the query string, recoverable from the attacker's analytics; the control request with a redirect_uri on an unrelated origin is refused.",
+   "cwes": [
+    "CWE-285",
+    "H1:Improper Authorization"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-1861974",
+   "count": 1,
+   "examples": [
+    "H1-1861974"
+   ]
+  },
+  {
+   "id": "N00349",
+   "name": "Destructor frees an object still queued in the collector",
+   "parent": null,
+   "domains": [
+    "memory-safety",
+    "garbage-collection",
+    "use-after-free",
+    "deserialization"
+   ],
+   "mechanism": "A garbage collector invokes user-defined destructors while it still holds and will later process objects in its working set. A destructor releases or invalidates another object that is queued in the same collection cycle, so the collector continues to read or write memory that has been freed. Attacker-controlled object graphs that combine references or cycles with destructors trigger the sequence, allowing memory disclosure or code execution.",
+   "preconditions": [
+    "The runtime's collector runs user-defined destructors during a collection cycle",
+    "The attacker can cause creation of objects with chosen destructor behavior and references or cycles among them, for example through deserialization of untrusted data"
+   ],
+   "attacker": "Ability to supply an object graph (such as serialized data) whose destructors and cross-references cause one object to be freed while another reference to it remains in the collector's pending set.",
+   "check": [
+    "Look for a collector that calls user-defined destructors mid-collection while iterating an internal queue, buffer, or root set.",
+    "Build a graph where an object's destructor frees or mutates another member of the same pending set, then trigger a collection.",
+    "Run the trigger under AddressSanitizer or Valgrind and look for reads or writes to freed memory.",
+    "Assess exploitability: whether the freed block can be reused with attacker-controlled contents to disclose memory or redirect execution."
+   ],
+   "proof": "A crafted serialized payload that creates a reference cycle among objects with destructors, triggers collection, and yields a sanitizer report of a use-after-free read of a freed heap block; a control payload with the same object structure but destructors that do not free co-collected objects shows no report.",
+   "cwes": [
+    "CWE-416",
+    "H1:Use After Free"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-672245",
+   "count": 1,
+   "examples": [
+    "H1-672245"
+   ]
+  },
+  {
+   "id": "N00350",
+   "name": "Minimum length check not scaled to configured digest size",
+   "parent": "M004",
+   "domains": [
+    "network protocol",
+    "cryptography",
+    "memory safety",
+    "denial of service"
+   ],
+   "mechanism": "A protocol handler authenticates a peer-supplied session ticket with a keyed hash whose digest algorithm is configurable, but validates the ticket length against a fixed minimum that assumes a short digest. With a longer digest configured, a ticket shorter than the digest yet above the minimum passes the check; subtracting the digest size from the ticket length produces a negative value that converts to a huge unsigned length when passed to the hash update. The hash routine then reads past the ticket buffer and the process crashes.",
+   "preconditions": [
+    "The server authenticates session tickets with a configurable keyed hash.",
+    "The ticket-length check uses a fixed minimum rather than the configured digest size.",
+    "A remote peer can send an arbitrary ticket and the server attempts to process it.",
+    "The configured digest is longer than the digest assumed by the fixed minimum."
+   ],
+   "attacker": "A remote peer able to send a malformed session ticket to a server whose ticket authentication uses a digest longer than the hardcoded minimum.",
+   "check": [
+    "Locate protocol message processing where a peer-declared length is validated before a digest or trailer length is subtracted.",
+    "Determine whether the digest algorithm is configurable and whether the minimum-length bound changes with it.",
+    "Configure the longest supported digest and send messages with lengths between the fixed minimum and the digest size, watching for out-of-bounds reads or crashes under a memory sanitizer.",
+    "Repeat with a short digest and with a length at least the digest size as controls."
+   ],
+   "proof": "A malformed ticket whose declared length is above the fixed minimum but below the configured digest size reliably crashes the server when the long digest is configured; the same input is rejected or harmless under a short digest, and a ticket at least as long as the digest is processed without a crash. A memory sanitizer reports an out-of-bounds read in the hash update path.",
+   "cwes": [
+    "CWE-400",
+    "H1:Uncontrolled Resource Consumption"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-221787",
+   "count": 1,
+   "examples": [
+    "H1-221787"
+   ]
+  },
+  {
+   "id": "N00351",
+   "name": "Unchecked object construction failure dereferenced during property merge",
+   "parent": null,
+   "domains": [
+    "memory-safety",
+    "deserialization"
+   ],
+   "mechanism": "A deserializer reads a class name from untrusted serialized data and calls an object-initialization routine, but does not check whether it succeeded. For a class that cannot be instantiated (an interface, trait, or abstract class), the routine reports failure and leaves a null object in the output slot; the deserializer then merges properties into that null object, dereferencing it and terminating the process.",
+   "preconditions": [
+    "The deserializer accepts a class name from the serialized input and attempts to instantiate it.",
+    "The named class can be one the runtime refuses to instantiate, or initialization can otherwise fail.",
+    "The failure path leaves the object pointer null and the caller does not check the return value before using the object.",
+    "A follow-up operation such as property merging dereferences the object without a null check."
+   ],
+   "attacker": "Control over the serialized document, including the class name and the property payload.",
+   "check": [
+    "Find a deserialization entry point that honors an attacker-supplied class name and performs object initialization followed by property merging.",
+    "Supply the name of an interface, trait, or abstract class available in the target runtime.",
+    "Compare with a concrete instantiable class; a crash or null dereference only for the non-instantiable name indicates the unchecked failure.",
+    "Vary the property payload to confirm the dereference occurs in the merge path rather than during class resolution."
+   ],
+   "proof": "A minimal serialized document naming a non-instantiable class and carrying at least one property, which crashes the process at a near-null address in the property-merge path. The control is the same document with a concrete class name, which deserializes into a normal object without crashing; a second control without properties can show whether the merge step is required.",
+   "cwes": [
+    "CWE-476",
+    "H1:NULL Pointer Dereference"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-195688",
+   "count": 1,
+   "examples": [
+    "H1-195688"
+   ]
+  },
+  {
+   "id": "N00352",
+   "name": "Connection reuse key omits a security-relevant option",
+   "parent": "M020",
+   "domains": [
+    "network clients",
+    "connection pooling",
+    "authentication"
+   ],
+   "mechanism": "A client pools established connections and picks one for reuse using a key that leaves out an option governing the connection's authentication properties. A connection created under a laxer setting, such as broader credential delegation, is reused for a request that asked for a stricter or disabled setting, so that request runs with the earlier connection's negotiated privileges instead of its own.",
+   "preconditions": [
+    "The client reuses pooled connections across multiple requests.",
+    "A per-request option changes security properties fixed at connection establishment (credential delegation, client certificate, authentication scheme, transport policy).",
+    "That option is absent from the pool key or from the comparison that decides reuse.",
+    "The attacker or the application can cause a connection to be established with one option value and then have a request with a different value reuse it."
+   ],
+   "attacker": "An attacker who can influence the order or the options of requests the client makes (for example by mixing delegation levels in an application, or by keeping a lax connection alive on a server) and thereby cause a request to run with another request's negotiated authentication state.",
+   "check": [
+    "List per-request options that affect connection establishment or authentication state (delegation level, client credentials, authentication scheme, transport policy).",
+    "Find the connection-pool key and the reuse comparison; for each option, determine whether different values can still match the same pooled connection.",
+    "Using a server that records the authentication context it received, issue request A with the lax value and then request B with the strict value to the same origin; observe whether B reuses A's connection.",
+    "Repeat in the opposite order (strict first, lax second) to detect under-delegation as well.",
+    "Repeat across proxy hops, redirects and multiplexed protocols, where reuse may be decided in a different layer."
+   ],
+   "proof": "A test server that reports whether delegated credentials were presented. Request A uses the lax delegation value and establishes the connection; request B uses the strict value to the same origin. Without the fix, B arrives on A's pooled connection and the server still sees delegated credentials. Control: forcing a fresh connection, or including the option in the pool key, makes B arrive without delegated credentials; reversing the order shows a strict connection is not silently reused for a lax request either.",
+   "cwes": [
+    "H1:Authentication Bypass by Primary Weakness"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-1895135",
+   "count": 1,
+   "examples": [
+    "H1-1895135"
+   ]
+  },
+  {
+   "id": "N00353",
+   "name": "Color conversion bounds exceed a component buffer",
+   "parent": "N00005",
+   "domains": [
+    "memory-safety",
+    "media-decoding",
+    "out-of-bounds-read"
+   ],
+   "mechanism": "A native image decoder allocates component data buffers during decoding, then a color-space conversion routine iterates over image positions using bounds shared across components and dereferences every component buffer at each position. A crafted image whose component allocation is smaller than those bounds makes the routine read past the end of that allocation, aborting the decoder process under AddressSanitizer.",
+   "preconditions": [
+    "The target decodes attacker-supplied multi-component images and runs a color-space conversion over the components.",
+    "Component data buffers can differ in size from the dimensions used to drive the conversion.",
+    "The conversion does not validate each component buffer's length against its iteration bounds."
+   ],
+   "attacker": "Controls the image file and therefore the component configuration that determines each component buffer's size.",
+   "check": [
+    "Run the decoder on a crafted multi-component image under AddressSanitizer.",
+    "Confirm the faulting read is in the color-conversion routine and lies immediately past a component data allocation.",
+    "Repeat with a control image whose components are uniformly sized and confirm no fault."
+   ],
+   "proof": "An AddressSanitizer heap-buffer-overflow read report in the color-conversion path where the faulting address is at the end of a component buffer allocated during image-data setup, reproduced by one crafted file and absent for a uniformly sized control file.",
+   "cwes": [
+    "CWE-119",
+    "H1:Memory Corruption - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-167955",
+   "count": 1,
+   "examples": [
+    "H1-167955"
+   ]
+  },
+  {
+   "id": "N00354",
+   "name": "Deeplink path passed to a type-dispatching open API",
+   "parent": "M024",
+   "domains": [
+    "desktop client",
+    "custom URL scheme",
+    "file handling"
+   ],
+   "mechanism": "A client registers a custom URL-scheme handler that takes a resource path from the link and forwards it to the platform's generic 'open' API. That API dispatches on the file's type instead of the handler's intent to view it, so executable file types are launched rather than displayed. The handler neither restricts the result to safe file types nor verifies that the request originated from the client's own trusted UI.",
+   "preconditions": [
+    "The application registers a custom URL scheme or deeplink handler that accepts an attacker-controllable path.",
+    "The path is passed to a platform open/launch API that honors file-type associations.",
+    "The attacker can place a file with an executable extension where the victim's client can resolve it, for example a shared instance, public upload area, or file drop.",
+    "The victim activates the crafted link."
+   ],
+   "attacker": "The link content (scheme URL and embedded path) and the ability to upload or share a file that the victim's client syncs or can access.",
+   "check": [
+    "Enumerate the application's registered URL schemes and trace how each supplied path reaches an open/launch/shell-execute call.",
+    "Check whether a file-type allowlist, user confirmation, or anti-CSRF token is enforced on the link.",
+    "Upload a harmless executable file type that writes a marker, craft the deeplink, activate it, and observe whether it executes or opens in a viewer.",
+    "Repeat with the same content under a non-executable extension as a control."
+   ],
+   "proof": "Activating a crafted deeplink whose path points at an attacker-uploaded script causes the script to run (marker written or dialog shown), while the identical content with a text extension is merely displayed, and a link pointing outside the shared content is rejected.",
+   "cwes": [
+    "CWE-94",
+    "H1:Code Injection"
+   ],
+   "status": "candidate",
+   "created_round": 15,
+   "source": "H1-1720043",
+   "count": 1,
+   "examples": [
+    "H1-1720043"
    ]
   }
  ]
