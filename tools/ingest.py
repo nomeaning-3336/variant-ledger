@@ -375,7 +375,7 @@ def import_inbox(led: Ledger, inbox: pathlib.Path, corpus_by_id: dict) -> list[d
     files = sorted(inbox.glob("*.json")) if inbox.is_dir() else []
     if not files:
         return None
-    rnd, done, recs, proposals = led.round + 1, led.done_ids(), [], []
+    rnd, done, recs, proposals, read = led.round + 1, led.done_ids(), [], [], []
     for path in files:
         try:
             doc = json.loads(path.read_text())
@@ -407,13 +407,14 @@ def import_inbox(led: Ledger, inbox: pathlib.Path, corpus_by_id: dict) -> list[d
                 first_new[g] = temp
                 rec.update(stage="haiku", final=temp)
             recs.append(rec)
-        (inbox / "done").mkdir(exist_ok=True)
+        read.append(path)
+    if recs:
+        apply(led, recs, make_entries(led, rnd, proposals, recs))
+        led.commit(rnd, recs)
+    (inbox / "done").mkdir(exist_ok=True)
+    for path in read:  # only after the round is saved, so a crash can't lose these decisions
         os.replace(path, inbox / "done" / path.name)
-    if not recs:
-        return None
-    apply(led, recs, make_entries(led, rnd, proposals, recs))
-    led.commit(rnd, recs)
-    return recs
+    return recs or None
 
 
 def apply(led: Ledger, recs: list[dict], new_entries: list[dict]) -> None:
