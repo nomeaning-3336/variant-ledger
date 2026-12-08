@@ -41,6 +41,8 @@ import urllib.request
 import yaml
 
 SUBQ = "https://api.subq.ai/v1"
+# On GitHub Actions the key comes from the SUBQ_API_KEY secret; in a Claude cloud session the network proxy adds it
+API_KEY = os.environ.get("SUBQ_API_KEY") or "proxy-injected"
 SNAP_MODEL = "subq-snap-1.3"
 SAVANT_MODEL = "subq-savant-1.4"
 NEW = "new"
@@ -102,7 +104,7 @@ def post(path: str, body: dict, timeout: int, retry_timeouts: bool = True) -> di
     for attempt in range(8):
         req = urllib.request.Request(
             SUBQ + path, data=data,
-            headers={"Content-Type": "application/json", "Authorization": "Bearer proxy-injected"},
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
         )
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -522,6 +524,9 @@ def push(led: Ledger, rnd: int, branch: str) -> None:
     out = git("-c", "push.negotiate=true", "push", "-q", "-u", "origin", branch)
     if out.returncode != 0:  # the next push sends everything since
         print(f"{now():%H:%M} push failed: {out.stderr.strip()[-300:]}", flush=True)
+        if any(w in out.stderr for w in ("rejected", "fetch first", "non-fast-forward")):
+            # another build pushed first: stop after this round rather than write a second, diverging ledger
+            (led.path / "STOP").write_text("Another build pushed to the branch first.\n")
 
 
 def main() -> None:
