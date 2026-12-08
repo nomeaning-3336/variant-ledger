@@ -11,6 +11,7 @@ proof of concept looks like, so the same kind of bug can be looked for in unrela
   ended up under.
 - `ledger/progress.md`: counts, rate, time left and the newest entries.
 - `tools/`: the build. `tools/start.sh` starts or resumes it; `touch ledger/STOP` stops it after the current round.
+  It pushes to this branch after every round.
 
 The new entries are candidates written by a model and haven't been reviewed. Entries written in different rounds
 can still duplicate each other.
