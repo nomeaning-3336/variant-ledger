@@ -1,5 +1,5 @@
 {
- "round": 11,
+ "round": 12,
  "entries": [
   {
    "id": "M001",
@@ -66,10 +66,11 @@
     "for each guard that protects a third party, find the matching server/on-chain enforcement"
    ],
    "proof": "control = the client refuses; attack = a hand-built request with the same effect is accepted",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-2mwc-h2mg-v6p8",
-    "GHSA-qmg5-v42x-qqhq"
+    "GHSA-qmg5-v42x-qqhq",
+    "H1-1266828"
    ]
   },
   {
@@ -386,7 +387,7 @@
     "repeat a request with an identifier belonging to a second test account"
    ],
    "proof": "control = own object succeeds and a random nonexistent id fails; attack = the other account's object succeeds",
-   "count": 20,
+   "count": 22,
    "examples": [
     "GHSA-f372-9rcj-8w2c",
     "GHSA-c36x-h252-g9x2",
@@ -413,7 +414,7 @@
     "list every server-side fetch and how its destination is chosen and validated (including redirects and DNS rebinding)"
    ],
    "proof": "attack = the server returns or acts on data from an internal-only address",
-   "count": 12,
+   "count": 14,
    "examples": [
     "GHSA-x92v-xv3x-9v29",
     "GHSA-26hw-262c-g9gc",
@@ -439,7 +440,7 @@
     "trace untrusted inputs to every interpreter, template, lookup or deserializer they can reach"
    ],
    "proof": "control = plain data is treated as data; attack = an interpreter construct is executed",
-   "count": 52,
+   "count": 53,
    "examples": [
     "GHSA-58vj-cv5w-v4v6",
     "GHSA-58x9-vjvp-6mx8",
@@ -463,10 +464,11 @@
     "find inputs that change the response; check which are part of the cache key"
    ],
    "proof": "attack = a response poisoned through an unkeyed input is served to a clean request",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-p84g-j2gh-83g3",
-    "GHSA-3g8h-86w9-wvmq"
+    "GHSA-3g8h-86w9-wvmq",
+    "H1-1795197"
    ]
   },
   {
@@ -596,7 +598,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-4qcx-jx49-6qrh",
-   "count": 40,
+   "count": 42,
    "examples": [
     "GHSA-4qcx-jx49-6qrh",
     "GHSA-6x8c-mvpv-5366",
@@ -736,10 +738,11 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-7xxv-wpxj-mx5v",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-7xxv-wpxj-mx5v",
-    "GHSA-3w9w-9833-gcpv"
+    "GHSA-3w9w-9833-gcpv",
+    "H1-675578"
    ]
   },
   {
@@ -1201,7 +1204,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-j828-28rj-hfhp",
-   "count": 14,
+   "count": 15,
    "examples": [
     "GHSA-j828-28rj-hfhp",
     "GHSA-8fg9-p83m-x5pq",
@@ -2153,7 +2156,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-73x3-8mrg-5r93",
-   "count": 15,
+   "count": 18,
    "examples": [
     "GHSA-73x3-8mrg-5r93",
     "GHSA-p9qw-fh38-x37f",
@@ -2375,7 +2378,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-fmxq-v8mg-qh25",
-   "count": 7,
+   "count": 9,
    "examples": [
     "GHSA-fmxq-v8mg-qh25",
     "GHSA-f5ch-36rg-vfcc",
@@ -2561,10 +2564,11 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-vjv5-gp2w-65vm",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-vjv5-gp2w-65vm",
-    "GHSA-62gx-5q78-wrvx"
+    "GHSA-62gx-5q78-wrvx",
+    "H1-1139520"
    ]
   },
   {
@@ -2637,9 +2641,10 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-9ph3-v2vh-3qx7",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-9ph3-v2vh-3qx7"
+    "GHSA-9ph3-v2vh-3qx7",
+    "H1-406614"
    ]
   },
   {
@@ -2817,7 +2822,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-gp8p-49gr-jv8j",
-   "count": 10,
+   "count": 11,
    "examples": [
     "GHSA-gp8p-49gr-jv8j",
     "GHSA-8pv9-qh96-9hc6",
@@ -4362,9 +4367,10 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-4p64-v8f5-r2gx",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-4p64-v8f5-r2gx"
+    "GHSA-4p64-v8f5-r2gx",
+    "H1-264832"
    ]
   },
   {
@@ -6263,7 +6269,7 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-46q3-7gv7-qmgg",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-46q3-7gv7-qmgg",
     "GHSA-qpc3-8vqg-8g6w",
@@ -6328,12 +6334,13 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-2647-c639-qv2j",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-2647-c639-qv2j",
     "GHSA-c2rm-g55x-8hr5",
     "GHSA-g84h-j7jj-x32p",
-    "GHSA-p2w3-6x73-2f6x"
+    "GHSA-p2w3-6x73-2f6x",
+    "H1-1714979"
    ]
   },
   {
@@ -7581,9 +7588,10 @@
    "status": "candidate",
    "created_round": 8,
    "source": "GHSA-367v-5ppj-2hrx",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-367v-5ppj-2hrx"
+    "GHSA-367v-5ppj-2hrx",
+    "H1-26825"
    ]
   },
   {
@@ -7770,10 +7778,11 @@
    "status": "candidate",
    "created_round": 8,
    "source": "GHSA-jp55-vvmf-63mv",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-jp55-vvmf-63mv",
-    "GHSA-r726-vmfq-j9j3"
+    "GHSA-r726-vmfq-j9j3",
+    "H1-2622"
    ]
   },
   {
@@ -8095,11 +8104,12 @@
    "status": "candidate",
    "created_round": 9,
    "source": "GHSA-2q8v-qx2x-hxjx",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-2q8v-qx2x-hxjx",
     "GHSA-8h6h-x5pq-56fq",
-    "GHSA-f6mq-5m25-4r72"
+    "GHSA-f6mq-5m25-4r72",
+    "H1-114198"
    ]
   },
   {
@@ -8352,7 +8362,7 @@
    "status": "candidate",
    "created_round": 9,
    "source": "GHSA-p279-2cqp-84jg",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-p279-2cqp-84jg",
     "GHSA-5qw8-f2g9-ff29",
@@ -8485,9 +8495,10 @@
    "status": "candidate",
    "created_round": 10,
    "source": "GHSA-xxrg-mg63-qfpj",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-xxrg-mg63-qfpj"
+    "GHSA-xxrg-mg63-qfpj",
+    "H1-82725"
    ]
   },
   {
@@ -10055,9 +10066,10 @@
    "status": "candidate",
    "created_round": 11,
    "source": "GHSA-933f-rg6j-f46p",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-933f-rg6j-f46p"
+    "GHSA-933f-rg6j-f46p",
+    "H1-792927"
    ]
   },
   {
@@ -10381,6 +10393,710 @@
    "count": 1,
    "examples": [
     "GHSA-29vq-49wr-vm6x"
+   ]
+  },
+  {
+   "id": "N00282",
+   "name": "Raw-HTML opt-in on a templated UI element parses interpolated untrusted data as markup",
+   "parent": "N00044",
+   "domains": [
+    "html",
+    "ui-framework",
+    "client-side"
+   ],
+   "mechanism": "A UI template interpolates an untrusted string (a chat, kick or status message) into a label that is explicitly configured to parse its text as raw HTML. The markup carried in the string is then parsed by the client's HTML engine instead of being displayed as text, so attacker-supplied tags and event handlers execute with the UI's script privileges.",
+   "preconditions": [
+    "The victim's client renders text controlled by a remote party through a template element that opts into HTML parsing",
+    "The interpolated value is not sanitized or context-escaped before parsing",
+    "The client's HTML subset supports a script-bearing tag or event handler that the attacker can trigger"
+   ],
+   "attacker": "A remote server operator or message sender whose text is displayed by the victim's client (for example a kick or disconnect reason, chat line or player name).",
+   "check": [
+    "Search the UI templates for elements that opt into raw HTML parsing (an html=\"true\"-style attribute or equivalent).",
+    "For each such element, trace which interpolated fields carry data from another trust domain (chat, kick reasons, player or server strings).",
+    "Send a harmless markup payload such as an image tag or an event-handler anchor and observe whether it is parsed or shown literally.",
+    "If it is parsed, inspect which scripting APIs the rendered markup can reach to judge whether the impact stops at the UI or extends to the host."
+   ],
+   "proof": "Join a server the attacker controls and receive a kick message containing an anchor with a mouseover handler; hovering the displayed text executes the script. Control: the same message with the angle brackets escaped is displayed literally and no script runs.",
+   "cwes": [
+    "CWE-94",
+    "H1:Code Injection"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-631956",
+   "count": 1,
+   "examples": [
+    "H1-631956"
+   ]
+  },
+  {
+   "id": "N00283",
+   "name": "Non-local return from cleanup block corrupts pending exception state",
+   "parent": null,
+   "domains": [
+    "interpreters",
+    "sandboxes",
+    "memory-safety"
+   ],
+   "mechanism": "A non-local return executed from a finally-style cleanup block while an exception is propagating unwinds the frame without clearing or repairing the interpreter's pending-exception state. A stack slot that error-reporting code later reads as an object reference still holds an unrelated machine value, so building the exception message dereferences it as a receiver and the process crashes.",
+   "preconditions": [
+    "Untrusted code can be executed by the interpreter or sandbox",
+    "The language supports cleanup (finally/ensure) blocks and non-local return from a nested block or lambda",
+    "An exception is raised in the frame that owns the cleanup block"
+   ],
+   "attacker": "Ability to submit a script or program to the interpreter or sandbox",
+   "check": [
+    "Execute a method that triggers an error (for example an undefined name) inside a begin/cleanup block whose cleanup performs a non-local return from a nested block.",
+    "Run the same input with a cleanup block that performs no non-local return as a control.",
+    "Observe whether the interpreter crashes while constructing the error message, and whether the faulting address is an unrelated small value rather than a valid object."
+   ],
+   "proof": "A minimal script where a method raises an undefined-name error inside begin/ensure and the ensure invokes a block containing return, run in the sandbox with the caller rescuing the exception. The variant crashes deterministically with a segmentation fault while formatting the error; the control variant, with a side-effect-free ensure body, exits normally.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-204774",
+   "count": 1,
+   "examples": [
+    "H1-204774"
+   ]
+  },
+  {
+   "id": "N00284",
+   "name": "Unthrottled repeated submissions to a public action endpoint",
+   "parent": null,
+   "domains": [
+    "web",
+    "abuse",
+    "anti-automation"
+   ],
+   "mechanism": "An endpoint reachable without authentication performs an externally visible or costly action, such as sending a message, and accepts an unlimited number of submissions from the same client. No frequency limit, challenge or proof of work is applied per source, so a single client can trigger the action without bound.",
+   "preconditions": [
+    "The endpoint is reachable without authentication or with a single low-cost account.",
+    "Each request triggers a side effect such as sending mail or creating a stored record.",
+    "No per-source rate limit, captcha or equivalent challenge is enforced.",
+    "The caller can repeat the request cheaply."
+   ],
+   "attacker": "Ability to send repeated requests to the public endpoint; no special access is required.",
+   "check": [
+    "Find unauthenticated endpoints that send messages or create records.",
+    "Send a burst of identical requests from one source and record the responses.",
+    "Confirm each request is accepted and the side effect occurs every time (for example, messages are delivered).",
+    "Look for a throttle response, captcha challenge or server-side counter after the burst.",
+    "Repeat from a different session or source to see whether any limit is per-session only."
+   ],
+   "proof": "A script that submits the form many times, with every response a success and the corresponding number of messages received, compared against a control endpoint protected by rate limiting that returns a throttle error after a few requests.",
+   "cwes": [
+    "CWE-119",
+    "H1:Memory Corruption - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-229511",
+   "count": 1,
+   "examples": [
+    "H1-229511"
+   ]
+  },
+  {
+   "id": "N00285",
+   "name": "Initializer bypassed leaves null object fields for a copy primitive",
+   "parent": null,
+   "domains": [
+    "language runtime",
+    "memory safety",
+    "sandbox escape"
+   ],
+   "mechanism": "A runtime lets an object be allocated without running its initializer, for example when a constructor that normally takes a block or argument is invoked without it, so internal pointer fields stay null. A copy, clone or dup primitive available to the same code then copies the source object's fields and dereferences a null field without checking that the source was fully initialized, faulting at a small offset from null.",
+   "preconditions": [
+    "Untrusted code can execute in the language runtime and call constructors and copy methods.",
+    "At least one construction path leaves internal fields uninitialized.",
+    "The copy primitive reads those fields without validating the source object's state."
+   ],
+   "attacker": "Ability to run script code in the runtime, including inside a sandbox.",
+   "check": [
+    "Enumerate constructors that require a block or argument and call them without it, then invoke copy/clone/dup on the resulting object.",
+    "Subclass the type and override the initializer to a no-op, then call copy methods on an instance created through the overridden path.",
+    "Inspect copy primitives for field dereferences without an initialization check, and note whether the fault address is a small offset from null (indicating a null struct member)."
+   ],
+   "proof": "A script that constructs an object through a path that skips its initializer, calls a copy method on it, and crashes the interpreter at a small null offset; a control script using a normally initialized object of the same type completes without crashing.",
+   "cwes": [
+    "CWE-119",
+    "H1:Memory Corruption - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-184857",
+   "count": 1,
+   "examples": [
+    "H1-184857"
+   ]
+  },
+  {
+   "id": "N00286",
+   "name": "Downloaded file written without the platform's quarantine/provenance marker",
+   "parent": null,
+   "domains": [
+    "desktop application file transfer",
+    "OS execution gate",
+    "user-assisted code execution"
+   ],
+   "mechanism": "An application's download path writes attacker-supplied files to disk without applying the platform's quarantine/provenance metadata that marks content as coming from the network. The operating system's execution gate keys its warning and policy checks on that metadata, so opening a launchable file type runs the embedded commands silently with the user's privileges. Builds distributed through a channel that sets the marker correctly are not affected.",
+   "preconditions": [
+    "Victim runs the vulnerable build on a platform whose execution gate depends on a quarantine/provenance attribute",
+    "Attacker can deliver a file to the victim through the application's download path",
+    "The delivered file type is executable or launchable simply by opening it, and its content is attacker-controlled",
+    "Victim opens the downloaded file (user interaction), believing it to be a plain document"
+   ],
+   "attacker": "Ability to send a crafted launchable file to the victim through the application's file transfer, plus victim interaction to open it",
+   "check": [
+    "Deliver a launchable file type through the application's download path and inspect the written file's extended attributes for the quarantine/provenance marker",
+    "Compare with the same file downloaded through a browser or through a build distributed by the vendor-managed channel",
+    "Open the file and observe whether the platform presents its 'downloaded from the web / unsigned executable' warnings",
+    "Set the platform's execution policy to its most restrictive level and repeat, to see whether the missing marker defeats the policy",
+    "Use a benign payload that writes a marker file to confirm execution without performing harmful actions"
+   ],
+   "proof": "A launchable script file delivered through the app: attribute listing shows no quarantine marker, opening it executes a benign command (e.g. creating a marker file) with user privileges and no prompt, and the same file delivered through a normal browser download shows the marker and triggers the warning before execution.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-470637",
+   "count": 1,
+   "examples": [
+    "H1-470637"
+   ]
+  },
+  {
+   "id": "N00287",
+   "name": "Rate limit keyed on an attacker-rotatable identity",
+   "parent": null,
+   "domains": [
+    "web",
+    "authentication",
+    "rate-limiting",
+    "abuse-prevention"
+   ],
+   "mechanism": "A control against brute force or notification flooding counts requests per network identity (the source address) instead of per the principal being protected. The attacker rotates that identity through proxies, VPNs, cloud addresses or a large IPv6 prefix, so attempts against one account are spread across many counters and none ever reaches its limit. The limit then bounds requests per address rather than work against the account, leaving the protected principal effectively unlimited.",
+   "preconditions": [
+    "The counter key is an attribute the client can vary cheaply (source address, session identifier, device identifier).",
+    "No limit, delay or challenge is enforced on the protected principal (account, email address) or on the global attempt rate.",
+    "The attacker can obtain many distinct values of that attribute (proxy pool, VPN, cloud or IPv6 ranges).",
+    "Each request performs security-relevant work (credential checking, sending a notification or reset message)."
+   ],
+   "attacker": "Remote unauthenticated attacker with access to a pool of rotating egress addresses and knowledge of a victim account identifier.",
+   "check": [
+    "Send repeated failed logins for one account from a single address until the limit triggers; record the threshold and the response.",
+    "Repeat the same attempts for the same account from a freshly obtained address; if they are processed again, the counter is keyed on the address.",
+    "Vary other request attributes (cookies, user-agent, headers) one at a time to learn exactly which value resets the counter.",
+    "Exceed the single-address threshold in aggregate across many addresses against one account and confirm no per-account lockout, delay or challenge appears."
+   ],
+   "proof": "A script performing more than the threshold of failed logins against one account through rotating egress addresses, all processed without lockout or challenge, plus a control run from a single address that is blocked after the threshold. Showing the victim also receives a notification per attempt (or that the credential space is exhaustible) demonstrates the impact.",
+   "cwes": [
+    "CWE-400",
+    "H1:Uncontrolled Resource Consumption"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-1320976",
+   "count": 1,
+   "examples": [
+    "H1-1320976"
+   ]
+  },
+  {
+   "id": "N00288",
+   "name": "Login credentials accepted over plaintext HTTP without server-side transport enforcement",
+   "parent": null,
+   "domains": [
+    "web",
+    "authentication",
+    "transport security"
+   ],
+   "mechanism": "The sign-in form and session endpoint are reachable over plain HTTP, and the server neither redirects to HTTPS nor rejects the plaintext request, so the username and password are transmitted in the clear. The session cookie carries a Secure flag, but that only stops the browser from resending it: the server still issues it over HTTP, so a network attacker sees both the credentials and the cookie value in the response headers.",
+   "preconditions": [
+    "The authentication page and session endpoint are served over plain HTTP (for example when reached through an http:// link) with no redirect to HTTPS and no rejection of the plaintext request",
+    "The victim submits the login form while an attacker can observe the network traffic"
+   ],
+   "attacker": "A network-position attacker on the victim's path (open Wi-Fi, proxy, traffic interception) who can also induce the victim to open an http:// link to the site",
+   "check": [
+    "Request the sign-in page over http:// and observe whether it redirects to https:// or serves the form directly",
+    "Submit credentials over http:// and check whether the session POST is processed rather than refused or redirected",
+    "Check for HSTS or any other server-side HTTPS enforcement on authentication and session endpoints",
+    "Inspect the plaintext response headers for Set-Cookie values, noting that a Secure flag does not keep the value out of the HTTP response"
+   ],
+   "proof": "A captured plaintext login POST containing the username and password fields, together with the Set-Cookie header from the HTTP response. Control: the same request over https:// (or a server that redirects/rejects the HTTP request) shows the credentials are only ever accepted over an encrypted channel.",
+   "cwes": [
+    "CWE-657",
+    "H1:Violation of Secure Design Principles"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-173268",
+   "count": 1,
+   "examples": [
+    "H1-173268"
+   ]
+  },
+  {
+   "id": "N00289",
+   "name": "Untrusted string used as a printf-style format",
+   "parent": "M019",
+   "domains": [
+    "memory-safety",
+    "native"
+   ],
+   "mechanism": "Attacker-controlled text is passed as the format argument of a printf-style formatter instead of as data, so specifiers such as %s, %x and %n are interpreted as conversion instructions. Because the variadic argument list does not hold the types the attacker's specifiers request, the formatter consumes whatever values are present in registers or on the stack. A %n conversion stores the number of bytes produced so far at an address taken from that list, turning a plain string into out-of-bounds reads, a crash, or a controlled write.",
+   "preconditions": [
+    "A string the attacker controls (for example a name or identifier) reaches a printf-family function as its format argument.",
+    "The call site passes no variadic arguments, or fewer and different ones than the specifiers request.",
+    "The formatter implements %n, or the attacker can use %s/%x for disclosure only.",
+    "For a targeted write, the attacker can shape the addresses the formatter will consume (padding, positional or width arguments, surrounding data)."
+   ],
+   "attacker": "Control over a string value that is later used as a format string, plus the ability to trigger the code path that formats it.",
+   "check": [
+    "Find printf-family calls whose format argument is a variable rather than a literal.",
+    "Trace attacker-controlled strings into those calls, including paths where an already-formatted message is formatted a second time.",
+    "Send a value containing benign specifiers (%x, %p) and compare output and behavior against the same value with %% escaping; extra numbers or a crash indicate interpretation.",
+    "Try %n with increasing output lengths and check whether the fault address tracks the written count, then attempt to steer the consumed address to a chosen value."
+   ],
+   "proof": "A control input with escaped specifiers behaves like a plain string, while the unescaped equivalent leaks stack values with %x and faults with %n at an address derived from the input. Under a debugger, show %n writing a chosen value to a chosen address (or %s reading a chosen address), demonstrating that the string controls a memory write rather than merely crashing.",
+   "cwes": [
+    "CWE-94",
+    "H1:Code Injection"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-106548",
+   "count": 1,
+   "examples": [
+    "H1-106548"
+   ]
+  },
+  {
+   "id": "N00290",
+   "name": "Diagnostic text rendering of a structured field parsed back as data",
+   "parent": "M007",
+   "domains": [
+    "parsing",
+    "certificate-validation",
+    "serialization",
+    "tls"
+   ],
+   "mechanism": "A component needs a structured field's value but obtains it by parsing an ad-hoc human-readable rendering produced for diagnostics instead of reading the structure itself. The rendering does not escape or length-delimit embedded bytes, so attacker-influenced field contents are parsed as separators or as additional entries, and interior NUL bytes silently truncate the output. The text-derived interpretation then disagrees with the true structure, and a security decision made on it (hostname matching, name-constraint checking) diverges from the check made on the real value.",
+   "preconditions": [
+    "A security-relevant value is derived by parsing a diagnostic text output of a structured object rather than by walking the structure",
+    "The attacker can influence the contents of at least one field included in that output",
+    "Two consumers interpret the same object through different representations, one structured and one textual",
+    "The rendering performs no escaping or delimiting and may truncate at interior NUL bytes"
+   ],
+   "attacker": "Control over field contents of a structured object the victim parses (for example a certificate issued for an attacker-controlled domain whose name embeds a separator and a victim name), or the ability to get such an object accepted.",
+   "check": [
+    "Look for code that calls a pretty-print or text-dump API on a structured object and then parses the returned string to recover fields, especially wrappers named as if they were safe.",
+    "Check whether delimiters, field prefixes, quotes or NUL bytes in the underlying fields survive unescaped; inject a comma plus a field prefix, and an interior NUL, into a field you control.",
+    "Diff the field list recovered from the text against the true structure and list every authorization, name-matching or constraint decision that consumes each.",
+    "Test a case where the validator checks the structured value but the enforcement point uses the text parse, and see whether enforcement accepts something the validator rejects or hides."
+   ],
+   "proof": "A certificate chain with an intermediate constrained to the attacker's domain and a leaf whose name field encodes a single attacker name containing a separator plus a victim name (or a NUL-prefixed victim name). Show the structured constraint check evaluates only the attacker name while the text-based hostname check matches the victim name, so a connection to the victim name is accepted. Control: the same object without the injected bytes is rejected, and reading the structure directly lists only the attacker name.",
+   "cwes": [
+    "H1:Improper Following of a Certificate's Chain of Trust"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-1429694",
+   "count": 1,
+   "examples": [
+    "H1-1429694"
+   ]
+  },
+  {
+   "id": "N00291",
+   "name": "Full shared manifest round-trip lets one participant rewrite another's entry",
+   "parent": "M017",
+   "domains": [
+    "access-control",
+    "integrity",
+    "availability",
+    "file-sharing",
+    "end-to-end-encryption"
+   ],
+   "mechanism": "A shared collection hands its complete metadata manifest to every participant, including entries that belong to other participants. The backend accepts a participant-supplied replacement manifest as authoritative without binding each entry to its creator, so one participant can alter or delete another's entry and render that participant's uploaded data undecodable.",
+   "preconditions": [
+    "The attacker is a legitimate participant of the shared collection (for example, a second recipient of the same drop).",
+    "The server returns the full manifest to the client and stores a client-supplied manifest as the new state.",
+    "Entries in the manifest are not individually authenticated or ownership-checked when the manifest is submitted."
+   ],
+   "attacker": "A participant with write access to the shared collection who can fetch the manifest and submit a modified copy.",
+   "check": [
+    "Set up a shared collection with two participants and have the first upload an encrypted file.",
+    "Fetch the metadata manifest as the second participant and confirm it contains the first participant's entry.",
+    "Modify or remove that entry, re-upload the manifest, and unlock it.",
+    "Verify the first participant's file can no longer be decoded while the second participant's own entry still works."
+   ],
+   "proof": "Two-account proof of concept: the victim uploads an encrypted file to the shared collection; the attacker downloads the manifest, rewrites the victim's entry, uploads and unlocks the modified manifest; the victim's file becomes undecodable. Control: repeating the flow without modifying the manifest leaves the victim's file decodable, and the attacker's own upload remains intact after the tampering.",
+   "cwes": [
+    "CWE-284",
+    "H1:Improper Access Control - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-1914115",
+   "count": 1,
+   "examples": [
+    "H1-1914115"
+   ]
+  },
+  {
+   "id": "N00292",
+   "name": "Default credentials on a publicly reachable service",
+   "parent": null,
+   "domains": [
+    "web",
+    "authentication",
+    "deployment",
+    "configuration"
+   ],
+   "mechanism": "A deployed service keeps vendor or demo default accounts enabled and is reachable from untrusted networks, while its own pages document the default credential pairs (for example administrator/admin, user/user, kiosk/kiosk). An attacker who can reach the login authenticates with those credentials, and unauthenticated management or info endpoints often confirm the product, version and active configuration.",
+   "preconditions": [
+    "The service is reachable from the attacker's network",
+    "At least one default account exists with an unchanged password",
+    "The default credential pairs are documented, displayed, or easily guessed"
+   ],
+   "attacker": "Network access to the service; no prior credentials beyond publicly known defaults",
+   "check": [
+    "Fingerprint the product and version from page footers, banners, or management/info endpoints",
+    "Gather default credential pairs from the application's own pages and vendor documentation",
+    "Try each pair against the login and record which accounts are accepted",
+    "If authenticated, determine the account's privileges and whether further management endpoints are reachable"
+   ],
+   "proof": "A login with a documented default pair (for example admin/admin) that reaches an administrative function or privileged data, with a control showing that an incorrect password is rejected and that changing the default password prevents the same login.",
+   "cwes": [
+    "CWE-284",
+    "H1:Improper Access Control - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-1025217",
+   "count": 1,
+   "examples": [
+    "H1-1025217"
+   ]
+  },
+  {
+   "id": "N00293",
+   "name": "Unbounded online credential guessing",
+   "parent": null,
+   "domains": [
+    "web",
+    "authentication",
+    "brute-force"
+   ],
+   "mechanism": "Authentication endpoints accept repeated credential attempts without rate limiting, lockout, or a challenge, so an attacker can keep guessing passwords online until one succeeds. A recovery endpoint that also distinguishes registered from unregistered accounts removes the remaining cost of finding valid usernames.",
+   "preconditions": [
+    "The login endpoint processes repeated attempts without throttling, lockout, or a challenge",
+    "The password policy permits low-entropy passwords, or the attacker has a large candidate list",
+    "Recovery responses may disclose whether an account identifier exists"
+   ],
+   "attacker": "Can send many authentication and recovery requests and observe whether a session token is returned",
+   "check": [
+    "Send many failed logins for one account and confirm none are blocked, delayed, or challenged",
+    "Compare recovery responses for a valid identifier, a random identifier, and a malformed identifier to see whether account existence is disclosed",
+    "Run a small password dictionary against a test account and confirm a correct guess returns a valid session token"
+   ],
+   "proof": "A script performs hundreds of failed logins without being throttled and recovers a test account's password from a small dictionary, receiving a working token; a control run against an endpoint with lockout is blocked after the configured threshold.",
+   "cwes": [
+    "CWE-307",
+    "H1:Improper Restriction of Authentication Attempts"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-1165225",
+   "count": 1,
+   "examples": [
+    "H1-1165225"
+   ]
+  },
+  {
+   "id": "N00294",
+   "name": "Throttle enforced only on failed authentication",
+   "parent": null,
+   "domains": [
+    "authentication",
+    "rate limiting"
+   ],
+   "mechanism": "An authentication endpoint evaluates its throttle or lockout inside the failure path, or clears the attempt counter once credentials verify, instead of rejecting every request while the limit is active. The caller is told that requests are blocked for a period, yet a request carrying valid credentials is still processed and succeeds. The restriction therefore never protects the account during the window it advertises.",
+   "preconditions": [
+    "An authentication endpoint has a per-account or per-IP throttle or lockout.",
+    "The throttle decision is made after credential verification, or the counter is reset by a successful verification.",
+    "The attacker can send requests to the same endpoint during the throttle window.",
+    "The password policy permits short or weak passwords, making guessing feasible."
+   ],
+   "attacker": "An attacker who can send authentication requests for a known account identifier and supply candidate passwords.",
+   "check": [
+    "Trigger the throttle with repeated invalid credentials and record the reported wait time.",
+    "Immediately submit valid credentials for the same account and observe whether authentication succeeds despite the throttle message.",
+    "Observe whether requests after the successful login are throttled again, which shows the counter was reset.",
+    "Repeat against alternate authentication entry points or grant types that share the same account."
+   ],
+   "proof": "A scripted sequence in which repeated invalid logins produce the throttle response, and the very next request with the correct password returns a session or token inside the same window. Control: the same request with an incorrect password is rejected with the throttle error, showing the bypass depends on successful verification rather than on the throttle having expired.",
+   "cwes": [
+    "CWE-307",
+    "H1:Improper Restriction of Authentication Attempts"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-1065186",
+   "count": 1,
+   "examples": [
+    "H1-1065186"
+   ]
+  },
+  {
+   "id": "N00295",
+   "name": "Cross-type data returned through an authorized object's relationship field",
+   "parent": "M016",
+   "domains": [
+    "authorization",
+    "access control",
+    "GraphQL API"
+   ],
+   "mechanism": "Object-level authorization is enforced against the type the caller requests, but fields resolved on that object traverse a relationship into a different type that has its own independent permission. The caller holds only the first type's permission, yet the response includes identifiers and attributes belonging to the second type, such as an order number and a contact address carried inside an event message. A companion lookup that accepts those leaked identifiers as sufficient proof then returns the full record, which a direct query for the second type still denies.",
+   "preconditions": [
+    "Separate permissions exist per object type.",
+    "A field on the permitted type exposes data from another type, for example an activity or event list that embeds references and messages.",
+    "A downstream interface resolves the other type from the leaked identifier without checking the caller's permission for it."
+   ],
+   "attacker": "An authenticated staff or tenant user holding a limited permission on one object type.",
+   "check": [
+    "As a principal with permission only on type A, request an object of type A and enumerate every field, especially event or activity lists, looking for attributes of type B.",
+    "Query the same type-B object directly and confirm it is denied for that principal.",
+    "Take any type-B identifier, number or contact value leaked by the type-A response and submit it to other interfaces such as support or lookup endpoints, checking whether they return the full object."
+   ],
+   "proof": "A limited-permission account reads a type-A object and receives a type-B identifier plus associated contact data from an event message; submitting that data to the companion lookup returns the full type-B record including totals and addresses. Control: the same account's direct type-B query is rejected with a missing-permission error, while an account holding the type-B permission can read the same record.",
+   "cwes": [
+    "CWE-284",
+    "H1:Improper Access Control - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-1392032",
+   "count": 1,
+   "examples": [
+    "H1-1392032"
+   ]
+  },
+  {
+   "id": "N00296",
+   "name": "Password-equivalent gate cookie readable by script",
+   "parent": null,
+   "domains": [
+    "web",
+    "http-cookies",
+    "session-management",
+    "xss"
+   ],
+   "mechanism": "An access gate (such as a storefront password) is satisfied by a cookie whose value is a static digest of the gate password. The cookie is issued without the HttpOnly attribute (and without Secure), so any script running in the origin can read it. Because the value alone authenticates and is not tied to a revocable session or rotated, a stolen copy grants access to the protected resource without knowing the password.",
+   "preconditions": [
+    "The protected resource is gated by a cookie that carries a credential or a password-derived digest",
+    "The cookie lacks HttpOnly (and possibly Secure/SameSite), so client-side script can read it",
+    "The attacker can run script in the origin or otherwise read the victim's cookies (for example through XSS)",
+    "The server accepts the cookie value as sufficient proof of the gate, with no session binding or rotation"
+   ],
+   "attacker": "Ability to execute script in the application origin, or otherwise read the victim's cookie jar.",
+   "check": [
+    "Pass the gate and inspect the gate cookie's attributes for HttpOnly, Secure and SameSite",
+    "Replay the cookie value from a clean client without entering the password and see whether access is granted",
+    "Determine whether the value is a static password digest or a revocable, rotated server-side session identifier"
+   ],
+   "proof": "Enter the password once, copy the gate cookie, clear the cookie jar, set the cookie manually in a fresh session and load the protected page: it opens without the password. Control: the same fresh session without the cookie shows the password prompt and access is denied.",
+   "cwes": [
+    "CWE-657",
+    "H1:Violation of Secure Design Principles"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-100956",
+   "count": 1,
+   "examples": [
+    "H1-100956"
+   ]
+  },
+  {
+   "id": "N00297",
+   "name": "Framable page permits click redirection",
+   "parent": "M008",
+   "domains": [
+    "web",
+    "browser-security"
+   ],
+   "mechanism": "A page that exposes sensitive actions can be embedded in a frame by an arbitrary origin because it sends no framing restriction. An attacker overlays or obscures the embedded page so the victim's clicks land on the application's own controls, causing state changes the victim never intended to approve.",
+   "preconditions": [
+    "The response omits a framing restriction (X-Frame-Options or a frame-ancestors policy), or the policy allows framing by the attacker's origin.",
+    "A sensitive state-changing action is reachable through a small number of ordinary clicks and requires no re-authentication, confirmation, or nonce the victim would notice.",
+    "The victim is authenticated to the target and can be lured to attacker-controlled content."
+   ],
+   "attacker": "An attacker who can host content and persuade an authenticated victim to visit it; they need not read the framed page, only position it.",
+   "check": [
+    "Request the sensitive pages and inspect response headers for X-Frame-Options and a Content-Security-Policy frame-ancestors directive; try rendering each in an iframe from a different origin.",
+    "Map a state-changing flow (email/address change, password change, permission grant) and note whether any step requires the current password or an explicit confirmation.",
+    "Build a page that positions the embedded target under decoy controls, or makes it transparent, and confirm that a victim click submits the action in the victim's session."
+   ],
+   "proof": "A local HTML page embedding the account settings page in an iframe positioned so a click on an innocuous decoy button actually submits the change-email form, with the victim's stored email changing afterward without their knowledge. Control: the same page against a deployment that returns X-Frame-Options: DENY (or frame-ancestors 'none') shows the frame is refused and no click reaches the application.",
+   "cwes": [
+    "CWE-1021",
+    "H1:UI Redressing (Clickjacking)"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-783191",
+   "count": 1,
+   "examples": [
+    "H1-783191"
+   ]
+  },
+  {
+   "id": "N00298",
+   "name": "Settlement rate fixed while a supply-changing subsystem stays live",
+   "parent": "N00223",
+   "domains": [
+    "blockchain",
+    "smart-contracts",
+    "defi",
+    "financial-protocol"
+   ],
+   "mechanism": "A shutdown procedure fixes the exchange rate between a liability token and a shared collateral pool, but it disables only a sibling component and leaves another subsystem able to accrue interest or mint the liability. A holder deposits into the still-live subsystem and later redeems the inflated balance at the fixed rate, so the extra liability claims collateral owed to other holders and late redeemers are diluted or cannot redeem at all.",
+   "preconditions": [
+    "A multi-step shutdown fixes a redemption rate for a shared collateral pool.",
+    "An interest-bearing or minting subsystem remains callable after that rate is fixed because the shutdown does not cage it.",
+    "Redemption from the pool is first-come-first-served, so inflated claims reduce or exhaust other holders' collateral."
+   ],
+   "attacker": "Any holder of the liability token; no privileged role is needed, only the ability to deposit into the still-live subsystem and redeem after the rate is fixed.",
+   "check": [
+    "Enumerate every component that can mint the liability or raise a holder's balance, and verify which ones the shutdown procedure actually disables.",
+    "Drive the shutdown to the step that fixes the exchange rate, then call the remaining subsystem and measure whether the claimant's balance still grows.",
+    "Compare the pool's collateral with the inflated liability supply and show that one redeemer's excess equals another redeemer's shortfall or failed redemption.",
+    "Check whether the remaining subsystem is gated on the same liveness condition as the components the shutdown already disabled."
+   ],
+   "proof": "A test that runs the shutdown to the fixed-rate stage, lets one holder deposit into the interest-bearing account and advance time, then redeems; a second holder redeems afterward and receives less or nothing, while the first receives more collateral than their original share. Control: with the subsystem disabled (or without the time advance), both holders redeem their original shares.",
+   "cwes": [
+    "CWE-840",
+    "H1:Business Logic Errors"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-672664",
+   "count": 1,
+   "examples": [
+    "H1-672664"
+   ]
+  },
+  {
+   "id": "N00299",
+   "name": "Peer identity validated by recyclable process ID or uncovered runtime code",
+   "parent": "M016",
+   "domains": [
+    "local-ipc",
+    "authentication",
+    "code-signing",
+    "race-condition",
+    "privilege-escalation"
+   ],
+   "mechanism": "A privileged inter-process service authenticates callers by checking the code signature of the peer process identified through a recyclable process ID or a path, rather than through an unforgeable kernel-supplied peer identity bound to the connection. The checked process can be replaced or its identifier reused before the privileged action runs, and a validly signed process can load attacker-controlled libraries at runtime, so the code that passed validation is not the code that performs the privileged operation.",
+   "preconditions": [
+    "Attacker can execute code as an unprivileged local user.",
+    "A privileged service exposes an inter-process endpoint and performs privileged operations for clients.",
+    "Client trust is decided from a process ID, path, or point-in-time code-signature check instead of an unforgeable peer handle.",
+    "Whitelisted client binaries do not enforce library validation and do not require a custom entitlement that the service verifies."
+   ],
+   "attacker": "An unprivileged local process able to connect to the privileged endpoint and to control its own executable image, process lifetime, or loaded libraries.",
+   "check": [
+    "Find privileged inter-process services and how they derive caller identity; note whether identity comes from the connection or is looked up from a process ID or path.",
+    "If looked up, race an exec into a validly signed binary or force reuse of the process ID against the check, then send a privileged request.",
+    "Inject a library into a whitelisted signed client through the loader's insertion mechanism and send the privileged request from the injected code.",
+    "Check whether validation covers only the main executable and whether library-validation flags or custom entitlements are required.",
+    "Look for whitelisted scriptable or debug-enabled hosts that can be driven to emit arbitrary messages to the service."
+   ],
+   "proof": "A working exploit in which the privileged service performs an operation requested over a connection whose peer was swapped, recycled, or injected after the signature check, with a control run showing the same request rejected by the unmodified check (a connection-invalidated error), and evidence of the privileged effect such as a root-owned file write.",
+   "cwes": [
+    "CWE-269",
+    "H1:Privilege Escalation"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-470003",
+   "count": 1,
+   "examples": [
+    "H1-470003"
+   ]
+  },
+  {
+   "id": "N00300",
+   "name": "Trailing-dot absolute name bypasses name uniqueness check",
+   "parent": "M002",
+   "domains": [
+    "web",
+    "dns",
+    "multi-tenant"
+   ],
+   "mechanism": "A name-existence check compares requested domain names as raw strings, but the naming system treats a fully qualified name ending in the root dot as the same name as the version without it. An attacker registers the trailing-dot spelling of a name already claimed by another party; because resolution and certificate issuance treat both spellings as the same host, attacker-controlled content is served on the victim's domain.",
+   "preconditions": [
+    "The platform lets users attach custom domain names and decides whether a name is available by exact string comparison against existing registrations.",
+    "The platform performs no DNS-based ownership verification of the requested name.",
+    "The naming system resolves the trailing-dot form to the same records as the form without the dot.",
+    "Certificates are issued for the effective name so the alternate spelling is served over TLS."
+   ],
+   "attacker": "An attacker who can create an account and request attachment of a domain name, and who knows a domain already attached to another party (discoverable, for example, from public CNAME records).",
+   "check": [
+    "For a target that lets users claim hostnames or domains, submit an equivalent spelling of an already-claimed name (trailing root dot, case variation, encoded separators) and observe whether the availability check accepts it.",
+    "Resolve the name with and without the alternate spelling to confirm both reach the same records or address.",
+    "Request the canonical host with the alternate spelling and see whether the served page, session and certificate correspond to the victim's domain."
+   ],
+   "proof": "The plain name is rejected as already in use, while the same name with a trailing dot is accepted; after propagation, the victim's path and the alternate-spelling path both resolve to the same host, but the alternate spelling serves attacker content (for example a forged sign-in page). Control: an unclaimed name behaves normally under both spellings, showing the bypass depends on the pre-existing registration.",
+   "cwes": [
+    "H1:Incorrect Permission Assignment for Critical Resource"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-1086108",
+   "count": 1,
+   "examples": [
+    "H1-1086108"
+   ]
+  },
+  {
+   "id": "N00301",
+   "name": "External stylesheet loaded from an unvalidated URL parameter",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "dom-xss",
+    "css-injection",
+    "client-side"
+   ],
+   "mechanism": "A request parameter is used directly as the href of a stylesheet link element that is appended to the document, with no origin allowlist or content validation. The browser fetches and applies attacker-authored CSS in the application's origin, giving the attacker control over page presentation (phishing, UI redressing, data exfiltration) and, in browsers that execute script from CSS, script execution as well.",
+   "preconditions": [
+    "The application reflects a request parameter into a stylesheet link href or equivalent CSS resource reference.",
+    "No origin allowlist, scheme restriction, or content validation is applied to that value.",
+    "The attacker can host CSS content reachable by the victim's browser.",
+    "The victim opens the crafted URL on the application origin."
+   ],
+   "attacker": "Controls the parameter value and the external CSS content, and can convince the victim to visit the crafted URL.",
+   "check": [
+    "Search client-side code for stylesheet elements created from request data (link elements whose href comes from a query parameter, addExternalCss-like helpers).",
+    "Point the parameter at an attacker-hosted stylesheet and confirm the browser fetches it and applies a distinctive rule that changes a visible element.",
+    "Probe for origin or scheme filtering with an external host, alternate encodings, and case variations; if a check exists, test whether it can be bypassed.",
+    "Assess the impact: CSS-driven UI spoofing or data exfiltration, and script execution on browsers that execute script from CSS."
+   ],
+   "proof": "A crafted URL on the application origin whose parameter loads an attacker-hosted CSS file that visibly restyles the page (for example, hiding the real UI and showing a fake credential prompt), together with a control request omitting the parameter that shows the original page. Script execution is demonstrated only on a browser version that executes script from CSS.",
+   "cwes": [
+    "CWE-79",
+    "H1:Cross-site Scripting (XSS) - DOM"
+   ],
+   "status": "candidate",
+   "created_round": 12,
+   "source": "H1-500436",
+   "count": 1,
+   "examples": [
+    "H1-500436"
    ]
   }
  ]
