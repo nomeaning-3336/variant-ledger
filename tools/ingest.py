@@ -45,6 +45,7 @@ SNAP_MODEL = "subq-snap-1.3"
 SAVANT_MODEL = "subq-savant-1.4"
 NEW = "new"
 SNAP_OPTIONS = 2400  # SubQ allows 2,500 options in one choice question
+SAVANT_TIMEOUT = 420  # seconds per answer; most take under a minute, and a round waits for its slowest
 SAVANT_INDEX = 3000  # registry entries shown to Savant per call, about 200k input tokens at most
 BASE_REGISTRY = pathlib.Path(__file__).resolve().parent / "base_registry.yaml"  # the hand-written starting entries
 ATTRIBUTION = ("Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
@@ -93,8 +94,9 @@ def one_line(s) -> str:
     return " ".join(str(s or "").split())
 
 
-def post(path: str, body: dict, timeout: int) -> dict:
-    """POST to SubQ, retrying rate limits, server errors and network failures with backoff and jitter."""
+def post(path: str, body: dict, timeout: int, retry_timeouts: bool = True) -> dict:
+    """POST to SubQ, retrying rate limits, server errors and network failures with backoff and jitter.
+    With retry_timeouts=False, a request that gets no answer within the timeout raises TimeoutError at once."""
     data = json.dumps(body).encode()
     last = None
     for attempt in range(8):
@@ -110,6 +112,8 @@ def post(path: str, body: dict, timeout: int) -> dict:
             if e.code not in (408, 409, 429, 500, 502, 503, 504, 529):
                 raise RuntimeError(last) from None
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, ValueError) as e:
+            if not retry_timeouts and (isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError)):
+                raise TimeoutError(f"no answer within {timeout} s") from None
             last = repr(e)[:300]
         time.sleep(min(300, 4 * 2 ** attempt) * (0.5 + random.random()))
     raise RuntimeError(f"gave up after retries: {last}")
@@ -208,7 +212,14 @@ def write(finding: dict, entries: list[dict], by_id: dict, effort: str) -> dict:
     tokens_in = tokens_out = 0
     start, problem = time.time(), None
     for _ in range(3):
-        resp = post("/chat/completions", body, timeout=1800)
+        try:
+            resp = post("/chat/completions", body, timeout=SAVANT_TIMEOUT, retry_timeouts=False)
+        except TimeoutError:
+            if body["reasoning_effort"] == "high":
+                return {"error": f"no answer within {SAVANT_TIMEOUT} s", "tokens_in": tokens_in, "tokens_out": tokens_out,
+                        "seconds": round(time.time() - start, 1)}
+            body["reasoning_effort"] = "high"  # an unusually slow answer: try once more with less reasoning
+            continue
         usage = resp.get("usage") or {}
         tokens_in += usage.get("prompt_tokens") or 0
         tokens_out += usage.get("completion_tokens") or 0
@@ -518,7 +529,7 @@ def main() -> None:
     ap.add_argument("--corpus", required=True, help="comma-separated folders of advisory JSON files, worked on in that order")
     ap.add_argument("--ledger", default=str(pathlib.Path(__file__).resolve().parent.parent / "ledger"))
     ap.add_argument("--effort", default="max", choices=["low", "high", "max"], help="Savant's reasoning effort")
-    ap.add_argument("--round", type=int, default=50, help="advisories per round")
+    ap.add_argument("--round", type=int, default=100, help="advisories per round")
     ap.add_argument("--workers", type=int, default=9, help="parallel Savant calls (SubQ allows 10)")
     ap.add_argument("--skip-at", type=float, default=0.85, help="Snap confidence that settles a match in phase B")
     ap.add_argument("--switch-at", type=float, default=0.30, help="new-entry rate at or below which phase B may start")
