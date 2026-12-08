@@ -1,5 +1,5 @@
 {
- "round": 5,
+ "round": 6,
  "entries": [
   {
    "id": "M001",
@@ -86,9 +86,10 @@
     "intersect that range with every downstream consumer's special values"
    ],
    "proof": "control = adjacent value rejected; attack = special value reached and acted on",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-rcf8-g8jv-vg6p"
+    "GHSA-rcf8-g8jv-vg6p",
+    "GHSA-mr6r-mvw4-736g"
    ]
   },
   {
@@ -150,11 +151,13 @@
     "differential-fuzz them where possible"
    ],
    "proof": "control = ordinary input agrees; attack = crafted input diverges with security impact",
-   "count": 3,
+   "count": 5,
    "examples": [
     "GHSA-6x96-7vc8-cm3p",
     "GHSA-97f8-7cmv-76j2",
-    "GHSA-5rrx-jjjq-q2r5"
+    "GHSA-5rrx-jjjq-q2r5",
+    "GHSA-r6j3-px5g-cq3x",
+    "GHSA-xhrc-7f76-vh96"
    ]
   },
   {
@@ -212,9 +215,10 @@
     "feed identity elements, empty sets and zero values to every verification primitive and quorum check"
    ],
    "proof": "attack = verification passes without the secret",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-hxhc-wmg8-xrqf"
+    "GHSA-hxhc-wmg8-xrqf",
+    "GHSA-jqh4-m9w3-8hp9"
    ]
   },
   {
@@ -236,11 +240,13 @@
     "try maximally shared or expanding structures"
    ],
    "proof": "attack = an input within limits takes disproportionate time or memory",
-   "count": 3,
+   "count": 11,
    "examples": [
     "GHSA-6q5m-63h6-5x4v",
     "GHSA-wc83-79hj-hpmq",
-    "GHSA-53hp-jpwq-2jgq"
+    "GHSA-53hp-jpwq-2jgq",
+    "GHSA-96h4-vgxj-gvm2",
+    "GHSA-f8vr-r385-rh5r"
    ]
   },
   {
@@ -356,7 +362,7 @@
     "repeat a request with an identifier belonging to a second test account"
    ],
    "proof": "control = own object succeeds and a random nonexistent id fails; attack = the other account's object succeeds",
-   "count": 7,
+   "count": 8,
    "examples": [
     "GHSA-f372-9rcj-8w2c",
     "GHSA-c36x-h252-g9x2",
@@ -383,11 +389,13 @@
     "list every server-side fetch and how its destination is chosen and validated (including redirects and DNS rebinding)"
    ],
    "proof": "attack = the server returns or acts on data from an internal-only address",
-   "count": 3,
+   "count": 9,
    "examples": [
     "GHSA-x92v-xv3x-9v29",
     "GHSA-26hw-262c-g9gc",
-    "GHSA-7w8v-5fcq-pvqw"
+    "GHSA-7w8v-5fcq-pvqw",
+    "GHSA-7r34-79r5-rcc9",
+    "GHSA-8q6q-m837-fv64"
    ]
   },
   {
@@ -407,7 +415,7 @@
     "trace untrusted inputs to every interpreter, template, lookup or deserializer they can reach"
    ],
    "proof": "control = plain data is treated as data; attack = an interpreter construct is executed",
-   "count": 18,
+   "count": 38,
    "examples": [
     "GHSA-58vj-cv5w-v4v6",
     "GHSA-58x9-vjvp-6mx8",
@@ -453,9 +461,11 @@
     "find allowlist comparisons; try values that share the allowed prefix or suffix but resolve elsewhere"
    ],
    "proof": "control = an unrelated value is rejected; attack = a lookalike value is accepted",
-   "count": 1,
+   "count": 3,
    "examples": [
-    "GHSA-7cc2-r658-7xpf"
+    "GHSA-7cc2-r658-7xpf",
+    "GHSA-6jrf-rcjf-245r",
+    "GHSA-5q7p-7jgv-ww56"
    ]
   },
   {
@@ -475,8 +485,11 @@
     "list bindable fields and nested paths for each bound object; try setting privileged or internal ones"
    ],
    "proof": "control = normal fields update; attack = a privileged or internal field changes",
-   "count": 0,
-   "examples": []
+   "count": 2,
+   "examples": [
+    "GHSA-rj3x-wvc6-5j66",
+    "GHSA-5v7g-9h8f-8pgg"
+   ]
   },
   {
    "id": "M023",
@@ -516,7 +529,7 @@
     "enumerate exposed interfaces and what each lets a caller do; check caller verification"
    ],
    "proof": "attack = an untrusted caller performs a privileged action",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-8ghr-w65f-j3qr",
     "GHSA-mrf6-4gw6-65v3",
@@ -556,7 +569,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-4qcx-jx49-6qrh",
-   "count": 16,
+   "count": 25,
    "examples": [
     "GHSA-4qcx-jx49-6qrh",
     "GHSA-6x8c-mvpv-5366",
@@ -694,9 +707,10 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-7xxv-wpxj-mx5v",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-7xxv-wpxj-mx5v"
+    "GHSA-7xxv-wpxj-mx5v",
+    "GHSA-3w9w-9833-gcpv"
    ]
   },
   {
@@ -936,9 +950,10 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-qm43-g2xj-hvg5",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-qm43-g2xj-hvg5"
+    "GHSA-qm43-g2xj-hvg5",
+    "GHSA-xfqg-p48g-hh94"
    ]
   },
   {
@@ -1365,12 +1380,13 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-5fvm-p68v-5wmh",
-   "count": 4,
+   "count": 6,
    "examples": [
     "GHSA-5fvm-p68v-5wmh",
     "GHSA-gcfc-mgg3-8j2c",
     "GHSA-85q4-v37c-wfpc",
-    "GHSA-6m6m-j2hm-pxrg"
+    "GHSA-6m6m-j2hm-pxrg",
+    "GHSA-4c87-gg2q-fc6m"
    ]
   },
   {
@@ -1404,9 +1420,10 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-r3rc-9hpw-54v9",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-r3rc-9hpw-54v9"
+    "GHSA-r3rc-9hpw-54v9",
+    "GHSA-j5w9-hmfh-4cr6"
    ]
   },
   {
@@ -1437,9 +1454,10 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-rpr9-rxv7-x643",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-rpr9-rxv7-x643"
+    "GHSA-rpr9-rxv7-x643",
+    "GHSA-hwvq-6gjx-j797"
    ]
   },
   {
@@ -1690,9 +1708,10 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-jr2x-6qf6-q5mc",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-jr2x-6qf6-q5mc"
+    "GHSA-jr2x-6qf6-q5mc",
+    "GHSA-x5cp-9pcf-pp3h"
    ]
   },
   {
@@ -1793,9 +1812,10 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-5263-pm2h-m7hw",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-5263-pm2h-m7hw"
+    "GHSA-5263-pm2h-m7hw",
+    "GHSA-394j-x37r-2q27"
    ]
   },
   {
@@ -1997,9 +2017,10 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-cpwx-vrp4-4pq7",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-cpwx-vrp4-4pq7"
+    "GHSA-cpwx-vrp4-4pq7",
+    "GHSA-xm98-3vcf-fph7"
    ]
   },
   {
@@ -2072,12 +2093,13 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-73x3-8mrg-5r93",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-73x3-8mrg-5r93",
     "GHSA-p9qw-fh38-x37f",
     "GHSA-mxf2-4r22-5hq9",
-    "GHSA-6xcx-7qmg-vjfq"
+    "GHSA-6xcx-7qmg-vjfq",
+    "GHSA-c289-47qf-rvrr"
    ]
   },
   {
@@ -2108,9 +2130,10 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-4w46-w44m-3jq3",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-4w46-w44m-3jq3"
+    "GHSA-4w46-w44m-3jq3",
+    "GHSA-hr74-2j5v-ghfv"
    ]
   },
   {
@@ -2211,9 +2234,11 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-pf3p-x6qj-6j7q",
-   "count": 1,
+   "count": 3,
    "examples": [
-    "GHSA-pf3p-x6qj-6j7q"
+    "GHSA-pf3p-x6qj-6j7q",
+    "GHSA-rjjg-hgv6-h69v",
+    "GHSA-gfgm-chr3-x6px"
    ]
   },
   {
@@ -2424,9 +2449,10 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-v7xh-h48c-xw5f",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-v7xh-h48c-xw5f"
+    "GHSA-v7xh-h48c-xw5f",
+    "GHSA-hm5p-x4rq-38w4"
    ]
   },
   {
@@ -2494,9 +2520,11 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-ph3v-2hq5-5qfq",
-   "count": 1,
+   "count": 3,
    "examples": [
-    "GHSA-ph3v-2hq5-5qfq"
+    "GHSA-ph3v-2hq5-5qfq",
+    "GHSA-7f2v-3qq3-vvjf",
+    "GHSA-3gpc-w23c-w59w"
    ]
   },
   {
@@ -2711,11 +2739,13 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-gp8p-49gr-jv8j",
-   "count": 3,
+   "count": 6,
    "examples": [
     "GHSA-gp8p-49gr-jv8j",
     "GHSA-8pv9-qh96-9hc6",
-    "GHSA-hq88-5x99-x3gf"
+    "GHSA-hq88-5x99-x3gf",
+    "GHSA-6cqf-375w-639g",
+    "GHSA-7ch3-7pp7-7cpq"
    ]
   },
   {
@@ -3128,9 +3158,13 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-58h5-h554-429q",
-   "count": 1,
+   "count": 8,
    "examples": [
-    "GHSA-58h5-h554-429q"
+    "GHSA-58h5-h554-429q",
+    "GHSA-4xg4-54hm-9j77",
+    "GHSA-64r9-x74q-wxmh",
+    "GHSA-6hh6-59j2-qrxw",
+    "GHSA-9cpj-qc93-vw8v"
    ]
   },
   {
@@ -3302,10 +3336,11 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-96wc-2m84-2cj7",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-96wc-2m84-2cj7",
-    "GHSA-qfwv-87qj-98xq"
+    "GHSA-qfwv-87qj-98xq",
+    "GHSA-jh4x-4wmf-67pr"
    ]
   },
   {
@@ -3408,9 +3443,10 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-xjgh-84hx-56c5",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-xjgh-84hx-56c5"
+    "GHSA-xjgh-84hx-56c5",
+    "GHSA-mcxq-54f4-mmx5"
    ]
   },
   {
@@ -3445,10 +3481,12 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-h39j-r5qq-r9mm",
-   "count": 2,
+   "count": 4,
    "examples": [
     "GHSA-h39j-r5qq-r9mm",
-    "GHSA-mc8h-8q98-g5hr"
+    "GHSA-mc8h-8q98-g5hr",
+    "GHSA-cm62-gvxx-vmxx",
+    "GHSA-vxp5-584q-c479"
    ]
   },
   {
@@ -3480,9 +3518,10 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-8g2j-rhfh-hq3r",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-8g2j-rhfh-hq3r"
+    "GHSA-8g2j-rhfh-hq3r",
+    "GHSA-fpw4-p57j-hqmq"
    ]
   },
   {
@@ -3515,9 +3554,10 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-3x9g-8vmp-wqvf",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-3x9g-8vmp-wqvf"
+    "GHSA-3x9g-8vmp-wqvf",
+    "GHSA-9jh5-qf84-x6pr"
    ]
   },
   {
@@ -3656,9 +3696,10 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-w9xv-qf98-ccq4",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-w9xv-qf98-ccq4"
+    "GHSA-w9xv-qf98-ccq4",
+    "GHSA-hgqw-6m45-hw5f"
    ]
   },
   {
@@ -3729,10 +3770,11 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-j3g3-5qv5-52mj",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-j3g3-5qv5-52mj",
-    "GHSA-cxqw-vjcr-gp5g"
+    "GHSA-cxqw-vjcr-gp5g",
+    "GHSA-55g7-9cwv-5qfv"
    ]
   },
   {
@@ -5833,6 +5875,476 @@
    "count": 1,
    "examples": [
     "GHSA-hh8p-374f-qgr5"
+   ]
+  },
+  {
+   "id": "N00152",
+   "name": "Peer identity check skipped on later connections",
+   "parent": "N00010",
+   "domains": [
+    "web",
+    "network"
+   ],
+   "mechanism": "A client checks that the server certificate matches the requested hostname only when it opens its first connection. Later connections made by the same client skip that check, so a network attacker who presents any valid certificate for another name is accepted as the server.",
+   "preconditions": [
+    "The client sends requests over more than one connection, or keeps using a session after an earlier verified connection",
+    "The attacker can intercept the traffic and holds a valid certificate for some other name"
+   ],
+   "attacker": "A man-in-the-middle position on the network path and a valid certificate for a name the attacker controls.",
+   "check": [
+    "Make the client connect to a server whose certificate matches the requested name, then send a further request to a second server whose valid certificate names a different host",
+    "Send the same second request from a fresh client as a control",
+    "Repeat over reused keep-alive connections and across requests that move between hosts"
+   ],
+   "proof": "The second request is accepted by the reused client while the fresh-client control rejects the same certificate on the same network path.",
+   "cwes": [
+    "CWE-20"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-q48q-77qv-cf9p",
+   "count": 1,
+   "examples": [
+    "GHSA-q48q-77qv-cf9p"
+   ]
+  },
+  {
+   "id": "N00153",
+   "name": "Symlink followed when reading a file from a user-writable directory",
+   "parent": "M016",
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A server reads files from a directory that users can write to, and it follows symbolic links found there without checking where they point. A link the user placed can redirect a read to a file the user is not allowed to read, and the server returns that content because its access check runs under the server's own rights or only on the link's location.",
+   "preconditions": [
+    "The requester can create or place a link in a directory the server reads from",
+    "The server process can read the link target",
+    "The server reads the target through the link without checking it against the requester's rights"
+   ],
+   "attacker": "Write access to a directory the server reads from, and the path of a file the server can read but the attacker cannot.",
+   "check": [
+    "List each path where the application serves or reads files from a directory that users can write to, such as uploads, documentation or exports",
+    "Create a symbolic link in that directory that points to a file the requester should not read",
+    "Request the linked name through the application and check whether the target content is returned",
+    "Repeat with a regular file in the same directory as a control"
+   ],
+   "proof": "The content of a file the requester may not read is returned through a link the requester created, while the regular-file control is served normally and the same target is refused when requested directly through the application.",
+   "cwes": [
+    "CWE-200"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-6j2v-g9rg-qcm5",
+   "count": 2,
+   "examples": [
+    "GHSA-6j2v-g9rg-qcm5",
+    "GHSA-cm77-ch27-6w6v"
+   ]
+  },
+  {
+   "id": "N00154",
+   "name": "Raw sensitive value copied into a secondary output",
+   "parent": null,
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A status report, error message, telemetry event, audit log or response body includes a raw sensitive value, such as a secret, credential, cookie, key field or a person's network address, taken from configuration, a request or a stored record. The value is copied verbatim instead of being redacted or reduced to a yes or no flag, and the output reaches a reader or third party with less access to that value than its owner has.",
+   "preconditions": [
+    "The output is built from the full value or record rather than a redacted or boolean summary",
+    "The output is readable by, or sent to, a principal with less access to the value than its owner, such as a read-only API client, an invited user, a third-party service or a script in the page",
+    "The output is produced by an ordinary request, an error path or a default setting"
+   ],
+   "attacker": "Read access to the status, log, telemetry or response output, or the ability to make the application emit it with crafted input.",
+   "check": [
+    "List each status, diagnostic, error, telemetry, audit and echo output the application produces",
+    "For each field, determine whether it carries a raw secret, credential, cookie, key material or personal identifier taken from configuration, input or records",
+    "Request each output as a principal with less access than the owner and search for the raw values",
+    "Send malformed input that triggers parse or validation errors and inspect the message text"
+   ],
+   "proof": "A less-privileged principal or third-party sink receives a raw sensitive value from a secondary output, while a control shows that the primary authorized path, or the same output with the value redacted, does not expose it.",
+   "cwes": [
+    "CWE-200"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-8mh7-phf8-xgfm",
+   "count": 5,
+   "examples": [
+    "GHSA-8mh7-phf8-xgfm",
+    "GHSA-jj54-r8gm-2fcf",
+    "GHSA-f5pp-pmq8-gp46",
+    "GHSA-hm37-9xh2-q499",
+    "GHSA-gr35-vpx2-qxhc"
+   ]
+  },
+  {
+   "id": "N00155",
+   "name": "Peer-supplied public parameter used without a well-formedness proof",
+   "parent": null,
+   "domains": [
+    "crypto"
+   ],
+   "mechanism": "A participant in a threshold protocol supplies a public modulus that the other participants use without proof that it has the required structure, a product of two large primes with no small factors. A malicious participant can choose a modulus with small factors, and later protocol rounds then reveal other participants' secret key shares.",
+   "preconditions": [
+    "Public parameters are generated by a peer and accepted by the other participants",
+    "No zero-knowledge proof or structural check of the parameter runs before it is used",
+    "The malicious participant takes part in signing or resharing rounds"
+   ],
+   "attacker": "A protocol participant who generates the shared public parameter and takes part in protocol rounds.",
+   "check": [
+    "Identify every public parameter that a peer supplies during key generation, resharing or signing",
+    "Check whether the protocol requires a proof that the parameter is a product of two large primes with no small factors",
+    "Supply a parameter that fails those properties and see whether later rounds accept it and leak secret shares"
+   ],
+   "proof": "A run in which a peer's parameter with small factors is accepted without a proof and other participants' secret shares are recovered, with a control in which the same run uses a parameter that carries valid proofs and leaks nothing.",
+   "cwes": [
+    "CWE-200"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-h24c-6p6p-m3vx",
+   "count": 1,
+   "examples": [
+    "GHSA-h24c-6p6p-m3vx"
+   ]
+  },
+  {
+   "id": "N00156",
+   "name": "Existence oracle from differing error responses",
+   "parent": null,
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A lookup scoped to a parent container returns one error when the container does not exist and a different error when the container exists but the lookup matches several records. An unauthenticated caller can tell whether a container name exists from the status code and message alone, even though the records stay hidden.",
+   "preconditions": [
+    "The lookup accepts a pattern, wildcard or prefix that can match several records",
+    "The error for a missing container differs in status or message from the error for multiple matches",
+    "The endpoint is reachable without authentication, or with a low-privilege credential"
+   ],
+   "attacker": "Network access to the endpoint, a list of candidate container names, and a pattern that matches several records.",
+   "check": [
+    "Find lookups scoped by a parent container, such as a project, tenant or account, that accept patterns, wildcards or prefixes",
+    "Request the same lookup against an existing and a nonexistent parent, using inputs that match several records, and compare status codes and messages",
+    "Repeat with inputs that match zero records and with inputs that match exactly one record"
+   ],
+   "proof": "Two requests that differ only in the parent name return different statuses or messages on repeated trials, while a control with an exact identifier returns the same response for the existing and the nonexistent parent.",
+   "cwes": [
+    "CWE-200"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-p3x5-mvmp-5f35",
+   "count": 1,
+   "examples": [
+    "GHSA-p3x5-mvmp-5f35"
+   ]
+  },
+  {
+   "id": "N00157",
+   "name": "Secret compared with an early-exit equality test",
+   "parent": null,
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A secret such as a password or token is compared with a short-circuiting equality operator, so the time taken depends on how many leading characters match. A remote attacker can recover the secret one character at a time by measuring response times over many guesses.",
+   "preconditions": [
+    "The comparison stops at the first mismatching character",
+    "The attacker can measure response times with enough resolution and repetition to separate the difference",
+    "The comparison result controls access to a protected function"
+   ],
+   "attacker": "Network access to the protected check and the ability to send many guesses while timing the responses.",
+   "check": [
+    "Find each place where a password, token, key or signature is compared with a standard equality operator",
+    "Measure response times for guesses that share a longer or shorter leading prefix with the real secret, over many repeats",
+    "Check whether the comparison runs in constant time over the full length of the value"
+   ],
+   "proof": "Measured response time rises with the number of correct leading characters across repeated trials, while a control using a constant-time comparison shows no such difference.",
+   "cwes": [
+    "CWE-208",
+    "CWE-697"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-c2fc-9q9c-5486",
+   "count": 1,
+   "examples": [
+    "GHSA-c2fc-9q9c-5486"
+   ]
+  },
+  {
+   "id": "N00158",
+   "name": "Token accepted without signature verification",
+   "parent": "M010",
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A verifier that should authenticate a signed token does not check its signature, so the identity claims inside the token, such as an email address or user ID, are trusted as written. Because the claims are not bound to a verified signature, a token naming any identity can be produced.",
+   "preconditions": [
+    "The verifier is the step that establishes the caller's identity from a signed token.",
+    "The claims are read on a path where the signature check is missing or skipped."
+   ],
+   "attacker": "The identity claims inside a token, such as the email address or user ID of the account to impersonate. No valid signature is needed.",
+   "check": [
+    "Find every place that turns a signed token into an identity, including helper or decode-only functions.",
+    "Confirm whether the signature is verified on every path that uses the claims, and whether the verification result gates acceptance.",
+    "Send a token with altered identity claims and no valid signature, and check whether the target acts as that identity."
+   ],
+   "proof": "The target accepts a token whose identity claims were changed and whose signature is invalid, and performs the request as the named identity. Control: a reference verifier that checks the signature rejects the same altered token, and an unaltered token is accepted by the target.",
+   "cwes": [
+    "CWE-732"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-4gjj-r7w8-42cq",
+   "count": 1,
+   "examples": [
+    "GHSA-4gjj-r7w8-42cq"
+   ]
+  },
+  {
+   "id": "N00159",
+   "name": "Option injection into an external command's argument list",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "native"
+   ],
+   "mechanism": "An untrusted value is passed as a positional argument to an external command built as an argument list, with no end-of-options marker and no check on its first character. A value that begins with a dash is read by the command as an option, so the attacker sets flags that change its behavior, and those flags can be used to inject commands.",
+   "preconditions": [
+    "The value lands in an argument position of a command that also accepts options.",
+    "No end-of-options marker precedes the value, and the value is not checked for a leading dash."
+   ],
+   "attacker": "A string parameter, such as a branch name or a repository location, that the attacker sets to begin with a dash followed by an option.",
+   "check": [
+    "List each call that builds a command from an argument list where part of the list comes from input.",
+    "Check for an end-of-options marker before the value, a rejection of values starting with a dash, or a form that forces the value to be read as data.",
+    "Send a value that begins with an option whose effect is observable, such as writing output to a chosen path, and check whether the effect occurs."
+   ],
+   "proof": "The value beginning with an option produces that option's observable effect, such as a file written at a chosen path. Control: the same value preceded by the end-of-options marker, or passed in a form the command cannot read as an option, produces no effect.",
+   "cwes": [
+    "CWE-74",
+    "CWE-88"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-7627-mp87-jf6q",
+   "count": 1,
+   "examples": [
+    "GHSA-7627-mp87-jf6q"
+   ]
+  },
+  {
+   "id": "N00160",
+   "name": "Line break in a value written into a line-oriented command stream",
+   "parent": "M019",
+   "domains": [
+    "protocol"
+   ],
+   "mechanism": "An untrusted string is written into a command or message that the receiver parses line by line, without rejecting or escaping carriage return and line feed characters. The embedded line break ends the intended command, and the receiver reads the rest of the attacker's text as additional commands the sender never meant to send.",
+   "preconditions": [
+    "The value is placed inside a command or message that the receiver parses by lines.",
+    "The writer does not reject, strip or escape CR and LF characters in the value."
+   ],
+   "attacker": "A string field sent as part of a command, containing an encoded line break followed by a second command.",
+   "check": [
+    "Find values written into line-based protocol messages, console command strings or other line-oriented command input.",
+    "Send a value containing an encoded CR LF followed by a second command with a harmless observable effect, and check whether the receiver runs it.",
+    "Repeat with the line break removed or escaped, and confirm the second command does not run."
+   ],
+   "proof": "The second command runs, with its observable effect appearing on the receiver, only when the line break is present. Control: the same value with the line break removed or escaped produces no effect.",
+   "cwes": [
+    "CWE-77",
+    "CWE-93"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-46q3-7gv7-qmgg",
+   "count": 2,
+   "examples": [
+    "GHSA-46q3-7gv7-qmgg",
+    "GHSA-qpc3-8vqg-8g6w"
+   ]
+  },
+  {
+   "id": "N00161",
+   "name": "Executable name resolved through an attacker-writable search directory",
+   "parent": null,
+   "domains": [
+    "native"
+   ],
+   "mechanism": "A program starts an executable by a bare name, and the lookup also searches the current working directory, which the attacker can write to. A file the attacker places there with the expected name runs in place of the intended program.",
+   "preconditions": [
+    "The program starts the executable by a bare name instead of an absolute path.",
+    "The lookup searches a directory the attacker can write to, such as the current working directory.",
+    "The program runs with that directory as its working directory when the feature is used."
+   ],
+   "attacker": "Write access to the directory the program searches, containing a file with the expected executable name.",
+   "check": [
+    "List each process launch that uses a bare executable name.",
+    "Determine the full lookup order on each supported platform, including whether the current working directory is searched.",
+    "Place a harmless marker program with the expected name in a writable directory the lookup searches, run the feature, and check whether the marker runs."
+   ],
+   "proof": "The planted marker runs in place of the intended program, shown by its output or by a file it creates. Control: with no file planted, the intended program runs, and when the same call uses an absolute path to the intended program, the marker does not run.",
+   "cwes": [
+    "CWE-77"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-qq5c-677p-737q",
+   "count": 1,
+   "examples": [
+    "GHSA-qq5c-677p-737q"
+   ]
+  },
+  {
+   "id": "N00162",
+   "name": "SSRF deny-list misses other spellings of a blocked address",
+   "parent": "M018",
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A server-side fetch refuses destinations that match a fixed set of blocked addresses or names, but the set leaves out other forms of the same destination, such as the unspecified address, IPv6 forms that embed an IPv4 address, transition-mechanism addresses, or alias host names. A request written in one of the omitted forms reaches the blocked host.",
+   "preconditions": [
+    "Destinations are blocked by listing or classifying addresses, not by checking the address the connection actually uses",
+    "The network stack maps the omitted form to the blocked host"
+   ],
+   "attacker": "A URL or host value that names the internal destination in a form the guard does not list",
+   "check": [
+    "List the address classes and names the guard blocks",
+    "For each class, try the forms the guard does not list: the unspecified address, IPv6 forms embedding an IPv4 address, transition-mechanism addresses, and alias host names",
+    "Compare each result with a direct request to the blocked destination, which the guard should refuse"
+   ],
+   "proof": "A request in an unlisted form reaches a listener bound to the blocked destination and returns its response, while the direct form is refused by the guard (control).",
+   "cwes": [
+    "CWE-918"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-2647-c639-qv2j",
+   "count": 4,
+   "examples": [
+    "GHSA-2647-c639-qv2j",
+    "GHSA-c2rm-g55x-8hr5",
+    "GHSA-g84h-j7jj-x32p",
+    "GHSA-p2w3-6x73-2f6x"
+   ]
+  },
+  {
+   "id": "N00163",
+   "name": "SSRF guard checks the first URL but not redirect targets",
+   "parent": "M018",
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A server-side fetch checks the URL it was given, then follows HTTP redirects with the client's default behavior without running the check on each redirect target. A URL that passes the check and answers with a redirect to an internal or loopback address therefore reaches that address, although a direct request to it would be refused.",
+   "preconditions": [
+    "The HTTP client follows redirects by default or when enabled",
+    "The check runs once, before the first request",
+    "The attacker controls a URL that passes the check, or can make such a URL answer with a redirect"
+   ],
+   "attacker": "A URL that passes the first check and redirects to the internal target, such as a host the attacker runs or a page on an allowed host that redirects",
+   "check": [
+    "Find server-side fetches of caller-supplied URLs and note whether a check runs before them",
+    "Check whether the client follows redirects and whether the check runs again on each redirect target",
+    "Point the fetch at a host you control that redirects to a loopback or private listener, and compare with a direct request to that listener"
+   ],
+   "proof": "The listener receives the redirected request and its response reaches the caller, while a direct request to the same listener is refused by the check (control).",
+   "cwes": [
+    "CWE-918"
+   ],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-3fc8-2r3f-8wrg",
+   "count": 2,
+   "examples": [
+    "GHSA-3fc8-2r3f-8wrg",
+    "GHSA-r6jg-jfv6-2fjv"
+   ]
+  },
+  {
+   "id": "N00164",
+   "name": "Preview runs stored content with the stored author's rights",
+   "parent": "M016",
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A preview action does not set the identity used for the edited content's rights to the user who edited it, so code in that content runs with the rights of the recorded author. A user without the right to run code can edit content whose recorded author holds that right, preview it without saving, and have the code run with the author's rights.",
+   "preconditions": [
+    "Stored content contains code whose rights come from its recorded author",
+    "The preview or render path takes the author from the stored object rather than from the current editor",
+    "The attacker can edit content whose recorded author holds the right to run code"
+   ],
+   "attacker": "Edit rights on content whose recorded author holds the right to run code, and the ability to preview without saving",
+   "check": [
+    "List every path that runs stored executable content (view, preview, export, render) and the identity each path runs it as",
+    "Edit content whose recorded author holds a higher right, add a probe that reports the rights the code runs with, and preview without saving",
+    "Confirm the preview runs with the rights of the user who made the edit, not the recorded author's"
+   ],
+   "proof": "The probe in the previewed content reports a right the editing user lacks, while the same probe run by the editor on content the editor authored reports only the editor's own rights (control).",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-h5jm-jjgx-q2wf",
+   "count": 1,
+   "examples": [
+    "GHSA-h5jm-jjgx-q2wf"
+   ]
+  },
+  {
+   "id": "N00165",
+   "name": "Uninitialized buffer exposed to a caller-supplied reader",
+   "parent": null,
+   "domains": [
+    "native"
+   ],
+   "mechanism": "Code sets the length of a buffer before its contents are initialized, then passes the buffer to a caller-supplied reader. The reader can read the uninitialized bytes, and it can report a byte count that does not match what it wrote, which the code trusts. Memory contents are disclosed and the resulting length can be wrong.",
+   "preconditions": [
+    "The buffer's length is set before the buffer is written",
+    "The buffer is handed to a reader or callback that the caller supplies",
+    "The code trusts the count the reader returns"
+   ],
+   "attacker": "A reader implementation that reads the buffer before writing it, or that returns a count it did not write",
+   "check": [
+    "Find buffers whose length is set before they are filled, for example after reserving capacity",
+    "Find where such a buffer is passed to a caller-supplied reader or callback",
+    "Use a reader that reads the buffer before writing it, and a reader that returns a count larger than the bytes it wrote; check whether earlier contents are exposed and whether the length is kept wrong"
+   ],
+   "proof": "The reader observes bytes the code never wrote, and the code's result includes bytes or a length the reader did not write; a control reader that fills the whole buffer and reports the exact count shows neither.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-jwh2-vrr9-vcp2",
+   "count": 1,
+   "examples": [
+    "GHSA-jwh2-vrr9-vcp2"
+   ]
+  },
+  {
+   "id": "N00166",
+   "name": "Secret field written to logs inside a logged response",
+   "parent": null,
+   "domains": [
+    "cloud"
+   ],
+   "mechanism": "A handler logs the full response of a service call, and that response contains a secret value generated for a client. The secret is written to a log store that principals with only read access to logs can open, so it reaches a wider audience than the secret was meant for.",
+   "preconditions": [
+    "The logged response includes the secret field",
+    "The log store is readable by principals who should not hold the secret"
+   ],
+   "attacker": "Read-only access to the log store; no control over the handler or the secret is needed",
+   "check": [
+    "Find handlers or provisioning code that call a service and log the full response rather than selected fields",
+    "Check whether any returned field is a secret, key, password or token",
+    "Read the log store with read-only access and search for the secret field name or its value"
+   ],
+   "proof": "A principal with read-only access to the log store reads the secret value from a log entry written by a normal run; a control run with the secret field redacted from the log shows no value.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 6,
+   "source": "GHSA-qq4x-c6h6-rfxh",
+   "count": 1,
+   "examples": [
+    "GHSA-qq4x-c6h6-rfxh"
    ]
   }
  ]
