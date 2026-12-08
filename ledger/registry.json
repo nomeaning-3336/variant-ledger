@@ -1,5 +1,5 @@
 {
- "round": 12,
+ "round": 13,
  "entries": [
   {
    "id": "M001",
@@ -66,11 +66,13 @@
     "for each guard that protects a third party, find the matching server/on-chain enforcement"
    ],
    "proof": "control = the client refuses; attack = a hand-built request with the same effect is accepted",
-   "count": 3,
+   "count": 5,
    "examples": [
     "GHSA-2mwc-h2mg-v6p8",
     "GHSA-qmg5-v42x-qqhq",
-    "H1-1266828"
+    "H1-1266828",
+    "H1-54641",
+    "H1-56626"
    ]
   },
   {
@@ -387,7 +389,7 @@
     "repeat a request with an identifier belonging to a second test account"
    ],
    "proof": "control = own object succeeds and a random nonexistent id fails; attack = the other account's object succeeds",
-   "count": 22,
+   "count": 27,
    "examples": [
     "GHSA-f372-9rcj-8w2c",
     "GHSA-c36x-h252-g9x2",
@@ -440,7 +442,7 @@
     "trace untrusted inputs to every interpreter, template, lookup or deserializer they can reach"
    ],
    "proof": "control = plain data is treated as data; attack = an interpreter construct is executed",
-   "count": 53,
+   "count": 54,
    "examples": [
     "GHSA-58vj-cv5w-v4v6",
     "GHSA-58x9-vjvp-6mx8",
@@ -464,11 +466,12 @@
     "find inputs that change the response; check which are part of the cache key"
    ],
    "proof": "attack = a response poisoned through an unkeyed input is served to a clean request",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-p84g-j2gh-83g3",
     "GHSA-3g8h-86w9-wvmq",
-    "H1-1795197"
+    "H1-1795197",
+    "H1-921704"
    ]
   },
   {
@@ -558,7 +561,7 @@
     "enumerate exposed interfaces and what each lets a caller do; check caller verification"
    ],
    "proof": "attack = an untrusted caller performs a privileged action",
-   "count": 9,
+   "count": 10,
    "examples": [
     "GHSA-8ghr-w65f-j3qr",
     "GHSA-mrf6-4gw6-65v3",
@@ -598,7 +601,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-4qcx-jx49-6qrh",
-   "count": 42,
+   "count": 43,
    "examples": [
     "GHSA-4qcx-jx49-6qrh",
     "GHSA-6x8c-mvpv-5366",
@@ -1800,7 +1803,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-hhx9-57xq-r5rw",
-   "count": 6,
+   "count": 7,
    "examples": [
     "GHSA-hhx9-57xq-r5rw",
     "GHSA-4vjr-hfpp-2m7w",
@@ -2156,7 +2159,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-73x3-8mrg-5r93",
-   "count": 18,
+   "count": 22,
    "examples": [
     "GHSA-73x3-8mrg-5r93",
     "GHSA-p9qw-fh38-x37f",
@@ -3038,9 +3041,10 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-q342-9w2p-57fp",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-q342-9w2p-57fp"
+    "GHSA-q342-9w2p-57fp",
+    "H1-645299"
    ]
   },
   {
@@ -3247,7 +3251,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-58h5-h554-429q",
-   "count": 18,
+   "count": 21,
    "examples": [
     "GHSA-58h5-h554-429q",
     "GHSA-4xg4-54hm-9j77",
@@ -3793,11 +3797,12 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-w9xv-qf98-ccq4",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-w9xv-qf98-ccq4",
     "GHSA-hgqw-6m45-hw5f",
-    "GHSA-5gpr-w2p5-6m37"
+    "GHSA-5gpr-w2p5-6m37",
+    "H1-1858574"
    ]
   },
   {
@@ -4401,9 +4406,10 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-9cx2-hj6m-fv58",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-9cx2-hj6m-fv58"
+    "GHSA-9cx2-hj6m-fv58",
+    "H1-384255"
    ]
   },
   {
@@ -5167,10 +5173,11 @@
    "status": "candidate",
    "created_round": 5,
    "source": "GHSA-6q4m-7476-932w",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-6q4m-7476-932w",
-    "GHSA-5c46-x3qw-q7j7"
+    "GHSA-5c46-x3qw-q7j7",
+    "H1-2471956"
    ]
   },
   {
@@ -6044,10 +6051,11 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-6j2v-g9rg-qcm5",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-6j2v-g9rg-qcm5",
-    "GHSA-cm77-ch27-6w6v"
+    "GHSA-cm77-ch27-6w6v",
+    "H1-697055"
    ]
   },
   {
@@ -6697,10 +6705,11 @@
    "status": "candidate",
    "created_round": 7,
    "source": "GHSA-h956-rh7x-ppgj",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-h956-rh7x-ppgj",
-    "GHSA-g2jx-37x6-6438"
+    "GHSA-g2jx-37x6-6438",
+    "H1-185914"
    ]
   },
   {
@@ -7810,7 +7819,7 @@
    "status": "candidate",
    "created_round": 8,
    "source": "GHSA-38gf-rh2w-gmj7",
-   "count": 6,
+   "count": 7,
    "examples": [
     "GHSA-38gf-rh2w-gmj7",
     "GHSA-4j9x-g4x8-vcmf",
@@ -8873,9 +8882,10 @@
    "status": "candidate",
    "created_round": 10,
    "source": "GHSA-438x-2p9v-g8h9",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-438x-2p9v-g8h9"
+    "GHSA-438x-2p9v-g8h9",
+    "H1-634488"
    ]
   },
   {
@@ -9644,9 +9654,12 @@
    "status": "candidate",
    "created_round": 11,
    "source": "GHSA-qf34-f43r-gv9p",
-   "count": 1,
+   "count": 4,
    "examples": [
-    "GHSA-qf34-f43r-gv9p"
+    "GHSA-qf34-f43r-gv9p",
+    "H1-1668028",
+    "H1-309394",
+    "H1-355458"
    ]
   },
   {
@@ -10066,10 +10079,11 @@
    "status": "candidate",
    "created_round": 11,
    "source": "GHSA-933f-rg6j-f46p",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-933f-rg6j-f46p",
-    "H1-792927"
+    "H1-792927",
+    "H1-1147951"
    ]
   },
   {
@@ -10810,9 +10824,10 @@
    "status": "candidate",
    "created_round": 12,
    "source": "H1-1165225",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-1165225"
+    "H1-1165225",
+    "H1-922470"
    ]
   },
   {
@@ -10948,9 +10963,11 @@
    "status": "candidate",
    "created_round": 12,
    "source": "H1-783191",
-   "count": 1,
+   "count": 3,
    "examples": [
-    "H1-783191"
+    "H1-783191",
+    "H1-971234",
+    "H1-953579"
    ]
   },
   {
@@ -11097,6 +11114,570 @@
    "count": 1,
    "examples": [
     "H1-500436"
+   ]
+  },
+  {
+   "id": "N00302",
+   "name": "Logout leaves persistent authentication token valid",
+   "parent": "N00238",
+   "domains": [
+    "web",
+    "authentication",
+    "session-management"
+   ],
+   "mechanism": "A persistent authentication token is issued, even when the user did not select a remember-me option, and is accepted independently of the interactive session. Logout removes only the client's copy of the session state; the token is not revoked server-side and can still mint a new authenticated session, so anyone holding a copy retains access after the legitimate user logs out.",
+   "preconditions": [
+    "The application issues a persistent authentication token that is accepted without the interactive session.",
+    "Logout clears client-side cookies but does not revoke the token's server-side state.",
+    "An endpoint authenticated by the token can issue a fresh session credential."
+   ],
+   "attacker": "Possession of a copy of the persistent authentication token, for example from the victim's browser, a shared machine, or interception.",
+   "check": [
+    "Authenticate, then record the persistent token and confirm whether it is issued when remember-me is not selected.",
+    "Log out in another client and verify that the browser's cookies are cleared.",
+    "Replay the recorded token against a privileged endpoint and see whether a new session is issued and access succeeds.",
+    "Use a control token that was revoked server-side, or a session after a server-side revocation, and confirm that the same replay is rejected."
+   ],
+   "proof": "A script or manual trace that logs in, saves the persistent token, logs out, replays the token, receives a fresh authenticated session, and retrieves protected account data. The control replay with a properly revoked token must return unauthenticated.",
+   "cwes": [
+    "CWE-287",
+    "H1:Improper Authentication - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-105991",
+   "count": 1,
+   "examples": [
+    "H1-105991"
+   ]
+  },
+  {
+   "id": "N00303",
+   "name": "Ignored failure return leaves output buffer uninitialized",
+   "parent": null,
+   "domains": [
+    "memory-safety",
+    "information-disclosure",
+    "cryptography"
+   ],
+   "mechanism": "A serialization or encoding routine writes an object into a caller-provided buffer through a pointer and returns a length, or a negative value when its internal allocation fails. Callers discard the return value and consume the buffer anyway, so on failure they hash, compare, log or publish whatever the buffer held before the call (uninitialized stack memory, stale data, or zeros), disclosing memory contents and corrupting identity values derived from the object.",
+   "preconditions": [
+    "The serialization routine allocates internally and can fail, for example under memory pressure.",
+    "The caller does not initialize the output buffer, or treats it as valid regardless of the returned length.",
+    "The buffer value is used (hashed, compared, transmitted, persisted) rather than discarded.",
+    "The attacker can induce the allocation failure, for example by exhausting memory."
+   ],
+   "attacker": "An attacker who can exhaust memory (leak-triggering requests, large allocations, or competing processes) so the serialization call fails, possibly combined with influence over the object being serialized.",
+   "check": [
+    "Find calls to serialization or encoding functions whose return value is discarded and whose output buffer is later used.",
+    "Check whether the output buffer is initialized on every path before the call.",
+    "Trace the buffer to a sink: digest or comparison used for authentication, network output, log, or file.",
+    "Try to force the call to fail (memory limit, huge input) and observe whether the buffer's pre-call contents reach the sink."
+   ],
+   "proof": "Under an enforced memory limit, a program that pre-fills the output buffer with a known pattern calls the serialization function so that it fails; the pattern (or stack bytes) then appears in the computed digest or output, while the same code with sufficient memory produces the genuine value. A control run without the memory limit shows the correct digest, proving the failure path never wrote the buffer.",
+   "cwes": [
+    "CWE-200",
+    "H1:Information Disclosure"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-142773",
+   "count": 1,
+   "examples": [
+    "H1-142773"
+   ]
+  },
+  {
+   "id": "N00304",
+   "name": "Cached executable URL trusted without origin validation",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "browser",
+    "client-side",
+    "cache",
+    "code-loading"
+   ],
+   "mechanism": "A privileged client component loads executable content from a URL held in a shared, domain-scoped persistent store instead of validating that URL's origin. An attacker-controlled request parameter lets content run in the same security domain and write that store, so the malicious URL outlives the request and is executed whenever the component later initializes.",
+   "preconditions": [
+    "The component keeps executable-content URLs in a persistent store shared by all content of a domain.",
+    "A request parameter can change the base or target URL used to load active content into that domain.",
+    "Content loaded through that parameter can write the same store.",
+    "The stored URL is consumed later without an origin allowlist, signature, or integrity check."
+   ],
+   "attacker": "Control of a URL parameter consumed by the client component and a server hosting the attacker's executable content; the victim must load the attacker content once before using the normal component.",
+   "check": [
+    "Search client code for executable-content URLs read from local persistent stores or shared caches rather than constructed from a fixed trusted base.",
+    "Test whether any request parameter changes the CDN, base, or loader URL used for active content.",
+    "Check whether content loaded in the trusted domain can write the same store key, and whether the store is scoped by domain rather than by writer origin.",
+    "Verify whether the stored value is validated before loading, then replay the two-step flow: seed the store, then load a normal page with the component."
+   ],
+   "proof": "A proof of concept seeds the store with a URL to attacker content through the crafted parameter, then opens an ordinary embedding page with no attacker parameter and observes the attacker's script running in the page origin, for example a dialog reporting the current origin. A control run with the store cleared, or without the seeding step, shows no execution, proving the persisted value is what gets executed.",
+   "cwes": [
+    "CWE-79",
+    "H1:Cross-site Scripting (XSS) - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-44512",
+   "count": 1,
+   "examples": [
+    "H1-44512"
+   ]
+  },
+  {
+   "id": "N00305",
+   "name": "Pending offer exposes counterparty contact and location",
+   "parent": "M016",
+   "domains": [
+    "web",
+    "mobile-api",
+    "authorization",
+    "privacy"
+   ],
+   "mechanism": "An actor submits an offer on another party's request, and the server creates an offer object that references that request. The offer-status endpoint authorizes the caller through the offer it owns but returns fields of the underlying request, such as the counterparty's phone number and coordinates, without checking that the offer has been accepted. The bidder therefore obtains contact and location data for a request it has not been awarded.",
+   "preconditions": [
+    "A two-party request/offer workflow where one party bids on another party's request",
+    "The offer object references the request, and a status endpoint returns fields of that request",
+    "Sensitive counterparty fields (phone, location) live on the request, and authorization is tied to ownership of the offer rather than to the accepted state",
+    "The attacker can submit an offer on an arbitrary request and read its status"
+   ],
+   "attacker": "An authenticated bidder who can submit an offer and query its status.",
+   "check": [
+    "Submit an offer on a request and record the returned offer identifier.",
+    "Call the offer-status endpoint while the offer is still pending and inspect the response for counterparty fields such as phone, address or coordinates.",
+    "Compare the pending response with the response after acceptance and with a rejected or cancelled offer.",
+    "Feed any leaked identifier or coordinate into adjacent lookup endpoints to see whether they resolve to richer counterparty data."
+   ],
+   "proof": "A bidder account places an offer; the status response for the still-pending offer contains the customer's phone number and latitude/longitude, and a companion address lookup resolves them to the pickup location. Control: those fields should appear only after the customer accepts the offer, yet an unaccepted or rejected offer returns the same data.",
+   "cwes": [
+    "CWE-200",
+    "H1:Information Disclosure"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-1785079",
+   "count": 1,
+   "examples": [
+    "H1-1785079"
+   ]
+  },
+  {
+   "id": "N00306",
+   "name": "Default server metadata advertises platform, version and enabled methods",
+   "parent": null,
+   "domains": [
+    "web",
+    "http",
+    "information-disclosure",
+    "fingerprinting"
+   ],
+   "mechanism": "The web server answers requests with platform-generated headers that name the server software, its version and the application framework, and the OPTIONS response advertises every HTTP method the server accepts, including diagnostic ones. Because this metadata comes from the server itself rather than from any application route, it discloses the exact stack and version even on paths with no content. An attacker uses the fingerprint to select version-specific exploits and to identify diagnostic methods that may be live.",
+   "preconditions": [
+    "The HTTP endpoint is reachable by the attacker",
+    "Default platform headers are not stripped by the application or an intermediary",
+    "The server itself answers OPTIONS (or error paths) for requests the application does not handle"
+   ],
+   "attacker": "Network access to the HTTP endpoint; no authentication required",
+   "check": [
+    "Send OPTIONS / and record the Server, X-Powered-By, Allow and Public headers.",
+    "Repeat against a path that does not exist and compare; headers that persist on error responses come from the server, not the application.",
+    "Send TRACE / and check whether the request line and headers are echoed back, confirming the advertised diagnostic method is actually enabled rather than merely listed.",
+    "Compare GET/HEAD and OPTIONS responses for version strings or method lists that differ between paths or virtual hosts.",
+    "Inspect the same responses for cross-origin headers, especially a wildcard origin combined with credentials, which widens the exposure."
+   ],
+   "proof": "The target's OPTIONS response shows the server product, version and framework in response headers and lists methods including a diagnostic verb such as TRACE, while a control request to a hardened deployment (or one behind a proxy that strips these headers) returns no such headers and a minimal Allow list. A follow-up TRACE request to the target that echoes the request back proves the diagnostic method is live, not just advertised.",
+   "cwes": [
+    "CWE-200",
+    "H1:Information Disclosure"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-42780",
+   "count": 1,
+   "examples": [
+    "H1-42780"
+   ]
+  },
+  {
+   "id": "N00307",
+   "name": "Hardening policy re-permits the capability it was meant to remove",
+   "parent": null,
+   "domains": [
+    "web",
+    "browser",
+    "http"
+   ],
+   "mechanism": "A response is sent with a security policy meant to restrict where executable script may come from, but the policy's own allowlist contains an exception keyword that re-enables the unrestricted form (inline script, and often dynamic evaluation). Consumers honor the exception, so the control is present and looks configured while imposing no restriction, and any independent injection point in the protected document then yields script execution the policy was expected to stop.",
+   "preconditions": [
+    "The deployed policy's directive allowlist includes the unrestricted-form keyword",
+    "No nonce or hash source is supplied that would override the keyword in modern consumers",
+    "Attacker-influenced content reaches the protected document (reflected or stored sink), or an existing inline script is attacker-influenceable",
+    "No additional isolation (separate origin, sanitization) contains the injected content"
+   ],
+   "attacker": "Control over a value reflected or stored into the protected document, or influence over a script the document loads.",
+   "check": [
+    "Fetch the target and read the security policy header governing script sources",
+    "Parse the script-source directive and confirm the inline/dynamic-evaluation keyword is present",
+    "Confirm no nonce or hash source is listed, since those make the keyword ignored by modern consumers",
+    "Locate a reflection or stored sink in the protected document and submit a benign payload that only succeeds in the unrestricted form"
+   ],
+   "proof": "A minimal payload injected through the identified sink that executes under the deployed policy, with a control showing the same payload is blocked when the policy uses a nonce or omits the unrestricted keyword.",
+   "cwes": [
+    "CWE-657",
+    "H1:Violation of Secure Design Principles"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-244766",
+   "count": 1,
+   "examples": [
+    "H1-244766"
+   ]
+  },
+  {
+   "id": "N00308",
+   "name": "Exception text reflected unescaped into HTML error page",
+   "parent": "N00044",
+   "domains": [
+    "web"
+   ],
+   "mechanism": "A handler parses an attacker-controlled request value and throws when parsing fails, and the exception message embeds the raw value. The framework's error page escapes its summary reason field but renders the exception's stack trace, which repeats the message, as HTML without escaping, so markup carried in the value becomes live content in the victim's browser.",
+   "preconditions": [
+    "A reachable handler parses a request-supplied value and throws an exception whose message contains that value",
+    "The error page displays exception text or a stack trace, and stack traces are enabled",
+    "The trace rendering does not HTML-escape the message"
+   ],
+   "attacker": "Controls a request path segment or parameter that reaches a failing parser",
+   "check": [
+    "Find a handler that throws on malformed input (e.g. integer parse of a path segment) and observe whether the value appears in the error output",
+    "Send a value that both fails parsing and contains HTML markup, then inspect the raw response body",
+    "Compare each place the value appears (summary reason vs. stack trace) for HTML escaping",
+    "Confirm in a browser whether the returned error page executes the markup"
+   ],
+   "proof": "A request with 1<svg/onload=alert(document.domain)> in the numeric path segment returns HTTP 500 whose stack trace contains the payload unescaped and executes in a browser; the control is the same request with a valid numeric segment, which returns the normal page with no reflection, and a comparison showing the summary 'Reason' field is escaped while the trace is not.",
+   "cwes": [
+    "CWE-79",
+    "H1:Cross-site Scripting (XSS) - Reflected"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-232320",
+   "count": 1,
+   "examples": [
+    "H1-232320"
+   ]
+  },
+  {
+   "id": "N00309",
+   "name": "Dangling delegation to an unclaimed third-party namespace",
+   "parent": null,
+   "domains": [
+    "web",
+    "cloud"
+   ],
+   "mechanism": "A DNS record for a hostname under the victim's domain delegates that name to an external service provider, but the corresponding resource at the provider was never claimed or has been released. Because the provider hands out names on a first-come basis, anyone who registers that name there serves attacker content under the victim's hostname.",
+   "preconditions": [
+    "A DNS record (CNAME or equivalent) under the victim's domain points at a third-party service",
+    "The resource for that name at the provider is unclaimed or has been released",
+    "The provider allows arbitrary customers to claim names in its namespace"
+   ],
+   "attacker": "An account at the third-party provider and the ability to register the dangling name there",
+   "check": [
+    "Resolve the target hostname and look for a CNAME or alias to an external service provider",
+    "Request the hostname and look for the provider's default 'no such app/site' response",
+    "In a test account at the provider, try to claim the same name and serve a marker page",
+    "Confirm the marker page is returned through the victim's hostname"
+   ],
+   "proof": "Claim the dangling name at the provider and serve a unique marker page at the victim's subdomain; the control is that the same URL returned the provider's not-found page before the claim.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-119220",
+   "count": 1,
+   "examples": [
+    "H1-119220"
+   ]
+  },
+  {
+   "id": "N00310",
+   "name": "Validation before variable expansion",
+   "parent": "M009",
+   "domains": [
+    "configuration",
+    "filesystem",
+    "ci-cd"
+   ],
+   "mechanism": "A security check validates a configuration value in its literal form, but the value is later expanded from an environment variable before being used to build a filesystem path. The expanded value contains traversal segments, so the validated-but-rewritten value escapes the intended directory.",
+   "preconditions": [
+    "The target expands variables in a field after validating the field's literal text.",
+    "The expanded value is used to build a filesystem path without re-validation or a containment check.",
+    "The attacker can set the referenced variable and trigger the consuming operation."
+   ],
+   "attacker": "Control over an environment variable or other interpolated value referenced by a validated configuration field, plus the ability to run a job that uses the resulting path.",
+   "check": [
+    "Locate configuration fields that are validated and later interpolated, such as cache keys, artifact paths, or working directories.",
+    "Set an environment variable referenced by the field to a traversal value such as ../<sibling>/<name>.",
+    "Exercise both read and write paths and observe whether files are stored or retrieved outside the intended per-project or per-key directory.",
+    "Compare with the literal traversal value to confirm the validator rejects it directly but accepts it after expansion."
+   ],
+   "proof": "A job whose cache key is an environment variable set to ../1/key, with both pull and push policies, retrieves and stores cache content in another project's cache path. A control job using the literal ../1/key is rejected by validation, and a benign variable value stays within the intended directory.",
+   "cwes": [
+    "CWE-20",
+    "H1:Improper Input Validation"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-409395",
+   "count": 1,
+   "examples": [
+    "H1-409395"
+   ]
+  },
+  {
+   "id": "N00311",
+   "name": "Signature verification and launch resolved through a swappable path",
+   "parent": "M016",
+   "domains": [
+    "local privilege escalation",
+    "privileged helper",
+    "code signing",
+    "filesystem race"
+   ],
+   "mechanism": "A privileged launcher verifies an executable's signature through a filesystem path and later launches that same path. The path can be a symbolic link retargeted between verification and launch, so the file that passed the signature check is not the file that executes with privilege.",
+   "preconditions": [
+    "A privileged process launches an executable after checking its signature",
+    "The executable path, or a symlink along it, is modifiable by an unprivileged local user",
+    "Verification and execution are separate path lookups rather than sharing an opened file handle or immutable copy"
+   ],
+   "attacker": "A local unprivileged user able to modify the executable path or retarget a symbolic link there, and able to race the verification-to-launch window.",
+   "check": [
+    "Inspect the privileged launch sequence for a copy-or-locate, signature-check, then execute pattern.",
+    "Determine whether the signature check and execution use the same open file descriptor or inode, or resolve the path independently.",
+    "Attempt to replace or retarget a symlink at the path after verification and observe which file executes.",
+    "Widen the window with a slow or instrumented filesystem if the race is difficult to hit."
+   ],
+   "proof": "A PoC that retargets the symlink after signature verification so a script or binary chosen by the attacker runs with the privileged process's rights, demonstrated by a root-owned marker file. A control run without the swap executes the legitimate binary and creates no marker.",
+   "cwes": [
+    "CWE-269",
+    "H1:Privilege Escalation"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-470398",
+   "count": 1,
+   "examples": [
+    "H1-470398"
+   ]
+  },
+  {
+   "id": "N00312",
+   "name": "Sensitive service reachable from untrusted networks with anonymous access enabled",
+   "parent": "M024",
+   "domains": [
+    "web",
+    "deployment",
+    "information-disclosure"
+   ],
+   "mechanism": "A service that stores sensitive material (source code, issue trackers, build metadata, credentials) is deployed on an address reachable from untrusted networks while authentication is disabled or anonymous access is permitted. Any client that can connect browses the stored data without credentials, so the exposure is a deployment/authentication configuration rather than a flaw in the service's code.",
+   "preconditions": [
+    "The service listens on an address reachable from the attacker's network.",
+    "Authentication is not enforced, so anonymous users can read projects and APIs.",
+    "Sensitive data such as source code, issues, or metadata is stored in the service."
+   ],
+   "attacker": "Network reachability to the service; no credentials or account required.",
+   "check": [
+    "Scan for development, code-quality, CI or management services on their default ports and request the root page without a session.",
+    "Query the anonymous API endpoints (project listing, issue search, source browsing) and see whether data is returned.",
+    "Inspect the returned data for identifying information such as author email addresses or internal project names to attribute the deployment.",
+    "Confirm the anonymous response exposes real internal data rather than a public marketing page or a login redirect."
+   ],
+   "proof": "An unauthenticated HTTP request from an unrelated network returns the project list and source or issue data, including internal author identities; a control request that carries no cookies at all still succeeds, and the same endpoint returns a login page or an error once authentication is properly enforced.",
+   "cwes": [
+    "CWE-200",
+    "H1:Information Disclosure"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-947946",
+   "count": 1,
+   "examples": [
+    "H1-947946"
+   ]
+  },
+  {
+   "id": "N00313",
+   "name": "Unchecked negative length from peer widens to a huge size at a narrowing call boundary",
+   "parent": "M004",
+   "domains": [
+    "network protocol parsing",
+    "integer signedness",
+    "memory corruption"
+   ],
+   "mechanism": "A length parsed from attacker-supplied protocol data is held in a signed wider integer and never checked for negativity. A clamp meant to bound it to a fixed buffer size leaves negatives unchanged, since any negative value compares smaller than the size. When the value crosses a function boundary it is narrowed to a signed int and then converted to the unsigned size argument of a read or copy, so the receiver moves far more bytes than the buffer holds.",
+   "preconditions": [
+    "A length field in attacker-controlled protocol input is parsed into a signed wider integer.",
+    "No non-negativity check is applied before the length is used.",
+    "A MIN/MAX-style clamp against the destination buffer size is evaluated on the signed value, so a negative length survives.",
+    "The clamped value is passed through a narrowing conversion to a signed parameter and then to an unsigned size argument of a read, write, or copy."
+   ],
+   "attacker": "An attacker who can send protocol messages controls both the declared length field and the bytes that follow it.",
+   "check": [
+    "Locate lengths parsed from untrusted input with signed parsing routines and verify a non-negative check (or unsigned storage) before use.",
+    "Inspect every clamp that bounds such a length against a buffer size for mixed signedness; a negative value is smaller than the buffer size and passes through unchanged.",
+    "Trace the value to the memory operation and record the declared parameter types: a wide-to-int narrowing followed by an int-to-size conversion turns a negative value into a huge count.",
+    "Send a length header with a negative value and more payload than the buffer holds, using a valid small length as the control."
+   ],
+   "proof": "A crafted negative length followed by an oversized payload corrupts memory in the reader (heap metadata corruption, sanitizer report, or crash), while the same payload with a valid in-range length is processed normally; the control isolates the declared length as the cause.",
+   "cwes": [
+    "CWE-120",
+    "H1:Classic Buffer Overflow"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-287667",
+   "count": 1,
+   "examples": [
+    "H1-287667"
+   ]
+  },
+  {
+   "id": "N00314",
+   "name": "Credential committed in cleartext to a public repository",
+   "parent": "N00125",
+   "domains": [
+    "secrets-management",
+    "source-control",
+    "ci-cd"
+   ],
+   "mechanism": "A long-lived credential for an external service is written as literal text into a build or CI configuration file that is committed to a publicly readable source repository, instead of being supplied through an encrypted secret store. Anyone who can read the repository, including its history, obtains the credential and can act as the service account, controlling it and reading its communications. Deleting the file from the current tree does not revoke it, because earlier commits retain the value.",
+   "preconditions": [
+    "The exposed value is a valid credential with privileges on the external service account",
+    "The repository or artifact holding the configuration is publicly readable, or the credential is committed unencrypted where untrusted parties can read it",
+    "The credential has not been revoked or rotated after the exposure"
+   ],
+   "attacker": "Anyone with read access to the repository or its version history; no write access or other privilege required",
+   "check": [
+    "Enumerate committed build and CI configuration files, scripts and artifacts for credential-looking literals (tokens, keys, passwords), including deleted files and full version history.",
+    "Determine whether each literal is a live credential for the external service and which account and scopes it grants, using an authorized validation.",
+    "Check whether the value is supplied through an encrypted secret store rather than literal text, and whether revocation or rotation occurred after any exposure."
+   ],
+   "proof": "A credential recovered from a public commit that authenticates to the external service and demonstrates account access (for example reading account information or messages), with a control: a redacted or random value of the same format fails authentication, showing the recovered value is the live credential. Additionally show the value is still retrievable from history after removal from the current tree.",
+   "cwes": [
+    "CWE-312",
+    "H1:Cleartext Storage of Sensitive Information"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-386614",
+   "count": 1,
+   "examples": [
+    "H1-386614"
+   ]
+  },
+  {
+   "id": "N00315",
+   "name": "Permissive SPF qualifier leaves a mail domain spoofable",
+   "parent": null,
+   "domains": [
+    "email",
+    "dns",
+    "authentication"
+   ],
+   "mechanism": "A domain's SPF policy ends in a permissive qualifier (softfail ~all, neutral ?all) or is absent, so receiving mail servers are told to accept mail from hosts the domain never authorized and merely mark it. An attacker can send mail claiming addresses at the domain, for example a security address, and a victim who trusts that address follows the attacker's instructions. A strict qualifier (-all) makes receivers reject such mail.",
+   "preconditions": [
+    "The domain publishes no SPF policy or one whose terminal qualifier is softfail, neutral or pass.",
+    "The receiving mail server evaluates SPF but does not reject softfail-marked mail by itself.",
+    "No stricter authentication policy overrides the result for the claimed address."
+   ],
+   "attacker": "Ability to send email from any host with an arbitrary claimed sender address that is not listed in the domain's SPF policy.",
+   "check": [
+    "Resolve the domain's TXT records and read the SPF policy; note each include and the terminal qualifier (-all rejects, ~all softfails, ?all is neutral, +all passes everything).",
+    "From a host outside the policy's authorized senders, send a test message with a trusted From address at the domain.",
+    "Record whether the receiver rejects, quarantines or delivers it, and compare with a control domain publishing -all."
+   ],
+   "proof": "A message spoofing a privileged address of the domain (such as a security address) is sent from an unauthorized host and is delivered to a test recipient's inbox or spam folder, while the identical message claiming a domain that publishes -all is rejected. A control message sent through an authorized sender of the first domain is delivered, showing the difference comes from the qualifier and not the receiver's configuration.",
+   "cwes": [
+    "CWE-310",
+    "H1:Cryptographic Issues - Generic"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-57736",
+   "count": 1,
+   "examples": [
+    "H1-57736"
+   ]
+  },
+  {
+   "id": "N00316",
+   "name": "Upload type validated by declared name while a richer format is parsed and resolves external references",
+   "parent": "M018",
+   "domains": [
+    "web",
+    "file upload",
+    "media processing",
+    "ssrf"
+   ],
+   "mechanism": "An upload handler validates the file type from the client-supplied name or extension, but the processing pipeline dispatches on the declared media type or the actual bytes and invokes a parser for a different format. That format can reference external resources, and the parser resolves those references over the network while processing the upload, so attacker-supplied file content drives server-side requests to arbitrary destinations.",
+   "preconditions": [
+    "The caller can control the uploaded file's name or extension, its declared content type, and its bytes",
+    "File type validation uses the name or extension instead of the content that is actually parsed",
+    "The processing pipeline selects a parser from the declared media type or from sniffed content",
+    "The selected format supports external references (image sources, stylesheets, entities, media) that the parser fetches over the network"
+   ],
+   "attacker": "A user permitted to upload files (for example an account holder who can attach images) and who can modify the upload request to combine an allowed filename with a different declared content type and payload.",
+   "check": [
+    "Map upload endpoints and determine which signal selects the parser: extension, declared content type, or sniffed content.",
+    "Upload a file with an allowed extension but content of a format that supports external references, pointing the reference at a controlled listener.",
+    "Observe DNS or HTTP interactions from the server and compare with a control upload of a genuine file of the allowed type.",
+    "Determine whether the fetched content is returned or stored, and which schemes and ports the resolver will reach."
+   ],
+   "proof": "Upload a file named as an allowed image type whose body is a document containing an external image reference to a listener. The listener records a request originating from the server, while a control upload with the same filename and a real image of that type produces no request, and replacing the reference with an inline data URI also produces none.",
+   "cwes": [
+    "CWE-918",
+    "H1:Server-Side Request Forgery (SSRF)"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-223203",
+   "count": 1,
+   "examples": [
+    "H1-223203"
+   ]
+  },
+  {
+   "id": "N00317",
+   "name": "Reserved relative path segment accepted as a name",
+   "parent": "M002",
+   "domains": [
+    "web",
+    "url parsing",
+    "input validation"
+   ],
+   "mechanism": "A name validator accepts an identifier made only of dot characters (`.` or `..`) because it treats them as ordinary name characters. The identifier is later interpolated verbatim as a segment of a URL or filesystem path, where the consuming layer resolves dot segments as relative directory references. The object's canonical route then normalizes to a different location, so the object cannot be addressed at its own path.",
+   "preconditions": [
+    "The identifier is attacker-chosen and embedded verbatim as a path segment",
+    "The validator does not reject reserved relative segments or leading dots",
+    "A URL parser or path normalizer downstream collapses dot segments"
+   ],
+   "attacker": "An attacker who can choose an identifier (such as their own account username) on the target",
+   "check": [
+    "Create an object whose identifier is `..` (also try `.` and leading-dot variants) on the target",
+    "Request the route that embeds the identifier and observe whether the browser or server normalizes it to a different path",
+    "Compare with a control object whose identifier is ordinary, and check whether the crafted object's page is reachable and whether the normalized path lands on another route"
+   ],
+   "proof": "Requesting the profile route for the `..` account normalizes to a different path (for example the site root), so no page shows that account, while the identical route with a control username renders a profile; the crafted account exists but is unreachable through its canonical URL.",
+   "cwes": [
+    "CWE-840",
+    "H1:Business Logic Errors"
+   ],
+   "status": "candidate",
+   "created_round": 13,
+   "source": "H1-243609",
+   "count": 1,
+   "examples": [
+    "H1-243609"
    ]
   }
  ]
