@@ -13,7 +13,9 @@ proof of concept looks like, so the same kind of bug can be looked for in unrela
   stays on the machine running it.
 - `bench/`: the 100-case benchmark used to choose the models; see `bench/README.md`.
 - `tools/`: the build. `tools/start.sh` starts or resumes it; `touch ledger/STOP` stops it after the current round.
-  It pushes to this branch after every round.
+  It pushes to this branch after every round. Savant works from the start of the queue; Claude Haiku subagents can
+  take batches from the end (`tools/haiku_batches.py`, following `tools/haiku_instructions.md`), and the build folds
+  their answers in at the start of its next round.
 
 The new entries are candidates written by a model and haven't been reviewed. Entries written in different rounds
 can still duplicate each other.

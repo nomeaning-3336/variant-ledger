@@ -334,6 +334,15 @@ def run_round(led: Ledger, rnd: int, batch: list[dict], args) -> tuple[list[dict
             proposals.append((temp, p["entry"], f, rec))
             rec.update(stage="savant", final=temp)
 
+    new_entries = make_entries(led, rnd, proposals, recs)
+    # Snap failures don't count: Savant decides whenever Snap has no answer
+    failed = sum(1 for r in recs if r["stage"] == "error")
+    return recs, new_entries, failed / max(1, len(batch))
+
+
+def make_entries(led: Ledger, rnd: int, proposals: list[tuple], recs: list[dict]) -> list[dict]:
+    """Merge a round's proposed entries that describe the same mechanism, give them ids, and point the
+    round's records (whose "final" holds a temporary id) at them."""
     groups = merge_groups([(t, e) for t, e, _, _ in proposals])
     prop = {t: (e, f) for t, e, f, _ in proposals}
     assigned, new_entries = {}, []
@@ -355,9 +364,56 @@ def run_round(led: Ledger, rnd: int, batch: list[dict], args) -> tuple[list[dict
     for rec in recs:
         if rec.get("final") in assigned:
             rec["final"] = assigned[rec["final"]]
-    # Snap failures don't count: Savant decides whenever Snap has no answer
-    failed = sum(1 for r in recs if r["stage"] == "error")
-    return recs, new_entries, failed / max(1, len(batch))
+    return new_entries
+
+
+def import_inbox(led: Ledger, inbox: pathlib.Path, corpus_by_id: dict) -> list[dict] | None:
+    """Fold in decisions other workers (Claude Haiku subagents) wrote to the inbox, as one round of their own.
+
+    Each file is {"worker": "...", "decisions": [{"ghsa", "decision", "id" | "entry" | "same_as", "confidence"}]}.
+    Decisions that don't check out are recorded as failed, so Savant redoes those advisories later."""
+    files = sorted(inbox.glob("*.json")) if inbox.is_dir() else []
+    if not files:
+        return None
+    rnd, done, recs, proposals = led.round + 1, led.done_ids(), [], []
+    for path in files:
+        try:
+            doc = json.loads(path.read_text())
+            decisions = doc["decisions"]
+        except (OSError, ValueError, KeyError, TypeError):
+            (inbox / "bad").mkdir(exist_ok=True)
+            os.replace(path, inbox / "bad" / path.name)
+            continue
+        first_new = {}  # advisory -> temporary id, so "same_as" can point at an entry written earlier in the file
+        for d in decisions if isinstance(decisions, list) else []:
+            g = d.get("ghsa") if isinstance(d, dict) else None
+            if g not in corpus_by_id or g in done or any(r["ghsa"] == g for r in recs):
+                continue
+            rec = {"ghsa": g, "round": rnd, "phase": led.phase, "snap": {},
+                   "worker": str(doc.get("worker") or path.stem)[:80], "confidence": d.get("confidence")}
+            p = {"decision": d.get("decision"), "id": str(d.get("id") or "").strip() or None, "entry": d.get("entry")}
+            if p["decision"] == "new" and d.get("same_as"):
+                temp = first_new.get(d["same_as"])
+                rec.update(stage="haiku", final=temp) if temp else rec.update(stage="error", final=None)
+            elif problem_with(p, led.by_id) is not None:
+                rec.update(stage="error", final=None)
+            elif p["decision"] == "existing":
+                rec.update(stage="haiku", final=p["id"])
+            elif p["decision"] == "unclear":
+                rec.update(stage="haiku-unclear", final=None)
+            else:
+                temp = f"T{len(proposals) + 1}"
+                proposals.append((temp, p["entry"], corpus_by_id[g], rec))
+                first_new[g] = temp
+                rec.update(stage="haiku", final=temp)
+            recs.append(rec)
+        (inbox / "done").mkdir(exist_ok=True)
+        os.replace(path, inbox / "done" / path.name)
+    if not recs:
+        return None
+    apply(led, recs, make_entries(led, rnd, proposals, recs))
+    led.commit(rnd, recs)
+    return recs
 
 
 def apply(led: Ledger, recs: list[dict], new_entries: list[dict]) -> None:
@@ -416,7 +472,8 @@ def write_progress(led: Ledger, st: dict, total: int, started: dt.datetime, done
         f"{rate:,.0f} per hour this run" + (f", about {(total - done) / rate:,.0f} hours to go" if rate > 0 else ""),
         f"- Registry: {len(led.entries) - len(new_entries)} starting entries + {len(new_entries):,} new",
         f"- Outcomes: {stages['savant']:,} decided by Savant, {stages['snap']:,} settled by Snap, "
-        f"{stages['unclear']:,} too vague, {stages['error']:,} failed (retried on the next start)",
+        f"{stages['haiku']:,} decided by Claude Haiku, {stages['unclear'] + stages['haiku-unclear']:,} too vague, "
+        f"{stages['error']:,} failed (retried on the next start)",
         f"- Last {st['window']} advisories Savant decided: {pct(st['new_rate'])} needed a new entry; "
         f"Snap's confident matches agreed with Savant {pct(st['snap_agree'])} of the time (n={st['snap_confident']})",
         f"- Savant tokens: {tin / 1e6:,.1f}M in, {tout / 1e6:,.1f}M out "
@@ -465,6 +522,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="stop after this many advisories (0 = no limit)")
     ap.add_argument("--push-every", type=int, default=1, help="rounds between git pushes, if the ledger is in a git clone")
     ap.add_argument("--branch", default="claude/ledger", help="branch the ledger is pushed to")
+    ap.add_argument("--inbox", default="/workspace/haiku/inbox", help="folder where other workers leave decisions")
     args = ap.parse_args()
 
     led = Ledger(pathlib.Path(args.ledger))
@@ -476,8 +534,18 @@ def main() -> None:
     until = dt.datetime.fromisoformat(args.until)
     started, done_at_start, bad_rounds = now(), len(done), 0
     print(f"{len(corpus):,} advisories, {len(done):,} done, {len(pending):,} to go; resuming after round {led.round}", flush=True)
+    corpus_by_id = {f["id"]: f for f in corpus}
 
     while pending:
+        imported = import_inbox(led, pathlib.Path(args.inbox), corpus_by_id)
+        if imported:
+            done = led.done_ids()
+            pending = [f for f in pending if f["id"] not in done]
+            c = collections.Counter(r["stage"] for r in imported)
+            print(f"{now():%H:%M} round {led.round}: imported {dict(c)} from the inbox; registry {len(led.entries)}", flush=True)
+            if not pending:
+                note = "Finished: every advisory is done."
+                break
         if (led.path / "STOP").exists():
             note = "Stopped: STOP file found."
             break
