@@ -325,16 +325,54 @@ class Ledger:
         tmp = self.path / "registry.json.tmp"
         tmp.write_text(json.dumps({"round": rnd, "entries": self.entries}, ensure_ascii=False, indent=1))
         os.replace(tmp, self.path / "registry.json")
+        (self.path / Journal.NAME).unlink(missing_ok=True)  # its answers were given against the old registry
         self.round = rnd
         self.records.extend(recs)
+
+
+class Journal:
+    """Answers received for the round in progress, saved as they arrive, so a restart mid-round asks only for
+    the rest. An answer is reused only while the saved registry is the one it was given against; saving a
+    round deletes the file."""
+    NAME = "pending.jsonl"
+
+    def __init__(self, led: Ledger):
+        self.path, self.base, self.lock, self.saved = led.path / self.NAME, led.round, threading.Lock(), {}
+        lines = self.path.read_text().splitlines() if self.path.exists() else []
+        for line in lines:
+            try:
+                r = json.loads(line)
+                if r["base"] == self.base:
+                    self.saved[(r["kind"], r["ghsa"])] = r["out"]
+            except (ValueError, KeyError, TypeError):
+                continue  # a line cut short by a crash
+
+    def get(self, kind: str, ghsa: str) -> dict | None:
+        return self.saved.get((kind, ghsa))
+
+    def put(self, kind: str, ghsa: str, out: dict) -> None:
+        if "error" in out:
+            return  # failures are asked again
+        line = json.dumps({"base": self.base, "kind": kind, "ghsa": ghsa, "out": out}, ensure_ascii=False) + "\n"
+        with self.lock, open(self.path, "a") as f:
+            f.write(line)
 
 
 def run_round(led: Ledger, rnd: int, batch: list[dict], args) -> tuple[list[dict], list[dict], float, str]:
     """Decide one batch. Changes nothing in the ledger: apply() does that if the round is kept.
     Returns the records, the new entries, the share of advisories that failed, and where the time went."""
-    t0 = time.time()
+    t0, journal = time.time(), Journal(led)
+    reused = sum(journal.get("write", f["id"]) is not None for f in batch)
+
+    def ask_snap(f):
+        s = journal.get("snap", f["id"])
+        if s is None:
+            s = safe(snap, f, led.entries)
+            journal.put("snap", f["id"], s)
+        return s
+
     with cf.ThreadPoolExecutor(16) as pool:
-        snaps = list(pool.map(lambda f: safe(snap, f, led.entries), batch))
+        snaps = list(pool.map(ask_snap, batch))
     t1 = time.time()
     recs, to_savant = [], []
     for f, s in zip(batch, snaps):
@@ -350,9 +388,13 @@ def run_round(led: Ledger, rnd: int, batch: list[dict], args) -> tuple[list[dict
     streak, lock = [0], threading.Lock()  # failed answers in a row
 
     def decide(fr):
+        out = journal.get("write", fr[0]["id"])
+        if out is not None:
+            return out
         if streak[0] >= 10:  # SubQ is failing: don't spend each advisory's full budget finding that out again
             return {"error": "skipped: the last 10 Savant calls failed"}
         out = safe(write, fr[0], led.entries, led.by_id, args.effort)
+        journal.put("write", fr[0]["id"], out)
         with lock:
             streak[0] = streak[0] + 1 if "error" in out else 0
         return out
@@ -379,6 +421,8 @@ def run_round(led: Ledger, rnd: int, batch: list[dict], args) -> tuple[list[dict
 
     new_entries = make_entries(led, rnd, proposals, recs)
     timing = f"Snap {t1 - t0:.0f} s, Savant {(t2 - t1) / 60:.0f} min, merge {time.time() - t2:.0f} s"
+    if reused:
+        timing += f"; {reused} answers reused from before a restart"
     # Snap failures don't count: Savant decides whenever Snap has no answer
     failed = sum(1 for r in recs if r["stage"] == "error")
     return recs, new_entries, failed / max(1, len(batch)), timing
