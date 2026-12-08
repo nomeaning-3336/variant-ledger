@@ -1,5 +1,6 @@
 # Builds the ledger on GitHub's machines, so it keeps going without a Claude session.
-# A run works for about five and a half hours and pushes to the claude/ledger branch after every round.
+# A run starts rounds for four and a half hours, then finishes the one in progress (about an hour at most),
+# and pushes to the claude/ledger branch after every round.
 # A scheduled run starts every 30 minutes but waits for the one in progress, so runs follow each other.
 # Needs the repository secret SUBQ_API_KEY. No run starts once SubQ's free Savant period ends.
 name: Build the ledger
@@ -58,9 +59,9 @@ jobs:
           git switch -C claude/ledger
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          stop=$(( $(date -u +%s) + 320 * 60 ))
+          stop=$(( $(date -u +%s) + 270 * 60 ))
           free=$(date -u -d '2026-12-12T23:00:00Z' +%s)
           until=$(date -u -d "@$(( stop < free ? stop : free ))" +%Y-%m-%dT%H:%M:%S+00:00)
           python3 -I -u tools/ingest.py \
             --corpus "$RUNNER_TEMP/hackerone-dataset/reports,$RUNNER_TEMP/advisory-database/advisories/github-reviewed" \
-            --effort max --workers 9 --until "$until" --inbox "$RUNNER_TEMP/inbox"
+            --effort max --until "$until" --inbox "$RUNNER_TEMP/inbox"
