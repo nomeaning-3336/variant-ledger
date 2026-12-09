@@ -1,8 +1,8 @@
 # Builds the ledger on GitHub's machines, so it keeps going without a Claude session.
 # A run starts rounds for four and a half hours, then finishes the one in progress (about an hour at most),
-# and pushes to the claude/ledger branch after every round.
-# A scheduled run starts every 30 minutes but waits for the one in progress, so runs follow each other.
-# Needs the repository secret SUBQ_API_KEY. No run starts once SubQ's free Savant period ends.
+# and pushes to main after every round. A scheduled run starts every 30 minutes but waits for the one in
+# progress, so runs follow each other. Needs the repository secret SUBQ_API_KEY: without it, a run ends at
+# once without doing anything. No run starts once SubQ's free Savant period ends.
 name: Build the ledger
 
 on:
@@ -22,28 +22,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
-      - name: Check Savant's free period
-        id: window
+      - name: Check that a build can start
+        id: ready
+        env:
+          SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
         run: |
           if [ "$(date -u +%s)" -ge "$(date -u -d '2026-12-12T23:00:00Z' +%s)" ]; then
             echo "Savant's free period is over, so no build was started." >> "$GITHUB_STEP_SUMMARY"
-            echo "open=false" >> "$GITHUB_OUTPUT"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$SUBQ_API_KEY" ]; then
+            echo "No build was started: add the SUBQ_API_KEY repository secret first." >> "$GITHUB_STEP_SUMMARY"
+            echo "go=false" >> "$GITHUB_OUTPUT"
           else
-            echo "open=true" >> "$GITHUB_OUTPUT"
+            echo "go=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/checkout@v4
-        if: steps.window.outputs.open == 'true'
-        with:
-          ref: claude/ledger
+        if: steps.ready.outputs.go == 'true'
 
       - uses: actions/setup-python@v5
-        if: steps.window.outputs.open == 'true'
+        if: steps.ready.outputs.go == 'true'
         with:
           python-version: "3.12"
 
       - name: Download the sources
-        if: steps.window.outputs.open == 'true'
+        if: steps.ready.outputs.go == 'true'
         run: |
           pip install -q pyyaml pyarrow
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/github/advisory-database "$RUNNER_TEMP/advisory-database"
@@ -51,14 +54,22 @@ jobs:
           python3 -I tools/hackerone_dataset.py --out "$RUNNER_TEMP/hackerone-dataset"
 
       - name: Build
-        if: steps.window.outputs.open == 'true'
+        if: steps.ready.outputs.go == 'true'
         env:
           SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
         run: |
-          test -n "$SUBQ_API_KEY" || { echo "Add the SUBQ_API_KEY repository secret first."; exit 1; }
-          git switch -C claude/ledger
+          git switch -C main
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Claim the branch before the first round: a build still running elsewhere (such as in a Claude
+          # session) then has its next push rejected and stops, instead of racing this run round by round.
+          claim() {
+            git commit -q --allow-empty -m "GitHub Actions run $GITHUB_RUN_ID takes over the build" \
+              --trailer "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" \
+              --trailer "Claude-Session: https://claude.ai/code/session_01CSZBUDuy1jUsCoEL6kk7tV"
+            git push -q origin main
+          }
+          claim || { git fetch -q origin main && git reset -q --hard origin/main && claim; }
           stop=$(( $(date -u +%s) + 270 * 60 ))
           free=$(date -u -d '2026-12-12T23:00:00Z' +%s)
           until=$(date -u -d "@$(( stop < free ? stop : free ))" +%Y-%m-%dT%H:%M:%S+00:00)

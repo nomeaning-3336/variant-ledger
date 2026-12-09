@@ -614,7 +614,7 @@ def main() -> None:
     ap.add_argument("--until", default="2026-12-12T23:00:00+00:00", help="stop starting rounds after this time")
     ap.add_argument("--limit", type=int, default=0, help="stop after this many advisories (0 = no limit)")
     ap.add_argument("--push-every", type=int, default=1, help="rounds between git pushes, if the ledger is in a git clone")
-    ap.add_argument("--branch", default="claude/ledger", help="branch the ledger is pushed to")
+    ap.add_argument("--branch", default="main", help="branch the ledger is pushed to")
     ap.add_argument("--inbox", default="/workspace/haiku/inbox", help="folder where other workers leave decisions")
     args = ap.parse_args()
 
