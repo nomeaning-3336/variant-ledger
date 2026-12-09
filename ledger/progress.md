@@ -1,6 +1,6 @@
 # Ledger build progress
 
-Updated 2026-12-09 12:22 UTC, round 35, phase B (Snap settles its confident matches).
+Updated 2026-12-09 12:23 UTC, round 35, phase B (Snap settles its confident matches). Stopped: STOP file found.
 
 - Advisories done: 4,428 of 33,448 (13.2%), 209 per hour this run, about 139 hours to go
 - Registry: 24 starting entries + 1,237 new
