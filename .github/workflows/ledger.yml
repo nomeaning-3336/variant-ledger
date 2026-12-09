@@ -2,7 +2,8 @@
 # A run starts rounds for four and a half hours, then finishes the one in progress (about an hour at most),
 # and pushes to main after every round. A scheduled run starts every 30 minutes but waits for the one in
 # progress, so runs follow each other. Needs the repository secret SUBQ_API_KEY: without it, a run ends at
-# once without doing anything. No run starts once SubQ's free Savant period ends.
+# once without doing anything, and a key SubQ rejects, or a build that keeps failing, makes the run fail.
+# No run starts once SubQ's free Savant period ends.
 name: Build the ledger
 
 on:
@@ -34,6 +35,16 @@ jobs:
             echo "No build was started: add the SUBQ_API_KEY repository secret first." >> "$GITHUB_STEP_SUMMARY"
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
+            # One free Snap question, so a key SubQ rejects fails the run here, visibly, before this run
+            # takes over from a build that may still be running elsewhere.
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 120 --retry 3 \
+              -H "Authorization: Bearer $SUBQ_API_KEY" -H "Content-Type: application/json" \
+              -d '{"model": "subq-snap-1.3", "state": "Key check.", "questions": {"ok": {"type": "choice", "instructions": "Pick yes.", "criteria": {"yes": "Yes", "no": "No"}}}}' \
+              https://api.subq.ai/v1/systemone) || code=none
+            if [ "$code" != 200 ]; then
+              echo "SubQ didn't accept the SUBQ_API_KEY secret (HTTP $code), so no build was started." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
 

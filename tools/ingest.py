@@ -34,6 +34,7 @@ import os
 import pathlib
 import random
 import subprocess
+import sys
 import threading
 import time
 import urllib.error
@@ -678,6 +679,8 @@ def main() -> None:
     write_progress(led, window_stats(led, args), len(corpus), started, done_at_start, args, note)
     push(led, led.round, args.branch)
     print(note, flush=True)
+    if note.startswith("Stopped: six failed rounds"):
+        sys.exit(1)  # so a run on GitHub Actions shows as failed
 
 
 if __name__ == "__main__":
