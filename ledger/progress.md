@@ -1,10 +1,10 @@
 # Ledger build progress
 
-Updated 2026-12-10 10:43 UTC, round 48, phase B (Snap settles its confident matches).
+Updated 2026-12-10 11:03 UTC, round 49, phase B (Snap settles its confident matches).
 
-- Advisories done: 6,961 of 33,448 (20.8%), 251 per hour this run, about 106 hours to go
+- Advisories done: 6,993 of 33,448 (20.9%), 757,840 per hour this run, about 0 hours to go
 - Registry: 24 starting entries + 1,703 new
-- Outcomes: 6,079 decided by Savant, 403 settled by Snap, 301 decided by Claude Haiku, 178 too vague, 19 failed (retried on the next start)
+- Outcomes: 6,079 decided by Savant, 403 settled by Snap, 301 decided by Claude Haiku, 22 decided by GPT-6.1-Terra, 10 decided by Claude Haiku 5.5, 178 too vague, 19 failed (retried on the next start)
 - Last 600 advisories Savant decided: 18% needed a new entry; Snap's confident matches agreed with Savant 100% of the time (n=7)
 - Savant tokens: 612.1M in, 22.3M out ($72.35 at list price; SubQ lists it as free until December 13)
 - Stops at 2026-12-12T23:00:00+00:00 UTC, or when a file named STOP is created in this folder
@@ -12,23 +12,23 @@ Updated 2026-12-10 10:43 UTC, round 48, phase B (Snap settles its confident matc
 ## Most-used entries
 
 - N00044 (314): Request parameter reflected into HTML without context-aware encoding
-- M017 (204): Object reference not checked against the caller (IDOR)
-- M019 (179): Attacker data reaches an interpreter
-- N00001 (152): Unnormalized user-controlled path component reaches a filesystem operation
+- M017 (205): Object reference not checked against the caller (IDOR)
+- M019 (180): Attacker data reaches an interpreter
+- N00001 (155): Unnormalized user-controlled path component reaches a filesystem operation
 - N00050 (133): State-changing action authorized only by ambient session credential
 - N00309 (108): Dangling delegation to an unclaimed third-party namespace
 - N00223 (86): Protection applied on one entry point to an operation but missing on a sibling entry point
-- N00062 (78): Privileged endpoint omits caller permission check
+- N00062 (79): Privileged endpoint omits caller permission check
 - N00363 (69): Request parameter interpolated into executable script context
 - N00227 (66): Untrusted URL emitted as link target without scheme restriction
 - N00312 (66): Sensitive service reachable from untrusted networks with anonymous access enabled
 - N00205 (60): Open redirect through an unvalidated destination parameter
 - N00335 (60): Stored author content rendered unescaped in an administrative listing
+- M018 (59): Server fetches an attacker-influenced URL (SSRF)
 - N00260 (54): Stored XSS through unescaped uploaded file or directory name
+- N00074 (53): Persisted configuration label rendered as live HTML
 - N00293 (53): Unbounded online credential guessing
-- M018 (52): Server fetches an attacker-influenced URL (SSRF)
-- N00074 (51): Persisted configuration label rendered as live HTML
-- N00215 (51): Framing character in attacker value splits an output record
+- N00215 (52): Framing character in attacker value splits an output record
 - N00547 (49): Persisted account setting rendered unescaped by a second surface
 - N00018 (46): Catastrophic backtracking in pattern matching on attacker-controlled input
 

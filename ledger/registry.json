@@ -1,5 +1,5 @@
 {
- "round": 48,
+ "round": 49,
  "entries": [
   {
    "id": "M001",
@@ -41,10 +41,11 @@
     "near-miss control: a value adjacent to the reserved one (one more or one less) must be rejected"
    ],
    "proof": "control = near-miss value rejected; attack = reserved value accepted and triggers the special behaviour",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-mwr2-wmgp-crj6",
-    "H1-709072"
+    "H1-709072",
+    "GHSA-ch34-gjmh-c4hp"
    ]
   },
   {
@@ -166,7 +167,7 @@
     "differential-fuzz them where possible"
    ],
    "proof": "control = ordinary input agrees; attack = crafted input diverges with security impact",
-   "count": 11,
+   "count": 13,
    "examples": [
     "GHSA-6x96-7vc8-cm3p",
     "GHSA-97f8-7cmv-76j2",
@@ -399,7 +400,7 @@
     "repeat a request with an identifier belonging to a second test account"
    ],
    "proof": "control = own object succeeds and a random nonexistent id fails; attack = the other account's object succeeds",
-   "count": 204,
+   "count": 205,
    "examples": [
     "GHSA-f372-9rcj-8w2c",
     "GHSA-c36x-h252-g9x2",
@@ -426,7 +427,7 @@
     "list every server-side fetch and how its destination is chosen and validated (including redirects and DNS rebinding)"
    ],
    "proof": "attack = the server returns or acts on data from an internal-only address",
-   "count": 52,
+   "count": 59,
    "examples": [
     "GHSA-x92v-xv3x-9v29",
     "GHSA-26hw-262c-g9gc",
@@ -452,7 +453,7 @@
     "trace untrusted inputs to every interpreter, template, lookup or deserializer they can reach"
    ],
    "proof": "control = plain data is treated as data; attack = an interpreter construct is executed",
-   "count": 179,
+   "count": 180,
    "examples": [
     "GHSA-58vj-cv5w-v4v6",
     "GHSA-58x9-vjvp-6mx8",
@@ -554,7 +555,7 @@
     "find check-then-act sequences without locks or transactions; send concurrent requests"
    ],
    "proof": "control = sequential requests are limited correctly; attack = concurrent requests exceed the limit",
-   "count": 24,
+   "count": 26,
    "examples": [
     "H1-1293377",
     "H1-119354",
@@ -620,7 +621,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-4qcx-jx49-6qrh",
-   "count": 152,
+   "count": 155,
    "examples": [
     "GHSA-4qcx-jx49-6qrh",
     "GHSA-6x8c-mvpv-5366",
@@ -2879,7 +2880,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-gp8p-49gr-jv8j",
-   "count": 78,
+   "count": 79,
    "examples": [
     "GHSA-gp8p-49gr-jv8j",
     "GHSA-8pv9-qh96-9hc6",
@@ -3309,7 +3310,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-58h5-h554-429q",
-   "count": 51,
+   "count": 53,
    "examples": [
     "GHSA-58h5-h554-429q",
     "GHSA-4xg4-54hm-9j77",
@@ -5193,11 +5194,12 @@
    "status": "candidate",
    "created_round": 5,
    "source": "GHSA-35rx-7pc8-6963",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-35rx-7pc8-6963",
     "H1-1994324",
-    "H1-291200"
+    "H1-291200",
+    "GHSA-jrjr-7rf4-3wqh"
    ]
   },
   {
@@ -6418,7 +6420,7 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-7627-mp87-jf6q",
-   "count": 10,
+   "count": 11,
    "examples": [
     "GHSA-7627-mp87-jf6q",
     "H1-59663",
@@ -6519,7 +6521,7 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-2647-c639-qv2j",
-   "count": 15,
+   "count": 16,
    "examples": [
     "GHSA-2647-c639-qv2j",
     "GHSA-c2rm-g55x-8hr5",
@@ -8340,7 +8342,7 @@
    "status": "candidate",
    "created_round": 9,
    "source": "GHSA-2q8v-qx2x-hxjx",
-   "count": 51,
+   "count": 52,
    "examples": [
     "GHSA-2q8v-qx2x-hxjx",
     "GHSA-8h6h-x5pq-56fq",
@@ -10478,12 +10480,13 @@
    "status": "candidate",
    "created_round": 11,
    "source": "GHSA-pmch-g965-grmr",
-   "count": 4,
+   "count": 6,
    "examples": [
     "GHSA-pmch-g965-grmr",
     "H1-1215251",
     "H1-1195568",
-    "H1-245228"
+    "H1-245228",
+    "GHSA-x6vm-w76m-8j7g"
    ]
   },
   {
@@ -11636,7 +11639,7 @@
    "status": "candidate",
    "created_round": 13,
    "source": "H1-42780",
-   "count": 21,
+   "count": 22,
    "examples": [
     "H1-42780",
     "H1-8184",
@@ -14037,7 +14040,7 @@
    "status": "candidate",
    "created_round": 16,
    "source": "H1-244642",
-   "count": 23,
+   "count": 24,
    "examples": [
     "H1-244642",
     "H1-161924",
@@ -19084,7 +19087,7 @@
    "status": "candidate",
    "created_round": 20,
    "source": "H1-14127",
-   "count": 11,
+   "count": 12,
    "examples": [
     "H1-14127",
     "H1-243865",
@@ -34336,7 +34339,7 @@
    "status": "candidate",
    "created_round": 28,
    "source": "H1-405694",
-   "count": 20,
+   "count": 21,
    "examples": [
     "H1-405694",
     "H1-324491",
@@ -42367,10 +42370,11 @@
    "status": "candidate",
    "created_round": 33,
    "source": "H1-805010",
-   "count": 2,
+   "count": 3,
    "examples": [
     "H1-805010",
-    "H1-302997"
+    "H1-302997",
+    "GHSA-mrrj-5mhw-rcf2"
    ]
   },
   {
@@ -48434,12 +48438,13 @@
    "status": "candidate",
    "created_round": 38,
    "source": "H1-265050",
-   "count": 4,
+   "count": 5,
    "examples": [
     "H1-265050",
     "H1-142709",
     "H1-409701",
-    "H1-845832"
+    "H1-845832",
+    "GHSA-4q39-2jhr-7qx8"
    ]
   },
   {
