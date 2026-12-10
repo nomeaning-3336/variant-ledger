@@ -646,8 +646,12 @@ def main() -> None:
     print(f"{len(corpus):,} advisories, {len(done):,} done, {len(pending):,} to go; resuming after round {led.round}", flush=True)
     corpus_by_id = {f["id"]: f for f in corpus}
 
+    # after a restart mid-round, finish that round before importing: an import saves a round, and that would
+    # discard the answers already journaled for the interrupted one
+    resume_first = bool(Journal(led).saved)
     while pending:
-        imported = import_inbox(led, pathlib.Path(args.inbox), corpus_by_id)
+        imported = None if resume_first else import_inbox(led, pathlib.Path(args.inbox), corpus_by_id)
+        resume_first = False
         if imported:
             done = led.done_ids()
             pending = [f for f in pending if f["id"] not in done]
