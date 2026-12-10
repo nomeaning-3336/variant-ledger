@@ -150,8 +150,9 @@ def _codex(model: str, effort: str | None, prompt: str, timeout: int) -> tuple[d
                "-C", str(work), "--output-schema", str(schema), "-o", str(out), "-"]
         if effort:
             cmd[4:4] = ["-c", f"model_reasoning_effort={effort}"]
+        flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0  # no console flash from a hidden launcher
         p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                           timeout=timeout, env=_child_env(), cwd=str(work))
+                           timeout=timeout, env=_child_env(), cwd=str(work), creationflags=flags)
         if not out.exists() or not out.read_text(encoding="utf-8").strip():
             raise RuntimeError(f"codex exit {p.returncode}: {(p.stderr or p.stdout)[-400:]}")
         return _parse_json(out.read_text(encoding="utf-8")), {}
@@ -166,8 +167,9 @@ def _claude(model: str, effort: str | None, prompt: str, timeout: int) -> tuple[
                "--json-schema", json.dumps(SCHEMA), "--no-session-persistence"]
         if effort:
             cmd += ["--effort", effort]
+        flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0  # no console flash from a hidden launcher
         p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                           timeout=timeout, env=_child_env(), cwd=tmp)
+                           timeout=timeout, env=_child_env(), cwd=tmp, creationflags=flags)
     try:
         res = json.loads(p.stdout)
     except ValueError:
