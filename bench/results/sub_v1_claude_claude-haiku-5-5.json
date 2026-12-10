@@ -1,0 +1,1502 @@
+[
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C01",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M001",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C02",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M001",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C03",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Trusted result read from caller-supplied account",
+   "mechanism": "A program reads the result of an earlier verification step from an account the caller passes in, using a helper that does not check the account's identity. The attacker supplies an account containing forged 'verified' results, so the program accepts a message that was never verified.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C04",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C05",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Attacker-declared length exceeds received data",
+   "mechanism": "A handler echoes back as many bytes as a length field in the request claims, without checking that value against the amount of data actually received. The response therefore includes adjacent memory that the sender never supplied.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C06",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Unbraced conditional with duplicated jump skips final check",
+   "mechanism": "A duplicated statement after an unbraced conditional runs unconditionally and jumps to cleanup before the final check. The status variable still holds the success value from an earlier step, so the function reports success without verifying anything.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C07",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M024",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.75
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C08",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Message counter not bound across handshake boundary",
+   "mechanism": "An integrity counter is not reset or authenticated at the point where the handshake completes. An on-path attacker can inject an ignorable message before the boundary and delete the same number of messages after it, so the counter stays consistent and integrity checks pass while a negotiation message disappears.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C09",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C10",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M018",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C11",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M022",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C12",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M022",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.85
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C13",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Verification algorithm chosen by untrusted header",
+   "mechanism": "The verifier takes the algorithm from attacker-supplied metadata instead of a fixed configuration. Accepting 'none', or switching to a different algorithm family whose key is public, makes the signature check weaker than intended.",
+   "parent": "M014",
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C14",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M020",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C15",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M021",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C16",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M023",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C17",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M024",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C18",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Sensitive redirect sent to a non-exclusive identifier",
+   "mechanism": "A sensitive value is delivered back to the client through an identifier, such as a custom URI scheme, that more than one installed application can register. Another app on the same device receives the value and can use it.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C19",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M017",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C20",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M017",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.85
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C21",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M018",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C22",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C23",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C24",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C25",
+  "seconds": 1.6,
+  "batch_seconds": 39.0,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C26",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C27",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M021",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C28",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Concurrent discard of copy-on-write private copy",
+   "mechanism": "A write to a read-only shared mapping is redirected to a private copy-on-write page. A second thread or process discards that private copy while the write is in flight, so the write lands on the original shared page.",
+   "parent": "M023",
+   "same_as": null,
+   "confidence": 0.5
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C29",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M011",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.85
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C30",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Catastrophic regex backtracking on attacker input",
+   "mechanism": "A pattern applied to attacker-controlled input has exponential or super-linear backtracking. A crafted input consumes CPU far beyond its size on every evaluation by a shared rule engine.",
+   "parent": "M011",
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C31",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.8
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C32",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M016",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.75
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C33",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.75
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C34",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Fixed-IV encryption gives predictable output for some keys",
+   "mechanism": "An authenticator is computed by encrypting an attacker-influenced value with a constant IV. For some keys the encryption maps a specific input (such as zero) to a known output, so the attacker can supply a value that passes the check without knowing the secret.",
+   "parent": "M010",
+   "same_as": null,
+   "confidence": 0.55
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C35",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M010",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C36",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M024",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.8
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C37",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Recursive merge follows prototype chain",
+   "mechanism": "A deep-merge routine copies keys from untrusted input recursively without excluding special keys such as the prototype accessor. The write lands on a shared prototype and changes defaults for every object.",
+   "parent": "M022",
+   "same_as": null,
+   "confidence": 0.55
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C38",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M010",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C39",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Hash-selected privileged call from message",
+   "mechanism": "A dispatcher with privileges over other storage calls a function chosen by a truncated hash of an attacker-supplied name. The attacker searches for a name whose selector matches a privileged function, so a message triggers an administrative call the attacker could not make directly.",
+   "parent": "M024",
+   "same_as": null,
+   "confidence": 0.5
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C40",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Scalar parameter accepted as list fans out action",
+   "mechanism": "A handler expects one value but accepts a list. The sensitive action, such as sending a reset link, is performed for every element, so one request reaches recipients or accounts the caller should not affect.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.5
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C41",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Archive entry path escapes destination",
+   "mechanism": "A destination path is built by joining an attacker-supplied entry name onto a base directory without canonicalizing and checking containment. Traversal segments or absolute paths make the write land outside the intended directory.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.75
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C42",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M009",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.8
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C43",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Name collision shadows trusted artifact",
+   "mechanism": "Trust in an installed or resolved artifact is keyed only by its name. An untrusted artifact with the same name is accepted or preferred over the trusted one, replaces it, and inherits its stored data or access.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C44",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": "C43",
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C45",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Padding outside authentication enables padding oracle",
+   "mechanism": "Padding is not covered by the authentication code and the receiver checks only part of it. An attacker who can modify ciphertext and observe accept or reject behaviour learns plaintext bytes one block at a time.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.65
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C46",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Retransmitted handshake message resets key installation",
+   "mechanism": "A handshake message that the peer retransmits re-triggers key installation and resets the nonce or counter each time it is received. A replayed copy makes the receiver reuse the same key stream.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C47",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Callback re-enters before state update",
+   "mechanism": "A state-changing function performs an external call before updating the state it checks. The callee calls the function again during the call, each nested invocation sees the stale state, and the limited resource is taken more than once.",
+   "parent": "M023",
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C48",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Collateral valued at manipulable thin-market price",
+   "mechanism": "A lending system values collateral using a price from a thinly traded market, sometimes the protocol's own token. An attacker moves that price through trades in linked markets, borrows against the inflated collateral, and leaves the debt unpaid.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C49",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Key equality checked without domain parameters",
+   "mechanism": "Trust is established by comparing a public key value with a trusted key but not the curve or generator that gives the value meaning. An attacker supplies their own parameters so that a chosen private key yields the same public value, and signs as the trusted key.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.55
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C50",
+  "seconds": 3.0,
+  "batch_seconds": 74.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Absolute link built from request host header",
+   "mechanism": "A link containing a secret, sent to a third party, is built from the Host header of the request rather than a configured origin. The attacker sets Host to a domain they control, so the victim's link sends the secret to that domain when clicked.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C51",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M002",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.75
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C52",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.75
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C53",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.8
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C54",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M003",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C55",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M004",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C56",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M004",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C57",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M015",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.8
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C58",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M006",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C59",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M008",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C60",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M008",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.8
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C61",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M009",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C62",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C63",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M011",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.85
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C64",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Attacker-chosen keys collide in a hash table",
+   "mechanism": "A container indexes attacker-supplied keys with a hash function that is unseeded or predictable across requests, so the attacker can choose many keys that land in the same bucket. Each insertion then scans the bucket, and total work grows quadratically with the number of keys, far beyond the cost charged for the request size.",
+   "parent": "M011",
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C65",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Fixed-length input cap silently drops trailing data",
+   "mechanism": "A fixed-size primitive that only reads a bounded number of input bytes is used to derive a cache key or lookup digest from a concatenation in which variable-length, attacker-influenced data comes before the secret. Bytes past the cap are ignored, so a cached success is reused for any secret that shares the same leading bytes.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C66",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M015",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C67",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M015",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C68",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M017",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.85
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C69",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M018",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C70",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C71",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C72",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C73",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Upstream rejection cached under a key the request shares",
+   "mechanism": "An outer cache accepts a request that its upstream rejects because of an input the cache does not check, such as an oversized header. The cache stores the upstream's error response under the normal URL key, which omits that input, and serves it to later clients. The outer layer's size limit being looser than the inner layer's makes the poisoning request reach the cache at all.",
+   "parent": "M020",
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C74",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Prototype pollution via attacker keys in a merge",
+   "mechanism": "A recursive merge or property assignment copies attacker-supplied keys such as __proto__ or constructor onto shared object prototypes. Every object inheriting from that prototype then carries the attacker's values, including values that later security-sensitive code reads, such as environment variables passed to a spawned process.",
+   "parent": "M022",
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C75",
+  "seconds": 2.7,
+  "batch_seconds": 68.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M024",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.65
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C76",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M024",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C77",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M024",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C78",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.8
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C79",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.85
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C80",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.75
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C81",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M001",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.7
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C82",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Negative error code read as truthy success",
+   "mechanism": "A helper signals failure with a negative or non-zero code, but the caller tests only for zero versus non-zero and treats any non-zero result as success. An input that triggers the helper's error path therefore passes the outer check.",
+   "parent": "M001",
+   "same_as": null,
+   "confidence": 0.6
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C83",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C84",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C85",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C86",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C87",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C88",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C89",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C90",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C91",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C92",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C93",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C94",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C95",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C96",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C97",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C98",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C99",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ },
+ {
+  "model": "claude:claude-haiku-5-5 (prompt v1)",
+  "case": "C100",
+  "seconds": 6.4,
+  "batch_seconds": 159.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "unclear",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0
+  }
+ }
+]

@@ -483,18 +483,18 @@ def import_inbox(led: Ledger, inbox: pathlib.Path, corpus_by_id: dict) -> list[d
             p = {"decision": d.get("decision"), "id": str(d.get("id") or "").strip() or None, "entry": d.get("entry")}
             if p["decision"] == "new" and d.get("same_as"):
                 temp = first_new.get(d["same_as"])
-                rec.update(stage="haiku", final=temp) if temp else rec.update(stage="error", final=None)
+                rec.update(stage="inbox", final=temp) if temp else rec.update(stage="error", final=None)
             elif problem_with(p, led.by_id) is not None:
                 rec.update(stage="error", final=None)
             elif p["decision"] == "existing":
-                rec.update(stage="haiku", final=p["id"])
+                rec.update(stage="inbox", final=p["id"])
             elif p["decision"] == "unclear":
-                rec.update(stage="haiku-unclear", final=None)
+                rec.update(stage="inbox-unclear", final=None)
             else:
                 temp = f"T{len(proposals) + 1}"
                 proposals.append((temp, p["entry"], corpus_by_id[g], rec))
                 first_new[g] = temp
-                rec.update(stage="haiku", final=temp)
+                rec.update(stage="inbox", final=temp)
             recs.append(rec)
         read.append(path)
     if recs:
@@ -542,6 +542,22 @@ def next_phase(led: Ledger, st: dict, args) -> str:
     return led.phase
 
 
+def worker_model(worker: str | None) -> str:
+    """The model behind an inbox decision: workers from tools/sub_inbox.py name it (codex:gpt-6.1-terra@high w1);
+    the earlier waves were Claude Haiku subagents."""
+    w = str(worker or "")
+    if ":" in w.split(" ")[0]:
+        model = w.split(" ")[0].split(":", 1)[1].split("@")[0]
+        return {"claude-haiku-5-5": "Claude Haiku 5.5", "gpt-6.1-terra": "GPT-6.1-Terra",
+                "gpt-6.2-sol": "GPT-6.2-Sol"}.get(model, model)
+    return "Claude Haiku"
+
+
+def inbox_text(recs: list[dict]) -> str:
+    by_model = collections.Counter(worker_model(r.get("worker")) for r in recs if r["stage"] in ("haiku", "inbox"))
+    return ", ".join(f"{n:,} decided by {m}" for m, n in by_model.most_common()) or "0 decided by other models"
+
+
 def write_progress(led: Ledger, st: dict, total: int, started: dt.datetime, done_at_start: int, args, note: str = "") -> None:
     recs = led.records
     done = len({r["ghsa"] for r in recs if r["stage"] != "error"})
@@ -562,7 +578,7 @@ def write_progress(led: Ledger, st: dict, total: int, started: dt.datetime, done
         f"{rate:,.0f} per hour this run" + (f", about {(total - done) / rate:,.0f} hours to go" if rate > 0 else ""),
         f"- Registry: {len(led.entries) - len(new_entries)} starting entries + {len(new_entries):,} new",
         f"- Outcomes: {stages['savant']:,} decided by Savant, {stages['snap']:,} settled by Snap, "
-        f"{stages['haiku']:,} decided by Claude Haiku, {stages['unclear'] + stages['haiku-unclear']:,} too vague, "
+        f"{inbox_text(recs)}, {stages['unclear'] + stages['haiku-unclear'] + stages['inbox-unclear']:,} too vague, "
         f"{stages['error']:,} failed (retried on the next start)",
         f"- Last {st['window']} advisories Savant decided: {pct(st['new_rate'])} needed a new entry; "
         f"Snap's confident matches agreed with Savant {pct(st['snap_agree'])} of the time (n={st['snap_confident']})",

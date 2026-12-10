@@ -1,0 +1,1502 @@
+[
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C01",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M001",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C02",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Missing record defaults to an accepted value",
+   "mechanism": "A lookup for an absent record returns a default value that is also included in the set of valid authorization states. The caller treats the default as evidence that the record passed validation.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C03",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Verification results read from an unauthenticated source",
+   "mechanism": "A verifier accepts security results from a caller-supplied source without establishing that the source is the trusted system authority. Fabricated results are then treated as genuine verification.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C04",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C05",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Claimed length exceeds available input",
+   "mechanism": "A component uses an input-supplied length to copy data without checking it against the amount actually received. The copy can include adjacent memory in the response.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C06",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Premature success skips a security check",
+   "mechanism": "Control flow exits before a required security check while a prior success status remains set. The caller therefore receives success even though the required check did not run.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C07",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Uninitialized shared component can be claimed",
+   "mechanism": "A shared privileged component remains uninitialized and exposes an initialization operation to untrusted callers. A caller can claim its privileged role and exercise authority over the component relied on by other objects.",
+   "parent": "M024",
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C08",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Unauthenticated handshake sequence state enables message deletion",
+   "mechanism": "Sequence state used for integrity protection can be advanced by unauthenticated messages during a handshake and is carried into protected traffic. An intermediary can adjust that state before protection begins and remove later messages while preserving sequence alignment.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C09",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C10",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M018",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C11",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M022",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C12",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M022",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C13",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Untrusted token selects its verification algorithm",
+   "mechanism": "A verifier selects the verification algorithm from attacker-controlled token metadata without enforcing the algorithm expected for that token. This can disable signature verification or cause key material intended for one algorithm to be used under another.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C14",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M020",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C15",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M021",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C16",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M023",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C17",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M024",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C18",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Authorization redirect uses an unowned application scheme",
+   "mechanism": "An authorization response is delivered through a custom URL scheme that multiple applications can register. A different application can receive the response and use the authorization code.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C19",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M017",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C20",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M017",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C21",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M018",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C22",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C23",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C24",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C25",
+  "seconds": 1.9,
+  "batch_seconds": 46.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 1.0
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C51",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M002",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C52",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M009",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.9
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C53",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C54",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M003",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C55",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M004",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C56",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M004",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C57",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M015",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.97
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C58",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M006",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C59",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M008",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C60",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M008",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C61",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C62",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Identity matching and recovery delivery use different equivalence rules",
+   "mechanism": "An account lookup treats two addresses as equivalent, but a recovery message is sent to the supplied address rather than the stored address. An address that matches under the lookup rules can therefore route the recovery message elsewhere.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.96
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C63",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Recursive entity expansion exhausts resources",
+   "mechanism": "A parser expands nested entity references without sufficient limits. A small input can expand into a much larger representation and exhaust memory or CPU.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.96
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C64",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Predictable hash collisions amplify insertion work",
+   "mechanism": "A predictable hash function lets an attacker supply many keys that collide in one bucket. Repeated insertions then require increasingly long scans and consume disproportionate CPU.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.97
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C65",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Authentication cache key truncates credential input",
+   "mechanism": "An authentication cache key is derived from combined identity and credential fields using a function that ignores input beyond a fixed length. Long identity fields can cause part or all of the credential to be omitted from the effective key, allowing different credentials to match the same cached success.",
+   "parent": "M020",
+   "same_as": null,
+   "confidence": 0.96
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C66",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M015",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C67",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Shared certificate permits cross-protocol redirection",
+   "mechanism": "Different protocol servers share a certificate valid for the same domain. An intermediary redirects a connection intended for one protocol to another server, which completes the authenticated transport handshake and interprets the request under a different protocol.",
+   "parent": "M015",
+   "same_as": null,
+   "confidence": 0.94
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C68",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M017",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C69",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M018",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C70",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C71",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.91
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C72",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M019",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C73",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M020",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.96
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C74",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Prototype pollution influences child process environment",
+   "mechanism": "Attacker-controlled expressions set properties on object prototypes. Polluted properties become environment variables used when the application spawns a child process, influencing command execution.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.93
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C75",
+  "seconds": 1.8,
+  "batch_seconds": 44.8,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M024",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C76",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M024",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C77",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M024",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.88
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C78",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M009",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.96
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C79",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M016",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.97
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C80",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.91
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C81",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Identity lookup failure becomes privileged identity",
+   "mechanism": "A failed caller-identity lookup is treated as a privileged identity, allowing authorization to proceed under that identity.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.97
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C82",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Error code interpreted as Boolean success",
+   "mechanism": "A helper returns a negative error code, but its caller interprets every nonzero return value as success.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C83",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Comparison result narrowed into equality",
+   "mechanism": "A nonzero comparison result is stored in a narrower integer type and can become zero, which the caller interprets as equality.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C84",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Stale buffer flag changes write destination",
+   "mechanism": "A reused buffer retains a merge flag when a different page is attached. A later write uses the stale flag and modifies that page.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C85",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Speculative access leaks through cache state",
+   "mechanism": "A mispredicted branch permits speculative access beyond a bounds check. Although the speculative results are discarded, cache effects reveal information through timing.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C86",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Memory row disturbance changes protected data",
+   "mechanism": "Repeated access to memory rows causes electrical disturbance that flips bits in neighboring rows. Changes to memory-management metadata can undermine isolation.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C87",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Authorization flag omitted from signed data",
+   "mechanism": "A security-relevant flag is encrypted but not covered by the object's signature. A party able to decrypt and re-encrypt the object can alter the flag without invalidating the signature.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C88",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Forged response wins a weakly authenticated query race",
+   "mechanism": "A resolver accepts a response based on a guessed transaction identifier and port. Repeated attacker-triggered queries and competing forged responses can introduce replacement records into its cache.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C89",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Compromised build injects code into trusted releases",
+   "mechanism": "An attacker modifies a release build process to insert malicious code into distributed software. The resulting release is presented to consumers through the normal trusted distribution process.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C90",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": "C89",
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C91",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "External request duplicates an internal object binding",
+   "mechanism": "A client can request a name reserved for an automatically bound internal object, creating a second reference to it. Closing one binding frees the object while another reference remains.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.96
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C92",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Would-have-written length used as buffer length",
+   "mechanism": "A formatting function reports the length it would have written after truncation, and the caller uses that value as the number of bytes to send from the actual buffer.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C93",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Request path escapes intended file directory",
+   "mechanism": "A server reads a file using a request-supplied path that can contain parent-directory segments, allowing the resolved path to escape the intended directory.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C94",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Unverified account merged with verified identity",
+   "mechanism": "An account created with an unverified email is merged with a later single-sign-on identity sharing that email. The original account's attacker-controlled password remains valid.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C95",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Dangling domain alias points to claimable resource",
+   "mechanism": "A domain alias continues to point to a deleted hosting resource whose name can be claimed by another party. The new claimant can serve content under the aliased domain.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C96",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Early-exit signature comparison leaks matching prefix",
+   "mechanism": "Signature verification compares values with an operation that stops at the first differing byte. Timing therefore depends on how much of the supplied value matches.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C97",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Insufficient entropy makes private keys enumerable",
+   "mechanism": "Private keys are derived from a source with too few possible states, making the resulting key space feasible to enumerate.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C98",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": "C97",
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C99",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Reentrancy guards use separate locks across functions",
+   "mechanism": "Functions intended to share a reentrancy guard instead receive separate lock slots. A call in one protected function can re-enter another protected function.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C100",
+  "seconds": 3.4,
+  "batch_seconds": 84.6,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Unsigned negotiation choice enables cryptographic downgrade",
+   "mechanism": "A key-exchange signature does not bind the negotiated cipher suite. An intermediary can alter the negotiation to select weak parameters that the client accepts.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C26",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Private response cached under a static-looking path",
+   "mechanism": "A cache classifies a response as public based on the request path, while the application ignores part of that path and returns private content. The private response can then be retrieved from the shared cache.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C27",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M021",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C28",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Copy-on-write protection defeated by a memory race",
+   "mechanism": "A race in copy-on-write handling for private mappings permits a write to affect an underlying file that the process can only read.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.78
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C29",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Cancellation releases a limit while work continues",
+   "mechanism": "Cancelling a request removes it from a concurrency limit even though work already started for it continues. Repeated creation and cancellation can therefore cause much more work than the limit permits.",
+   "parent": "M011",
+   "same_as": null,
+   "confidence": 0.96
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C30",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Catastrophic regular expression backtracking",
+   "mechanism": "A regular expression can take excessive CPU time when matching certain inputs because its matching process backtracks catastrophically.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.97
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C31",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C32",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C33",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M007",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C34",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Predictable cryptographic input permits probabilistic authentication",
+   "mechanism": "A fixed initialization vector and a chosen all-zero challenge make all-zero credentials valid for a fraction of session keys. Repeated attempts can therefore authenticate without the secret.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C35",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M010",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C36",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Privileged component forwards an untrusted nested action",
+   "mechanism": "A component accepts an action supplied inside an untrusted caller's request and executes it using the component's own identity. The caller can thereby reach interfaces or resources unavailable directly.",
+   "parent": "M024",
+   "same_as": null,
+   "confidence": 0.96
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C37",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Recursive merge mutates a shared prototype",
+   "mechanism": "A recursive merge follows attacker-supplied property paths into a shared prototype. Properties added there can affect unrelated objects that inherit from it.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C38",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "M002",
+   "name": null,
+   "mechanism": null,
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.85
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C39",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Truncated action selector collision reaches a privileged operation",
+   "mechanism": "A privileged intermediary selects a function using a truncated hash of an attacker-controlled method name. A different name with the same selector can dispatch to a privileged function under the intermediary's authority.",
+   "parent": "M024",
+   "same_as": null,
+   "confidence": 0.94
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C40",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Recovery secret delivered to multiple supplied recipients",
+   "mechanism": "An account recovery request accepts multiple recipient addresses and sends the same recovery link to them, including an address not belonging to the account being recovered.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.96
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C41",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Archive entry escapes extraction directory",
+   "mechanism": "An extractor joins an untrusted archive entry name to a destination without ensuring the resulting path remains within that destination. Traversal components can direct writes outside it.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C42",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Repeated non-idempotent normalization changes identity",
+   "mechanism": "An identifier is normalized for a uniqueness check and normalized again in a later operation, but the normalization is not idempotent. The later value can identify a different existing account.",
+   "parent": "M009",
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C43",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Application replacement based on an unbound identifier",
+   "mechanism": "An operating system treats an application identifier as sufficient to identify a replacement application across distribution channels. An attacker-controlled replacement with the same identifier gains access to the original application's local data.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.95
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C44",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Public package shadows a private dependency",
+   "mechanism": "A dependency resolver considers packages with the same name from private and public registries and selects a higher version from the public registry. An attacker who can publish the matching public name can cause their package to be installed and executed.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C45",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Unauthenticated padding exposes a decryption oracle",
+   "mechanism": "A receiver distinguishes whether modified ciphertext has acceptable padding when that padding is not authenticated. Repeated observations can reveal secret plaintext.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.96
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C46",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Replay reinstalls a key and resets its nonce",
+   "mechanism": "A retransmittable handshake message causes an already installed session key to be installed again and its packet nonce reset. Replay can therefore produce nonce reuse under the same key.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C47",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "External call reenters before a balance update",
+   "mechanism": "A withdrawal transfers control to a recipient before updating the recorded balance. The recipient can reenter the withdrawal while each invocation still observes the old balance.",
+   "parent": "M023",
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C48",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Collateral valuation uses a manipulable market price",
+   "mechanism": "A lending system values collateral using a price from a thin market that an attacker can move. Inflating that price raises borrowing capacity without a corresponding increase in reliable collateral value.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.97
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C49",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Trusted elliptic-curve key comparison omits curve parameters",
+   "mechanism": "A trust check compares an elliptic-curve public key value with a trusted key but omits the curve parameters. An attacker-controlled generator can make a chosen private key correspond to the same public key value under different parameters.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.98
+  }
+ },
+ {
+  "model": "codex:gpt-6.1-terra@high (prompt v1)",
+  "case": "C50",
+  "seconds": 5.1,
+  "batch_seconds": 127.2,
+  "cost": null,
+  "parsed": {
+   "maps_to": "new",
+   "name": "Recovery link origin derived from an untrusted host",
+   "mechanism": "A password recovery link uses the request's host value as its origin. An attacker can cause a victim's recovery email to contain a link to an attacker-controlled destination and receive the token when the victim follows it.",
+   "parent": null,
+   "same_as": null,
+   "confidence": 0.99
+  }
+ }
+]
