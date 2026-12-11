@@ -5,7 +5,7 @@ Each build round merges only the entries written in that round, so two rounds ca
 under different words, and nothing during the build compares them. Finding those pairs needs every entry side by
 side: a duplicate can sit anywhere in the registry, share no CWE with its twin, and use none of its words. This
 script sends the whole registry, every field of every entry except the instance lists, in one request (about 1.2M
-input tokens at 2,900 entries, inside Savant's 4M context) and asks for:
+input tokens at 3,100 entries, inside Savant's 4M context) and asks for:
   - groups of entries that describe the same root mechanism at the same level of detail, with the one to keep;
   - entries whose "parent" should be a different, broader entry.
 

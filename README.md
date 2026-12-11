@@ -27,13 +27,15 @@ build doesn't retrieve: Savant reads the whole registry every time.
 
 - **Every decision sees every entry.** Each Savant call (`tools/ingest.py`, `subq-savant-1.4`, max reasoning) gets
   one advisory and the name and mechanism of every registry entry: a 289k-token prompt at 2,938 entries, growing by
-  about 100 tokens per new entry, with room for 20,000 entries. Savant decides whether the advisory maps to an
-  existing entry, needs a new one (possibly under a broader `parent`), or is too vague, and writes new entries in
-  target-independent terms. Ten calls run in parallel, and one more Savant call per round merges new entries from
-  that round that describe the same mechanism. Savant wrote 2,689 of the first 2,914 new entries.
+  about 100 tokens per new entry, with room for 20,000 entries. (The limit was 3,000 at first: for about two
+  rounds after the registry passed it, rounds 74 and 75, Savant saw a CWE-ranked 3,000 of up to 3,096 entries.)
+  Savant decides whether the advisory maps to an existing entry, needs a new one (possibly under a broader
+  `parent`), or is too vague, and writes new entries in target-independent terms. Up to ten calls run in parallel,
+  and one more Savant call per round merges new entries from that round that describe the same mechanism. Savant
+  wrote 2,847 of the first 3,072 new entries.
 - **Consolidation reads the whole registry in full, in one request.** Per-round merging can't catch the same
-  mechanism written in two different rounds. `tools/consolidate.py` sends every field of every entry (about 1.1M
-  tokens at 2,938 entries) in one request and asks for groups of duplicates and wrong parents. Its report,
+  mechanism written in two different rounds. `tools/consolidate.py` sends every field of every entry (about 1.2M
+  tokens at 3,096 entries) in one request and asks for groups of duplicates and wrong parents. Its report,
   `ledger/consolidation.md`, also counts the groups a 200k-token model reading the registry in pieces, or a
   CWE-filtered shortlist, would have missed. It suggests; it doesn't change the registry.
 - **Snap does the easy matches, and Savant checks it.** SubQ Snap 1.3 picks the closest of up to 2,400 entries in
@@ -41,7 +43,7 @@ build doesn't retrieve: Savant reads the whole registry every time.
   recorded (phase A). Once fewer than 30% of advisories need a new entry and Savant agrees with 95% of Snap's
   confident matches (confidence 0.85 or more), the build lets Snap settle those (phase B); Savant still decides a
   10% sample of them and everything else, and the build goes back to phase A if agreement falls below 90%. The
-  switch happened on its own at round 34; since then Savant has agreed with 71 of the 75 matches it audited.
+  switch happened on its own at round 34; since then Savant has agreed with 71 of the 77 matches it audited.
 - **Other models.** Claude Haiku and GPT workers running on the author's own subscriptions (`tools/sub_inbox.py`)
   took batches from the end of the queue. They see at most 3,000 entries, a CWE-ranked shortlist once the
   registry is larger; Savant still sees all of it.
@@ -50,8 +52,8 @@ build doesn't retrieve: Savant reads the whole registry every time.
   score close to Savant on it (Savant 1.4 at max effort: 95/100). What the build depends on is reading thousands of
   entries at once, which the benchmark doesn't test.
 
-Counts are in `ledger/progress.md`, updated every round. At round 71 (December 11): 12,933 of 33,448 advisories,
-2,914 new entries, 1.42B Savant input tokens ($160 at SubQ's list price; free during the preview).
+Counts are in `ledger/progress.md`, updated every round. At round 74 (December 11): 13,520 of 33,448 advisories,
+3,072 new entries, 1.59B Savant input tokens ($178 at SubQ's list price; free during the preview).
 
 ## Running on GitHub Actions
 
