@@ -1,0 +1,152 @@
+{
+ "when": "2026-12-11 22:52 UTC",
+ "round": 75,
+ "entries": 3142,
+ "prompt_tokens": 1334942,
+ "attempts": 1,
+ "tokens_in": 1334942,
+ "tokens_out": 15386,
+ "seconds": 1270.6,
+ "effort": "high",
+ "chunks": 7,
+ "chunk_tokens": 200000,
+ "groups_split_across_chunks": 5,
+ "groups_with_no_shared_cwe": 3,
+ "groups_spanning_rounds": 7,
+ "duplicates": [
+  {
+   "ids": [
+    "N00924",
+    "N01372",
+    "N01401"
+   ],
+   "keep": "N00924",
+   "why": "Both interpolate caller values unquoted into a shell command string."
+  },
+  {
+   "ids": [
+    "N00736",
+    "N02109"
+   ],
+   "keep": "N00736",
+   "why": "Both check a path, then reopen it by name, allowing a symlink swap."
+  },
+  {
+   "ids": [
+    "N00861",
+    "N02153"
+   ],
+   "keep": "N02153",
+   "why": "Both are prefix containment checks bypassed by a sibling sharing the base's name prefix."
+  },
+  {
+   "ids": [
+    "N01082",
+    "N01433"
+   ],
+   "keep": "N01433",
+   "why": "Both free a shared buffer during self-aliased mutation, leaving source pointers dangling."
+  },
+  {
+   "ids": [
+    "N01094",
+    "N01245"
+   ],
+   "keep": "N01094",
+   "why": "Both mishandle drive-relative paths so validation and filesystem resolution disagree."
+  },
+  {
+   "ids": [
+    "N01115",
+    "N03049"
+   ],
+   "keep": "N01115",
+   "why": "Both return a raw pointer after releasing the only owning reference."
+  },
+  {
+   "ids": [
+    "N02266",
+    "N03096"
+   ],
+   "keep": "N03096",
+   "why": "Both index fixed shape offsets without validating rank or extent first."
+  }
+ ],
+ "reparent": [],
+ "dropped": {
+  "re-parentings that name unknown ids or change nothing": 2
+ },
+ "raw": {
+  "duplicates": [
+   {
+    "ids": [
+     "N00861",
+     "N02153"
+    ],
+    "keep": "N02153",
+    "why": "Both are prefix containment checks bypassed by a sibling sharing the base's name prefix."
+   },
+   {
+    "ids": [
+     "N01082",
+     "N01433"
+    ],
+    "keep": "N01433",
+    "why": "Both free a shared buffer during self-aliased mutation, leaving source pointers dangling."
+   },
+   {
+    "ids": [
+     "N01094",
+     "N01245"
+    ],
+    "keep": "N01094",
+    "why": "Both mishandle drive-relative paths so validation and filesystem resolution disagree."
+   },
+   {
+    "ids": [
+     "N01115",
+     "N03049"
+    ],
+    "keep": "N01115",
+    "why": "Both return a raw pointer after releasing the only owning reference."
+   },
+   {
+    "ids": [
+     "N00924",
+     "N01372",
+     "N01401"
+    ],
+    "keep": "N00924",
+    "why": "Both interpolate caller values unquoted into a shell command string."
+   },
+   {
+    "ids": [
+     "N02266",
+     "N03096"
+    ],
+    "keep": "N03096",
+    "why": "Both index fixed shape offsets without validating rank or extent first."
+   },
+   {
+    "ids": [
+     "N00736",
+     "N02109"
+    ],
+    "keep": "N00736",
+    "why": "Both check a path, then reopen it by name, allowing a symlink swap."
+   }
+  ],
+  "reparent": [
+   {
+    "id": "N01534",
+    "parent": "M010",
+    "why": "Empty code is a degenerate input that makes second-factor verification pass."
+   },
+   {
+    "id": "N02779",
+    "parent": "M010",
+    "why": "Empty key is a degenerate input that makes MAC verification pass."
+   }
+  ]
+ }
+}
