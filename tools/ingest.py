@@ -51,7 +51,9 @@ NEW = "new"
 SNAP_OPTIONS = 2400  # SubQ allows 2,500 options in one choice question
 SAVANT_TIMEOUT = 420  # seconds to wait for one answer; most take under two minutes, and a round waits for its slowest
 WRITE_BUDGET = 900  # seconds for one advisory, retries included; past that it fails and is retried on the next start
-SAVANT_INDEX = 3000  # registry entries shown to Savant per call, about 200k input tokens at most
+# registry entries shown to Savant per call: about 100 input tokens each (2,938 entries made a 289k-token prompt),
+# so 20,000 is about 2M tokens, half of Savant's 4M context. Past it, a CWE-ranked shortlist (see shortlist()).
+SAVANT_INDEX = 20000
 BASE_REGISTRY = pathlib.Path(__file__).resolve().parent / "base_registry.yaml"  # the hand-written starting entries
 ATTRIBUTION = ("Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
                "Claude-Session: https://claude.ai/code/session_01CSZBUDuy1jUsCoEL6kk7tV")
