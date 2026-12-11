@@ -16,6 +16,8 @@ It only reports; it never changes the registry. Output, next to the registry:
 As in ingest.py, the registry's instance lists are never sent, because some reference findings that are not public.
 
 Usage: python -I tools/consolidate.py [--ledger ledger] [--effort high] [--dry-run]
+Needs SUBQ_API_KEY in the environment (or a proxy that adds it), like ingest.py. Savant allows 10 calls at once,
+so run it with the build paused or started with --workers 9.
 """
 
 import argparse
@@ -214,7 +216,7 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv)
 
     ledger = pathlib.Path(args.ledger)
-    reg = json.loads((ledger / "registry.json").read_text())
+    reg = json.loads((ledger / "registry.json").read_text(encoding="utf-8"))
     entries = reg["entries"]
     by_id = {e["id"]: e for e in entries}
     prompt = PROMPT.format(n=len(entries), rounds=reg.get("round", "?"),
@@ -222,7 +224,7 @@ def main(argv: list[str] | None = None) -> None:
     estimate = round(len(prompt) / CHARS_PER_TOKEN)
     print(f"{len(entries):,} entries, {len(prompt):,} characters, about {estimate:,} input tokens", flush=True)
     if args.dry_run:
-        (ledger / "consolidation_prompt.txt").write_text(prompt)
+        (ledger / "consolidation_prompt.txt").write_text(prompt, encoding="utf-8")
         print(f"Prompt written to {ledger / 'consolidation_prompt.txt'}")
         return
     if estimate > MAX_TOKENS_IN:
@@ -237,8 +239,8 @@ def main(argv: list[str] | None = None) -> None:
             "prompt_tokens": res["prompt_tokens"], "attempts": res["attempts"], "tokens_in": res["tokens_in"],
             "tokens_out": res["tokens_out"], "seconds": res["seconds"], "effort": res["effort"]}
     (ledger / "consolidation.json").write_text(json.dumps(
-        {**meta, **blind, **checked, "raw": res["answer"]}, indent=1, ensure_ascii=False))
-    (ledger / "consolidation.md").write_text(report(meta, checked, blind, by_id))
+        {**meta, **blind, **checked, "raw": res["answer"]}, indent=1, ensure_ascii=False), encoding="utf-8")
+    (ledger / "consolidation.md").write_text(report(meta, checked, blind, by_id), encoding="utf-8")
     print(f"{len(checked['duplicates'])} duplicate groups, {len(checked['reparent'])} re-parentings; "
           f"{res['prompt_tokens']:,} tokens in one prompt, {res['seconds'] / 60:.1f} min. "
           f"Report: {ledger / 'consolidation.md'}")
