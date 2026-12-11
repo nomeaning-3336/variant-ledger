@@ -523,9 +523,13 @@ def apply(led: Ledger, recs: list[dict], new_entries: list[dict]) -> None:
 
 
 def window_stats(led: Ledger, args) -> dict:
-    decided = [r for r in led.records if r["stage"] in ("savant", "unclear")][-600:]
-    confident = [r for r in decided if r["snap"].get("choice") not in (None, NEW)
-                 and (r["snap"].get("confidence") or 0) >= args.skip_at]
+    """The new-entry rate is measured over the last 600 advisories Savant decided. Snap's agreement is measured over
+    the last 100 of its confident matches that Savant also decided, however far back: in phase B only the audited
+    sample reaches Savant, so a 600-advisory window holds a handful of them, never the 50 a phase change needs."""
+    savant_decided = [r for r in led.records if r["stage"] in ("savant", "unclear")]
+    decided = savant_decided[-600:]
+    confident = [r for r in savant_decided if r["snap"].get("choice") not in (None, NEW)
+                 and (r["snap"].get("confidence") or 0) >= args.skip_at][-100:]
     return {
         "window": len(decided),
         "new_rate": sum(r["savant"].get("decision") == "new" for r in decided) / len(decided) if decided else None,
@@ -583,7 +587,7 @@ def write_progress(led: Ledger, st: dict, total: int, started: dt.datetime, done
         f"{inbox_text(recs)}, {stages['unclear'] + stages['haiku-unclear'] + stages['inbox-unclear']:,} too vague, "
         f"{stages['error']:,} failed (retried on the next start)",
         f"- Last {st['window']} advisories Savant decided: {pct(st['new_rate'])} needed a new entry; "
-        f"Snap's confident matches agreed with Savant {pct(st['snap_agree'])} of the time (n={st['snap_confident']})",
+        f"Savant agreed with {pct(st['snap_agree'])} of the last {st['snap_confident']} confident Snap matches it also decided",
         f"- Savant tokens: {tin / 1e6:,.1f}M in, {tout / 1e6:,.1f}M out "
         f"(${tin / 1e6 * 0.10 + tout / 1e6 * 0.50:,.2f} at list price; SubQ lists it as free until December 13)",
         f"- Stops at {args.until} UTC, or when a file named STOP is created in this folder", "",
