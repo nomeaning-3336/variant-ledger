@@ -1,5 +1,5 @@
 {
- "round": 68,
+ "round": 69,
  "entries": [
   {
    "id": "M001",
@@ -97,7 +97,7 @@
     "intersect that range with every downstream consumer's special values"
    ],
    "proof": "control = adjacent value rejected; attack = special value reached and acted on",
-   "count": 41,
+   "count": 42,
    "examples": [
     "GHSA-rcf8-g8jv-vg6p",
     "GHSA-mr6r-mvw4-736g",
@@ -303,10 +303,11 @@
     "list every limit per layer for the same data; test values between consecutive limits"
    ],
    "proof": "attack = a value between the limits triggers the inner failure path with security effect",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-f3wc-3vxv-xmvr",
-    "GHSA-pqf5-4pqq-29f5"
+    "GHSA-pqf5-4pqq-29f5",
+    "GHSA-pm3x-jrhh-qcr7"
    ]
   },
   {
@@ -422,7 +423,7 @@
     "repeat a request with an identifier belonging to a second test account"
    ],
    "proof": "control = own object succeeds and a random nonexistent id fails; attack = the other account's object succeeds",
-   "count": 286,
+   "count": 290,
    "examples": [
     "GHSA-f372-9rcj-8w2c",
     "GHSA-c36x-h252-g9x2",
@@ -449,7 +450,7 @@
     "list every server-side fetch and how its destination is chosen and validated (including redirects and DNS rebinding)"
    ],
    "proof": "attack = the server returns or acts on data from an internal-only address",
-   "count": 122,
+   "count": 126,
    "examples": [
     "GHSA-x92v-xv3x-9v29",
     "GHSA-26hw-262c-g9gc",
@@ -475,7 +476,7 @@
     "trace untrusted inputs to every interpreter, template, lookup or deserializer they can reach"
    ],
    "proof": "control = plain data is treated as data; attack = an interpreter construct is executed",
-   "count": 350,
+   "count": 352,
    "examples": [
     "GHSA-58vj-cv5w-v4v6",
     "GHSA-58x9-vjvp-6mx8",
@@ -578,7 +579,7 @@
     "find check-then-act sequences without locks or transactions; send concurrent requests"
    ],
    "proof": "control = sequential requests are limited correctly; attack = concurrent requests exceed the limit",
-   "count": 38,
+   "count": 40,
    "examples": [
     "H1-1293377",
     "H1-119354",
@@ -644,7 +645,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-4qcx-jx49-6qrh",
-   "count": 367,
+   "count": 381,
    "examples": [
     "GHSA-4qcx-jx49-6qrh",
     "GHSA-6x8c-mvpv-5366",
@@ -755,12 +756,13 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-gj84-924c-48fx",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-gj84-924c-48fx",
     "H1-300181",
     "GHSA-525j-hqq2-66r4",
-    "GHSA-62g2-m955-v383"
+    "GHSA-62g2-m955-v383",
+    "GHSA-vv4j-m4vr-f3g6"
    ]
   },
   {
@@ -1276,7 +1278,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-j828-28rj-hfhp",
-   "count": 97,
+   "count": 101,
    "examples": [
     "GHSA-j828-28rj-hfhp",
     "GHSA-8fg9-p83m-x5pq",
@@ -1623,7 +1625,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-vq8p-m3wm-gv5f",
-   "count": 20,
+   "count": 21,
    "examples": [
     "GHSA-vq8p-m3wm-gv5f",
     "GHSA-28xm-prxc-5866",
@@ -1701,7 +1703,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-45m3-398w-m2m9",
-   "count": 9,
+   "count": 10,
    "examples": [
     "GHSA-45m3-398w-m2m9",
     "GHSA-7m55-2hr4-pw78",
@@ -1779,7 +1781,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-w48j-pp7j-fj55",
-   "count": 9,
+   "count": 10,
    "examples": [
     "GHSA-w48j-pp7j-fj55",
     "GHSA-8qpj-27x8-pwpq",
@@ -1855,7 +1857,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-jr2x-6qf6-q5mc",
-   "count": 10,
+   "count": 11,
    "examples": [
     "GHSA-jr2x-6qf6-q5mc",
     "GHSA-x5cp-9pcf-pp3h",
@@ -1893,7 +1895,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-hhx9-57xq-r5rw",
-   "count": 83,
+   "count": 85,
    "examples": [
     "GHSA-hhx9-57xq-r5rw",
     "GHSA-4vjr-hfpp-2m7w",
@@ -2258,7 +2260,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-73x3-8mrg-5r93",
-   "count": 446,
+   "count": 448,
    "examples": [
     "GHSA-73x3-8mrg-5r93",
     "GHSA-p9qw-fh38-x37f",
@@ -2446,7 +2448,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-gggm-66rh-pp98",
-   "count": 9,
+   "count": 11,
    "examples": [
     "GHSA-gggm-66rh-pp98",
     "GHSA-72fw-cqh5-f324",
@@ -2483,7 +2485,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-fmxq-v8mg-qh25",
-   "count": 183,
+   "count": 184,
    "examples": [
     "GHSA-fmxq-v8mg-qh25",
     "GHSA-f5ch-36rg-vfcc",
@@ -2593,7 +2595,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-rmff-f8w9-c9rm",
-   "count": 10,
+   "count": 12,
    "examples": [
     "GHSA-rmff-f8w9-c9rm",
     "GHSA-c7fw-cr3w-wvfc",
@@ -2633,7 +2635,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-v7xh-h48c-xw5f",
-   "count": 26,
+   "count": 27,
    "examples": [
     "GHSA-v7xh-h48c-xw5f",
     "GHSA-hm5p-x4rq-38w4",
@@ -3789,7 +3791,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-3x9g-8vmp-wqvf",
-   "count": 27,
+   "count": 28,
    "examples": [
     "GHSA-3x9g-8vmp-wqvf",
     "GHSA-9jh5-qf84-x6pr",
@@ -4015,7 +4017,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-j3g3-5qv5-52mj",
-   "count": 29,
+   "count": 30,
    "examples": [
     "GHSA-j3g3-5qv5-52mj",
     "GHSA-cxqw-vjcr-gp5g",
@@ -4273,7 +4275,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-p8c3-7rj8-q963",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-p8c3-7rj8-q963",
     "GHSA-wchh-9x6h-7f6p",
@@ -4312,7 +4314,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-fgmr-vx7c-5wj6",
-   "count": 17,
+   "count": 18,
    "examples": [
     "GHSA-fgmr-vx7c-5wj6",
     "H1-240958",
@@ -4425,7 +4427,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-g7f6-rxc4-qhph",
-   "count": 13,
+   "count": 14,
    "examples": [
     "GHSA-g7f6-rxc4-qhph",
     "H1-223363",
@@ -4465,7 +4467,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-3q6q-26vg-v97x",
-   "count": 9,
+   "count": 10,
    "examples": [
     "GHSA-3q6q-26vg-v97x",
     "H1-1892200",
@@ -4765,7 +4767,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-335x-5wcm-8jv2",
-   "count": 6,
+   "count": 7,
    "examples": [
     "GHSA-335x-5wcm-8jv2",
     "H1-1543159",
@@ -4954,7 +4956,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-vxg7-f2jj-jmqm",
-   "count": 14,
+   "count": 15,
    "examples": [
     "GHSA-vxg7-f2jj-jmqm",
     "GHSA-wcvc-rhfj-997g",
@@ -6108,7 +6110,7 @@
    "status": "candidate",
    "created_round": 5,
    "source": "GHSA-2pwh-52h7-7j84",
-   "count": 16,
+   "count": 17,
    "examples": [
     "GHSA-2pwh-52h7-7j84",
     "GHSA-cr3q-658v-qv3x",
@@ -6360,7 +6362,7 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-8mh7-phf8-xgfm",
-   "count": 84,
+   "count": 85,
    "examples": [
     "GHSA-8mh7-phf8-xgfm",
     "GHSA-jj54-r8gm-2fcf",
@@ -6599,12 +6601,13 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-qq5c-677p-737q",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-qq5c-677p-737q",
     "H1-107213",
     "GHSA-6rw3-3whw-jvjj",
-    "GHSA-qhrr-grqp-6x2g"
+    "GHSA-qhrr-grqp-6x2g",
+    "GHSA-xm59-rqc7-hhvf"
    ]
   },
   {
@@ -6899,7 +6902,7 @@
    "status": "candidate",
    "created_round": 7,
    "source": "GHSA-5528-5vmv-3xc2",
-   "count": 13,
+   "count": 15,
    "examples": [
     "GHSA-5528-5vmv-3xc2",
     "H1-221286",
@@ -7013,7 +7016,7 @@
    "status": "candidate",
    "created_round": 7,
    "source": "GHSA-h956-rh7x-ppgj",
-   "count": 5,
+   "count": 7,
    "examples": [
     "GHSA-h956-rh7x-ppgj",
     "GHSA-g2jx-37x6-6438",
@@ -8085,7 +8088,7 @@
    "status": "candidate",
    "created_round": 8,
    "source": "GHSA-4hq8-v42x-9wx3",
-   "count": 46,
+   "count": 48,
    "examples": [
     "GHSA-4hq8-v42x-9wx3",
     "GHSA-8pwx-j4r6-5v38",
@@ -8153,7 +8156,7 @@
    "status": "candidate",
    "created_round": 8,
    "source": "GHSA-jp55-vvmf-63mv",
-   "count": 95,
+   "count": 97,
    "examples": [
     "GHSA-jp55-vvmf-63mv",
     "GHSA-r726-vmfq-j9j3",
@@ -8187,7 +8190,7 @@
    "status": "candidate",
    "created_round": 8,
    "source": "GHSA-38gf-rh2w-gmj7",
-   "count": 80,
+   "count": 82,
    "examples": [
     "GHSA-38gf-rh2w-gmj7",
     "GHSA-4j9x-g4x8-vcmf",
@@ -8256,7 +8259,7 @@
    "status": "candidate",
    "created_round": 8,
    "source": "GHSA-pqhp-25j4-6hq9",
-   "count": 29,
+   "count": 31,
    "examples": [
     "GHSA-pqhp-25j4-6hq9",
     "H1-390499",
@@ -8498,7 +8501,7 @@
    "status": "candidate",
    "created_round": 9,
    "source": "GHSA-2q8v-qx2x-hxjx",
-   "count": 76,
+   "count": 77,
    "examples": [
     "GHSA-2q8v-qx2x-hxjx",
     "GHSA-8h6h-x5pq-56fq",
@@ -8766,7 +8769,7 @@
    "status": "candidate",
    "created_round": 9,
    "source": "GHSA-p279-2cqp-84jg",
-   "count": 191,
+   "count": 193,
    "examples": [
     "GHSA-p279-2cqp-84jg",
     "GHSA-5qw8-f2g9-ff29",
@@ -8902,7 +8905,7 @@
    "status": "candidate",
    "created_round": 10,
    "source": "GHSA-xxrg-mg63-qfpj",
-   "count": 91,
+   "count": 92,
    "examples": [
     "GHSA-xxrg-mg63-qfpj",
     "H1-82725",
@@ -9276,11 +9279,12 @@
    "status": "candidate",
    "created_round": 10,
    "source": "GHSA-rj4c-r689-cm87",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-rj4c-r689-cm87",
     "GHSA-jg3h-pv7c-4f9c",
-    "GHSA-ffp7-56pq-64mr"
+    "GHSA-ffp7-56pq-64mr",
+    "GHSA-5rff-8f7c-8jmw"
    ]
   },
   {
@@ -9526,7 +9530,7 @@
    "status": "candidate",
    "created_round": 10,
    "source": "GHSA-v42f-v8xc-j435",
-   "count": 9,
+   "count": 10,
    "examples": [
     "GHSA-v42f-v8xc-j435",
     "H1-859962",
@@ -10185,12 +10189,13 @@
    "status": "candidate",
    "created_round": 11,
    "source": "GHSA-jcr6-4frq-9gjj",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-jcr6-4frq-9gjj",
     "GHSA-pmcv-mgcf-rvxg",
     "GHSA-h6xm-c6r4-vmwf",
-    "GHSA-q669-2vfg-cxcg"
+    "GHSA-q669-2vfg-cxcg",
+    "GHSA-f7qj-v3vp-4856"
    ]
   },
   {
@@ -11013,7 +11018,7 @@
    "status": "candidate",
    "created_round": 12,
    "source": "H1-229511",
-   "count": 38,
+   "count": 39,
    "examples": [
     "H1-229511",
     "H1-1173684",
@@ -11692,7 +11697,7 @@
    "status": "candidate",
    "created_round": 13,
    "source": "H1-105991",
-   "count": 17,
+   "count": 18,
    "examples": [
     "H1-105991",
     "H1-147388",
@@ -12065,7 +12070,7 @@
    "status": "candidate",
    "created_round": 13,
    "source": "H1-947946",
-   "count": 74,
+   "count": 75,
    "examples": [
     "H1-947946",
     "H1-1566758",
@@ -16877,7 +16882,7 @@
    "status": "candidate",
    "created_round": 18,
    "source": "H1-819863",
-   "count": 10,
+   "count": 11,
    "examples": [
     "H1-819863",
     "H1-418823",
@@ -17058,7 +17063,7 @@
    "status": "candidate",
    "created_round": 19,
    "source": "H1-403417",
-   "count": 6,
+   "count": 7,
    "examples": [
     "H1-403417",
     "H1-422944",
@@ -17978,7 +17983,7 @@
    "status": "candidate",
    "created_round": 19,
    "source": "H1-1200647",
-   "count": 6,
+   "count": 7,
    "examples": [
     "H1-1200647",
     "H1-2039464",
@@ -19361,7 +19366,7 @@
    "status": "candidate",
    "created_round": 20,
    "source": "H1-14127",
-   "count": 16,
+   "count": 17,
    "examples": [
     "H1-14127",
     "H1-243865",
@@ -25933,12 +25938,13 @@
    "status": "candidate",
    "created_round": 23,
    "source": "H1-239503",
-   "count": 4,
+   "count": 5,
    "examples": [
     "H1-239503",
     "H1-145306",
     "H1-1178239",
-    "GHSA-44cc-43rp-5947"
+    "GHSA-44cc-43rp-5947",
+    "GHSA-r9pv-5rpp-vm8g"
    ]
   },
   {
@@ -27019,7 +27025,7 @@
    "status": "candidate",
    "created_round": 24,
    "source": "H1-1889161",
-   "count": 11,
+   "count": 12,
    "examples": [
     "H1-1889161",
     "H1-202177",
@@ -27101,7 +27107,7 @@
    "status": "candidate",
    "created_round": 24,
    "source": "H1-2146691",
-   "count": 8,
+   "count": 9,
    "examples": [
     "H1-2146691",
     "H1-1886139",
@@ -29378,7 +29384,7 @@
    "status": "candidate",
    "created_round": 25,
    "source": "H1-231805",
-   "count": 7,
+   "count": 8,
    "examples": [
     "H1-231805",
     "H1-185833",
@@ -33351,11 +33357,13 @@
    "status": "candidate",
    "created_round": 27,
    "source": "H1-360727",
-   "count": 3,
+   "count": 5,
    "examples": [
     "H1-360727",
     "GHSA-x3q2-h9hx-4r4j",
-    "GHSA-5gxc-fxcr-9326"
+    "GHSA-5gxc-fxcr-9326",
+    "GHSA-6h7f-qwqm-35pp",
+    "GHSA-x4w5-r546-x9qh"
    ]
   },
   {
@@ -34661,11 +34669,12 @@
    "status": "candidate",
    "created_round": 28,
    "source": "H1-159696",
-   "count": 3,
+   "count": 4,
    "examples": [
     "H1-159696",
     "GHSA-jqpv-jm4m-86j9",
-    "GHSA-hxjf-h2mh-r6hj"
+    "GHSA-hxjf-h2mh-r6hj",
+    "GHSA-ghpq-vjxw-ch5w"
    ]
   },
   {
@@ -34701,11 +34710,12 @@
    "status": "candidate",
    "created_round": 28,
    "source": "H1-44146",
-   "count": 3,
+   "count": 4,
    "examples": [
     "H1-44146",
     "H1-251918",
-    "H1-766205"
+    "H1-766205",
+    "GHSA-24fg-p96v-hxh8"
    ]
   },
   {
@@ -35070,7 +35080,7 @@
    "status": "candidate",
    "created_round": 28,
    "source": "H1-308721",
-   "count": 9,
+   "count": 10,
    "examples": [
     "H1-308721",
     "H1-453820",
@@ -35622,7 +35632,7 @@
    "status": "candidate",
    "created_round": 29,
    "source": "H1-142940",
-   "count": 9,
+   "count": 10,
    "examples": [
     "H1-142940",
     "H1-697959",
@@ -36755,7 +36765,7 @@
    "status": "candidate",
    "created_round": 29,
    "source": "H1-737",
-   "count": 7,
+   "count": 8,
    "examples": [
     "H1-737",
     "H1-837729",
@@ -38982,9 +38992,10 @@
    "status": "candidate",
    "created_round": 31,
    "source": "H1-149268",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-149268"
+    "H1-149268",
+    "GHSA-fq23-g58m-799r"
    ]
   },
   {
@@ -39451,12 +39462,13 @@
    "status": "candidate",
    "created_round": 31,
    "source": "H1-125250",
-   "count": 4,
+   "count": 5,
    "examples": [
     "H1-125250",
     "H1-159512",
     "H1-336131",
-    "GHSA-pqq3-q84h-pj6x"
+    "GHSA-pqq3-q84h-pj6x",
+    "GHSA-3mvg-rrrw-m7ph"
    ]
   },
   {
@@ -39489,11 +39501,12 @@
    "status": "candidate",
    "created_round": 31,
    "source": "H1-216822",
-   "count": 3,
+   "count": 4,
    "examples": [
     "H1-216822",
     "GHSA-j76w-p754-g2w7",
-    "GHSA-9cqm-mgv9-vv9j"
+    "GHSA-9cqm-mgv9-vv9j",
+    "GHSA-2wqw-hr4f-xrhh"
    ]
   },
   {
@@ -47157,9 +47170,10 @@
    "status": "candidate",
    "created_round": 36,
    "source": "H1-1048571",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-1048571"
+    "H1-1048571",
+    "GHSA-998r-j9rx-qm8m"
    ]
   },
   {
@@ -48786,12 +48800,13 @@
    "status": "candidate",
    "created_round": 37,
    "source": "H1-170310",
-   "count": 4,
+   "count": 5,
    "examples": [
     "H1-170310",
     "H1-1040471",
     "GHSA-24q2-59hm-rh9r",
-    "GHSA-rxp7-9q75-vj3p"
+    "GHSA-rxp7-9q75-vj3p",
+    "GHSA-5847-rm3g-23mw"
    ]
   },
   {
@@ -48966,7 +48981,7 @@
    "status": "candidate",
    "created_round": 38,
    "source": "H1-244902",
-   "count": 6,
+   "count": 7,
    "examples": [
     "H1-244902",
     "H1-487081",
@@ -49225,10 +49240,11 @@
    "status": "candidate",
    "created_round": 38,
    "source": "H1-55028",
-   "count": 2,
+   "count": 3,
    "examples": [
     "H1-55028",
-    "GHSA-x469-cv7m-77r9"
+    "GHSA-x469-cv7m-77r9",
+    "GHSA-j4m9-6w36-pw47"
    ]
   },
   {
@@ -50353,7 +50369,7 @@
    "status": "candidate",
    "created_round": 38,
    "source": "H1-2293",
-   "count": 18,
+   "count": 19,
    "examples": [
     "H1-2293",
     "GHSA-wf93-3ghh-h389",
@@ -50968,7 +50984,7 @@
    "status": "candidate",
    "created_round": 39,
    "source": "H1-390848",
-   "count": 5,
+   "count": 6,
    "examples": [
     "H1-390848",
     "H1-865168",
@@ -54483,10 +54499,11 @@
    "status": "candidate",
    "created_round": 41,
    "source": "H1-157412",
-   "count": 2,
+   "count": 3,
    "examples": [
     "H1-157412",
-    "GHSA-2rgp-f66f-4499"
+    "GHSA-2rgp-f66f-4499",
+    "GHSA-86vq-ccwf-rm62"
    ]
   },
   {
@@ -54554,7 +54571,7 @@
    "status": "candidate",
    "created_round": 41,
    "source": "H1-20221",
-   "count": 85,
+   "count": 87,
    "examples": [
     "H1-20221",
     "H1-62427",
@@ -55695,9 +55712,10 @@
    "status": "candidate",
    "created_round": 42,
    "source": "H1-506646",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-506646"
+    "H1-506646",
+    "GHSA-68jc-v27h-vhmw"
    ]
   },
   {
@@ -55910,7 +55928,7 @@
    "status": "candidate",
    "created_round": 42,
    "source": "H1-1538004",
-   "count": 6,
+   "count": 7,
    "examples": [
     "H1-1538004",
     "H1-361337",
@@ -56740,9 +56758,10 @@
    "status": "candidate",
    "created_round": 43,
    "source": "H1-67161",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-67161"
+    "H1-67161",
+    "GHSA-hmhq-382q-mp56"
    ]
   },
   {
@@ -57902,11 +57921,12 @@
    "status": "candidate",
    "created_round": 44,
    "source": "H1-800231",
-   "count": 3,
+   "count": 4,
    "examples": [
     "H1-800231",
     "GHSA-j657-m4c4-24jq",
-    "GHSA-g956-2f74-rmv7"
+    "GHSA-g956-2f74-rmv7",
+    "GHSA-mgcp-mfp8-3q45"
    ]
   },
   {
@@ -60899,7 +60919,7 @@
    "status": "candidate",
    "created_round": 47,
    "source": "H1-1380121",
-   "count": 5,
+   "count": 6,
    "examples": [
     "H1-1380121",
     "GHSA-2cc5-23r7-vc4v",
@@ -61769,7 +61789,7 @@
    "status": "candidate",
    "created_round": 47,
    "source": "H1-663729",
-   "count": 5,
+   "count": 6,
    "examples": [
     "H1-663729",
     "GHSA-2g68-c3qc-8985",
@@ -64425,10 +64445,12 @@
    "status": "candidate",
    "created_round": 51,
    "source": "GHSA-xf64-8mw2-4gr2",
-   "count": 2,
+   "count": 4,
    "examples": [
     "GHSA-xf64-8mw2-4gr2",
-    "GHSA-8rxv-jg7p-wvg3"
+    "GHSA-8rxv-jg7p-wvg3",
+    "GHSA-cxjq-mrr5-89rv",
+    "GHSA-6p68-w45g-48j7"
    ]
   },
   {
@@ -65425,7 +65447,7 @@
    "status": "candidate",
    "created_round": 51,
    "source": "GHSA-x2vm-cf3p-m2w8",
-   "count": 9,
+   "count": 10,
    "examples": [
     "GHSA-x2vm-cf3p-m2w8",
     "GHSA-phvx-9mgw-67r5",
@@ -66285,10 +66307,11 @@
    "status": "candidate",
    "created_round": 51,
    "source": "GHSA-88hf-g992-jg85",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-88hf-g992-jg85",
-    "GHSA-79xf-67r4-q2jj"
+    "GHSA-79xf-67r4-q2jj",
+    "GHSA-9qm3-6qrr-c76m"
    ]
   },
   {
@@ -69708,9 +69731,10 @@
    "status": "candidate",
    "created_round": 54,
    "source": "GHSA-6q22-g298-grjh",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-6q22-g298-grjh"
+    "GHSA-6q22-g298-grjh",
+    "GHSA-fqqv-56h5-f57g"
    ]
   },
   {
@@ -70189,11 +70213,12 @@
    "status": "candidate",
    "created_round": 54,
    "source": "GHSA-ggmg-cqg6-j45g",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-ggmg-cqg6-j45g",
     "GHSA-c545-x2rh-82fc",
-    "GHSA-777c-2fxx-qr28"
+    "GHSA-777c-2fxx-qr28",
+    "GHSA-7pq6-v88g-wf3w"
    ]
   },
   {
@@ -71061,9 +71086,10 @@
    "status": "candidate",
    "created_round": 55,
    "source": "H1-446662",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-446662"
+    "H1-446662",
+    "GHSA-cwc9-cp4j-mcvv"
    ]
   },
   {
@@ -71349,9 +71375,10 @@
    "status": "candidate",
    "created_round": 55,
    "source": "H1-13567",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-13567"
+    "H1-13567",
+    "GHSA-6xj8-rrqx-r4cv"
    ]
   },
   {
@@ -72099,10 +72126,11 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-535v-4x9q-446c",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-535v-4x9q-446c",
-    "GHSA-3hch-x692-6qj3"
+    "GHSA-3hch-x692-6qj3",
+    "GHSA-29gx-h2m3-xw44"
    ]
   },
   {
@@ -72708,7 +72736,7 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-27rc-728f-x5w2",
-   "count": 8,
+   "count": 9,
    "examples": [
     "GHSA-27rc-728f-x5w2",
     "GHSA-9rpc-5v9q-5r7f",
@@ -72978,10 +73006,11 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-c38f-wx89-p2xg",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-c38f-wx89-p2xg",
-    "GHSA-cfh4-9f7v-fhrc"
+    "GHSA-cfh4-9f7v-fhrc",
+    "GHSA-3p2h-wqq4-wf4h"
    ]
   },
   {
@@ -73109,10 +73138,11 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-5r6c-gj4g-r697",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-5r6c-gj4g-r697",
-    "GHSA-6hg6-v5c8-fphq"
+    "GHSA-6hg6-v5c8-fphq",
+    "GHSA-h5v2-wrhp-5v35"
    ]
   },
   {
@@ -73489,10 +73519,11 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-fqrj-m88p-qf3v",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-fqrj-m88p-qf3v",
-    "GHSA-rxmx-g7hr-8mx4"
+    "GHSA-rxmx-g7hr-8mx4",
+    "GHSA-hhq4-97c2-p447"
    ]
   },
   {
@@ -73523,10 +73554,11 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-542g-m3fx-q86f",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-542g-m3fx-q86f",
-    "GHSA-25cw-98hg-g3cg"
+    "GHSA-25cw-98hg-g3cg",
+    "GHSA-8w8c-8mx9-52cw"
    ]
   },
   {
@@ -73557,7 +73589,7 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-6h4j-wcr9-2vg7",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-6h4j-wcr9-2vg7",
     "GHSA-g5vm-525q-r66c",
@@ -74199,10 +74231,11 @@
    "status": "candidate",
    "created_round": 57,
    "source": "H1-541606",
-   "count": 2,
+   "count": 3,
    "examples": [
     "H1-541606",
-    "GHSA-pqqf-7hxm-rj5r"
+    "GHSA-pqqf-7hxm-rj5r",
+    "GHSA-f553-j2gv-g5r9"
    ]
   },
   {
@@ -76116,9 +76149,10 @@
    "status": "candidate",
    "created_round": 57,
    "source": "GHSA-vpqm-88c4-x4cv",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-vpqm-88c4-x4cv"
+    "GHSA-vpqm-88c4-x4cv",
+    "GHSA-c476-6w5q-jw77"
    ]
   },
   {
@@ -76184,9 +76218,10 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-6384-m2mw-rf54",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-6384-m2mw-rf54"
+    "GHSA-6384-m2mw-rf54",
+    "GHSA-r64m-qchj-hrjp"
    ]
   },
   {
@@ -76436,10 +76471,11 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-pxcf-v868-m492",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-pxcf-v868-m492",
-    "GHSA-7hvx-28gp-mf6j"
+    "GHSA-7hvx-28gp-mf6j",
+    "GHSA-rq6g-6g94-jfr4"
    ]
   },
   {
@@ -76923,9 +76959,10 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-3pxq-f3cp-jmxp",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-3pxq-f3cp-jmxp"
+    "GHSA-3pxq-f3cp-jmxp",
+    "GHSA-mxc8-4jqf-368q"
    ]
   },
   {
@@ -77376,10 +77413,11 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-xq7h-vwjp-5vrh",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-xq7h-vwjp-5vrh",
-    "GHSA-rjrw-mjq6-hpmm"
+    "GHSA-rjrw-mjq6-hpmm",
+    "GHSA-j3vx-cx2r-pvg8"
    ]
   },
   {
@@ -78476,7 +78514,7 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-hm3f-q6rw-m6wh",
-   "count": 6,
+   "count": 7,
    "examples": [
     "GHSA-hm3f-q6rw-m6wh",
     "GHSA-v5gw-mw7f-84px",
@@ -81179,12 +81217,13 @@
    "status": "candidate",
    "created_round": 60,
    "source": "GHSA-8332-j7wj-wjw4",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-8332-j7wj-wjw4",
     "GHSA-hf2r-9gf9-rwch",
     "GHSA-6jcc-5g8w-32mx",
-    "GHSA-3r53-75j5-3g7j"
+    "GHSA-3r53-75j5-3g7j",
+    "GHSA-h68q-55jf-x68w"
    ]
   },
   {
@@ -83964,10 +84003,12 @@
    "status": "candidate",
    "created_round": 61,
    "source": "GHSA-386q-5hp3-95m9",
-   "count": 2,
+   "count": 4,
    "examples": [
     "GHSA-386q-5hp3-95m9",
-    "GHSA-m34r-v34r-rf9q"
+    "GHSA-m34r-v34r-rf9q",
+    "GHSA-f456-rf33-4626",
+    "GHSA-g27p-qf6j-c96c"
    ]
   },
   {
@@ -85002,10 +85043,11 @@
    "status": "candidate",
    "created_round": 61,
    "source": "GHSA-59hh-656j-3p7v",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-59hh-656j-3p7v",
-    "GHSA-p4gq-3vxj-f4jq"
+    "GHSA-p4gq-3vxj-f4jq",
+    "GHSA-c279-989m-238f"
    ]
   },
   {
@@ -85137,9 +85179,10 @@
    "status": "candidate",
    "created_round": 61,
    "source": "GHSA-gw97-ff7c-9v96",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-gw97-ff7c-9v96"
+    "GHSA-gw97-ff7c-9v96",
+    "GHSA-p893-rvq9-2xf9"
    ]
   },
   {
@@ -86817,9 +86860,10 @@
    "status": "candidate",
    "created_round": 62,
    "source": "GHSA-3r68-x3xc-rxpg",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-3r68-x3xc-rxpg"
+    "GHSA-3r68-x3xc-rxpg",
+    "GHSA-gcq3-mfvh-3x25"
    ]
   },
   {
@@ -88575,11 +88619,12 @@
    "status": "candidate",
    "created_round": 63,
    "source": "GHSA-9g2w-5f3v-mfmm",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-9g2w-5f3v-mfmm",
     "GHSA-v4p2-2w39-mhrj",
-    "GHSA-hj4w-hm2g-p6w5"
+    "GHSA-hj4w-hm2g-p6w5",
+    "GHSA-5vqr-wprc-cpp7"
    ]
   },
   {
@@ -88863,10 +88908,11 @@
    "status": "candidate",
    "created_round": 63,
    "source": "GHSA-4g74-7cff-xcv8",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-4g74-7cff-xcv8",
-    "GHSA-32p4-gm2c-wmch"
+    "GHSA-32p4-gm2c-wmch",
+    "GHSA-fh74-hm69-rqjw"
    ]
   },
   {
@@ -90097,9 +90143,10 @@
    "status": "candidate",
    "created_round": 64,
    "source": "GHSA-4xqm-4p72-87h6",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-4xqm-4p72-87h6"
+    "GHSA-4xqm-4p72-87h6",
+    "GHSA-v84h-653v-4pq9"
    ]
   },
   {
@@ -91511,9 +91558,10 @@
    "status": "candidate",
    "created_round": 64,
    "source": "GHSA-6447-269v-g68m",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-6447-269v-g68m"
+    "GHSA-6447-269v-g68m",
+    "GHSA-xgr7-jgq3-mhmc"
    ]
   },
   {
@@ -92067,11 +92115,12 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-9qh4-3jw8-366w",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-9qh4-3jw8-366w",
     "GHSA-xwr5-m59h-vwqr",
-    "GHSA-q43m-vhcp-mhvm"
+    "GHSA-q43m-vhcp-mhvm",
+    "GHSA-6c4r-g249-wv3c"
    ]
   },
   {
@@ -93313,9 +93362,10 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-cpf4-wx82-gxp6",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-cpf4-wx82-gxp6"
+    "GHSA-cpf4-wx82-gxp6",
+    "GHSA-vgrw-7cvw-pwgx"
    ]
   },
   {
@@ -93481,9 +93531,10 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-ph6g-p72v-pc3p",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-ph6g-p72v-pc3p"
+    "GHSA-ph6g-p72v-pc3p",
+    "GHSA-92cv-wv2c-8899"
    ]
   },
   {
@@ -93687,10 +93738,11 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-v5ff-xmfp-p245",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-v5ff-xmfp-p245",
-    "GHSA-cvv5-9h9w-qp2m"
+    "GHSA-cvv5-9h9w-qp2m",
+    "GHSA-j44m-77cc-p3cc"
    ]
   },
   {
@@ -93754,9 +93806,10 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-957r-qf9p-67xw",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-957r-qf9p-67xw"
+    "GHSA-957r-qf9p-67xw",
+    "GHSA-qwh6-xwj4-9cjg"
    ]
   },
   {
@@ -99636,6 +99689,1474 @@
    "count": 1,
    "examples": [
     "GHSA-4w3g-jfj2-cw2q"
+   ]
+  },
+  {
+   "id": "N02760",
+   "name": "Repeated reference to one long entity multiplies expanded memory",
+   "parent": "N01263",
+   "domains": [
+    "xml parsing",
+    "denial of service",
+    "memory exhaustion"
+   ],
+   "mechanism": "A document defines one long internal entity and references it many times in element content. Each reference expands to the full entity text, so the materialized value and peak memory grow with the product of entity length and reference count rather than with the size of the submitted document. No external entity is required.",
+   "preconditions": [
+    "The parser processes untrusted XML with document type declaration processing and internal entity expansion enabled.",
+    "Expanded entity text is materialized, for example because the element value is read or because an option forces entity substitution.",
+    "No limit on total expanded bytes or entity reference count is enforced.",
+    "An option that removes the parser's entity recursion limit, or one that forces entity substitution, can amplify the impact."
+   ],
+   "attacker": "The attacker can submit an XML document containing an internal DTD subset with entity definitions and references.",
+   "check": [
+    "Submit a document that defines one long internal entity and references it many times, and measure peak memory and time while parsing and reading the element value.",
+    "Repeat with the references removed, or with a short entity, to confirm memory scales with entity length times reference count.",
+    "Disable external entity loading and confirm the expansion still occurs, showing no external fetch is required.",
+    "Vary parser options that force entity substitution or lift entity limits and observe whether impact increases."
+   ],
+   "proof": "A crafted XML document with a single internal entity of a few hundred kilobytes referenced a few hundred times drives peak memory into hundreds of megabytes or more when the element value is read. A control document with the same entity defined but unreferenced, or with the same total bytes as ordinary text, stays at baseline memory. External entity loading is disabled during the test.",
+   "cwes": [
+    "CWE-611"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-c636-cg5r-2498",
+   "count": 1,
+   "examples": [
+    "GHSA-c636-cg5r-2498"
+   ]
+  },
+  {
+   "id": "N02761",
+   "name": "Entrypoint collapse in reverse permission lookup",
+   "parent": null,
+   "domains": [
+    "authorization",
+    "access control",
+    "graph traversal",
+    "query optimization"
+   ],
+   "mechanism": "An optimized reverse lookup of resources for a permission enumerates the permission expression's entrypoints as a set keyed by relation name alone. When a union references the same relation more than once with different arrow targets (for example `r + r->p`), one entrypoint shadows the other, so the traversal never follows the shadowed path and resources reachable only through it are silently omitted. The forward permission check evaluates the expression fully and returns the correct answer, so the two APIs disagree while the lookup still appears to have completed successfully.",
+   "preconditions": [
+    "A permission is defined as a union in which the same relation appears on both sides, with an arrow on at least one side",
+    "A subject reaches a resource only through the arrowed side of that union",
+    "A caller relies on lookup results (listing or filtering) instead of a per-resource check"
+   ],
+   "attacker": "No attacker-controlled input is required; the schema shape alone triggers the bug. Any party that depends on incomplete lookup results (for example a subject who cannot see a resource they are authorized for, or a service that filters by lookup output) is affected.",
+   "check": [
+    "Write a schema where a permission is `rel + rel->otherPermission` and the relation's subject types are heterogeneous (for example a user and a group whose membership grants the other permission).",
+    "Create relationships so a given subject reaches a resource only through the arrowed side.",
+    "Call the reverse lookup for that subject and permission, and separately call the forward check on the specific resource.",
+    "If the lookup omits the resource while the check returns permission, the entrypoint collapse is confirmed; change the union to two distinct relations and verify the resource reappears as a control."
+   ],
+   "proof": "A minimal schema and relationship set where LookupResources returns an empty or partial list for a (subject, permission, resource type) triple while CheckPermission on the same resource returns HasPermission. The control is the same setup with the union sides renamed to distinct relations (or with the arrow removed), which makes the lookup return the resource, showing the omission is caused by the shared relation name rather than by missing data.",
+   "cwes": [
+    "CWE-277"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-9m7r-g8hg-x3vr",
+   "count": 1,
+   "examples": [
+    "GHSA-9m7r-g8hg-x3vr"
+   ]
+  },
+  {
+   "id": "N02762",
+   "name": "Privileged selection callback's choice not validated against the presented filtered set",
+   "parent": "M014",
+   "domains": [
+    "browser",
+    "device-access",
+    "embedding"
+   ],
+   "mechanism": "A privileged resource-access API mediates a request by handing the embedding application a filtered list of resource identifiers (requested filters plus exclusion filters) and asking it to choose one. The identifier the callback returns is then used to grant access without verifying that it belongs to the set that was presented, so a handler whose selection logic can be influenced grants access to a resource the requester never asked for and the filters were meant to deny.",
+   "preconditions": [
+    "The API delegates the selection decision to an application-supplied callback",
+    "The returned identifier is consumed directly as the grant target",
+    "The application's selection logic can be influenced by untrusted input"
+   ],
+   "attacker": "Influence over the value the selection callback returns (for example renderer-controlled data driving the app's choice), in an application that exposes the privileged device-access API.",
+   "check": [
+    "Locate privileged APIs that present a filtered list to a handler and act on the handler's returned identifier",
+    "Determine whether the returned identifier is checked for membership in the presented list and against exclusion filters before the grant",
+    "Drive the handler with attacker-influenced input and observe whether an unfiltered or excluded resource becomes accessible"
+   ],
+   "proof": "A test application whose handler selects an identifier outside the filtered list (or one named in an exclusion filter) and demonstrates that access is granted; the control is the same selection rejected by a patched runtime, plus confirmation that a resource on the implementation's own security blocklist is still denied regardless of the handler's choice.",
+   "cwes": [
+    "CWE-862"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-9899-m83m-qhpj",
+   "count": 1,
+   "examples": [
+    "GHSA-9899-m83m-qhpj"
+   ]
+  },
+  {
+   "id": "N02763",
+   "name": "Uninitialized decode scratch consumed as complete output",
+   "parent": "N01453",
+   "domains": [
+    "memory-safety",
+    "media-decoding",
+    "denial-of-service"
+   ],
+   "mechanism": "A decoder allocates scratch storage for expanded sample data without zeroing it and treats the nominal decoded extent as fully valid even though a decode path leaves part of it unwritten. A later unpack or conversion stage reads those bytes as samples, so control flow and output depend on uninitialized heap contents, producing undefined behavior, crashes or denial of service.",
+   "preconditions": [
+    "The attacker can supply an encoded media file or parameters that select a decode path.",
+    "The decoder allocates scratch storage non-zeroing and does not track how many bytes each path wrote.",
+    "The unpack or conversion stage consumes the full nominal extent without a post-decode written-length check or zero-initialization."
+   ],
+   "attacker": "Controls the encoded input (for example dimensions, channel layout, compression or sample representation) and thereby selects a decode path that leaves part of the scratch buffer unwritten.",
+   "check": [
+    "Run decoding under an uninitialized-memory detector while varying dimensions, channel counts, compression and deep/tiled/scanline modes.",
+    "Instrument the scratch allocation and compare the bytes written by each decode path with the length handed to unpack or conversion.",
+    "Look for non-zeroing allocation of decode scratch and for the absence of zero-initialization or written-length validation before the consumer.",
+    "Check whether any post-decode consistency check rejects a short write."
+   ],
+   "proof": "A crafted input that triggers an uninitialized-value report in the unpacking stage, with the reported origin being the heap allocation of the decode scratch buffer. As a control, the same input under a build that zero-initializes the scratch buffer or validates the written length shows no uninitialized read and no crash; varying one header field should change whether the unwritten region is consumed.",
+   "cwes": [
+    "CWE-457"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-3h9h-qfvw-98hq",
+   "count": 1,
+   "examples": [
+    "GHSA-3h9h-qfvw-98hq"
+   ]
+  },
+  {
+   "id": "N02764",
+   "name": "Rate-limit key includes an attacker-controlled field outside the route contract",
+   "parent": "N00287",
+   "domains": [
+    "web",
+    "authentication",
+    "rate-limiting"
+   ],
+   "mechanism": "A throttling middleware builds its per-request counter key from a request value (such as a body field) that the caller fully controls, even on routes whose contract does not include that value. Because each distinct value yields a fresh counter, the attacker rotates it per request and throttling keyed on the real client identity never accumulates, enabling high-volume guessing of passwords, recovery codes or replayable credentials.",
+   "preconditions": [
+    "The rate-limit key is composed from one or more client-supplied request values",
+    "The throttled route does not validate the request body against an exact schema, so fields outside its contract are accepted",
+    "The throttled action protects a small or guessable secret, or a credential that can be replayed"
+   ],
+   "attacker": "Ability to send requests to the throttled endpoint and to vary a request field that the key derivation reads while keeping the real identity (source address, target account) constant.",
+   "check": [
+    "Identify throttled endpoints and the request values the limiter incorporates into its key",
+    "Hold the real identity constant and vary a field that is not part of the route's documented contract, observing whether 429 responses or lockouts still appear",
+    "Compare server-side key/counter values for the same identity and route to confirm each rotated value creates a new bucket"
+   ],
+   "proof": "A script that submits many guesses against one account while rotating the extra field, showing no 429 or lockout for the target, alongside a control run that omits the field and is throttled after the configured attempt count; optionally show distinct key prefixes for the same address+route in logs.",
+   "cwes": [
+    "CWE-307"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-7mqx-wwh4-f9fw",
+   "count": 1,
+   "examples": [
+    "GHSA-7mqx-wwh4-f9fw"
+   ]
+  },
+  {
+   "id": "N02765",
+   "name": "Trust downgrade keyed to an enumerated trigger set",
+   "parent": "M014",
+   "domains": [
+    "authorization",
+    "privilege management",
+    "event-driven execution"
+   ],
+   "mechanism": "A run starts with owner-like authority and decides whether to drop that authority by matching the reason of the triggering event against an enumerated set of reasons. A trigger whose reason is not in the set is classified as trusted, so content from an untrusted source executes in the privileged context the downgrade was meant to remove.",
+   "preconditions": [
+    "Runs are started by several event kinds, at least one of which carries untrusted content",
+    "The downgrade decision is a membership test over event reasons rather than a default-deny classification of the trigger's trustworthiness",
+    "The untrusted event's reason is missing from the inspected set"
+   ],
+   "attacker": "Can cause the untrusted event (for example a webhook or hook wake) that starts a run, and can influence the content that run processes",
+   "check": [
+    "Enumerate every event reason that can start a privileged run, including wake and hook events, and confirm each untrusted one forces a downgrade",
+    "Start a run through an untrusted trigger and observe whether the execution context still has owner-like authority before any content is processed",
+    "Submit an event with an unrecognized reason and verify it defaults to downgraded rather than owner-like"
+   ],
+   "proof": "A run started by an untrusted hook wake event processes attacker-supplied content and still performs an action permitted only in the owner context (for example reading owner-scoped data), while a patched build downgrades the same run and refuses the action. Control: a trigger reason that is already classified as untrusted is downgraded on both builds.",
+   "cwes": [
+    "CWE-184",
+    "CWE-863"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-g2hm-779g-vm32",
+   "count": 1,
+   "examples": [
+    "GHSA-g2hm-779g-vm32"
+   ]
+  },
+  {
+   "id": "N02766",
+   "name": "Optional client-certificate verification on a privileged TLS API",
+   "parent": "M024",
+   "domains": [
+    "network",
+    "tls",
+    "authentication",
+    "access-control"
+   ],
+   "mechanism": "A TLS listener that fronts privileged API endpoints requests client certificates but does not require them, often because a later configuration assignment replaces the required verification mode established during initialization. A caller that presents no certificate completes the handshake, and the endpoints are served as though the caller had been authenticated.",
+   "preconditions": [
+    "The privileged API is reachable only through that TLS listener and relies on it for caller authentication",
+    "The listener runs in an optional or requested client-certificate mode rather than a required mode",
+    "An attacker can connect to the listener's network port"
+   ],
+   "attacker": "Network access to the TLS port; ability to send requests without possessing any client certificate or credential",
+   "check": [
+    "Attempt a TLS connection without a client certificate and observe whether the handshake completes",
+    "If it completes, request a protected endpoint without a certificate and compare with the response obtained when a valid certificate is required and presented",
+    "Confirm that the endpoint performs no independent authorization that would reject the certificate-less caller"
+   ],
+   "proof": "A certificate-less client retrieves protected records or performs a protected action successfully. Control: the same request is rejected (handshake failure or authorization error) when the listener is in required mode, or when it is reached through a proxy that enforces client authentication.",
+   "cwes": [
+    "CWE-295",
+    "CWE-306"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-4jqp-9qjv-57m2",
+   "count": 1,
+   "examples": [
+    "GHSA-4jqp-9qjv-57m2"
+   ]
+  },
+  {
+   "id": "N02767",
+   "name": "Verification flag migrated into typed transport option",
+   "parent": "N01355",
+   "domains": [
+    "networking",
+    "tls",
+    "client",
+    "configuration"
+   ],
+   "mechanism": "A transport-verification option changes from a boolean flag to a context object (or a tri-state where only the default enables verification). Callers migrate by copying the old boolean into the new parameter, and the library treats a truthy value that is not a valid context as 'use the transport without peer verification' instead of rejecting it or substituting the default verifying context. The strongest expressed intent therefore selects the weakest behavior, and the connection completes against any certificate.",
+   "preconditions": [
+    "The outbound request library exposes a verification option that accepts more than one type and does not validate the type strictly.",
+    "Calling code supplies a truthy non-context value, such as a migrated boolean or a configuration string, instead of a context object or the documented default.",
+    "The library maps the invalid value to a non-verifying TLS context rather than raising an error.",
+    "A network attacker can intercept the connection and present an arbitrary certificate."
+   ],
+   "attacker": "An on-path network attacker able to intercept the client's TLS connection and present an arbitrary certificate (expired, self-signed, or for a different host).",
+   "check": [
+    "Enumerate every outbound TLS request and record the declared and runtime type of its verification option; flag booleans or strings passed where a context object or the default is expected.",
+    "Direct the client at a host with an invalid certificate and observe whether the request completes with an ordinary response instead of a certificate verification error.",
+    "Repeat the same request with the documented secure value (the default or a configured verifying context) and confirm it raises the certificate error, as a control.",
+    "Inspect migration or configuration helpers for code that copies an old boolean verification setting into the new option without translating its meaning."
+   ],
+   "proof": "A request from the affected client to a host serving an expired or self-signed certificate returns an ordinary HTTP response (for example an error status from the server) with no certificate exception, while the identical request with the secure option value raises a certificate verification error; the log shows no SSL failure for the first case.",
+   "cwes": [
+    "CWE-347",
+    "CWE-940"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-m3pm-rpgg-5wj6",
+   "count": 1,
+   "examples": [
+    "GHSA-m3pm-rpgg-5wj6"
+   ]
+  },
+  {
+   "id": "N02768",
+   "name": "Client-chosen download filename decoupled from served content",
+   "parent": "M008",
+   "domains": [
+    "web",
+    "http"
+   ],
+   "mechanism": "A file-download endpoint takes the name of the delivered file from a request parameter instead of from the stored object it serves, so the name declared in the response (and hence the name and extension the user saves) is unrelated to the bytes returned. The name is an unintended side effect of the implementation, so a caller can present content under any identity, misleading the user about what the file is.",
+   "preconditions": [
+    "A download route is reachable and serves stored files",
+    "The route honors a caller-supplied filename parameter",
+    "The served object is selected independently of that name"
+   ],
+   "attacker": "Ability to craft or send a download URL; no special privileges.",
+   "check": [
+    "Request the download URL with a filename parameter that differs from the stored object's name and extension",
+    "Inspect the Content-Disposition header and confirm it carries the supplied value",
+    "Compare the declared name with the actual body (for example name an inert body with an active or executable extension, and an active body with an inert one)",
+    "Check whether the parameter is echoed verbatim, including unusual characters"
+   ],
+   "proof": "A request that downloads a stored file while the response declares an arbitrary attacker-chosen filename and extension; a control request without the parameter shows the server's normal name, and the body is byte-identical in both cases, proving the name is decoupled from the content.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-g95c-xc83-8353",
+   "count": 1,
+   "examples": [
+    "GHSA-g95c-xc83-8353"
+   ]
+  },
+  {
+   "id": "N02769",
+   "name": "Unauthenticated file-import API reads arbitrary server files",
+   "parent": "M024",
+   "domains": [
+    "web",
+    "api",
+    "filesystem"
+   ],
+   "mechanism": "A network API exposes file-import and parse endpoints that accept a caller-named filesystem path and open it in the server process. Neither endpoint authenticates the caller nor confines the named path to a data directory, so anyone who can reach the API reads any file the service account can access. The exposure exists in the default installation and requires no user interaction.",
+   "preconditions": [
+    "The file-import and parse endpoints are enabled and reachable over the network, as in a default installation.",
+    "No authentication or authorization check protects those endpoints.",
+    "The service process can read the target files."
+   ],
+   "attacker": "A remote, unauthenticated client able to send GET or POST requests to the API, with knowledge or guesses of paths on the server.",
+   "check": [
+    "Without credentials, submit a known absolute path to the file-import endpoint and inspect the response for file content.",
+    "Repeat against the parse-setup endpoint with a POST body naming a path, since parsing can return derived content even when import returns none.",
+    "Confirm the response tracks the named file and that a nonexistent path yields an error rather than a default page.",
+    "Check whether paths outside the expected data directory are refused, and whether enabling authentication closes the primitive."
+   ],
+   "proof": "An unauthenticated request returns the contents of a file outside the service's data directory (for example a system account or configuration file) through both the import and the parse endpoints. Control: a request naming a nonexistent path returns an error, and a path inside the data directory behaves the same way, showing the server honors the attacker-supplied path instead of serving a fixed resource.",
+   "cwes": [
+    "CWE-29",
+    "CWE-862"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-6mv8-95x5-xcq9",
+   "count": 1,
+   "examples": [
+    "GHSA-6mv8-95x5-xcq9"
+   ]
+  },
+  {
+   "id": "N02770",
+   "name": "Path validation ordered after the filesystem mutation it guards",
+   "parent": "M016",
+   "domains": [
+    "filesystem",
+    "path-validation",
+    "code-execution"
+   ],
+   "mechanism": "A caller-influenced path reaches a filesystem mutation (clone, extract, copy) after only a permissive pre-check that rejects traversal, absolute or out-of-tree forms, so an alias of a reserved control directory such as a hook directory is accepted and written into. A stricter validation at a later boundary rejects the same path, but it runs after the mutation and does not roll back what was written, so an attacker-supplied executable stays planted where an unrelated later operation executes it. Where the later check is absent, the call simply succeeds silently.",
+   "preconditions": [
+    "The application passes an attacker-influenced path into an API that mutates the filesystem",
+    "The target control directory (for example a hook directory) is not already populated, so the write is not refused",
+    "A later ordinary operation executes content from that directory"
+   ],
+   "attacker": "Control over a path string, and over the content of the source being cloned or copied, consumed by a library call",
+   "check": [
+    "Find APIs that take a caller-supplied path and mutate the filesystem rather than only read",
+    "Submit reserved control-directory aliases and their nested forms (metadata directories, hook directories) and see whether the pre-mutation check rejects them",
+    "When a later validation raises, inspect the filesystem for residue instead of trusting the error",
+    "Trigger a normal later operation and observe whether the planted artifact executes"
+   ],
+   "proof": "A crafted source containing an executable hook file, a victim repository with a free hook name, and a call that clones into the hook directory: show the hook exists and is executable after the call (even when the call raised), and that an ordinary later checkout runs it. Control: with the default sample hooks present the clone is refused, so no artifact is planted.",
+   "cwes": [
+    "CWE-696"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-83vg-56qc-22m7",
+   "count": 1,
+   "examples": [
+    "GHSA-83vg-56qc-22m7"
+   ]
+  },
+  {
+   "id": "N02771",
+   "name": "Control characters in a client string rewrite an outbound HTTP request",
+   "parent": "M018",
+   "domains": [
+    "web",
+    "network"
+   ],
+   "mechanism": "A remote client supplies a string that the server embeds in an outbound HTTP request (URL, request line or header) without rejecting or encoding control characters. The HTTP layer treats those characters as delimiters, so the attacker terminates the intended value, alters the request target or injects headers, and makes the server issue requests to an arbitrary destination.",
+   "preconditions": [
+    "The server performs an outbound HTTP request built from client-supplied text",
+    "Control characters in that text are neither rejected nor encoded",
+    "The client can reach the endpoint that triggers the request"
+   ],
+   "attacker": "The crafted string passed into the outbound request construction (for example a language or locale parameter)",
+   "check": [
+    "Find request parameters that are concatenated into an outbound HTTP request",
+    "Submit values containing CR, LF, NUL, tab and space while watching a listener you control",
+    "Compare destination, request line and headers against a benign baseline"
+   ],
+   "proof": "A listener records a request from the server to the attacker-chosen host, path or with injected headers when the crafted string is submitted, while the benign value produces only the intended request to the legitimate upstream and nothing at the listener.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-fx5h-3786-h2w6",
+   "count": 1,
+   "examples": [
+    "GHSA-fx5h-3786-h2w6"
+   ]
+  },
+  {
+   "id": "N02772",
+   "name": "Unchecked request value used as loop condition",
+   "parent": "M011",
+   "domains": [
+    "network service",
+    "parsing",
+    "denial of service"
+   ],
+   "mechanism": "A parser of attacker-supplied protocol data uses a value taken from the request itself as a loop condition or loop bound, without validating it against a maximum or against the bytes actually received. A crafted request therefore drives far more iterations than the request's size justifies, consuming CPU until the service stops answering.",
+   "preconditions": [
+    "The attacker can reach the parsing endpoint, often without authentication",
+    "A loop condition or bound is derived from request data rather than from the received payload length or a fixed cap"
+   ],
+   "attacker": "Ability to send crafted protocol requests and control the field that drives the loop condition",
+   "check": [
+    "Identify fields in the request grammar that could drive iteration counts or loop termination",
+    "Send a request with that field at an extreme value and measure response time and server CPU",
+    "Send a same-size control request with an ordinary value and compare",
+    "Inspect whether the value is validated against the remaining input length before entering the loop"
+   ],
+   "proof": "A crafted protocol request (for example an XML-RPC request) that pins a worker at full CPU for seconds or longer, alongside an equally sized control request that completes immediately, showing that normal traffic stalls while the crafted request is processed.",
+   "cwes": [
+    "CWE-606"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-95h4-8mqc-4mpf",
+   "count": 1,
+   "examples": [
+    "GHSA-95h4-8mqc-4mpf"
+   ]
+  },
+  {
+   "id": "N02773",
+   "name": "Untrusted model attribute selects a forbidden native type",
+   "parent": null,
+   "domains": [
+    "ml-model-processing",
+    "native-code",
+    "denial-of-service"
+   ],
+   "mechanism": "A serialized model supplied by an untrusted party determines a tensor data type that an optimization pass forwards to a native tensor constructor. The constructor permits ordinary value types but rejects reference types with a fatal CHECK/assert instead of returning an input error, so a crafted model aborts the whole process.",
+   "preconditions": [
+    "The victim loads and optimizes a model whose contents an attacker can modify.",
+    "The optimizer constant-folds or otherwise constructs tensors from node metadata without validating the declared data type against the constructor's supported types.",
+    "The fatal assertion is not caught or recovered on the request path."
+   ],
+   "attacker": "The attacker controls the serialized model content, specifically a node's declared data type processed by the optimizer.",
+   "check": [
+    "Submit a model whose optimizer-processed node declares a reference data type and observe whether the process aborts with a fatal assertion instead of rejecting the model.",
+    "Repeat with the same model using an ordinary value data type as a control; the control should load successfully.",
+    "Confirm that no validation rejects reference data types before the native tensor constructor is reached.",
+    "Check whether any party able to supply a model can reach the affected optimizer path without additional privileges."
+   ],
+   "proof": "A crafted model that reproducibly terminates the vulnerable process with a CHECK-failure in the tensor constructor, while the identical model with the data type changed to an ordinary value type loads and optimizes normally. This control shows the reference data type is the trigger and demonstrates denial of service without requiring code execution.",
+   "cwes": [
+    "CWE-617"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-fx5c-h9f6-rv7c",
+   "count": 1,
+   "examples": [
+    "GHSA-fx5c-h9f6-rv7c"
+   ]
+  },
+  {
+   "id": "N02774",
+   "name": "Composite-credential redaction covers only the conventional secret slot",
+   "parent": "N00154",
+   "domains": [
+    "logging",
+    "credentials",
+    "url-handling"
+   ],
+   "mechanism": "A redaction routine for credentials embedded in a URL masks only the password component, because it models the username slot as a non-secret account name. Services commonly accept an access token in that slot, so a token supplied as the username is written verbatim into verbose or debug output. Which slot holds the secret, rather than whether the value is secret, decides what gets redacted.",
+   "preconditions": [
+    "A credential is supplied inside a URL (configuration entry, package source or distribution URL) instead of a dedicated credential store or environment variable.",
+    "The credential occupies the username or userinfo position rather than the password position.",
+    "Verbose or debug output is generated and retained where another party can read it (shared build logs, pasted output, archived sessions)."
+   ],
+   "attacker": "An attacker who can read retained verbose output; no write access to the target is required, and the leak is passive.",
+   "check": [
+    "Place a recognizable dummy token in the username position of a URL the target consumes, run it at maximum verbosity, and search the output for the dummy.",
+    "Repeat with the same dummy in the password position to confirm that slot is masked, isolating the gap to the username slot.",
+    "Check other composite credential carriers the target logs (authorization headers, DSNs, proxy URLs, connection strings) for the same slot-specific masking.",
+    "Determine whether verbose output is captured by default (CI logs, archives) and who can read it."
+   ],
+   "proof": "A transcript of a verbose run where a URL of the form https://FAKE_TOKEN@host/... prints FAKE_TOKEN in full, next to a control run where https://user:FAKE_TOKEN@host/... prints only a masked password, and a normal-verbosity run that prints neither. Show that the fixed version masks the username slot too, or that moving the token to the password slot or a credential store removes it from the output.",
+   "cwes": [
+    "CWE-532"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-g6xq-892h-64w3",
+   "count": 1,
+   "examples": [
+    "GHSA-g6xq-892h-64w3"
+   ]
+  },
+  {
+   "id": "N02775",
+   "name": "Owned buffer leaked when a sibling stage throws",
+   "parent": "M011",
+   "domains": [
+    "network-protocol",
+    "memory-management",
+    "denial-of-service"
+   ],
+   "mechanism": "A decoder produces pooled reference-counted buffers for each message and transfers sole release responsibility to a downstream handler. Another stage of the same processing path raises an exception (for example flow-control accounting rejects the message), unwinding before the owner runs, so the buffers remain referenced. A peer that can provoke the exception repeats it until the pool and process memory are exhausted.",
+   "preconditions": [
+    "The peer can send messages that are decoded into pooled or native buffers",
+    "A sibling stage can be made to raise an exception after decoding but before the owning handler releases the buffers",
+    "The exception path performs no release of buffers already produced"
+   ],
+   "attacker": "A remote peer able to send protocol messages; no local access required.",
+   "check": [
+    "Send a message that decompresses into buffers and that flow-control accounting rejects; inspect buffer reference counts and native memory before and after",
+    "Repeat the crafted message many times and verify retained memory grows monotonically while references stay nonzero",
+    "Confirm the exception is raised before the owning handler's release callback executes",
+    "Compare against well-formed messages of equal size, which should return all reference counts to zero"
+   ],
+   "proof": "A harness that repeatedly sends frames crafted so flow-control accounting throws after decompression, showing each rejected frame permanently retains its buffers (nonzero reference counts, rising direct-memory usage) and the process approaches OOME, while the same number of well-formed frames leaves memory flat and all reference counts zero.",
+   "cwes": [
+    "CWE-400",
+    "CWE-401",
+    "CWE-772"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-c2gf-v879-257j",
+   "count": 1,
+   "examples": [
+    "GHSA-c2gf-v879-257j"
+   ]
+  },
+  {
+   "id": "N02776",
+   "name": "Duplicate entry in repository index silently shadows the published artifact",
+   "parent": null,
+   "domains": [
+    "package-management",
+    "supply-chain",
+    "artifact-repository"
+   ],
+   "mechanism": "A repository index or manifest is a keyed collection that permits several entries for the same key, and the consumer silently resolves the conflict by position (the last entry wins) instead of rejecting it. Appending a duplicate entry therefore substitutes the artifact that will be fetched, so an attacker needs only append access to the index rather than the ability to modify the legitimate entry or its payload.",
+   "preconditions": [
+    "The index format allows duplicate keys for one artifact and the consumer neither rejects nor warns about them",
+    "The consumer resolves duplicates deterministically (for example last-wins) when fetching the artifact",
+    "The attacker can write or append to the index, for example via a compromised repository or a man-in-the-middle on a plaintext channel"
+   ],
+   "attacker": "Write access to the repository index file only (compromised repository or an on-path attacker on a non-authenticated connection), not to the legitimate chart payload.",
+   "check": [
+    "Submit an index containing two entries for the same artifact name and version and observe which digest or URL the client fetches",
+    "Check whether the client rejects, warns about, or silently merges duplicate entries",
+    "Check whether the index is protected in transit or by a signature, and whether a duplicate can still be appended inside the protected content",
+    "Check whether the entry a user or tool displays for review is the same entry that gets installed"
+   ],
+   "proof": "A modified index that leaves the original entry intact and appends a second entry for the same chart pointing to an attacker-controlled digest, with the client installing the appended artifact while the first entry is what a reviewer sees. Control: the unmodified index installs the legitimate artifact, and a client that rejects duplicates refuses the modified index.",
+   "cwes": [
+    "CWE-20",
+    "CWE-694",
+    "CWE-74"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-jm56-5h66-w453",
+   "count": 1,
+   "examples": [
+    "GHSA-jm56-5h66-w453"
+   ]
+  },
+  {
+   "id": "N02777",
+   "name": "Absolute path component discards the confinement root in a join-based check",
+   "parent": "N00001",
+   "domains": [
+    "filesystem",
+    "privileged-service",
+    "path-confinement"
+   ],
+   "mechanism": "A privileged component takes a directory value from an untrusted process's environment and validates it by joining it to the intended confinement root. Join semantics discard the root when the value is absolute, so the validated value resolves on the host outside the root while the check treats it as confined. The same value selects the destination of a privileged file write, and the write is non-exclusive and follows links, so a pre-created entry at that destination redirects or truncates another file writable by the privileged process.",
+   "preconditions": [
+    "A privileged host component writes files on behalf of, or influenced by, an untrusted local process",
+    "The destination directory is taken from that process's environment or another untrusted input",
+    "Confinement is checked by joining the value to a root without rejecting absolute path components",
+    "The destination is created without exclusive creation or symlink protection"
+   ],
+   "attacker": "A local user who can run or control a process whose environment or inputs the privileged component reads",
+   "check": [
+    "Find a privileged write whose destination directory is derived from an untrusted environment variable or request field",
+    "Supply an absolute path as the value and observe whether the artifact is written outside the intended root",
+    "Pre-create a symlink at the computed destination and observe whether the privileged write truncates or overwrites the link target",
+    "Repeat with a relative in-root value and no link as a control"
+   ],
+   "proof": "A PoC shows the privileged component writing its artifact to a host directory outside the process's root when the untrusted value is absolute (for example a file appears under a host configuration directory that the untrusted process itself cannot write), while a control run with a relative in-root value keeps the artifact inside the root. A second PoC pre-creates a symlink from the expected destination to a file writable by the privileged process and shows that file's contents are replaced after the operation, while a control run without the link leaves it unchanged.",
+   "cwes": [
+    "CWE-22",
+    "CWE-59"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-8gmg-3w2q-65f4",
+   "count": 1,
+   "examples": [
+    "GHSA-8gmg-3w2q-65f4"
+   ]
+  },
+  {
+   "id": "N02778",
+   "name": "Zero-length argument fast path elides side effects",
+   "parent": null,
+   "domains": [
+    "compiler",
+    "language-runtime",
+    "code-generation"
+   ],
+   "mechanism": "A concatenation builtin takes a fast path for an argument whose length is zero and returns without evaluating that argument's expression. When the zero-length value is produced by an expression with side effects, those side effects never happen, so the program's observable state diverges from the language's evaluation semantics.",
+   "preconditions": [
+    "The language permits expressions that both produce a zero-length value and have side effects",
+    "The concatenation implementation decides to skip evaluation from the argument's length alone"
+   ],
+   "attacker": "An author or supplier of code that is compiled or executed, who can place a side-effecting expression yielding a zero-length value as a concatenation argument",
+   "check": [
+    "Locate a concatenation builtin or equivalent variadic string/bytes operation.",
+    "Determine whether any argument path is skipped when the argument's evaluated length is zero.",
+    "Construct an argument expression that is zero-length on one branch and performs an observable state change on the same branch.",
+    "Compile and run it, then observe whether the state change occurred.",
+    "Repeat with a non-empty branch as a control to confirm the side effect is otherwise executed."
+   ],
+   "proof": "A minimal program where concat is given a ternary expression that increments a counter and returns an empty value. After execution the counter is expected to be one under language semantics but remains zero, while the same program with a non-empty returned value increments the counter. The control isolates the zero-length fast path as the cause.",
+   "cwes": [
+    "CWE-691"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-qhr6-mgqr-mchm",
+   "count": 1,
+   "examples": [
+    "GHSA-qhr6-mgqr-mchm"
+   ]
+  },
+  {
+   "id": "N02779",
+   "name": "Empty or null key accepted by MAC verification",
+   "parent": "M010",
+   "domains": [
+    "authentication",
+    "cryptography"
+   ],
+   "mechanism": "A MAC verification routine passes the caller-supplied verification key directly to the HMAC primitive without rejecting zero-length or null key material. When configuration resolves the secret to an empty value, the verifier computes the tag under the empty key, which an attacker can reproduce without knowing any secret, so an attacker-forged token verifies.",
+   "preconditions": [
+    "The application verifies HMAC-signed tokens using a key sourced from configuration or a lookup.",
+    "That source can resolve to an empty string or null, for example an unset environment variable, a missing database row, or a fallback default.",
+    "The verifier does not reject empty key material before computing the MAC.",
+    "The attacker can submit a token for verification."
+   ],
+   "attacker": "The attacker must be able to submit a token for verification and compute an HMAC over chosen header and payload bytes; once the effective key is empty, no secret knowledge is required.",
+   "check": [
+    "Locate MAC verification paths and trace how the verification key is obtained.",
+    "Determine whether an empty string or null key is rejected before the HMAC computation, or only warned about.",
+    "Configure the key source to an empty value and submit a token whose HMAC is computed with the empty key.",
+    "Repeat with a null key and with a short nonempty key to distinguish warning-only checks from rejection.",
+    "Confirm that a token signed with the empty key is rejected when the configured key is a random nonempty value."
+   ],
+   "proof": "A crafted HMAC token whose signature is computed over its header and payload with a zero-length key is accepted by the server when the configured secret is empty, while the same token is rejected when the secret is a random nonempty value. A control token signed with the random secret demonstrates that normal verification still works.",
+   "cwes": [
+    "CWE-1391",
+    "CWE-287",
+    "CWE-326"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-gg9x-qcx2-xmrh",
+   "count": 1,
+   "examples": [
+    "GHSA-gg9x-qcx2-xmrh"
+   ]
+  },
+  {
+   "id": "N02780",
+   "name": "Broad proxy scope captures the server's own control channel",
+   "parent": "M016",
+   "domains": [
+    "web",
+    "proxy",
+    "websocket"
+   ],
+   "mechanism": "A user-configurable proxy rule is selected by path scope alone, so a scope broad enough to cover the server's own internal control endpoint (for example its WebSocket upgrade path) forwards that traffic to an external backend instead of letting the endpoint handle it. The endpoint's Host/Origin validation never governs the forwarded connection, the client's ambient credentials and Origin header travel to the backend, and when both the proxy and the endpoint process the same upgrade they write to one socket and corrupt it.",
+   "preconditions": [
+    "The server exposes an internal control endpoint on the same listener where a user-configurable proxy runs.",
+    "A proxy entry's path scope covers the internal endpoint's path and forwards upgrade/WebSocket traffic.",
+    "The internal endpoint depends on Host/Origin validation to reject unexpected clients.",
+    "The client holds ambient credentials (cookies) for the listener's host."
+   ],
+   "attacker": "Controls or can observe the proxy target (backend), or can serve content that makes the victim's browser open a connection to the listener; benefits when the broad proxy rule is present.",
+   "check": [
+    "Add a proxy entry whose path scope covers the internal control path and whose target is a logging backend, with upgrade/WebSocket forwarding enabled.",
+    "Open the application and observe whether the internal control channel's upgrade request arrives at the backend.",
+    "Inspect the backend's log for ambient cookies and the Origin header sent by the victim's browser.",
+    "From a page on an unrelated origin, open the same WebSocket and check whether the Host/Origin rejection that applies to a direct connection is bypassed.",
+    "Watch for duplicate writes or protocol corruption on the socket (malformed frames, reconnect loops).",
+    "Repeat with a narrowly scoped proxy context or with upgrade forwarding disabled and confirm the internal endpoint handles the connection itself and rejects the cross-origin attempt."
+   ],
+   "proof": "A harness where a broad proxy entry forwards the internal WebSocket to a controlled backend: the backend records a Cookie header belonging to the victim browser and an Origin it should never receive, and a cross-origin WebSocket opened from an attacker page completes through the proxy. Control: with the proxy entry disabled or scoped to an unrelated path, the backend receives nothing, the internal endpoint owns the socket, and the cross-origin handshake is rejected.",
+   "cwes": [
+    "CWE-346",
+    "CWE-441"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-mx8g-39q3-5c79",
+   "count": 1,
+   "examples": [
+    "GHSA-mx8g-39q3-5c79"
+   ]
+  },
+  {
+   "id": "N02781",
+   "name": "Settled object left addressable and re-funded by an unguarded sibling path",
+   "parent": "N00223",
+   "domains": [
+    "blockchain",
+    "smart-contract",
+    "state-machine"
+   ],
+   "mechanism": "A settlement path marks an object consumed and pays out its participants, but unlike its sibling settlement paths it neither clears the object's liveness fields (a deadline) nor deletes it, so the object stays loadable with a stale participant reference. A sibling entry point that accepts funds validates only the monotonic amount condition and never the consumed flag, so a new payer is debited, the stale participant is refunded out of that payment, and the new payer is stranded because every exit path enforces the consumed flag.",
+   "preconditions": [
+    "The attacker can create the object and act as both the payout recipient and the first funder (self-bid or sybil account).",
+    "One settlement path sets the consumed flag without retiring the object: it does not delete it and does not clear the deadline or current participant.",
+    "A fund-accepting entry point omits the consumed check while the payout and cancel paths enforce it.",
+    "A third party can be induced to submit a larger amount on the apparently live object."
+   ],
+   "attacker": "The attacker controls the object creator/payee and the initial funder account, and can make a third party interact with the object while it still appears live.",
+   "check": [
+    "Enumerate every path that moves the object into its terminal state and verify each one either deletes it or clears every field that keeps it loadable and live (deadline, current participant).",
+    "For each entry point that can move funds, confirm it rejects an already-consumed object instead of relying on the entry points that only pay out or cancel.",
+    "Trace whether a participant already paid at settlement can be paid again by a later deposit from a different party.",
+    "After the terminal state, confirm the depositor still has at least one working recovery path (claim, cancel, refund).",
+    "Check whether monotonic amount validation is the only validation applied on the deposit path."
+   ],
+   "proof": "A test that creates the object, settles it early through a path that marks it consumed, then submits a larger amount from a second funded account. Show the second account's balance falls by the larger amount, the first funder's balance rises by the earlier amount, and both claim and cancel revert for the second account. A control run on a build where the deposit path checks the consumed flag (or where settlement deletes the object) shows the deposit rejected and all balances unchanged.",
+   "cwes": [
+    "CWE-841"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-26r5-4mm2-px5c",
+   "count": 1,
+   "examples": [
+    "GHSA-26r5-4mm2-px5c"
+   ]
+  },
+  {
+   "id": "N02782",
+   "name": "DNS rebinding between validation lookup and connection lookup",
+   "parent": "M018",
+   "domains": [
+    "web",
+    "network",
+    "ssrf"
+   ],
+   "mechanism": "A server-side fetch guard resolves a caller-supplied hostname and approves it when the resolved addresses are public, but the HTTP client is given the original hostname and performs its own independent resolution when it connects. Nothing binds the two lookups (no pinned address, shared resolution cache, or socket-level address binding), so a DNS answer controlled by the attacker can be public at validation time and private, loopback, link-local, or metadata at connection time.",
+   "preconditions": [
+    "A server-side component fetches a URL whose host the attacker supplies or influences.",
+    "The guard validates the URL by resolving the hostname, and the fetch layer resolves the hostname again instead of using the validated address.",
+    "The attacker controls, or can rebind, DNS answers for that hostname (for example a short-TTL record or a rebinding service).",
+    "The attacker can reach the endpoint that performs the fetch, possibly with an account holding the required permission."
+   ],
+   "attacker": "Control over DNS answers for a hostname submitted to the server-side fetch, able to return a public address during validation and an internal address during the connection.",
+   "check": [
+    "Find endpoints that accept a URL or hostname and make a server-side request.",
+    "Inspect whether the guard resolves the name and whether the outbound request uses that resolved address or the original hostname.",
+    "Submit a rebinding hostname whose first answer is public and whose later answers are loopback, link-local, or a metadata address, and observe whether the response reflects the internal service.",
+    "Confirm the guard is active by submitting a literal private IP, which should be rejected."
+   ],
+   "proof": "A PoC uses an attacker-controlled DNS name with a very short TTL (or a rebinding service) that answers with a public address for the validation lookup and with 127.0.0.1 or 169.254.169.254 for the connection lookup; the endpoint's response contains data from the internal service, proving the bypass. Controls: the same request with a literal private IP is rejected with an error, and a hostname that stays public succeeds without returning internal content.",
+   "cwes": [
+    "CWE-350",
+    "CWE-367",
+    "CWE-918"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-9hgc-g3w5-67cm",
+   "count": 1,
+   "examples": [
+    "GHSA-9hgc-g3w5-67cm"
+   ]
+  },
+  {
+   "id": "N02783",
+   "name": "Delimited request input recursively evaluated as an expression",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "server-side",
+    "expression-injection",
+    "code-execution"
+   ],
+   "mechanism": "A framework mode interprets submitted request values as expressions when they are wrapped in a marker syntax (an opening sequence and a closing brace), and applies that interpretation recursively to the text it is given. Because the submitted text is executed as code instead of being handled as data, the evaluator can be driven into an unbounded loop or made to reach host objects that permit arbitrary code execution.",
+   "preconditions": [
+    "The alternate expression syntax that evaluates delimited request values is enabled on the request-processing path.",
+    "Attacker-controlled form or request input reaches the expression evaluator without being treated as literal text.",
+    "The expression language can reach host objects and class resolution (code execution), or evaluation is recursive without a bound (denial of service)."
+   ],
+   "attacker": "Any remote user who can submit form input to an endpoint processed under the expression-evaluating syntax mode.",
+   "check": [
+    "Confirm the delimited-expression mode is active: submit a value of the form <marker>{<benign arithmetic>} and compare the response with the literal input to see whether it was evaluated.",
+    "Test recursion by nesting a second delimited expression inside the first and observing whether the inner expression is also evaluated.",
+    "Probe the evaluator's reach (host objects, class resolution, static method invocation) in a test deployment before claiming code execution.",
+    "Submit an expression that iterates without terminating and confirm the worker hangs past the expected timeout, then re-submit the same payload with the mode disabled as a control."
+   ],
+   "proof": "A control request carrying plain text (or the same delimited expression with the alternate syntax disabled) is echoed unchanged, while the crafted request is evaluated: an arithmetic expression returns its computed result, and a nested expression that invokes a harmless host operation (reading a known file or sleeping) demonstrates code execution. For the denial-of-service variant, an expression that loops without producing output keeps the request worker busy well past the normal timeout while the control returns immediately.",
+   "cwes": [
+    "CWE-20"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-h7mf-qrm9-2848",
+   "count": 1,
+   "examples": [
+    "GHSA-h7mf-qrm9-2848"
+   ]
+  },
+  {
+   "id": "N02784",
+   "name": "Confined export daemon applies caller-supplied absolute path to a create operation",
+   "parent": "N00001",
+   "domains": [
+    "virtualization",
+    "sandbox escape",
+    "filesystem sharing"
+   ],
+   "mechanism": "A host process exports a directory to an untrusted client and is expected to confine every filesystem operation it performs on the client's behalf to that exported tree. One object-creation operation takes the new object's name from the client request and applies it verbatim, so an absolute name produces a host filesystem object outside the export even though a subsequent lookup relative to the export reports failure. When the created link's target is arranged to resolve into client-written content through a live helper process's root path, a host consumer that reads the target directory follows the link and executes the client's payload.",
+   "preconditions": [
+    "The untrusted party can speak the sharing protocol directly, for example root-equivalent access inside a guest VM that owns the device",
+    "The serving process runs with host privileges and with sandboxing or system-call filtering disabled",
+    "The creation operation does not normalize the requested name or verify containment in the export root",
+    "A host consumer periodically reads the directory where the object is created and follows links found there",
+    "A live helper process's root path makes guest-written content visible to the host consumer"
+   ],
+   "attacker": "Controls raw protocol requests to the exporting process, including the created object's name, the link target and the content written into the shared export",
+   "check": [
+    "Determine whether the exporting process runs as the host's privileged account with sandboxing disabled",
+    "Send a raw create-link request whose name is an absolute host path outside the export, then inspect the host filesystem rather than only the response, since the side effect can precede a failing lookup",
+    "Identify a host consumer that scans the chosen directory and follows entries it finds",
+    "Test whether the link target resolves into client-controlled content through a live helper process's root path",
+    "Repeat with a name inside the export as a control to confirm the operation otherwise works"
+   ],
+   "proof": "From guest root, issue a raw link-creation request with an absolute host name in a directory a host daemon scans, with the target resolving through a live process's root path to a payload the client wrote; show the host daemon executes that payload as the host's privileged account. Control: the identical request with a name inside the export succeeds normally, and on a fixed build the absolute name is rejected or forced to resolve below the export.",
+   "cwes": [
+    "CWE-22",
+    "CWE-36"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-2gv2-cffp-j227",
+   "count": 1,
+   "examples": [
+    "GHSA-2gv2-cffp-j227"
+   ]
+  },
+  {
+   "id": "N02785",
+   "name": "Persisted container-typed attribute crashes shared renderer",
+   "parent": "N00562",
+   "domains": [
+    "web",
+    "rich-text rendering",
+    "denial of service"
+   ],
+   "mechanism": "A rich-text document is accepted from an authenticated author and persisted without enforcing the runtime type of its nested attributes, so a container value is stored where a scalar string is expected. When the stored document is rendered for any viewer, a URI-permission check hands that value to a string-only pattern-matching routine, which raises an unrecoverable type error. Because the malformed value remains in storage, every later render of that record fails until the stored entry is manually repaired.",
+   "preconditions": [
+    "The author can create or update rich-text content that is stored as structured data with nested attributes.",
+    "Stored attribute values are not type-checked against the schema before persistence.",
+    "A server-side render path passes them to a string-only routine inside a URI/scheme check without catching type errors.",
+    "The stored record is rendered for other viewers on a shared page or pipeline, so one record affects everyone."
+   ],
+   "attacker": "An authenticated author able to submit structured rich-text JSON with nested attribute fields (for example a link href).",
+   "check": [
+    "Submit a document whose string attribute (href, src, class, color) is an array or object instead of a string, then request the record as a different viewer.",
+    "Observe a 5xx or worker crash that repeats on every render and clears only when the stored value is repaired or removed.",
+    "Try nested or repeated attribute containers, and attributes consumed by URL/scheme allowlist validation."
+   ],
+   "proof": "Store a link attribute as an array; show the render request fails with an uncaught type error for a second user while a control record with the same attribute as a string renders normally, and that repairing the stored value restores rendering.",
+   "cwes": [
+    "CWE-241"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-4595-7fjw-r3jh",
+   "count": 1,
+   "examples": [
+    "GHSA-4595-7fjw-r3jh"
+   ]
+  },
+  {
+   "id": "N02786",
+   "name": "Attempt counter updated on a deserialized copy",
+   "parent": "N00293",
+   "domains": [
+    "authentication",
+    "brute-force protection",
+    "state persistence"
+   ],
+   "mechanism": "A short one-time passcode gates a sensitive action, and the server intends to cap guesses by counting attempts in the token's stored state. It deserializes that state into an object, increments the attempt count on the object, and on a failed guess saves the original serialized value rather than the modified object, so the persisted count never rises and the cap never triggers. The passcode can then be guessed online within its validity window.",
+   "preconditions": [
+    "The protected action is gated by a short numeric one-time passcode.",
+    "The attempt limit is enforced only by the count stored in the passcode's serialized token state.",
+    "The validation path mutates a deserialized copy of that state and persists the unmodified source.",
+    "No independent per-account or per-source throttling bounds submissions."
+   ],
+   "attacker": "An attacker who already has an authenticated session and can submit repeated passcode guesses, or who can request fresh passcodes to extend the guessing opportunity.",
+   "check": [
+    "Locate the one-time-passcode validation path and determine where the attempt counter is stored.",
+    "Submit more invalid guesses than the documented limit and observe whether the response changes from invalid to expired or whether the token is deleted.",
+    "After exceeding the limit, submit the correct passcode and see whether it is still accepted.",
+    "Repeat with fresh tokens and measure whether request throughput is the only remaining bound."
+   ],
+   "proof": "A script that requests a passcode, submits invalid guesses past the configured limit, then submits the correct passcode and successfully performs the protected action. A control run against a correctly persisted counter should reject or delete the token once the limit is exceeded, even when the correct passcode is later supplied.",
+   "cwes": [
+    "CWE-307"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-v6pg-v89r-w8wr",
+   "count": 1,
+   "examples": [
+    "GHSA-v6pg-v89r-w8wr"
+   ]
+  },
+  {
+   "id": "N02787",
+   "name": "Trust filter skipped on one security-critical configuration read",
+   "parent": "N00223",
+   "domains": [
+    "configuration",
+    "path-validation",
+    "filesystem"
+   ],
+   "mechanism": "Configuration values are trusted selectively: most security-relevant reads apply a filter that ignores sections coming from a source the application classifies as untrusted, but one protection setting is read through an unfiltered accessor that accepts every section. A party who controls that untrusted source therefore overrides the safe default and disables the path-confusion protection that a later operation depends on.",
+   "preconditions": [
+    "the victim opens content whose configuration comes from a source classified as untrusted (ownership mismatch, shared filesystem, reused workspace)",
+    "the attacker can write that configuration source",
+    "the disabled setting governs a protection applied to attacker-supplied data"
+   ],
+   "attacker": "write access to the untrusted configuration source, plus control of content the victim processes",
+   "check": [
+    "enumerate every read of security-relevant configuration and confirm each uses the trust-aware accessor rather than the plain one",
+    "mark the source untrusted, write the disabling value, and observe whether the effective value remains the safe default",
+    "exercise the protected operation on crafted input that only the disabled protection would let through"
+   ],
+   "proof": "With the source untrusted, the plain accessor returns the attacker's disabling value while the trust-aware accessor returns no value and the default stays enabled; a crafted entry name that the filesystem canonicalizes into the protected directory is then accepted by the operation, while the same entry is rejected when the trust filter is applied.",
+   "cwes": [
+    "CWE-349"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-q54r-jf2p-rfr2",
+   "count": 1,
+   "examples": [
+    "GHSA-q54r-jf2p-rfr2"
+   ]
+  },
+  {
+   "id": "N02788",
+   "name": "Stored grant survives subject-type restriction change",
+   "parent": null,
+   "domains": [
+    "authorization",
+    "access-control",
+    "relationship-based-access-control"
+   ],
+   "mechanism": "An authorization model restricts each relation to a set of permitted subject types, and relationship tuples are checked against that set only when they are written. When the model is later updated to replace the permitted type, tuples stored under the earlier model remain in the data store and are still evaluated as grants during authorization checks, because the check path never re-validates a tuple's subject type against the current model. Access granted before the restriction changed therefore persists indefinitely.",
+   "preconditions": [
+    "The authorization system stores relationship tuples of the form object#relation@subject, each subject carrying a type.",
+    "The model is versioned and can be updated so that a relation's permitted subject types change (a type is removed or replaced).",
+    "Tuples written under the earlier model are retained after the update.",
+    "The check/evaluation path resolves stored tuples without filtering them by the current model's type restrictions."
+   ],
+   "attacker": "A principal who controls a subject of the now-disallowed type (for example the user for whom the earlier tuple was written), or anyone who can cause such a tuple to exist, seeking to keep access after the model was tightened.",
+   "check": [
+    "Create a model with a relation restricted to one subject type (define viewer: [user]) and write a tuple granting that relation to a user subject.",
+    "Confirm a check for that user returns allowed.",
+    "Update the model so the relation permits a different type (define viewer: [employee]) and re-run the identical check for the same user.",
+    "Confirm the write API rejects a newly written user tuple under the updated model, while the check on the pre-existing tuple still returns allowed; this shows the gap is read-time evaluation, not write-time acceptance.",
+    "Inspect whether updating or deleting the model removes or re-validates the old tuples, and whether deleting the stale tuple is the only way to restore the intended denial.",
+    "Repeat with the new type granted to another subject to confirm the update itself took effect and that only the stale tuple is over-granting."
+   ],
+   "proof": "A scripted PoC against a local instance: write the model and user tuple, show check true; update the model to the new type, show the same check still true while a direct API write of the same user-type tuple is rejected, and a control tuple of the new type grants as expected. On the patched release the post-update check for the removed type returns false while the new-type control remains true. The control demonstrates that the model update was applied and that only the stale tuple is responsible.",
+   "cwes": [
+    "CWE-285"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-m3q4-7qmj-657m",
+   "count": 1,
+   "examples": [
+    "GHSA-m3q4-7qmj-657m"
+   ]
+  },
+  {
+   "id": "N02789",
+   "name": "Install-capable API bypasses interactive confirmation",
+   "parent": "M003",
+   "domains": [
+    "package management",
+    "CLI bootstrap",
+    "supply chain"
+   ],
+   "mechanism": "A package-management library installs packages named by its caller directly, without the interactive confirmation that the command-line client performs. A downstream consumer that passes attacker-influenced project configuration into that API therefore causes arbitrary packages to be fetched and their install-time code to run.",
+   "preconditions": [
+    "The library exposes an install routine that takes package names from the caller.",
+    "Installing a package executes its install-time scripts.",
+    "User confirmation exists only in the interactive client, not in the library routine.",
+    "A downstream consumer feeds untrusted configuration or names into the routine."
+   ],
+   "attacker": "Control over project configuration or package names consumed by a downstream tool that calls the library.",
+   "check": [
+    "Trace the install routine and determine whether it prompts or otherwise checks consent before fetching a named package.",
+    "Invoke the routine with an absent package name and observe whether installation and lifecycle scripts run without interaction.",
+    "Compare the programmatic path with the interactive client path to see where the confirmation is enforced.",
+    "Feed a crafted configuration through a downstream consumer and confirm the chosen package is installed."
+   ],
+   "proof": "A crafted project configuration names a package whose install script writes a marker. Running the downstream CLI bootstrap installs the package and the marker appears with no prompt. Control: the same package through the interactive client prompts for confirmation, and the fixed library version prompts or refuses.",
+   "cwes": [
+    "CWE-829"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-vv9j-gjw2-j8wp",
+   "count": 1,
+   "examples": [
+    "GHSA-vv9j-gjw2-j8wp"
+   ]
+  },
+  {
+   "id": "N02790",
+   "name": "Cleanse runs before decoding a nested serialized configuration value",
+   "parent": "M022",
+   "domains": [
+    "web application security",
+    "configuration binding",
+    "object construction",
+    "deserialization"
+   ],
+   "mechanism": "A security cleaner walks a request-supplied configuration array and strips reserved keys that a downstream object factory interprets as behavior or event configuration. One nested value is still a serialized string when the cleaner runs, so its contents are never inspected; a later step decodes and merges it without re-applying the cleaner, and the reserved keys become active behaviors or event handlers on the constructed object.",
+   "preconditions": [
+    "The endpoint accepts a nested configuration structure from the caller",
+    "The cleaner is applied to the outer structure but not recursively into serialized values",
+    "A later step decodes and merges the serialized value into the configuration used for object construction",
+    "The object factory interprets reserved keys (behaviors, events, class) as executable configuration",
+    "The caller is authenticated (and, where required, holds a CSRF token)"
+   ],
+   "attacker": "Ability to submit the nested serialized configuration value, with whatever authentication the endpoint requires",
+   "check": [
+    "Locate the config-cleansing routine and trace every later consumer of the same structure for a decode or merge step",
+    "Submit a nested serialized config containing a reserved factory key and observe whether the behavior or event takes effect, comparing against the same key placed at the top level (which the cleaner should strip)",
+    "Confirm the effect through an observable side effect rather than the response body, since the trigger endpoint may return a normal response"
+   ],
+   "proof": "A request whose nested serialized config attaches an event handler or behavior that performs an observable action (for example a server-side file write retrieved in a follow-up request), plus a control request showing the identical key at the top level is removed by the cleaner while the nested form survives.",
+   "cwes": [
+    "CWE-915"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-265m-7826-wjqm",
+   "count": 1,
+   "examples": [
+    "GHSA-265m-7826-wjqm"
+   ]
+  },
+  {
+   "id": "N02791",
+   "name": "Text-typed message field accepts a structured content object",
+   "parent": "N00121",
+   "domains": [
+    "mail/message composition",
+    "workflow automation",
+    "server-side request handling"
+   ],
+   "mechanism": "A component that composes a message forwards expression-derived values into library fields documented as text without enforcing that the runtime value is actually a string. The library dispatches on the value's runtime type, and for an object it honors members that name a file path or a resource URL, so message content becomes a local file read or a server-side fetch instead of text. The type check exists only informally in the caller, while the polymorphic interpretation lives in the dependency.",
+   "preconditions": [
+    "Attacker can influence a value that is mapped into a text-typed message field (unauthenticated input feeding an expression or template)",
+    "The composing component is reachable and configured with credentials or a network position worth abusing",
+    "The underlying library supports non-scalar content forms for that field"
+   ],
+   "attacker": "The runtime type and member values of the data delivered to a field the application treats as a plain string",
+   "check": [
+    "Find library calls whose field is documented as text but whose API also accepts structured forms (content objects, option hashes, file-like or stream objects).",
+    "Trace whether the caller casts or rejects non-string values before the call, or relies on the library's own type dispatch.",
+    "Submit an object carrying path- or URL-naming members through the expression layer and observe whether the named file is read or the named destination is contacted.",
+    "Repeat with the value coerced to a string to confirm the structured form, not the text, causes the effect."
+   ],
+   "proof": "A control request sends an ordinary string and produces normal message content; the test request sends an object whose members name a readable local file or an internal URL, and the file's contents or the fetched response appear in the delivered message or in the service's observable output, while the same object coerced to a string produces no such effect.",
+   "cwes": [
+    "CWE-200",
+    "CWE-843",
+    "CWE-918"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-2x35-3fw4-9jr4",
+   "count": 1,
+   "examples": [
+    "GHSA-2x35-3fw4-9jr4"
+   ]
+  },
+  {
+   "id": "N02792",
+   "name": "Depth-limit guard records an error but does not halt recursion",
+   "parent": "N00170",
+   "domains": [
+    "parsing",
+    "denial-of-service",
+    "recursion",
+    "template-engine"
+   ],
+   "mechanism": "A recursive-descent parser enforces its configured nesting-depth limit only by appending an error message and setting a flag; that flag is read solely to avoid logging the same message twice, and no code path returns, throws or unwinds on it, so parsing keeps descending. Input nested deeply enough exhausts the native thread stack, and the runtime's stack-overflow condition cannot be caught by the application, so the whole host process terminates. The guard therefore makes the parser report an error while providing none of the protection the limit is meant to give.",
+   "preconditions": [
+    "Attacker-influenced source text reaches the parser, either directly or through a render-time eval function that re-parses a string value",
+    "The depth limit is the only recursion control: no absolute recursion cap, no explicit stack-sufficiency check, and no separate native-stack bound",
+    "The host runtime treats stack exhaustion as a fatal, uncatchable condition",
+    "Multiple syntax front-ends share the same expression parser, so fixing one entry point does not cover the others"
+   ],
+   "attacker": "Controls the parsed template or expression source, or any string value that is re-parsed by an eval-style function at render time; only a few kilobytes of nesting are needed.",
+   "check": [
+    "Locate the routine that increments the nesting counter and compares it with the configured limit; confirm whether exceeding it returns, throws, or merely logs.",
+    "Search the whole code base for reads of the flag it sets: if the only read is the de-duplication test, the limit is non-enforcing.",
+    "Feed a few thousand levels of nesting through each construct that recurses (parentheses, array initializers, object initializers, unary operators) and observe whether the process terminates rather than returning a parse error.",
+    "Repeat through every entry point and syntax mode that reaches the same parser, and through render-time eval functions that re-parse attacker strings.",
+    "Lower the configured limit and confirm the crash depth does not change, showing the limit is not on the recursion path.",
+    "Inspect the existing regression tests: if they only assert that an error was recorded at a shallow depth, they pass while the denial of service remains."
+   ],
+   "proof": "A small standalone program embedding the library parses a template of roughly 8 KB containing thousands of nested parentheses; the process dies with a stack overflow instead of returning an error. Controls: the same template at a depth below the configured limit parses normally, and the same crash occurs with the depth limit set to a very small value, demonstrating the limit is never enforced. A second run passes the same nested string through a render-time eval function to show reachability when the application's own templates are trusted.",
+   "cwes": [
+    "CWE-674"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-6q7j-xr26-3h2c",
+   "count": 1,
+   "examples": [
+    "GHSA-6q7j-xr26-3h2c"
+   ]
+  },
+  {
+   "id": "N02793",
+   "name": "Setuid helper executes caller-controlled binary without dropping privileges",
+   "parent": "M024",
+   "domains": [
+    "privilege-escalation",
+    "local-host"
+   ],
+   "mechanism": "A helper executable is installed with the set-uid bit (or an equivalent privilege-raising attribute), so it runs with the identity of a privileged account. Its logic then executes another program whose identity or bytes are supplied by the caller, and it never drops the raised identity before that execution, so the caller's chosen program runs with the helper's privileges.",
+   "preconditions": [
+    "A privileged helper binary carries set-uid/set-gid bits or file capabilities.",
+    "The helper accepts, or derives, an executable to run from caller-supplied input.",
+    "The helper does not drop its raised identity (for example by setting the effective id back to the real id) before spawning or execing that executable."
+   ],
+   "attacker": "Local unprivileged access to the host plus the ability to supply input (a binary path or binary content) to the privileged helper.",
+   "check": [
+    "Enumerate set-uid/set-gid and capability-bearing binaries on the host and identify those that spawn or exec another program.",
+    "Determine whether the helper takes any part of that program's identity from caller input (path, argument, or content).",
+    "Feed it a controlled executable that prints its effective user and group id, and observe whether the child reports the privileged identity.",
+    "Inspect whether the helper resets the effective id to the real id before the exec; absence of that reset is the defect.",
+    "Control: run the same executable directly and confirm it reports the unprivileged identity."
+   ],
+   "proof": "A controlled executable that prints its effective user and group id, supplied as the helper's input binary, is executed and reports the privileged identity (for example euid 0), while the same executable run directly (control) reports the unprivileged identity. Substituting a shell in the same slot yields an interactive privileged session.",
+   "cwes": [
+    "CWE-269"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-6362-gv4m-53ww",
+   "count": 1,
+   "examples": [
+    "GHSA-6362-gv4m-53ww"
+   ]
+  },
+  {
+   "id": "N02794",
+   "name": "Raw mail-address field interpolated into an envelope command instead of its quoted serialization",
+   "parent": "N01925",
+   "domains": [
+    "mail",
+    "network",
+    "injection"
+   ],
+   "mechanism": "A mail component holds a structured address value and passes it to the protocol client through its raw address field, instead of through the serialization that quotes and escapes the local part. Delimiters carried in the raw value terminate the command's address path, so the receiving peer parses the remaining text as additional extended parameters or as further commands, rerouting the message or smuggling commands.",
+   "preconditions": [
+    "The application accepts arbitrary sender or recipient addresses from an untrusted channel (for example a web form or API) and hands them to the mail client.",
+    "The address value may contain a quoted local part or other delimiter-bearing syntax.",
+    "The client does not reject path terminators, spaces or extended-parameter syntax inside the address."
+   ],
+   "attacker": "The attacker controls the sender or recipient address string that the application submits to the mail client.",
+   "check": [
+    "Locate where request-supplied addresses reach the sender/recipient envelope commands and determine whether the code uses the address object's string serialization or its raw address field.",
+    "Submit a quoted address whose local part contains the path terminator, a space and a known extended parameter keyword, and capture the resulting command lines with a controlled server.",
+    "Repeat with an ordinary address as a control and compare: does the peer act on the injected parameter or parse additional commands?"
+   ],
+   "proof": "A captured dialogue against a controlled server in which the crafted address creates an extra extended parameter after the address path (or an additional command), while the control address yields only the intended path; strongest if the server actually routes the message to the injected recipient.",
+   "cwes": [
+    "CWE-88"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-wpwj-69cm-q9c5",
+   "count": 1,
+   "examples": [
+    "GHSA-wpwj-69cm-q9c5"
+   ]
+  },
+  {
+   "id": "N02795",
+   "name": "Second-factor recovery code accepted across accounts",
+   "parent": "M016",
+   "domains": [
+    "authentication",
+    "web"
+   ],
+   "mechanism": "A recovery or fallback second-factor code is validated by a global lookup keyed only on the code value and its unused state, while the account identifier supplied by the caller is ignored. Any unused code therefore satisfies the second-factor check for any account, so an attacker who holds another account's password completes its login with a code issued to their own account.",
+   "preconditions": [
+    "The service offers a recovery-code fallback for its second factor.",
+    "The code lookup is not scoped to the authenticating account.",
+    "The attacker holds a valid unused code (from their own account) and the victim's first-factor credentials."
+   ],
+   "attacker": "An attacker with their own account and an unused recovery code, plus the victim's username and password.",
+   "check": [
+    "Create two accounts, enable the fallback second factor on the attacker account and keep one unused code.",
+    "Start a login for the victim with its password and submit the attacker's code at the second-factor prompt.",
+    "Observe whether the session is established for the victim and whether the attacker's code is marked used.",
+    "Repeat with a wrong or already-used code as a control to show it is rejected."
+   ],
+   "proof": "A PoC in which the victim's login completes with the attacker's unused code (which becomes used) while a wrong or used code is rejected, and the established session is shown to belong to the victim.",
+   "cwes": [
+    "CWE-287"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-p6x6-9mx6-26wj",
+   "count": 1,
+   "examples": [
+    "GHSA-p6x6-9mx6-26wj"
+   ]
+  },
+  {
+   "id": "N02796",
+   "name": "Text-based active upload served untyped and sniffable",
+   "parent": "N00210",
+   "domains": [
+    "web",
+    "file-upload"
+   ],
+   "mechanism": "An upload path accepts active text formats (HTML, SVG, XHTML), but the serving endpoint derives the response media type from binary magic-byte detection, which does not recognize text-based formats, so the Content-Type header is empty or absent. The same response is served inline from the application origin without X-Content-Type-Options: nosniff, so the browser sniffs the body as a document and executes its embedded script with the application's origin and the viewer's session.",
+   "preconditions": [
+    "A low-privilege authenticated user can upload files that the application stores and later serves back.",
+    "The serving endpoint determines the media type only from binary magic-byte matching, leaving text-based active formats untyped.",
+    "The response is sent with an inline disposition and without nosniff or an equivalent content-isolation policy.",
+    "The asset URL is predictable or shareable, and the victim opens it while authenticated to the application."
+   ],
+   "attacker": "A low-privilege authenticated user with upload capability who can deliver the asset URL to a victim.",
+   "check": [
+    "Upload an HTML or SVG file containing a marker script through the asset upload path.",
+    "Request the asset URL and inspect the response: empty/absent Content-Type, inline Content-Disposition, no X-Content-Type-Options.",
+    "Open the URL in an authenticated browser and confirm the script runs in the application origin with access to the session.",
+    "Control: upload a binary image and confirm a real media type is returned; serve the same HTML with nosniff or as an attachment and confirm it does not execute."
+   ],
+   "proof": "A PoC asset whose embedded script executes in the application origin and demonstrates impact, such as reading a private note or performing an authenticated state-changing request as the victim, together with controls showing that a binary upload is typed correctly and that adding nosniff or forcing download prevents execution.",
+   "cwes": [
+    "CWE-434",
+    "CWE-79"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-9pr4-rf97-79qh",
+   "count": 1,
+   "examples": [
+    "GHSA-9pr4-rf97-79qh"
+   ]
+  },
+  {
+   "id": "N02797",
+   "name": "Depth limit enforced on one path field but not its sibling",
+   "parent": "N02158",
+   "domains": [
+    "resource-exhaustion",
+    "archive-extraction",
+    "path-handling"
+   ],
+   "mechanism": "An extractor enforces a component-depth invariant on one attacker-controlled path field of an entry (the entry path) to prevent resource exhaustion, but the same entry also carries a link-target path that is only checked for parent-directory escapes, so an unbounded segment count reaches the ancestor-prefix builder. That builder rebuilds a growing prefix once per segment, making time and retained memory quadratic in the segment count, and the work runs synchronously inside the parser's write path, so the resulting heap exhaustion aborts the process with a fatal, uncatchable out-of-memory error.",
+   "preconditions": [
+    "An attacker-supplied archive is extracted through the default asynchronous path that serializes filesystem operations",
+    "A depth (or size) limit is enforced on one path field of an entry but not on the link-target field",
+    "Ancestor-prefix construction for reserved paths is quadratic in the number of segments",
+    "Heap exhaustion terminates the process instead of raising a catchable error"
+   ],
+   "attacker": "Supplies the archive and chooses the link target's segment count through an extended metadata record within the metadata-entry size limit; no authentication, privileges or user interaction are needed.",
+   "check": [
+    "Enumerate every attacker-controlled path-like field of an entry and verify each depth/size limit covers all of them, not only the primary path",
+    "Inspect the reservation or normalization helper for quadratic prefix rebuilding, e.g. repeated concatenation per segment instead of a single pass",
+    "Craft a minimal archive whose single link entry has a deep relative target and observe heap growth and process abort while the entry path stays short",
+    "Control: submit the same deep value as the entry path and confirm the depth guard rejects it with a warning and a normal exit",
+    "Control: use an extraction path that does not go through the reservation machinery and confirm it returns normally"
+   ],
+   "proof": "A small archive (tens of kilobytes) with one link entry whose target has thousands of segments aborts the extracting process with a fatal out-of-memory error that a surrounding error handler cannot intercept. Controls: the same deep value placed in the entry path is rejected by the depth guard and extraction returns normally, and an extraction path that does not use path reservations also returns normally.",
+   "cwes": [
+    "CWE-400",
+    "CWE-407"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-5qxq-cgm8-6j7r",
+   "count": 1,
+   "examples": [
+    "GHSA-5qxq-cgm8-6j7r"
+   ]
+  },
+  {
+   "id": "N02798",
+   "name": "Cross-namespace custom-resource reference resolved by a cluster-wide controller",
+   "parent": "M017",
+   "domains": [
+    "cloud",
+    "authorization",
+    "multi-tenant"
+   ],
+   "mechanism": "A controller running with cluster-wide privileges reconciles namespaced workloads and resolves a reference to another namespaced object that a workload annotation supplies as a namespace/name pair. It copies the referenced object's spec fields (inline environment values, sidecar arguments such as a bearer token, synchronization URIs and supporting configuration objects) into the workload that the referencing tenant can inspect. Authorization covers the tenant's ability to create the workload in its own namespace, never the tenant's access to the referenced object, so a namespace boundary assumed to isolate tenants is bypassed.",
+   "preconditions": [
+    "The cluster is multi-tenant and namespaces are treated as trust boundaries.",
+    "A controller with cluster-wide read access reconciles namespaced workloads and accepts a namespaced reference to another object kind from an annotation or spec field.",
+    "The attacker can create at least one workload type the controller mutates (deployment, stateful set, daemon set, job, cron job, replica set) in a namespace it controls.",
+    "The referenced object can hold sensitive data inline (literal environment values, tokens, URIs, configuration references).",
+    "The materialized values are observable by the attacker in the workload's pod template, container arguments, environment or mounted configuration."
+   ],
+   "attacker": "A tenant with create permission on a workload object in its own namespace who can set an annotation naming another namespace and object.",
+   "check": [
+    "Enumerate controllers that run cluster-wide, watch namespaced custom objects and mutate workloads.",
+    "Identify the reference syntax accepted from a workload (annotation keys, spec fields, namespace-qualified forms, default namespace when omitted).",
+    "In a two-namespace cluster, place a distinctive value in an inline field of a referenced object in namespace A.",
+    "In namespace B, holding only workload-create rights, create a workload referencing A/<name> and read the generated pod template, environment, arguments and volumes for the value.",
+    "Confirm the referencing identity is denied direct get/list on the referenced kind in A, proving the controller's identity performs the read.",
+    "Check whether supporting objects such as configuration maps are resolved through the same reference path."
+   ],
+   "proof": "In a two-namespace cluster, tenant A creates a referenced object holding a distinctive inline environment value and a bearer token. Tenant B holds only workload-create in namespace B, is denied get on that object kind in A, and deploys a workload annotated with A/<name>. The reconciled pod template contains A's inline value and token in the sidecar arguments. Control: the same workload annotated with a nonexistent reference or with B's own object shows none of those values, and B's direct API reads remain forbidden.",
+   "cwes": [
+    "CWE-668"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-398h-7f66-3h4p",
+   "count": 1,
+   "examples": [
+    "GHSA-398h-7f66-3h4p"
+   ]
+  },
+  {
+   "id": "N02799",
+   "name": "Narrowed field sizes allocation while full-width value drives the copy",
+   "parent": "N00025",
+   "domains": [
+    "memory safety",
+    "native code",
+    "binary format parsing",
+    "image processing"
+   ],
+   "mechanism": "A dimension or length taken from an untrusted structure is stored in a narrower fixed-width field, and a buffer is allocated or bounded from that narrowed value while a later memory operation still uses the original full-width value. The narrowed size looks small to size and policy checks, so the operation reads or writes past the allocation whenever the full value exceeds what was reserved.",
+   "preconditions": [
+    "A numeric dimension or length from attacker-controlled input is assigned to a narrower integer field without a range or positivity check.",
+    "An allocation or bound is computed from the narrowed field, while the copy, index or loop bound uses the untruncated value.",
+    "The pre-allocation policy check (pixel count, decompression bomb, maximum size) evaluates the full value and therefore passes.",
+    "The native operation performs no later validation tying the copied length to the allocated size."
+   ],
+   "attacker": "Controls a crafted file or message whose dimension is just above the narrow field's maximum, so it truncates to a small value while its full value stays below the policy check's threshold.",
+   "check": [
+    "For every allocation derived from an externally supplied header field, compare the integer width used for the allocation with the width used by the copy, index or loop bound.",
+    "Try values of the form narrow_max + k (and exact multiples of the narrow range) with a companion dimension of 1 so the pixel or size check passes.",
+    "Determine which representation the pre-allocation check evaluates and whether any later check compares the copied length against the allocation.",
+    "Run the crafted input under a memory sanitizer and confirm the reported allocation size matches the truncated value while the faulting access is at the full-value offset."
+   ],
+   "proof": "A crafted input with width = narrow_max + k and height = 1 opens successfully because the pixel check passes on the full dimensions, and loading it yields an AddressSanitizer heap-buffer-overflow whose allocation size equals the truncated width and whose access offset equals the full width. A control input with width = k produces the same allocation size but no over-read, showing the fault comes from the width mismatch rather than from the small value itself.",
+   "cwes": [
+    "CWE-125"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-9v9v-9qvf-h2hj",
+   "count": 1,
+   "examples": [
+    "GHSA-9v9v-9qvf-h2hj"
+   ]
+  },
+  {
+   "id": "N02800",
+   "name": "Off-by-one MAC check boundary",
+   "parent": "M014",
+   "domains": [
+    "network",
+    "cryptography"
+   ],
+   "mechanism": "A record-level MAC-and-padding verifier derives the position of the received authentication code by subtracting the digest size and one extra byte from the decrypted record length. The compared range is therefore shifted by one, leaving at least one byte of the record outside the integrity check. Ciphertext manipulation that keeps every covered byte consistent with a valid record is not detected by the receiver.",
+   "preconditions": [
+    "The receiver authenticates records with a MAC-then-encrypt CBC construction, or with any verifier that locates the MAC arithmetically from the record length rather than from a validated padding length and digest size.",
+    "The attacker can intercept and modify records on the network path.",
+    "The offset computation subtracts both the digest size and an additional one, and the resulting range is not checked against the actual padding."
+   ],
+   "attacker": "A man-in-the-middle who can capture and alter ciphertext records in transit.",
+   "check": [
+    "Locate the MAC-and-padding verification code and trace how the start of the received MAC is computed; a subtraction of the digest size plus one, instead of just the digest size, is the marker.",
+    "Submit an untouched valid record and confirm it is accepted as a baseline.",
+    "Change only the byte that falls outside the computed range (for CBC, flip the corresponding bit in the preceding ciphertext block) and observe whether the record is still accepted.",
+    "Change a byte inside the computed range and confirm it is rejected, showing the bypass is specific to the excluded byte.",
+    "Try minimum-length records and lengths near the digest size to see whether the derived offset becomes zero or negative and the check degenerates."
+   ],
+   "proof": "A scripted harness that submits crafted records to the target verifier and to a reference implementation: the untouched record is accepted by both (control); a record whose only changed byte lies outside the target's checked range is accepted by the target but rejected by the reference; a record changed inside the range is rejected by both. Instrumenting the comparison to show it covers fewer bytes than the digest is supporting evidence.",
+   "cwes": [
+    "CWE-354"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-cwh5-3cw7-4286",
+   "count": 1,
+   "examples": [
+    "GHSA-cwh5-3cw7-4286"
+   ]
+  },
+  {
+   "id": "N02801",
+   "name": "Counter block wraps without carrying across its bytes",
+   "parent": "N01780",
+   "domains": [
+    "cryptography",
+    "stream cipher",
+    "counter mode"
+   ],
+   "mechanism": "A counter-mode stream cipher increments only the final byte of its counter block, so the counter repeats after a small number of blocks and the same keystream block is reused for later plaintext blocks. An attacker who observes two ciphertexts produced with the same key and IV can XOR them to obtain the XOR of the plaintexts, breaking confidentiality.",
+   "preconditions": [
+    "The counter-increment routine updates only the last byte, or otherwise fails to propagate carry through the counter field.",
+    "More than the wrap period of blocks are encrypted under one key and IV.",
+    "An attacker can observe ciphertexts produced under that key and IV."
+   ],
+   "attacker": "Ability to observe ciphertexts encrypted under the same key and IV; optionally knowledge of part of one plaintext.",
+   "check": [
+    "Inspect the counter-increment code for carry propagation into every byte of the counter field and for any enforced maximum message length below the wrap period.",
+    "Encrypt a plaintext longer than the wrap period with a fixed key and IV, then compare keystream blocks separated by the wrap period.",
+    "Verify that the same relation holds across two messages encrypted with the same key and IV."
+   ],
+   "proof": "Encrypt two plaintexts longer than the wrap period under the same key and IV and show that C1_i XOR C2_i equals P1_i XOR P2_i for blocks separated by the wrap period, recovering one plaintext when the other is known. A control encryption with a correctly carrying counter shows distinct keystream blocks and no such equality.",
+   "cwes": [
+    "CWE-323",
+    "CWE-327"
+   ],
+   "status": "candidate",
+   "created_round": 69,
+   "source": "GHSA-574f-3g2m-x479",
+   "count": 1,
+   "examples": [
+    "GHSA-574f-3g2m-x479"
    ]
   }
  ]
