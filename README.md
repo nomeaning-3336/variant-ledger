@@ -16,7 +16,8 @@ proof of concept looks like, so the same kind of bug can be looked for in unrela
   current round. It pushes to `main` after every round. Savant works from the start of the queue; Claude Haiku
   subagents can take batches from the end (`tools/haiku_batches.py`, following `tools/haiku_instructions.md`), and
   the build folds their answers in at the start of its next round. `tools/consolidate.py` reads the whole registry
-  in one request and reports duplicate entries (see below).
+  in one request and reports duplicate entries, and `tools/retrieval_check.py` measures what a retrieved shortlist
+  would have missed (see below).
 
 ## How it uses SubQ Savant
 
@@ -25,25 +26,36 @@ on every entry already written, and the same root bug is described in different 
 product to the next, so a retrieved shortlist can miss the entry it belongs under, and a duplicate gets written. The
 build doesn't retrieve: Savant reads the whole registry every time.
 
+How much a shortlist would miss can be measured from the build's own log (`tools/retrieval_check.py`, no API
+calls). For 2,000 GitHub advisories that Savant matched to an existing entry, the entries that existed at the time
+were ranked by text similarity to the advisory. The entry Savant chose was outside the 50 most similar 35% of the
+time, outside the 200 most similar 19% of the time, and outside the 1,000 most similar 5% of the time, with the 24
+starting entries always included. This is lexical (TF-IDF) similarity; an embedding retriever would likely miss less.
+
 - **Every decision sees every entry.** Each Savant call (`tools/ingest.py`, `subq-savant-1.4`, max reasoning) gets
-  one advisory and the name and mechanism of every registry entry: a 289k-token prompt at 2,938 entries, growing by
+  one advisory and the name and mechanism of every registry entry: a 317k-token prompt at 3,142 entries, growing by
   about 100 tokens per new entry, with room for 20,000 entries. (The limit was 3,000 at first: for about two
   rounds after the registry passed it, rounds 74 and 75, Savant saw a CWE-ranked 3,000 of up to 3,096 entries.)
   Savant decides whether the advisory maps to an existing entry, needs a new one (possibly under a broader
   `parent`), or is too vague, and writes new entries in target-independent terms. Up to ten calls run in parallel,
   and one more Savant call per round merges new entries from that round that describe the same mechanism. Savant
-  wrote 2,847 of the first 3,072 new entries.
+  wrote 2,954 of the first 3,179 new entries.
 - **Consolidation reads the whole registry in full, in one request.** Per-round merging can't catch the same
-  mechanism written in two different rounds. `tools/consolidate.py` sends every field of every entry (about 1.2M
-  tokens at 3,096 entries) in one request and asks for groups of duplicates and wrong parents. Its report,
-  `ledger/consolidation.md`, also counts the groups a 200k-token model reading the registry in pieces, or a
-  CWE-filtered shortlist, would have missed. It suggests; it doesn't change the registry.
+  mechanism written in two different rounds. `tools/consolidate.py` sends every field of every entry in one
+  request and asks for groups of duplicates and wrong parents. The first run, at round 75, was a single
+  1,334,942-token prompt over 3,142 entries and took 21 minutes (`ledger/consolidation.md`). It reported 7 groups
+  of duplicates, 15 entries in all, each group written across different rounds, up to 41 rounds apart; 5 of the 7
+  have members in different pieces when the registry is cut into 200k-token pieces, and 3 share no CWE. The 7 are a
+  floor, not a count: a text-similarity check of the closest pairs of entries found three more plain duplicates
+  that the pass didn't report (N01671/N02003, N00139/N00161, N00084/N01531). It suggests; it doesn't change the
+  registry.
 - **Snap does the easy matches, and Savant checks it.** SubQ Snap 1.3 picks the closest of up to 2,400 entries in
-  one Decisions API call, in under a second. At first Savant decides every advisory and Snap's answers are only
-  recorded (phase A). Once fewer than 30% of advisories need a new entry and Savant agrees with 95% of Snap's
-  confident matches (confidence 0.85 or more), the build lets Snap settle those (phase B); Savant still decides a
-  10% sample of them and everything else, and the build goes back to phase A if agreement falls below 90%. The
-  switch happened on its own at round 34; since then Savant has agreed with 71 of the 77 matches it audited.
+  one Decisions API call (a median of 6 seconds in this build, against a minute for a Savant call). At first Savant
+  decides every advisory and Snap's answers are only recorded (phase A). Once fewer than 30% of advisories need a
+  new entry and Savant agrees with 95% of Snap's confident matches (confidence 0.85 or more), the build lets Snap
+  settle those (phase B); Savant still decides a 10% sample of them and everything else, and the build goes back to
+  phase A if agreement falls below 90%. The switch happened on its own at round 34; since then Savant has agreed
+  with 73 of the 79 matches it audited.
 - **Other models.** Claude Haiku and GPT workers running on the author's own subscriptions (`tools/sub_inbox.py`)
   took batches from the end of the queue. They see at most 3,000 entries, a CWE-ranked shortlist once the
   registry is larger; Savant still sees all of it.
@@ -52,8 +64,8 @@ build doesn't retrieve: Savant reads the whole registry every time.
   score close to Savant on it (Savant 1.4 at max effort: 95/100). What the build depends on is reading thousands of
   entries at once, which the benchmark doesn't test.
 
-Counts are in `ledger/progress.md`, updated every round. At round 74 (December 11): 13,520 of 33,448 advisories,
-3,072 new entries, 1.59B Savant input tokens ($178 at SubQ's list price; free during the preview).
+Counts are in `ledger/progress.md`, updated every round. At round 76 (December 11): 13,908 of 33,448 advisories,
+3,179 new entries, 1.70B Savant input tokens ($190 at SubQ's list price; free during the preview).
 
 ## Running on GitHub Actions
 
