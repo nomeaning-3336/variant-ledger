@@ -1,8 +1,10 @@
 """Decide a batch of advisories with a model from the user's own subscriptions, for the ledger's inbox.
 
-Two backends, both run through the vendor's CLI on the user's existing login, never an API key or OpenRouter:
+Three backends; the first two run through the vendor's CLI on the user's existing login, never an API key or
+OpenRouter:
   codex:<model>[@effort]   Codex CLI (`codex exec`) on the ChatGPT login, e.g. codex:gpt-6.2-sol@high
   claude:<model>[@effort]  Claude Code CLI (`claude -p`) on the claude.ai login, e.g. claude:claude-haiku-5-5
+  subq:<model>[@effort]    SubQ's own API (the same endpoint and key the build uses), e.g. subq:subq-savant-1.4@high
 
 Each call sends the instructions, the registry index and the advisories in one prompt and gets back one JSON
 object: {"decisions": [{"ghsa", "decision", "id", "same_as", "confidence", "entry"}]}, the format the build's
@@ -16,11 +18,14 @@ Used by bench/sub_bench.py (benchmark) and tools/sub_inbox.py (production batche
 import json
 import os
 import pathlib
+import random
 import re
 import shutil
 import subprocess
 import tempfile
 import time
+import urllib.error
+import urllib.request
 
 INSTRUCTIONS = """You are adding public security advisories to a registry of reusable vulnerability mechanisms. Each
 registry entry describes one root mechanism in target-independent terms, so a tester can look for the same kind of
@@ -182,11 +187,62 @@ def _claude(model: str, effort: str | None, prompt: str, timeout: int) -> tuple[
     return (body if isinstance(body, dict) else _parse_json(res.get("result") or "")), usage
 
 
+def _subq_key() -> str:
+    """The SubQ key: SUBQ_API_KEY when the build's environment has one, otherwise the key pi's subq provider
+    is signed in with. It is only ever put in a request header, never printed or written anywhere."""
+    key = os.environ.get("SUBQ_API_KEY")
+    if not key:
+        try:
+            key = json.loads((pathlib.Path.home() / ".pi" / "agent" / "auth.json").read_text(encoding="utf-8"))["subq"]["key"]
+        except (OSError, ValueError, KeyError, TypeError):
+            key = None
+    if not key:
+        raise RuntimeError("no SubQ key: set SUBQ_API_KEY or sign pi's subq provider in")
+    return key
+
+
+def _subq(model: str, effort: str | None, prompt: str, timeout: int) -> tuple[dict, dict]:
+    # build_prompt() puts the instructions and the registry index before the advisories. Sending that part as the
+    # system message keeps it identical from one batch to the next, which is what SubQ's prompt cache keys on:
+    # with everything in one user message the whole prompt is billed again for every batch.
+    head, sep, tail = prompt.partition("\n\n# ")
+    messages = ([{"role": "system", "content": head}, {"role": "user", "content": "# " + tail}] if sep
+                else [{"role": "user", "content": prompt}])
+    body = {"model": model, "max_tokens": 64000, "messages": messages}
+    if effort:
+        body["reasoning_effort"] = effort
+    data = json.dumps(body).encode()
+    last = None
+    for attempt in range(6):  # rate limits, server errors and network failures: back off and try again
+        req = urllib.request.Request("https://api.subq.ai/v1/chat/completions", data=data, headers={
+            "Content-Type": "application/json", "Authorization": f"Bearer {_subq_key()}"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                out = json.loads(resp.read())
+            break
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}: {e.read()[:300]!r}"
+            if e.code not in (408, 409, 429, 500, 502, 503, 504, 529):
+                raise RuntimeError(last) from None
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            last = repr(e)[:300]
+        time.sleep(min(300, 5 * 2 ** attempt) * (0.5 + random.random()))
+    else:
+        raise RuntimeError(f"gave up: {last}")
+    choice = (out.get("choices") or [{}])[0]
+    if choice.get("finish_reason") == "length":
+        raise RuntimeError("answer cut off at the token limit")
+    usage = out.get("usage") or {}
+    return _parse_json((choice.get("message") or {}).get("content") or ""), {
+        "tokens_in": usage.get("prompt_tokens"), "tokens_out": usage.get("completion_tokens"),
+        "cached": (usage.get("prompt_tokens_details") or {}).get("cached_tokens")}
+
+
 def call(spec: str, prompt: str, timeout: int = 3600) -> dict:
     """spec is backend:model[@effort]. Returns {"decisions": [...], "seconds": ..., ...}; raises on failure."""
     backend, _, rest = spec.partition(":")
     model, _, effort = rest.partition("@")
-    fn = {"codex": _codex, "claude": _claude}.get(backend)
+    fn = {"codex": _codex, "claude": _claude, "subq": _subq}.get(backend)
     if fn is None or not model:
         raise ValueError(f"unknown model spec {spec!r}; use codex:<model>[@effort] or claude:<model>[@effort]")
     start = time.time()
