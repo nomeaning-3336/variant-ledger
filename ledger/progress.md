@@ -1,29 +1,29 @@
 # Ledger build progress
 
-Updated 2026-12-13 19:54 UTC, round 138, phase B (Snap settles its confident matches). Imported 20 new entries from the batched Savant workers.
+Updated 2026-12-13 20:39 UTC, round 139, phase B (Snap settles its confident matches). Imported 1 new entries from the batched Savant workers.
 
-- Advisories done: 32,890 of 33,448 (98.3%), 0 per hour this run
-- Registry: 24 starting entries + 5,063 new
-- Outcomes: 12,806 decided by Savant, 905 settled by Snap, 14,562 decided by subq-savant-1.4, 2,500 decided by Claude Haiku 5.5, 605 decided by GPT-6.1-Terra, 301 decided by Claude Haiku, 1,211 too vague, 1 failed (retried on the next start)
+- Advisories done: 33,003 of 33,448 (98.7%), 0 per hour this run
+- Registry: 24 starting entries + 5,064 new
+- Outcomes: 12,806 decided by Savant, 905 settled by Snap, 14,673 decided by subq-savant-1.4, 2,500 decided by Claude Haiku 5.5, 605 decided by GPT-6.1-Terra, 301 decided by Claude Haiku, 1,213 too vague, 1 failed (retried on the next start)
 - Last 600 advisories Savant decided: 27% needed a new entry; Savant agreed with 93% of the last 100 confident Snap matches it also decided
 - Savant tokens: 2,644.2M in, 51.6M out ($290.24 at list price; SubQ lists it as free until December 13)
 - Decided by batched SubQ Savant workers (tools/sav_batches.py); imported with tools/import_inbox.py
 
 ## Most-used entries
 
-- N00001 (1120): Unnormalized user-controlled path component reaches a filesystem operation
-- N00044 (831): Request parameter reflected into HTML without context-aware encoding
-- M019 (723): Attacker data reaches an interpreter
-- N00223 (640): Protection applied on one entry point to an operation but missing on a sibling entry point
+- N00001 (1121): Unnormalized user-controlled path component reaches a filesystem operation
+- N00044 (834): Request parameter reflected into HTML without context-aware encoding
+- M019 (730): Attacker data reaches an interpreter
+- N00223 (648): Protection applied on one entry point to an operation but missing on a sibling entry point
 - M017 (482): Object reference not checked against the caller (IDOR)
-- N00062 (472): Privileged endpoint omits caller permission check
-- N01471 (428): Persisted form fields rendered as live HTML
+- N00062 (477): Privileged endpoint omits caller permission check
+- N01471 (431): Persisted form fields rendered as live HTML
 - N00050 (343): State-changing action authorized only by ambient session credential
 - N00154 (332): Raw sensitive value copied into a secondary output
 - N00018 (329): Catastrophic backtracking in pattern matching on attacker-controlled input
-- M018 (310): Server fetches an attacker-influenced URL (SSRF)
+- M018 (316): Server fetches an attacker-influenced URL (SSRF)
 - N00206 (270): External entity resolved from untrusted XML
-- N00335 (209): Stored author content rendered unescaped in an administrative listing
+- N00335 (211): Stored author content rendered unescaped in an administrative listing
 - N00203 (204): Malicious package published under a name consumers install
 - N00205 (201): Open redirect through an unvalidated destination parameter
 - N00034 (186): Special key in dynamic assignment reaches prototype accessor
@@ -34,6 +34,7 @@ Updated 2026-12-13 19:54 UTC, round 138, phase B (Snap settles its confident mat
 
 ## Newest entries
 
+- N05064 (under N02179) **Host extension functions enabled for untrusted stylesheets**: A stylesheet or transform engine processes a stylesheet supplied by an untrusted party with its host-extension mechanism still active, so namespace-qualified constructs in the stylesheet can call host-language classes and methods instead of performing pure transformation. Because the engine runs in-process, reaching a runtime or process-execution API from the stylesheet yields code execution with the rendering process's authority.
 - N05063 (under N02760) **Expansion limits enforced on one entity source only**: A parser enforces entity-expansion limits (total expansions, expanded length, entity count and entity size) only for entities declared in a document type declaration, while numeric character references and predefined entities are replaced by a separate loop that performs no accounting. A document built entirely from numeric references therefore bypasses every configured limit and materializes output proportional to the number of references.
 - N05062 **Composite argument size assumed uniform in code generation**: A code generator lays out function arguments on the stack assuming every element of a composite type occupies one machine word. For nested arrays or structs whose members are wider than a word, the emitted copy uses offsets and lengths that do not match the real layout, so the callee reads and writes past the intended slots and returns incorrect values or corrupts the stack.
 - N05061 (under N00208) **Recursive decode of buffered sibling values exhausts the call stack**: A streaming decoder handles each complete value in a chunk by calling itself on the remainder of the chunk instead of looping. Call-stack depth therefore grows with the number of values in one chunk, so a chunk containing very many small valid values overflows the stack and aborts the process or stream.
@@ -48,4 +49,3 @@ Updated 2026-12-13 19:54 UTC, round 138, phase B (Snap settles its confident mat
 - N05052 (under M011) **Peer abort sequence deadlocks connection teardown**: A peer sends a crafted sequence of protocol reset or abort messages that drives connection handling into a deadlock. Each stuck connection leaves blocked threads behind, and because the sequence can be repeated on many connections, thread creation outpaces reclamation until the server's thread or memory resources are exhausted.
 - N05051 (under N00044) **HTML-emitting helper does not escape caller-supplied values**: A helper that returns an HTML fragment interpolates caller-supplied values into text content, attribute values, or error-message markup without escaping them for the target context. A consumer that renders the returned string as HTML therefore parses attacker-influenced data as live markup or as additional attributes.
 - N05050 (under N00105) **Multi-valued URL attribute validated as a single URL**: A sanitizer validates an attribute value as one flat URL, but the consuming markup engine gives that attribute ordered URI-list semantics because a sibling attribute selects a URL-bearing target. A leading safe element satisfies the scheme check while a later element carries a script scheme, which executes when the rendered link is activated.
-- N05049 (under M011) **Frame-reader loop without input progress**: A framed protocol reader can be driven into a loop that waits for or retries a single frame without consuming input or reaching a terminal state, so one peer keeps the serving thread busy indefinitely.
