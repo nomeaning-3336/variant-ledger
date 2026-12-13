@@ -212,12 +212,16 @@ def _subq(model: str, effort: str | None, prompt: str, timeout: int) -> tuple[di
     if effort:
         body["reasoning_effort"] = effort
     data = json.dumps(body).encode()
-    last = None
+    deadline = time.time() + timeout  # the whole call, retries included: a request that hangs must not
+    last = None                      # be retried six times for an hour and a half
     for attempt in range(6):  # rate limits, server errors and network failures: back off and try again
+        wait = deadline - time.time()
+        if wait < 5:
+            break
         req = urllib.request.Request("https://api.subq.ai/v1/chat/completions", data=data, headers={
             "Content-Type": "application/json", "Authorization": f"Bearer {_subq_key()}"})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with urllib.request.urlopen(req, timeout=wait) as resp:
                 out = json.loads(resp.read())
             break
         except urllib.error.HTTPError as e:
@@ -226,9 +230,14 @@ def _subq(model: str, effort: str | None, prompt: str, timeout: int) -> tuple[di
                 raise RuntimeError(last) from None
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             last = repr(e)[:300]
-        time.sleep(min(300, 5 * 2 ** attempt) * (0.5 + random.random()))
+        pause = min(300, 5 * 2 ** attempt) * (0.5 + random.random())
+        if time.time() + pause >= deadline:
+            break
+        time.sleep(pause)
     else:
         raise RuntimeError(f"gave up: {last}")
+    if "out" not in dir() or out is None:
+        raise RuntimeError(f"gave up: {last or 'out of time'}")
     choice = (out.get("choices") or [{}])[0]
     if choice.get("finish_reason") == "length":
         raise RuntimeError("answer cut off at the token limit")
