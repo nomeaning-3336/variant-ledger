@@ -1,10 +1,10 @@
 # Ledger build progress
 
-Updated 2026-12-13 19:08 UTC, round 136, phase B (Snap settles its confident matches). Imported 43 new entries from the batched Savant workers.
+Updated 2026-12-13 19:54 UTC, round 138, phase B (Snap settles its confident matches). Imported 20 new entries from the batched Savant workers.
 
-- Advisories done: 32,445 of 33,448 (97.0%), 0 per hour this run
-- Registry: 24 starting entries + 5,043 new
-- Outcomes: 12,806 decided by Savant, 905 settled by Snap, 14,138 decided by subq-savant-1.4, 2,500 decided by Claude Haiku 5.5, 605 decided by GPT-6.1-Terra, 301 decided by Claude Haiku, 1,190 too vague, 2 failed (retried on the next start)
+- Advisories done: 32,890 of 33,448 (98.3%), 0 per hour this run
+- Registry: 24 starting entries + 5,063 new
+- Outcomes: 12,806 decided by Savant, 905 settled by Snap, 14,562 decided by subq-savant-1.4, 2,500 decided by Claude Haiku 5.5, 605 decided by GPT-6.1-Terra, 301 decided by Claude Haiku, 1,211 too vague, 1 failed (retried on the next start)
 - Last 600 advisories Savant decided: 27% needed a new entry; Savant agreed with 93% of the last 100 confident Snap matches it also decided
 - Savant tokens: 2,644.2M in, 51.6M out ($290.24 at list price; SubQ lists it as free until December 13)
 - Decided by batched SubQ Savant workers (tools/sav_batches.py); imported with tools/import_inbox.py
@@ -12,40 +12,40 @@ Updated 2026-12-13 19:08 UTC, round 136, phase B (Snap settles its confident mat
 ## Most-used entries
 
 - N00001 (1120): Unnormalized user-controlled path component reaches a filesystem operation
-- N00044 (815): Request parameter reflected into HTML without context-aware encoding
-- M019 (709): Attacker data reaches an interpreter
-- N00223 (627): Protection applied on one entry point to an operation but missing on a sibling entry point
-- M017 (476): Object reference not checked against the caller (IDOR)
-- N00062 (466): Privileged endpoint omits caller permission check
-- N01471 (408): Persisted form fields rendered as live HTML
+- N00044 (831): Request parameter reflected into HTML without context-aware encoding
+- M019 (723): Attacker data reaches an interpreter
+- N00223 (640): Protection applied on one entry point to an operation but missing on a sibling entry point
+- M017 (482): Object reference not checked against the caller (IDOR)
+- N00062 (472): Privileged endpoint omits caller permission check
+- N01471 (428): Persisted form fields rendered as live HTML
 - N00050 (343): State-changing action authorized only by ambient session credential
-- N00018 (328): Catastrophic backtracking in pattern matching on attacker-controlled input
-- N00154 (327): Raw sensitive value copied into a secondary output
-- M018 (300): Server fetches an attacker-influenced URL (SSRF)
-- N00206 (263): External entity resolved from untrusted XML
-- N00335 (208): Stored author content rendered unescaped in an administrative listing
-- N00203 (203): Malicious package published under a name consumers install
-- N00205 (200): Open redirect through an unvalidated destination parameter
+- N00154 (332): Raw sensitive value copied into a secondary output
+- N00018 (329): Catastrophic backtracking in pattern matching on attacker-controlled input
+- M018 (310): Server fetches an attacker-influenced URL (SSRF)
+- N00206 (270): External entity resolved from untrusted XML
+- N00335 (209): Stored author content rendered unescaped in an administrative listing
+- N00203 (204): Malicious package published under a name consumers install
+- N00205 (201): Open redirect through an unvalidated destination parameter
 - N00034 (186): Special key in dynamic assignment reaches prototype accessor
 - N00010 (174): Code or resource fetched over an unauthenticated channel
-- N00215 (171): Framing character in attacker value splits an output record
-- N00227 (161): Untrusted URL emitted as link target without scheme restriction
+- N00215 (172): Framing character in attacker value splits an output record
+- N00227 (163): Untrusted URL emitted as link target without scheme restriction
 - N00309 (126): Dangling delegation to an unclaimed third-party namespace
 
 ## Newest entries
 
-- N05043 **Untrusted date text aborts the platform date parser**: A value taken from an HTTP header that carries a date is passed to the platform's date-parsing routine without being constrained to a valid date grammar. For certain crafted inputs that routine aborts the runtime instead of returning an invalid-date result, so the whole serving process terminates.
-- N05042 **Pending penalty evaded by moving the penalized resource**: A liability such as a slashing penalty is applied at settlement time to whatever stake is currently delegated, instead of being recorded against the stake when the offense is committed. Moving or re-delegating the stake before the penalty lands leaves nothing to penalize, so the offending delegation escapes the penalty while the validator's record stays unchanged.
-- N05041 (under M023) **Authorization state not revalidated after an asynchronous wait**: A security decision (shared lock or permission state) is read before an asynchronous callback that may suspend for an arbitrary time, and the guarded action then runs using the value captured earlier. Another party changes the shared state during the suspension, but nothing re-reads it, so the action completes under conditions that a fresh request would be refused.
-- N05040 (under M015) **Renewal credential not bound to the token it renews**: A token-renewal path verifies a presented client certificate only against its certificate authority or role, instead of binding it to the certificate and role that originally created the token. An attacker who holds the token or its accessor and a sibling certificate from the same authority can renew the token and extend the lifetime of its leases.
-- N05039 (under M010) **Boundary-equality acceptance in settlement validation**: A settlement or close handler checks a submitted voucher amount with a strict inequality against the amount already settled, so a voucher exactly equal to the settled amount passes even though it commits no new funds. The caller can therefore close or grieve the channel without paying anything.
-- N05038 (under M007) **Signed token serialization confusion**: A self-contained token has more than one legal serialization, and the component that verifies the signature and the component that reads the claims parse different representations of the same token. An attacker who holds one valid token can re-encode or mix its representations so that the verified signature covers a different claim set than the one the application consumes.
-- N05037 (under M024) **Abstract-namespace IPC socket without peer authentication**: A privileged local service binds an abstract-namespace IPC socket, which has no filesystem inode or permission bits, and dispatches requests without checking peer credentials or a shared secret. Any local principal that can enumerate the socket can invoke operations that read files or otherwise act with the service's authority.
-- N05036 (under M002) **Overwrite confirmation exempted by attacker-chosen filename prefix**: A receive path skips its overwrite, resume or rename confirmation when the incoming file name starts with a reserved prefix that is meant to identify internal text-transfer artifacts. The sender controls the name, so an ordinary transfer claims the exemption and an existing destination is truncated, overwritten or replaced by a symlink without user approval.
-- N05035 (under M007) **Integrity check and policy check parse the request differently**: A request's integrity is verified over the raw input while a security policy is evaluated over a separately parsed parameter set. When a parsing limit silently drops a parameter, the integrity check still covers it but the policy sees it as absent and treats absence as no restriction.
-- N05034 (under M024) **Agent-to-controller message reads caller-named paths**: A privileged controller accepts a filesystem path from a less-trusted agent in a protocol message and parses files under that path with the controller's own filesystem access. The request is not bound to content the agent is allowed to supply, so the agent reads files that are private to the controller.
-- N05033 (under N00041) **Stored callback name validated only by existence**: A configuration surface stores a function name that is later invoked as a callback. The only check is that the function exists, so any built-in or user-defined function, including one that runs operating-system commands, can be attached and is invoked with attacker-influenced arguments.
-- N05032 (under M007) **Limit-error abort skips stateful table updates and desynchronizes peers**: A stateful protocol decoder shares compression or header-table state with its peer. On exceeding a size limit it stops parsing the rest of a frame, so table mutations the sender already applied are never applied locally and later messages decode against divergent state. When the decoder sits in a proxy, a later client's fields can be interpreted as another client's.
-- N05031 (under M007) **Dialect-specific comment lexing mismatch between SQL validator and engine**: A security validator tokenizes attacker-supplied statements with a generic lexer whose single-line comment rules differ from those of the database engine that executes them. The engine runs the original statement text, so text the validator discards as a comment is executed as an additional statement.
-- N05030 (under M011) **Entry-count cap without aggregate size cap**: A stream reader limits how many entries a peer-supplied structured payload may contain, but does not limit the total byte size of the variable-length strings carried by those entries. A peer stays within the entry count while making each entry very large, so memory retained during decoding grows with the peer's declared string lengths rather than with the request or a configured bound.
-- N05029 **Undrained child output pipe blocks the worker**: A worker subprocess is started with one of its output streams connected to a pipe that the parent never reads. Once the worker writes more than the pipe buffer holds, the write blocks before the worker can produce the result the parent is waiting for, and the parent waits indefinitely.
+- N05063 (under N02760) **Expansion limits enforced on one entity source only**: A parser enforces entity-expansion limits (total expansions, expanded length, entity count and entity size) only for entities declared in a document type declaration, while numeric character references and predefined entities are replaced by a separate loop that performs no accounting. A document built entirely from numeric references therefore bypasses every configured limit and materializes output proportional to the number of references.
+- N05062 **Composite argument size assumed uniform in code generation**: A code generator lays out function arguments on the stack assuming every element of a composite type occupies one machine word. For nested arrays or structs whose members are wider than a word, the emitted copy uses offsets and lengths that do not match the real layout, so the callee reads and writes past the intended slots and returns incorrect values or corrupts the stack.
+- N05061 (under N00208) **Recursive decode of buffered sibling values exhausts the call stack**: A streaming decoder handles each complete value in a chunk by calling itself on the remainder of the chunk instead of looping. Call-stack depth therefore grows with the number of values in one chunk, so a chunk containing very many small valid values overflows the stack and aborts the process or stream.
+- N05060 **Unavailable configured credential treated as unset**: Credential resolution decides whether a fallback credential may be used from the resolved value of the local credential rather than from whether that local credential was configured. A configured but temporarily unresolvable secret reference therefore looks absent, and a remote or default credential is selected instead of failing closed.
+- N05059 **Token reuse detected but rotated successor not revoked**: A rotating bearer token is split into a stable identifier and a rotating secret. When a superseded secret is presented after rotation, the mismatch is recognized as token theft but only the client-side cookie is cleared; the server-side token record and the attacker's newly issued token remain valid.
+- N05058 (under M007) **Strict boolean guard satisfied by alternate request decoder**: A security check admits an action only when a request flag is exactly the boolean true, assuming only the trusted form path can produce that value. An alternate request encoding is decoded by a parser that turns the textual value into a real boolean, so the same parameter satisfies the strict check while the request is processed through a different path that the check was meant to exclude.
+- N05057 (under M007) **Scheme extraction disagrees with stream-wrapper resolution**: A guard decides whether a caller-supplied path names a stream wrapper by extracting its URL scheme with a parser that returns no scheme when the wrapper is written with an empty authority (extra slashes). The stream layer still treats the same value as that wrapper and opens the underlying archive, whose stored metadata can be deserialized.
+- N05056 (under M022) **Own-property guard admits internal state fields in mass assignment**: A model assignment method accepts any key that is an own property of the instance, but persistence and identity state are themselves own instance properties. Attacker-supplied keys therefore overwrite internal flags such as whether the record is persisted or deleted, or the raw attribute store, so later operations take a branch the caller was never authorized to select.
+- N05055 (under M022) **External URI keys reach internal object properties through dynamic setter**: Query keys from an attacker-supplied provisioning URI are forwarded to a dynamic property setter that decides assignability by checking whether the property exists, rather than by an allowlist of public parameters. Keys naming internal state overwrite it or violate typed-field invariants, corrupting the object or leaking uncaught type errors.
+- N05054 (under M016) **Capability validated by identifier prefix and session action not enforced**: A composite capability token consists of a session identifier and a secret suffix, but validation resolves only the identifier before the separator and never compares the suffix, so any suffix is accepted for a live session. The action requested when the session was created is also not stored, and mutating routes check only the underlying resource capability, so a view-only session can perform writes.
+- N05053 (under M016) **Untrusted child configuration paired with trusted parent credential scope**: A controller resolves a credential namespace and ambient-credential policy from a trusted parent reference, but takes the provider configuration from an untrusted child resource that the parent's solver-selection policy never approved. The child can therefore direct the parent's credentials to attacker-chosen endpoints and bypass zone, name or label restrictions. Existence of the child is sufficient because admission does not bind it to the parent or to a selected solver.
+- N05052 (under M011) **Peer abort sequence deadlocks connection teardown**: A peer sends a crafted sequence of protocol reset or abort messages that drives connection handling into a deadlock. Each stuck connection leaves blocked threads behind, and because the sequence can be repeated on many connections, thread creation outpaces reclamation until the server's thread or memory resources are exhausted.
+- N05051 (under N00044) **HTML-emitting helper does not escape caller-supplied values**: A helper that returns an HTML fragment interpolates caller-supplied values into text content, attribute values, or error-message markup without escaping them for the target context. A consumer that renders the returned string as HTML therefore parses attacker-influenced data as live markup or as additional attributes.
+- N05050 (under N00105) **Multi-valued URL attribute validated as a single URL**: A sanitizer validates an attribute value as one flat URL, but the consuming markup engine gives that attribute ordered URI-list semantics because a sibling attribute selects a URL-bearing target. A leading safe element satisfies the scheme check while a later element carries a script scheme, which executes when the rendered link is activated.
+- N05049 (under M011) **Frame-reader loop without input progress**: A framed protocol reader can be driven into a loop that waits for or retries a single frame without consuming input or reaching a terminal state, so one peer keeps the serving thread busy indefinitely.
