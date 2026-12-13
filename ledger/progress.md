@@ -1,51 +1,51 @@
 # Ledger build progress
 
-Updated 2026-12-13 15:52 UTC, round 125, phase B (Snap settles its confident matches). Imported 48 new entries from the batched Savant workers.
+Updated 2026-12-13 16:44 UTC, round 128, phase B (Snap settles its confident matches). Imported 42 new entries from the batched Savant workers.
 
-- Advisories done: 29,645 of 33,448 (88.6%), 0 per hour this run
-- Registry: 24 starting entries + 4,869 new
-- Outcomes: 12,806 decided by Savant, 905 settled by Snap, 11,477 decided by subq-savant-1.4, 2,500 decided by Claude Haiku 5.5, 605 decided by GPT-6.1-Terra, 301 decided by Claude Haiku, 1,051 too vague, 9 failed (retried on the next start)
+- Advisories done: 30,520 of 33,448 (91.2%), 0 per hour this run
+- Registry: 24 starting entries + 4,911 new
+- Outcomes: 12,806 decided by Savant, 905 settled by Snap, 12,303 decided by subq-savant-1.4, 2,500 decided by Claude Haiku 5.5, 605 decided by GPT-6.1-Terra, 301 decided by Claude Haiku, 1,100 too vague, 8 failed (retried on the next start)
 - Last 600 advisories Savant decided: 27% needed a new entry; Savant agreed with 93% of the last 100 confident Snap matches it also decided
 - Savant tokens: 2,644.2M in, 51.6M out ($290.24 at list price; SubQ lists it as free until December 13)
 - Decided by batched SubQ Savant workers (tools/sav_batches.py); imported with tools/import_inbox.py
 
 ## Most-used entries
 
-- N00001 (1111): Unnormalized user-controlled path component reaches a filesystem operation
-- N00044 (745): Request parameter reflected into HTML without context-aware encoding
-- M019 (584): Attacker data reaches an interpreter
-- N00223 (527): Protection applied on one entry point to an operation but missing on a sibling entry point
-- M017 (455): Object reference not checked against the caller (IDOR)
-- N00062 (405): Privileged endpoint omits caller permission check
-- N01471 (344): Persisted form fields rendered as live HTML
+- N00001 (1113): Unnormalized user-controlled path component reaches a filesystem operation
+- N00044 (774): Request parameter reflected into HTML without context-aware encoding
+- M019 (630): Attacker data reaches an interpreter
+- N00223 (564): Protection applied on one entry point to an operation but missing on a sibling entry point
+- M017 (463): Object reference not checked against the caller (IDOR)
+- N00062 (436): Privileged endpoint omits caller permission check
+- N01471 (366): Persisted form fields rendered as live HTML
 - N00018 (323): Catastrophic backtracking in pattern matching on attacker-controlled input
 - N00050 (323): State-changing action authorized only by ambient session credential
-- N00154 (316): Raw sensitive value copied into a secondary output
-- N00206 (251): External entity resolved from untrusted XML
-- M018 (215): Server fetches an attacker-influenced URL (SSRF)
+- N00154 (317): Raw sensitive value copied into a secondary output
+- N00206 (252): External entity resolved from untrusted XML
+- M018 (239): Server fetches an attacker-influenced URL (SSRF)
+- N00335 (196): Stored author content rendered unescaped in an administrative listing
 - N00205 (195): Open redirect through an unvalidated destination parameter
-- N00203 (190): Malicious package published under a name consumers install
-- N00034 (182): Special key in dynamic assignment reaches prototype accessor
-- N00335 (179): Stored author content rendered unescaped in an administrative listing
-- N00010 (167): Code or resource fetched over an unauthenticated channel
-- N00227 (149): Untrusted URL emitted as link target without scheme restriction
-- N00215 (143): Framing character in attacker value splits an output record
+- N00203 (192): Malicious package published under a name consumers install
+- N00034 (185): Special key in dynamic assignment reaches prototype accessor
+- N00010 (168): Code or resource fetched over an unauthenticated channel
+- N00215 (153): Framing character in attacker value splits an output record
+- N00227 (151): Untrusted URL emitted as link target without scheme restriction
 - N00309 (126): Dangling delegation to an unclaimed third-party namespace
 
 ## Newest entries
 
-- N04869 (under M019) **Unescaped key in non-parameterizable SQL path literal**: A query builder appends an attacker-controlled JSON path key or index into a single-quoted JSON path literal in SQL without escaping the quote delimiter. Identifier escaping exists elsewhere in the same compiler, but this non-parameterizable construct is emitted raw, so the key closes the literal and injects SQL.
-- N04868 (under M019) **Quote-doubling escaper leaves backslash escape active**: A string escaper makes a value safe for a quoted SQL literal by doubling the quote delimiter but leaves backslash characters unchanged. The database's string parser also treats backslash as an escape character, so an attacker-supplied backslash escapes the first quote and the following doubled quote closes the literal, allowing appended SQL.
-- N04867 (under M019) **Type-dispatched parameter escaper leaves branches unescaped**: A query helper escapes parameter values by dispatching on their runtime type, but some branches fail to neutralize delimiters the database engine honors: a string branch escapes quotes while leaving backslashes, and a non-scalar branch serializes structured values into a quoted literal without escaping. Attacker-controlled values therefore terminate the enclosing literal and the remainder is parsed as SQL.
-- N04866 (under M009) **Policy path not rebased with filesystem root**: A share handler rebases the served filesystem root to a shared subdirectory but continues to evaluate access rules against request paths relative to that subdirectory, while the rules were written relative to the owner's original root. Deny rules for descendants of the share therefore stop matching and blocked files are served.
-- N04865 (under M017) **Federated peer mutation not scoped to its authorized objects**: A server accepts membership-sync messages from a federated peer and applies the named channel or user changes without verifying that the peer is authorized for the target object. A peer can therefore remove users from channels it does not serve, including private ones.
-- N04864 **Type-erased container drops payload with the wrong destructor**: A type-erased container holds a value of one type wrapped around a value of another. A recovery operation extracts one of the two values and then destroys the remainder using the destructor of the type it just extracted rather than the destructor of the type actually stored, so the wrong drop glue runs on the wrong bytes.
-- N04863 **Most-derived type assumed for native base layout**: A native object embeds a value of a base native type, but code that recovers that value from a foreign object dispatches on the object's most-derived type instead of on the type that actually laid out the embedded data. When the object is a subclass of a subclass, the accessor applies the wrong layout and reads or writes memory as if it were a different type.
-- N04862 (under M011) **Retry loop keyed on a self-unequal value**: An optimistic update loop retries until a compare-and-set succeeds, but the success test compares the stored value with itself using equality that is false for some legitimate values (such as a not-a-number float). The loop therefore re-runs the caller's transform forever instead of terminating, pinning a CPU.
-- N04861 (under N00015) **Inherited loop progress read from an overridden accessor**: A loop advances by asking an object for its current position and repeats until a cached completion value is set. A subclass returns a constant position from that accessor, and its seek operation resets the cached completion value, so the loop re-parses the same item forever without consuming input.
-- N04860 (under M002) **Client-controlled HTTP method override trusted by downstream handlers**: An HTTP layer derives the effective request method from a client-supplied verb or an override header or parameter without validating it against the methods the application supports. Downstream components that make routing, authorization or query-construction decisions from the method then act on attacker-chosen semantics.
-- N04859 (under N00044) **Markup builder trusts caller-supplied structural names and URL values**: A markup builder escapes attribute values but treats caller-supplied attribute names, element names and URL-valued attributes as developer-controlled structure. When untrusted data reaches those positions, it becomes live attributes or elements, or an executable URL scheme, so the builder's XSS protection does not cover what the browser parses.
-- N04858 (under M019) **Untrusted attribute-name map applied through a raw DOM setter**: A component copies every key/value pair from a caller-supplied configuration map onto the elements it creates with a raw attribute setter, without validating attribute names against an allowlist. A name that denotes an event handler therefore becomes executable script in the page origin when the element is rendered or focused. Value escaping may be correct; the missing control is over the attribute namespace itself.
-- N04857 (under M011) **Propagation header parsed without size or entry cap**: A parser for an attacker-controlled propagation header iterates the entire value character by character and materializes every entry, enforcing neither a total byte limit nor an entry-count limit. Because the parsed value is also re-emitted on outgoing requests, the cost can multiply across services.
-- N04856 (under M011) **Peer-stuffed certificate name list**: A TLS endpoint generates its certificate dynamically from names requested by connecting clients, without authenticating the requester or bounding the accumulated name list. Repeated handshakes append attacker-chosen subject alternative names until the certificate exceeds the maximum message size accepted by TLS clients, denying new connections.
-- N04855 (under M020) **Untrusted producer populates shared artifact cache**: A remote artifact cache is shared between build contexts of different trust, and entries are accepted first-to-cache-wins under a key that does not include the producing context's trust. An artifact built from untrusted changes is therefore served to a trusted build under the same identity, before encryption, access control or checksum validation can distinguish it.
+- N04911 **Safety-halt signal downgraded by transaction panic recovery**: A module raises a panic to signal a safety-critical condition that should halt the chain, but it does so while executing an ordinary transaction, and the runtime's catch-all recovery around transaction execution converts the panic into a normal failed-transaction result code. The node keeps producing blocks, so the safety-over-liveness action never takes effect; the same condition evaluated outside transaction execution does abort the node.
+- N04910 (under M010) **Convenience validity check replaces the subgroup check**: A signature-verification API accepts a caller-supplied option that asks it to reject the identity element. When that option is enabled, the implementation treats the convenience check as covering validity and omits the subgroup check required for untrusted points. A point outside the expected group is therefore accepted and can yield an alternative signature for a chosen message.
+- N04909 (under N03510) **Variance declaration validated too weakly for trait-object lifetimes**: A safe abstraction ties a borrowed dependent value to the owner it borrows from and relies on the dependent type's declared variance to keep that borrow sound. Its compile-time validation of the declaration does not detect invariance introduced by trait-object lifetimes, so an invariant type is accepted as covariant and safe code can move or drop the owner while the dependent borrow is still live, producing use-after-free.
+- N04908 (under M019) **Alias-key lookup miss falls through to eval-based conversion**: A result-processing layer resolves each stored field by its logical name in a registry keyed by logical names, while the backing store returns documents keyed by a configured storage alias. When the alias differs from the logical name the lookup misses, and the value is handed to a generic conversion helper that evaluates it as source code, so attacker-controlled stored content executes.
+- N04907 **Per-request route parameters retained in shared router state**: A router captures named path parameters into storage that belongs to the router instance and does not clear it before matching the next request. A later request whose route leaves a named parameter unset is served with the value captured for an earlier request, so handlers act on stale, caller-influenced identifiers.
+- N04906 (under M024) **Global resource namespace reachable without per-caller link authorization**: An application container exposes a global naming or directory namespace to deployed applications without limiting each application to the resources explicitly linked to it. Any application running in the container can therefore look up and use resources that were meant for other applications or for the container itself.
+- N04905 **Ordered filter accept rule bypasses address-spoofing checks**: An ordered packet-filter ruleset admits link-layer discovery and neighbor-advertisement traffic with a broad accept rule placed before rules that enforce source MAC and source IP restrictions. Because rule evaluation stops at the accept, spoofed frames carrying another endpoint's addresses are forwarded without ever reaching the anti-spoofing checks.
+- N04904 (under M024) **Authorization hook defaults to permit**: A model- or resource-level authorization predicate is overridable and its base implementation permits the operation, so any entry point that delegates to it instead of enforcing its own check admits the caller by default. Protection exists only where deployment code or configuration replaces the hook.
+- N04903 (under M009) **Trust marker not cleared by an unrecognized mutating method**: A value is tagged as safe after sanitization, and the tag is expected to be removed whenever the value is mutated. A newly added in-place mutation method is not recognized by the safety-tracking layer, so the value keeps its safe tag while its contents change. A later consumer treats the mutated value as still sanitized and emits untrusted content into an HTML context.
+- N04902 (under M019) **Include dispatcher trusts caller-selected resource and content type**: A server-side include or dispatch API accepts a caller-chosen resource path and lets the caller influence the content type under which that resource is emitted. The included resource is returned in the application's origin, so an attacker who can place content at a reachable path and select an HTML content type executes script in the victim's session.
+- N04901 (under M016) **Ownership-reference field drives privileged deletion**: A restricted principal may modify its own object, but the admission check does not restrict a cross-object ownership field. Setting that field to reference a privileged resource the principal does not own makes a later garbage-collection pass delete the principal's object when the referenced resource is absent or removed.
+- N04900 **Prototype-chain property resolution yields wrong internal type**: A property lookup walks a prototype chain controlled by untrusted script, and an inherited accessor returns a value whose internal representation does not match the type the consuming native operation expects. The operation then applies type-specific handling to that value, confusing object types and potentially redirecting execution.
+- N04899 (under M007) **URL scheme delimiter mismatch between validator and consumer**: A URL validator locates the protocol by splitting on '://', while a browser or other URL consumer recognizes ':' as the scheme delimiter. A crafted URL can therefore present an allowed protocol and domain to the validator while the consumer resolves a different scheme or host, bypassing protocol and domain checks.
+- N04898 (under N00026) **In-place sanitizer returns a force-removed raw-text root with unneutralized text**: A sanitizer running in an in-place mode detaches a disallowed raw-text element but hands the same node back to the caller. Its post-removal neutralization pass strips attributes only, so the element's text content, including an end tag for that element followed by attacker markup, survives verbatim. Serializing the returned node and re-parsing it in ordinary HTML context closes the raw-text element early and materializes the embedded markup as live elements with event handlers.
+- N04897 (under M004) **Scaled array index wraps into a preceding storage slot**: A storage allocator places an element at a base plus a caller-supplied index scaled by the element size, computed in fixed-width arithmetic with no overflow guard. An index near the maximum of the index type makes the scaled offset wrap around, so the write addresses a storage slot that belongs to an earlier variable instead of the array.
