@@ -1,51 +1,51 @@
 # Ledger build progress
 
-Updated 2026-12-13 13:22 UTC, round 116, phase B (Snap settles its confident matches). Imported 44 new entries from the batched Savant workers.
+Updated 2026-12-13 15:04 UTC, round 122, phase B (Snap settles its confident matches). Imported 109 new entries from the batched Savant workers.
 
-- Advisories done: 26,671 of 33,448 (79.7%), 0 per hour this run
-- Registry: 24 starting entries + 4,712 new
-- Outcomes: 12,806 decided by Savant, 905 settled by Snap, 8,610 decided by subq-savant-1.4, 2,500 decided by Claude Haiku 5.5, 605 decided by GPT-6.1-Terra, 301 decided by Claude Haiku, 944 too vague, 21 failed (retried on the next start)
+- Advisories done: 28,588 of 33,448 (85.5%), 0 per hour this run
+- Registry: 24 starting entries + 4,821 new
+- Outcomes: 12,806 decided by Savant, 905 settled by Snap, 10,458 decided by subq-savant-1.4, 2,500 decided by Claude Haiku 5.5, 605 decided by GPT-6.1-Terra, 301 decided by Claude Haiku, 1,013 too vague, 13 failed (retried on the next start)
 - Last 600 advisories Savant decided: 27% needed a new entry; Savant agreed with 93% of the last 100 confident Snap matches it also decided
 - Savant tokens: 2,644.2M in, 51.6M out ($290.24 at list price; SubQ lists it as free until December 13)
 - Decided by batched SubQ Savant workers (tools/sav_batches.py); imported with tools/import_inbox.py
 
 ## Most-used entries
 
-- N00001 (1099): Unnormalized user-controlled path component reaches a filesystem operation
-- N00044 (557): Request parameter reflected into HTML without context-aware encoding
-- M019 (474): Attacker data reaches an interpreter
-- N00223 (473): Protection applied on one entry point to an operation but missing on a sibling entry point
-- M017 (420): Object reference not checked against the caller (IDOR)
-- N00062 (341): Privileged endpoint omits caller permission check
+- N00001 (1106): Unnormalized user-controlled path component reaches a filesystem operation
+- N00044 (676): Request parameter reflected into HTML without context-aware encoding
+- M019 (544): Attacker data reaches an interpreter
+- N00223 (498): Protection applied on one entry point to an operation but missing on a sibling entry point
+- M017 (443): Object reference not checked against the caller (IDOR)
+- N00062 (362): Privileged endpoint omits caller permission check
+- N00018 (323): Catastrophic backtracking in pattern matching on attacker-controlled input
 - N00050 (323): State-changing action authorized only by ambient session credential
-- N00018 (321): Catastrophic backtracking in pattern matching on attacker-controlled input
-- N00154 (292): Raw sensitive value copied into a secondary output
-- N00206 (207): External entity resolved from untrusted XML
-- M018 (185): Server fetches an attacker-influenced URL (SSRF)
+- N00154 (315): Raw sensitive value copied into a secondary output
+- N01471 (264): Persisted form fields rendered as live HTML
+- N00206 (251): External entity resolved from untrusted XML
+- N00205 (194): Open redirect through an unvalidated destination parameter
+- N00203 (189): Malicious package published under a name consumers install
+- M018 (186): Server fetches an attacker-influenced URL (SSRF)
 - N00034 (181): Special key in dynamic assignment reaches prototype accessor
-- N00205 (170): Open redirect through an unvalidated destination parameter
-- N00010 (166): Code or resource fetched over an unauthenticated channel
-- N01471 (161): Persisted form fields rendered as live HTML
-- N00203 (157): Malicious package published under a name consumers install
-- N00215 (136): Framing character in attacker value splits an output record
+- N00010 (167): Code or resource fetched over an unauthenticated channel
+- N00335 (152): Stored author content rendered unescaped in an administrative listing
+- N00215 (140): Framing character in attacker value splits an output record
+- N00227 (134): Untrusted URL emitted as link target without scheme restriction
 - N00309 (126): Dangling delegation to an unclaimed third-party namespace
-- N00335 (118): Stored author content rendered unescaped in an administrative listing
-- N00227 (116): Untrusted URL emitted as link target without scheme restriction
 
 ## Newest entries
 
-- N04712 (under M024) **Untrusted document in an embedded browser reaches the host filesystem**: An embedded browser engine executes attacker-supplied markup while its request layer still honors local-file URLs for script-initiated requests. Document script can therefore read files that are available to the process and return their contents through the rendered output or a generated artifact.
-- N04711 (under M024) **Untrusted content chooses privileged child-window options**: An embedded browser lets the content it renders open a child window and supply the options that configure it. Some options grant the child host capabilities such as local filesystem access, so untrusted content obtains a privileged browsing context without any validation of the request.
-- N04710 (under M022) **Caller manifest metadata overwrites reserved security labels**: A deployment agent applies a label map taken from a caller-supplied manifest onto a managed object such as a namespace, without filtering keys that belong to reserved security namespaces. A caller who can write the manifest overwrites the labels that drive admission policy, weakening enforcement for workloads placed in that object.
-- N04709 (under N00154) **Full client configuration serialized into peer handshake**: A client serializes its entire connection-options object into an in-band handshake message to the peer instead of sending only the fields the protocol defines. Optional members of that object can hold secret material, such as a transport-layer client private key, so the peer receives credentials it never needs to complete the connection.
-- N04708 (under N00020) **Deserialization of attacker-writable cache file**: A program loads a cache or state file with a native object deserializer from a predictable location that other local principals can write. No integrity check, signature or ownership verification happens before reconstruction, so planted serialized content executes during load.
-- N04707 (under M019) **Request header selects unsafe deserializer**: A service keeps several serializers for request bodies and chooses one from a client-supplied content-type or serializer header. The safe default applies only when the header is absent; naming a native object-serialization format routes the body to a deserializer that reconstructs arbitrary objects and runs their hooks.
-- N04706 (under M019) **Archive stream metadata deserialization**: A file-inspection or stream operation is given an attacker-influenced path that uses an archive stream wrapper. Merely accessing the archive makes the runtime deserialize stored metadata, instantiating objects and invoking lifecycle methods before the caller validates anything.
-- N04705 **Development-only destructive path shipped in release**: A code path intended only for development is included in release builds and, when its command runs, removes and recreates a fixed system directory. The destructive operation is not gated by the environment, so ordinary use of the command wipes shared system data.
-- N04704 (under N00437) **Unowned path collision with pre-write metadata commit**: A lifecycle tool derives a file path from a mutable entity name and mutates its metadata store before materializing the file. If the path already belongs to a different owner or the write is refused, the stored relation or status is still committed while the foreign file body is overwritten, so the metadata graph and the filesystem diverge.
-- N04703 (under M007) **Interim response consumes a pipelined request's pairing slot**: A client-side protocol codec pairs each inbound response with the next queued outbound request, and it does so for informational (1xx) responses that carry no final status, so later pairings shift by one. When a body-less request method sits behind a method that has a body, the body-less rule is applied to the wrong response and the earlier entity bytes stay on the stream, where they are parsed as the start of the next message.
-- N04702 (under N00024) **Unbounded dependency range admits a later compromised release**: A dependency is declared with a lower bound only (or another unbounded range), so a fresh resolution may select any later release. When a later release of that dependency is compromised, installation pulls and executes the malicious version even though the application's own code and reviewed dependency version did not change.
-- N04701 (under N03013) **Callback payload aliases module-level default configuration**: A per-event data object handed to an application callback is not a copy but a direct reference to the library's live default configuration set, which itself aliases a module-level constant. Mutating it during the callback permanently widens the defaults used by every later operation, and removing the callback or resetting configuration does not restore them.
-- N04700 **Empty in-band name accepted by structured converter**: A converter for an untrusted structured document reads a caller-supplied name field and derives an identifier from it without rejecting an empty value. The derived identifier is handed to a component that assumes a non-empty name and dereferences state keyed by it, aborting the process.
-- N04699 (under N00632) **Options mapping mutated in place with permissive verification defaults**: A library mutates a caller-supplied options mapping in place when a weaker verification mode is selected, adding explicit false values for individual checks. A later call reuses the same mapping and enables only the top-level verification switch, so the stale per-check false values silently keep claim validation disabled.
-- N04698 **Proxy selector collision shadows implementation function**: A forwarding proxy dispatches on the leading selector of calldata using its own administrative function set before delegating to an implementation. An implementation function that shares a selector with a proxy function is handled by the proxy instead; if the calldata was encoded for the implementation's different signature, the proxy's argument decoding fails and the call reverts without reaching the implementation.
+- N04821 **Return from loop in nested call emits invalid jump**: A code generator compiles a return statement inside a loop body without preserving the loop's cleanup and stack state across nested internal calls. The emitted jump targets an invalid instruction position or leaves the operand stack inconsistent, so execution reverts even though the source is valid.
+- N04820 **Named character class contradicts specified membership**: A text utility defines named character classes with a boundary character assigned to the wrong class, so the class that should contain only visible characters also contains the space and the class that should contain printable characters excludes it. Scripts that rely on the documented class semantics then delete or retain the wrong characters, silently corrupting data.
+- N04819 **Recreated object inherits state from deleted predecessor**: A state transition recreates an object whose previous instance was marked deleted. The recreation routine returns the deleted instance as the previous object, and the new object copies stored fields such as balance from it, so value that should have been discarded survives the deletion. Whether the stale value is later observed or the object disappears depends on the following operations, so independent nodes can compute different state.
+- N04818 (under M004) **Signed multiply-divide rounding ignores divisor sign**: A signed multiply-divide routine chooses its rounding direction from the sign of the intermediate product alone, so when both that product and the divisor are negative it rounds the wrong way. The same routine down-converts a wider intermediate after checking only the upper bound, so a negative overflow wraps to a large positive value. Both errors produce a result that violates the exact rational value while the routine reports success.
+- N04817 **Protocol-family disable flag not applied at interface creation**: An interface is created for a network that is configured as single-protocol, but the protocol family that was supposed to be disabled remains enabled by default. The interface therefore acquires link-local addresses, multicast memberships and advertisement processing, exposing traffic and services outside the configured network policy.
+- N04816 (under M019) **Untrusted input concatenated into XPath expression**: A user-supplied value is concatenated directly into an XPath expression without escaping XPath metacharacters. The injected syntax changes the predicate or selects unintended nodes, so the query returns elements outside the intended filter.
+- N04815 (under M015) **Tenant-unscoped lookup of a bearer verification token**: A one-time verification or bearer credential is looked up by its key alone in a store shared by several tenants, without the tenant discriminator that scopes where it was issued. A key issued in one tenant therefore resolves and authenticates in another tenant.
+- N04814 (under N00227) **URL fragment assigned to navigation sink without scheme restriction**: Client-side code derives a URL from the location fragment and assigns it to a top-level navigation sink after only textual prefix stripping or decoding. A script-scheme value is therefore executed in the top window's origin instead of navigating to a safe destination.
+- N04813 (under N02194) **Response-option override dropped by key-naming mismatch**: A component stores response-header overrides in an option map keyed with one naming convention while the code that emits the response reads the same options under a different convention (for example PascalCase keys versus lowercase-hyphenated names). The intended attachment disposition is therefore never applied, so an uploaded active document is returned inline and rendered in the application origin.
+- N04812 (under M012) **In/out required length ignored when resizing buffer**: A wrapper calls an API whose count parameter is in/out: on a too-small buffer the callee reports the required count in that parameter and fails. The wrapper enlarges the buffer by a fixed factor but reuses the stale count variable on the next call, so the callee is told the buffer is larger than it is and writes past the allocation.
+- N04811 (under N01372) **Arithmetic expansion executes unvalidated numeric-looking operand**: A shell script builds an arithmetic expression from an option value intended to be numeric, validating only a separate syntactic form. The shell's arithmetic evaluator expands array subscripts and other constructs inside the operand, so an attacker-supplied expression containing a command substitution executes commands.
+- N04810 (under N00110) **Option guard validates names but not split value tokens**: A security guard reconstructs the option tokens a command builder will emit from the keys of an options map and checks only those tokens against a denylist. In a mode that splits single-character options, the builder emits the option's value as a separate argument, so a value beginning with a blocked long option is parsed by the downstream program as that option.
+- N04809 (under M019) **Per-field sanitization before concatenation**: A sanitizer neutralizes dangerous operators in each template value separately, but the values are concatenated afterward, so operator fragments split across adjacent values recombine into a live operator in the final command string. The command interpreter then executes the reconstructed operation.
+- N04808 (under M011) **Unbounded per-connection queue of deferred requests**: A per-connection queue retains a request-derived value for every inbound message, but it is drained only when the application later produces a response. A peer that pipelines requests faster than responses are produced makes the queue grow without any size limit, exhausting memory.
+- N04807 (under M011) **Unbounded per-actor upload storage**: An upload feature accepts an unlimited number of files from one authenticated actor and stores each in shared persistent storage without a per-actor count or byte quota. Repeating ordinary uploads consumes disk and inode capacity until the service or host becomes unavailable to other users.
