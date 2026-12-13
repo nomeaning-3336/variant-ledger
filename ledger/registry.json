@@ -1,5 +1,5 @@
 {
- "round": 131,
+ "round": 133,
  "entries": [
   {
    "id": "M001",
@@ -46,7 +46,7 @@
     "near-miss control: a value adjacent to the reserved one (one more or one less) must be rejected"
    ],
    "proof": "control = near-miss value rejected; attack = reserved value accepted and triggers the special behaviour",
-   "count": 9,
+   "count": 10,
    "examples": [
     "GHSA-mwr2-wmgp-crj6",
     "H1-709072",
@@ -101,7 +101,7 @@
     "intersect that range with every downstream consumer's special values"
    ],
    "proof": "control = adjacent value rejected; attack = special value reached and acted on",
-   "count": 102,
+   "count": 103,
    "examples": [
     "GHSA-rcf8-g8jv-vg6p",
     "GHSA-mr6r-mvw4-736g",
@@ -257,7 +257,7 @@
     "feed identity elements, empty sets and zero values to every verification primitive and quorum check"
    ],
    "proof": "attack = verification passes without the secret",
-   "count": 43,
+   "count": 44,
    "examples": [
     "GHSA-hxhc-wmg8-xrqf",
     "GHSA-jqh4-m9w3-8hp9",
@@ -285,7 +285,7 @@
     "try maximally shared or expanding structures"
    ],
    "proof": "attack = an input within limits takes disproportionate time or memory",
-   "count": 96,
+   "count": 99,
    "examples": [
     "GHSA-6q5m-63h6-5x4v",
     "GHSA-wc83-79hj-hpmq",
@@ -379,7 +379,7 @@
     "for each signed message, list the context fields it includes; find contexts that verify it but differ in an omitted field"
    ],
    "proof": "attack = a signature from context A is accepted in context B",
-   "count": 32,
+   "count": 34,
    "examples": [
     "GHSA-cc7p-2j3x-x7xf",
     "GHSA-gp3q-wpq4-5c5h",
@@ -431,7 +431,7 @@
     "repeat a request with an identifier belonging to a second test account"
    ],
    "proof": "control = own object succeeds and a random nonexistent id fails; attack = the other account's object succeeds",
-   "count": 466,
+   "count": 469,
    "examples": [
     "GHSA-f372-9rcj-8w2c",
     "GHSA-c36x-h252-g9x2",
@@ -458,7 +458,7 @@
     "list every server-side fetch and how its destination is chosen and validated (including redirects and DNS rebinding)"
    ],
    "proof": "attack = the server returns or acts on data from an internal-only address",
-   "count": 262,
+   "count": 284,
    "examples": [
     "GHSA-x92v-xv3x-9v29",
     "GHSA-26hw-262c-g9gc",
@@ -484,7 +484,7 @@
     "trace untrusted inputs to every interpreter, template, lookup or deserializer they can reach"
    ],
    "proof": "control = plain data is treated as data; attack = an interpreter construct is executed",
-   "count": 673,
+   "count": 687,
    "examples": [
     "GHSA-58vj-cv5w-v4v6",
     "GHSA-58x9-vjvp-6mx8",
@@ -508,7 +508,7 @@
     "find inputs that change the response; check which are part of the cache key"
    ],
    "proof": "attack = a response poisoned through an unkeyed input is served to a clean request",
-   "count": 84,
+   "count": 85,
    "examples": [
     "GHSA-p84g-j2gh-83g3",
     "GHSA-3g8h-86w9-wvmq",
@@ -534,7 +534,7 @@
     "find allowlist comparisons; try values that share the allowed prefix or suffix but resolve elsewhere"
    ],
    "proof": "control = an unrelated value is rejected; attack = a lookalike value is accepted",
-   "count": 92,
+   "count": 96,
    "examples": [
     "GHSA-7cc2-r658-7xpf",
     "GHSA-6jrf-rcjf-245r",
@@ -653,7 +653,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-4qcx-jx49-6qrh",
-   "count": 1116,
+   "count": 1117,
    "examples": [
     "GHSA-4qcx-jx49-6qrh",
     "GHSA-6x8c-mvpv-5366",
@@ -764,7 +764,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-gj84-924c-48fx",
-   "count": 16,
+   "count": 18,
    "examples": [
     "GHSA-gj84-924c-48fx",
     "H1-300181",
@@ -952,7 +952,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-xffp-6w68-4775",
-   "count": 75,
+   "count": 76,
    "examples": [
     "GHSA-xffp-6w68-4775",
     "GHSA-gvh9-xgrq-r8hw",
@@ -989,7 +989,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-hjgp-8ffr-hwwr",
-   "count": 172,
+   "count": 173,
    "examples": [
     "GHSA-hjgp-8ffr-hwwr",
     "GHSA-5m9c-634g-47vq",
@@ -1175,7 +1175,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-5xf7-4p34-54qr",
-   "count": 30,
+   "count": 32,
    "examples": [
     "GHSA-5xf7-4p34-54qr",
     "GHSA-8cfx-wx3q-mh5q",
@@ -1255,7 +1255,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-5588-rp99-5fjh",
-   "count": 34,
+   "count": 35,
    "examples": [
     "GHSA-5588-rp99-5fjh",
     "GHSA-cfqr-cjx5-5jcm",
@@ -1370,7 +1370,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-wwch-cmqr-hhrm",
-   "count": 58,
+   "count": 59,
    "examples": [
     "GHSA-wwch-cmqr-hhrm",
     "GHSA-584m-7r4m-8j6v",
@@ -1449,7 +1449,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-38c7-23hj-2wgq",
-   "count": 33,
+   "count": 34,
    "examples": [
     "GHSA-38c7-23hj-2wgq",
     "GHSA-7f4h-6264-89fr",
@@ -1565,7 +1565,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-r3rc-9hpw-54v9",
-   "count": 22,
+   "count": 23,
    "examples": [
     "GHSA-r3rc-9hpw-54v9",
     "GHSA-j5w9-hmfh-4cr6",
@@ -1641,7 +1641,7 @@
    "status": "candidate",
    "created_round": 1,
    "source": "GHSA-vq8p-m3wm-gv5f",
-   "count": 75,
+   "count": 78,
    "examples": [
     "GHSA-vq8p-m3wm-gv5f",
     "GHSA-28xm-prxc-5866",
@@ -1874,7 +1874,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-jr2x-6qf6-q5mc",
-   "count": 17,
+   "count": 18,
    "examples": [
     "GHSA-jr2x-6qf6-q5mc",
     "GHSA-x5cp-9pcf-pp3h",
@@ -1912,7 +1912,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-hhx9-57xq-r5rw",
-   "count": 185,
+   "count": 186,
    "examples": [
     "GHSA-hhx9-57xq-r5rw",
     "GHSA-4vjr-hfpp-2m7w",
@@ -1988,7 +1988,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-5263-pm2h-m7hw",
-   "count": 43,
+   "count": 44,
    "examples": [
     "GHSA-5263-pm2h-m7hw",
     "GHSA-394j-x37r-2q27",
@@ -2283,7 +2283,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-73x3-8mrg-5r93",
-   "count": 782,
+   "count": 809,
    "examples": [
     "GHSA-73x3-8mrg-5r93",
     "GHSA-p9qw-fh38-x37f",
@@ -2397,7 +2397,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-rm4c-xj6x-49mw",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-rm4c-xj6x-49mw",
     "GHSA-7qf6-h84j-8fq4",
@@ -2514,7 +2514,7 @@
    "status": "candidate",
    "created_round": 2,
    "source": "GHSA-fmxq-v8mg-qh25",
-   "count": 324,
+   "count": 341,
    "examples": [
     "GHSA-fmxq-v8mg-qh25",
     "GHSA-f5ch-36rg-vfcc",
@@ -2979,7 +2979,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-gp8p-49gr-jv8j",
-   "count": 449,
+   "count": 456,
    "examples": [
     "GHSA-gp8p-49gr-jv8j",
     "GHSA-8pv9-qh96-9hc6",
@@ -3419,7 +3419,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-58h5-h554-429q",
-   "count": 112,
+   "count": 114,
    "examples": [
     "GHSA-58h5-h554-429q",
     "GHSA-4xg4-54hm-9j77",
@@ -3531,7 +3531,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-r48h-jr2j-9g78",
-   "count": 27,
+   "count": 29,
    "examples": [
     "GHSA-r48h-jr2j-9g78",
     "GHSA-jxw3-mjmx-3pqm",
@@ -3836,7 +3836,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-3x9g-8vmp-wqvf",
-   "count": 83,
+   "count": 84,
    "examples": [
     "GHSA-3x9g-8vmp-wqvf",
     "GHSA-9jh5-qf84-x6pr",
@@ -3986,7 +3986,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-w9xv-qf98-ccq4",
-   "count": 36,
+   "count": 37,
    "examples": [
     "GHSA-w9xv-qf98-ccq4",
     "GHSA-hgqw-6m45-hw5f",
@@ -4064,7 +4064,7 @@
    "status": "candidate",
    "created_round": 3,
    "source": "GHSA-j3g3-5qv5-52mj",
-   "count": 105,
+   "count": 107,
    "examples": [
     "GHSA-j3g3-5qv5-52mj",
     "GHSA-cxqw-vjcr-gp5g",
@@ -4218,11 +4218,12 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-hfmc-7525-mj55",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-hfmc-7525-mj55",
     "GHSA-cfc2-wr2v-gxm5",
-    "GHSA-2326-hx7g-3m9r"
+    "GHSA-2326-hx7g-3m9r",
+    "GHSA-45x7-px36-x8w8"
    ]
   },
   {
@@ -4329,7 +4330,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-p8c3-7rj8-q963",
-   "count": 17,
+   "count": 18,
    "examples": [
     "GHSA-p8c3-7rj8-q963",
     "GHSA-wchh-9x6h-7f6p",
@@ -4481,7 +4482,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-g7f6-rxc4-qhph",
-   "count": 34,
+   "count": 35,
    "examples": [
     "GHSA-g7f6-rxc4-qhph",
     "H1-223363",
@@ -4604,7 +4605,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-4p64-v8f5-r2gx",
-   "count": 55,
+   "count": 61,
    "examples": [
     "GHSA-4p64-v8f5-r2gx",
     "H1-264832",
@@ -4864,7 +4865,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-rc4r-wh2q-q6c4",
-   "count": 10,
+   "count": 11,
    "examples": [
     "GHSA-rc4r-wh2q-q6c4",
     "GHSA-hmfx-3pcx-653p",
@@ -5017,7 +5018,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-vxg7-f2jj-jmqm",
-   "count": 86,
+   "count": 95,
    "examples": [
     "GHSA-vxg7-f2jj-jmqm",
     "GHSA-wcvc-rhfj-997g",
@@ -5091,7 +5092,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-7wrv-6h42-w54f",
-   "count": 25,
+   "count": 27,
    "examples": [
     "GHSA-7wrv-6h42-w54f",
     "GHSA-3g36-gf7c-75qw",
@@ -5162,7 +5163,7 @@
    "status": "candidate",
    "created_round": 4,
    "source": "GHSA-5gm3-px64-rw72",
-   "count": 52,
+   "count": 53,
    "examples": [
     "GHSA-5gm3-px64-rw72",
     "GHSA-x3rh-gjgm-fmqc",
@@ -6107,7 +6108,7 @@
    "status": "candidate",
    "created_round": 5,
    "source": "GHSA-crg2-6xv3-qg5f",
-   "count": 14,
+   "count": 15,
    "examples": [
     "GHSA-crg2-6xv3-qg5f",
     "H1-865354",
@@ -6148,7 +6149,7 @@
    "status": "candidate",
    "created_round": 5,
    "source": "GHSA-7p93-6934-f4q7",
-   "count": 20,
+   "count": 21,
    "examples": [
     "GHSA-7p93-6934-f4q7",
     "GHSA-6fpf-248c-m7wm",
@@ -6185,7 +6186,7 @@
    "status": "candidate",
    "created_round": 5,
    "source": "GHSA-2pwh-52h7-7j84",
-   "count": 25,
+   "count": 26,
    "examples": [
     "GHSA-2pwh-52h7-7j84",
     "GHSA-cr3q-658v-qv3x",
@@ -6612,7 +6613,7 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-7627-mp87-jf6q",
-   "count": 83,
+   "count": 86,
    "examples": [
     "GHSA-7627-mp87-jf6q",
     "H1-59663",
@@ -6647,7 +6648,7 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-46q3-7gv7-qmgg",
-   "count": 61,
+   "count": 63,
    "examples": [
     "GHSA-46q3-7gv7-qmgg",
     "GHSA-qpc3-8vqg-8g6w",
@@ -6716,7 +6717,7 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-2647-c639-qv2j",
-   "count": 56,
+   "count": 57,
    "examples": [
     "GHSA-2647-c639-qv2j",
     "GHSA-c2rm-g55x-8hr5",
@@ -6751,7 +6752,7 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-3fc8-2r3f-8wrg",
-   "count": 68,
+   "count": 71,
    "examples": [
     "GHSA-3fc8-2r3f-8wrg",
     "GHSA-r6jg-jfv6-2fjv",
@@ -6815,7 +6816,7 @@
    "status": "candidate",
    "created_round": 6,
    "source": "GHSA-jwh2-vrr9-vcp2",
-   "count": 15,
+   "count": 17,
    "examples": [
     "GHSA-jwh2-vrr9-vcp2",
     "H1-516237",
@@ -6919,7 +6920,7 @@
    "status": "candidate",
    "created_round": 7,
    "source": "GHSA-436g-2f92-cvhh",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-436g-2f92-cvhh",
     "H1-21210",
@@ -6994,7 +6995,7 @@
    "status": "candidate",
    "created_round": 7,
    "source": "GHSA-5528-5vmv-3xc2",
-   "count": 54,
+   "count": 66,
    "examples": [
     "GHSA-5528-5vmv-3xc2",
     "H1-221286",
@@ -8200,7 +8201,7 @@
    "status": "candidate",
    "created_round": 8,
    "source": "GHSA-4hq8-v42x-9wx3",
-   "count": 194,
+   "count": 195,
    "examples": [
     "GHSA-4hq8-v42x-9wx3",
     "GHSA-8pwx-j4r6-5v38",
@@ -8441,7 +8442,7 @@
    "status": "candidate",
    "created_round": 8,
    "source": "GHSA-jj7c-jrv4-c65x",
-   "count": 96,
+   "count": 107,
    "examples": [
     "GHSA-jj7c-jrv4-c65x",
     "GHSA-jxc4-54g3-j7vp",
@@ -8619,7 +8620,7 @@
    "status": "candidate",
    "created_round": 9,
    "source": "GHSA-2q8v-qx2x-hxjx",
-   "count": 160,
+   "count": 163,
    "examples": [
     "GHSA-2q8v-qx2x-hxjx",
     "GHSA-8h6h-x5pq-56fq",
@@ -8895,7 +8896,7 @@
    "status": "candidate",
    "created_round": 9,
    "source": "GHSA-p279-2cqp-84jg",
-   "count": 576,
+   "count": 588,
    "examples": [
     "GHSA-p279-2cqp-84jg",
     "GHSA-5qw8-f2g9-ff29",
@@ -9034,7 +9035,7 @@
    "status": "candidate",
    "created_round": 10,
    "source": "GHSA-xxrg-mg63-qfpj",
-   "count": 155,
+   "count": 160,
    "examples": [
     "GHSA-xxrg-mg63-qfpj",
     "H1-82725",
@@ -9893,7 +9894,7 @@
    "status": "candidate",
    "created_round": 10,
    "source": "GHSA-rfcf-m67m-jcrq",
-   "count": 16,
+   "count": 17,
    "examples": [
     "GHSA-rfcf-m67m-jcrq",
     "H1-985150",
@@ -10272,7 +10273,7 @@
    "status": "candidate",
    "created_round": 11,
    "source": "GHSA-qf34-f43r-gv9p",
-   "count": 97,
+   "count": 98,
    "examples": [
     "GHSA-qf34-f43r-gv9p",
     "H1-1668028",
@@ -10613,7 +10614,7 @@
    "status": "candidate",
    "created_round": 11,
    "source": "GHSA-pqh8-p93p-2rx7",
-   "count": 44,
+   "count": 45,
    "examples": [
     "GHSA-pqh8-p93p-2rx7",
     "H1-518669",
@@ -10849,7 +10850,7 @@
    "status": "candidate",
    "created_round": 11,
    "source": "GHSA-pmch-g965-grmr",
-   "count": 103,
+   "count": 105,
    "examples": [
     "GHSA-pmch-g965-grmr",
     "H1-1215251",
@@ -11115,7 +11116,7 @@
    "status": "candidate",
    "created_round": 12,
    "source": "H1-631956",
-   "count": 5,
+   "count": 7,
    "examples": [
     "H1-631956",
     "H1-262004",
@@ -12099,7 +12100,7 @@
    "status": "candidate",
    "created_round": 13,
    "source": "H1-232320",
-   "count": 20,
+   "count": 23,
    "examples": [
     "H1-232320",
     "H1-450315",
@@ -13107,7 +13108,7 @@
    "status": "candidate",
    "created_round": 15,
    "source": "H1-881918",
-   "count": 200,
+   "count": 208,
    "examples": [
     "H1-881918",
     "H1-1011888",
@@ -13146,7 +13147,7 @@
    "status": "candidate",
    "created_round": 15,
    "source": "H1-708592",
-   "count": 52,
+   "count": 53,
    "examples": [
     "H1-708592",
     "H1-1982099",
@@ -13742,7 +13743,7 @@
    "status": "candidate",
    "created_round": 15,
    "source": "H1-1895135",
-   "count": 16,
+   "count": 17,
    "examples": [
     "H1-1895135",
     "H1-1526328",
@@ -14245,10 +14246,11 @@
    "status": "candidate",
    "created_round": 16,
    "source": "H1-192665",
-   "count": 2,
+   "count": 3,
    "examples": [
     "H1-192665",
-    "H1-175316"
+    "H1-175316",
+    "GHSA-434x-w66g-qw3r"
    ]
   },
   {
@@ -15424,11 +15426,12 @@
    "status": "candidate",
    "created_round": 17,
    "source": "H1-152416",
-   "count": 3,
+   "count": 4,
    "examples": [
     "H1-152416",
     "H1-112935",
-    "GHSA-7356-3q55-jvxm"
+    "GHSA-7356-3q55-jvxm",
+    "GHSA-9hcv-j9pv-qmph"
    ]
   },
   {
@@ -15841,7 +15844,7 @@
    "status": "candidate",
    "created_round": 17,
    "source": "H1-152591",
-   "count": 30,
+   "count": 31,
    "examples": [
     "H1-152591",
     "H1-179164",
@@ -16030,7 +16033,7 @@
    "status": "candidate",
    "created_round": 18,
    "source": "H1-774896",
-   "count": 9,
+   "count": 10,
    "examples": [
     "H1-774896",
     "GHSA-q24v-hpg3-v3jp",
@@ -16259,7 +16262,7 @@
    "status": "candidate",
    "created_round": 18,
    "source": "H1-330650",
-   "count": 23,
+   "count": 24,
    "examples": [
     "H1-330650",
     "GHSA-x6jw-2f23-mc5j",
@@ -16882,7 +16885,7 @@
    "status": "candidate",
    "created_round": 18,
    "source": "H1-184877",
-   "count": 50,
+   "count": 53,
    "examples": [
     "H1-184877",
     "H1-208566",
@@ -17573,7 +17576,7 @@
    "status": "candidate",
    "created_round": 19,
    "source": "H1-1620170",
-   "count": 27,
+   "count": 29,
    "examples": [
     "H1-1620170",
     "H1-1261225",
@@ -17910,9 +17913,10 @@
    "status": "candidate",
    "created_round": 19,
    "source": "H1-1213175",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-1213175"
+    "H1-1213175",
+    "GHSA-3r3g-g73x-g593"
    ]
   },
   {
@@ -18088,7 +18092,7 @@
    "status": "candidate",
    "created_round": 19,
    "source": "H1-1337422",
-   "count": 11,
+   "count": 12,
    "examples": [
     "H1-1337422",
     "H1-428010",
@@ -18210,7 +18214,7 @@
    "status": "candidate",
    "created_round": 19,
    "source": "H1-1200647",
-   "count": 21,
+   "count": 22,
    "examples": [
     "H1-1200647",
     "H1-2039464",
@@ -18247,7 +18251,7 @@
    "status": "candidate",
    "created_round": 19,
    "source": "H1-1334111",
-   "count": 6,
+   "count": 7,
    "examples": [
     "H1-1334111",
     "H1-541502",
@@ -18600,7 +18604,7 @@
    "status": "candidate",
    "created_round": 20,
    "source": "H1-6877",
-   "count": 21,
+   "count": 22,
    "examples": [
     "H1-6877",
     "H1-83710",
@@ -19651,7 +19655,7 @@
    "status": "candidate",
    "created_round": 20,
    "source": "H1-171398",
-   "count": 28,
+   "count": 29,
    "examples": [
     "H1-171398",
     "H1-225100",
@@ -20294,7 +20298,7 @@
    "status": "candidate",
    "created_round": 20,
    "source": "H1-1077136",
-   "count": 6,
+   "count": 8,
    "examples": [
     "H1-1077136",
     "GHSA-64vr-g452-qvp3",
@@ -20409,7 +20413,7 @@
    "status": "candidate",
    "created_round": 21,
    "source": "H1-1072277",
-   "count": 31,
+   "count": 32,
    "examples": [
     "H1-1072277",
     "H1-1092831",
@@ -20711,7 +20715,7 @@
    "status": "candidate",
    "created_round": 21,
    "source": "H1-6389",
-   "count": 7,
+   "count": 8,
    "examples": [
     "H1-6389",
     "H1-73260",
@@ -20749,7 +20753,7 @@
    "status": "candidate",
    "created_round": 21,
    "source": "H1-44217",
-   "count": 8,
+   "count": 9,
    "examples": [
     "H1-44217",
     "GHSA-mh32-jxcr-mh9f",
@@ -20967,7 +20971,7 @@
    "status": "candidate",
    "created_round": 21,
    "source": "H1-654888",
-   "count": 39,
+   "count": 40,
    "examples": [
     "H1-654888",
     "H1-903872",
@@ -21080,7 +21084,7 @@
    "status": "candidate",
    "created_round": 21,
    "source": "H1-134124",
-   "count": 72,
+   "count": 75,
    "examples": [
     "H1-134124",
     "H1-912865",
@@ -21347,7 +21351,7 @@
    "status": "candidate",
    "created_round": 21,
    "source": "H1-44652",
-   "count": 6,
+   "count": 7,
    "examples": [
     "H1-44652",
     "H1-838817",
@@ -21693,7 +21697,7 @@
    "status": "candidate",
    "created_round": 21,
    "source": "H1-1669764",
-   "count": 23,
+   "count": 25,
    "examples": [
     "H1-1669764",
     "H1-733248",
@@ -21926,7 +21930,7 @@
    "status": "candidate",
    "created_round": 21,
    "source": "H1-968328",
-   "count": 30,
+   "count": 31,
    "examples": [
     "H1-968328",
     "H1-124620",
@@ -23254,7 +23258,7 @@
    "status": "candidate",
    "created_round": 22,
    "source": "H1-587727",
-   "count": 10,
+   "count": 11,
    "examples": [
     "H1-587727",
     "GHSA-74rh-c5rh-88vg",
@@ -23990,7 +23994,7 @@
    "status": "candidate",
    "created_round": 22,
    "source": "H1-1005421",
-   "count": 11,
+   "count": 12,
    "examples": [
     "H1-1005421",
     "H1-583819",
@@ -25453,10 +25457,11 @@
    "status": "candidate",
    "created_round": 23,
    "source": "H1-308489",
-   "count": 2,
+   "count": 3,
    "examples": [
     "H1-308489",
-    "GHSA-w2fr-65vp-mxw3"
+    "GHSA-w2fr-65vp-mxw3",
+    "GHSA-m5f5-28qr-9g9r"
    ]
   },
   {
@@ -26048,7 +26053,7 @@
    "status": "candidate",
    "created_round": 23,
    "source": "H1-2244229",
-   "count": 10,
+   "count": 11,
    "examples": [
     "H1-2244229",
     "H1-207266",
@@ -26311,7 +26316,7 @@
    "status": "candidate",
    "created_round": 23,
    "source": "H1-1966083",
-   "count": 40,
+   "count": 43,
    "examples": [
     "H1-1966083",
     "H1-171593",
@@ -26348,7 +26353,7 @@
    "status": "candidate",
    "created_round": 23,
    "source": "H1-1165540",
-   "count": 62,
+   "count": 64,
    "examples": [
     "H1-1165540",
     "H1-330008",
@@ -27773,7 +27778,7 @@
    "status": "candidate",
    "created_round": 24,
    "source": "H1-1804174",
-   "count": 12,
+   "count": 13,
    "examples": [
     "H1-1804174",
     "H1-297339",
@@ -29843,7 +29848,7 @@
    "status": "candidate",
    "created_round": 25,
    "source": "H1-429617",
-   "count": 6,
+   "count": 7,
    "examples": [
     "H1-429617",
     "H1-1119224",
@@ -30363,7 +30368,7 @@
    "status": "candidate",
    "created_round": 25,
    "source": "H1-186194",
-   "count": 14,
+   "count": 15,
    "examples": [
     "H1-186194",
     "H1-1106652",
@@ -31543,7 +31548,7 @@
    "status": "candidate",
    "created_round": 26,
    "source": "H1-1122408",
-   "count": 15,
+   "count": 16,
    "examples": [
     "H1-1122408",
     "H1-824802",
@@ -33794,7 +33799,7 @@
    "status": "candidate",
    "created_round": 27,
    "source": "H1-534450",
-   "count": 14,
+   "count": 15,
    "examples": [
     "H1-534450",
     "H1-47341",
@@ -34230,7 +34235,7 @@
    "status": "candidate",
    "created_round": 28,
    "source": "H1-1110229",
-   "count": 15,
+   "count": 16,
    "examples": [
     "H1-1110229",
     "H1-456702",
@@ -35194,7 +35199,7 @@
    "status": "candidate",
    "created_round": 28,
    "source": "H1-405694",
-   "count": 90,
+   "count": 91,
    "examples": [
     "H1-405694",
     "H1-324491",
@@ -35976,12 +35981,13 @@
    "status": "candidate",
    "created_round": 29,
    "source": "H1-899964",
-   "count": 4,
+   "count": 5,
    "examples": [
     "H1-899964",
     "H1-301458",
     "H1-843171",
-    "GHSA-f2r8-jv7c-xqmp"
+    "GHSA-f2r8-jv7c-xqmp",
+    "GHSA-m79r-r765-5f9j"
    ]
   },
   {
@@ -36051,7 +36057,7 @@
    "status": "candidate",
    "created_round": 29,
    "source": "H1-142940",
-   "count": 17,
+   "count": 18,
    "examples": [
     "H1-142940",
     "H1-697959",
@@ -36241,7 +36247,7 @@
    "status": "candidate",
    "created_round": 29,
    "source": "H1-153026",
-   "count": 54,
+   "count": 55,
    "examples": [
     "H1-153026",
     "H1-329399",
@@ -37120,7 +37126,7 @@
    "status": "candidate",
    "created_round": 29,
    "source": "H1-2081316",
-   "count": 26,
+   "count": 27,
    "examples": [
     "H1-2081316",
     "H1-298176",
@@ -37343,7 +37349,7 @@
    "status": "candidate",
    "created_round": 29,
    "source": "H1-66262",
-   "count": 11,
+   "count": 12,
    "examples": [
     "H1-66262",
     "H1-105953",
@@ -37820,7 +37826,7 @@
    "status": "candidate",
    "created_round": 30,
    "source": "H1-9919",
-   "count": 7,
+   "count": 8,
    "examples": [
     "H1-9919",
     "H1-1081145",
@@ -38006,10 +38012,11 @@
    "status": "candidate",
    "created_round": 30,
    "source": "H1-52635",
-   "count": 2,
+   "count": 3,
    "examples": [
     "H1-52635",
-    "H1-168116"
+    "H1-168116",
+    "GHSA-xc66-mg8r-q6r5"
    ]
   },
   {
@@ -38516,12 +38523,13 @@
    "status": "candidate",
    "created_round": 30,
    "source": "H1-384719",
-   "count": 4,
+   "count": 5,
    "examples": [
     "H1-384719",
     "GHSA-r2qv-x3rg-p49m",
     "GHSA-w6xc-g9qj-vp32",
-    "GHSA-fpg6-x68q-5793"
+    "GHSA-fpg6-x68q-5793",
+    "GHSA-v2ww-5rh7-2h5v"
    ]
   },
   {
@@ -38589,7 +38597,7 @@
    "status": "candidate",
    "created_round": 30,
    "source": "H1-1130874",
-   "count": 8,
+   "count": 9,
    "examples": [
     "H1-1130874",
     "H1-386807",
@@ -39151,7 +39159,7 @@
    "status": "candidate",
    "created_round": 31,
    "source": "H1-241323",
-   "count": 7,
+   "count": 8,
    "examples": [
     "H1-241323",
     "H1-1829170",
@@ -39190,7 +39198,7 @@
    "status": "candidate",
    "created_round": 31,
    "source": "H1-816560",
-   "count": 19,
+   "count": 20,
    "examples": [
     "H1-816560",
     "H1-925007",
@@ -40414,7 +40422,7 @@
    "status": "candidate",
    "created_round": 31,
    "source": "H1-991717",
-   "count": 12,
+   "count": 13,
    "examples": [
     "H1-991717",
     "H1-2149124",
@@ -42550,7 +42558,7 @@
    "status": "candidate",
    "created_round": 33,
    "source": "H1-508446",
-   "count": 37,
+   "count": 44,
    "examples": [
     "H1-508446",
     "GHSA-w2pf-g6r8-pg22",
@@ -42998,7 +43006,7 @@
    "status": "candidate",
    "created_round": 33,
    "source": "H1-5928",
-   "count": 86,
+   "count": 87,
    "examples": [
     "H1-5928",
     "H1-1614330",
@@ -43485,7 +43493,7 @@
    "status": "candidate",
    "created_round": 33,
    "source": "H1-906959",
-   "count": 22,
+   "count": 23,
    "examples": [
     "H1-906959",
     "H1-1278891",
@@ -43527,7 +43535,7 @@
    "status": "candidate",
    "created_round": 33,
    "source": "H1-1327196",
-   "count": 5,
+   "count": 7,
    "examples": [
     "H1-1327196",
     "GHSA-fwhr-88qx-h9g7",
@@ -47644,7 +47652,7 @@
    "status": "candidate",
    "created_round": 36,
    "source": "H1-509315",
-   "count": 27,
+   "count": 28,
    "examples": [
     "H1-509315",
     "GHSA-4vf2-qfg3-7598",
@@ -49670,7 +49678,7 @@
    "status": "candidate",
    "created_round": 38,
    "source": "H1-265050",
-   "count": 10,
+   "count": 11,
    "examples": [
     "H1-265050",
     "H1-142709",
@@ -49780,7 +49788,7 @@
    "status": "candidate",
    "created_round": 38,
    "source": "H1-826026",
-   "count": 13,
+   "count": 14,
    "examples": [
     "H1-826026",
     "H1-680415",
@@ -50829,7 +50837,7 @@
    "status": "candidate",
    "created_round": 38,
    "source": "H1-538771",
-   "count": 6,
+   "count": 8,
    "examples": [
     "H1-538771",
     "H1-713900",
@@ -51626,7 +51634,7 @@
    "status": "candidate",
    "created_round": 39,
    "source": "H1-390848",
-   "count": 13,
+   "count": 14,
    "examples": [
     "H1-390848",
     "H1-865168",
@@ -51805,7 +51813,7 @@
    "status": "candidate",
    "created_round": 39,
    "source": "H1-319465",
-   "count": 9,
+   "count": 11,
    "examples": [
     "H1-319465",
     "H1-1390331",
@@ -51884,7 +51892,7 @@
    "status": "candidate",
    "created_round": 39,
    "source": "H1-358049",
-   "count": 11,
+   "count": 12,
    "examples": [
     "H1-358049",
     "H1-291539",
@@ -52988,7 +52996,7 @@
    "status": "candidate",
    "created_round": 40,
    "source": "H1-1747642",
-   "count": 12,
+   "count": 13,
    "examples": [
     "H1-1747642",
     "H1-2208860",
@@ -53429,7 +53437,7 @@
    "status": "candidate",
    "created_round": 40,
    "source": "H1-282209",
-   "count": 6,
+   "count": 7,
    "examples": [
     "H1-282209",
     "H1-1720822",
@@ -54069,7 +54077,7 @@
    "status": "candidate",
    "created_round": 41,
    "source": "H1-335495",
-   "count": 7,
+   "count": 8,
    "examples": [
     "H1-335495",
     "GHSA-3g5q-cfh2-cq67",
@@ -54619,7 +54627,7 @@
    "status": "candidate",
    "created_round": 41,
    "source": "H1-330351",
-   "count": 11,
+   "count": 12,
    "examples": [
     "H1-330351",
     "GHSA-3g92-w8c5-73pq",
@@ -54659,7 +54667,7 @@
    "status": "candidate",
    "created_round": 41,
    "source": "H1-1887917",
-   "count": 5,
+   "count": 6,
    "examples": [
     "H1-1887917",
     "H1-922496",
@@ -54992,7 +55000,7 @@
    "status": "candidate",
    "created_round": 41,
    "source": "H1-99687",
-   "count": 8,
+   "count": 10,
    "examples": [
     "H1-99687",
     "H1-1665658",
@@ -55286,7 +55294,7 @@
    "status": "candidate",
    "created_round": 41,
    "source": "H1-20221",
-   "count": 377,
+   "count": 400,
    "examples": [
     "H1-20221",
     "H1-62427",
@@ -56333,7 +56341,7 @@
    "status": "candidate",
    "created_round": 42,
    "source": "H1-1102652",
-   "count": 13,
+   "count": 14,
    "examples": [
     "H1-1102652",
     "H1-152067",
@@ -57470,7 +57478,7 @@
    "status": "candidate",
    "created_round": 43,
    "source": "H1-453795",
-   "count": 15,
+   "count": 16,
    "examples": [
     "H1-453795",
     "H1-404126",
@@ -61735,7 +61743,7 @@
    "status": "candidate",
    "created_round": 47,
    "source": "H1-1380121",
-   "count": 36,
+   "count": 37,
    "examples": [
     "H1-1380121",
     "GHSA-2cc5-23r7-vc4v",
@@ -62696,7 +62704,7 @@
    "status": "candidate",
    "created_round": 47,
    "source": "H1-796379",
-   "count": 6,
+   "count": 7,
    "examples": [
     "H1-796379",
     "GHSA-j63j-7r7r-5v4j",
@@ -65082,7 +65090,7 @@
    "status": "candidate",
    "created_round": 51,
    "source": "GHSA-g588-cjg3-6g78",
-   "count": 10,
+   "count": 11,
    "examples": [
     "GHSA-g588-cjg3-6g78",
     "GHSA-fh4f-47mf-f2gj",
@@ -65773,10 +65781,11 @@
    "status": "candidate",
    "created_round": 51,
    "source": "GHSA-9frf-r7c7-j2vg",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-9frf-r7c7-j2vg",
-    "GHSA-43w2-9j62-hq99"
+    "GHSA-43w2-9j62-hq99",
+    "GHSA-3h87-v52r-p9rg"
    ]
   },
   {
@@ -66374,7 +66383,7 @@
    "status": "candidate",
    "created_round": 51,
    "source": "GHSA-x2vm-cf3p-m2w8",
-   "count": 53,
+   "count": 55,
    "examples": [
     "GHSA-x2vm-cf3p-m2w8",
     "GHSA-phvx-9mgw-67r5",
@@ -66922,7 +66931,7 @@
    "status": "candidate",
    "created_round": 51,
    "source": "GHSA-5rv5-xj5j-3484",
-   "count": 6,
+   "count": 7,
    "examples": [
     "GHSA-5rv5-xj5j-3484",
     "GHSA-c83f-3xp6-hfcp",
@@ -68304,12 +68313,13 @@
    "status": "candidate",
    "created_round": 52,
    "source": "H1-831962",
-   "count": 4,
+   "count": 5,
    "examples": [
     "H1-831962",
     "GHSA-52cw-pvq9-9m5v",
     "GHSA-5359-pvf2-pw78",
-    "GHSA-cf4q-4cqr-7g7w"
+    "GHSA-cf4q-4cqr-7g7w",
+    "GHSA-6r5g-cq4q-327g"
    ]
   },
   {
@@ -68670,10 +68680,11 @@
    "status": "candidate",
    "created_round": 52,
    "source": "H1-402753",
-   "count": 2,
+   "count": 3,
    "examples": [
     "H1-402753",
-    "GHSA-695c-x5gc-94gj"
+    "GHSA-695c-x5gc-94gj",
+    "GHSA-ghcq-472w-vf4h"
    ]
   },
   {
@@ -68748,12 +68759,13 @@
    "status": "candidate",
    "created_round": 52,
    "source": "H1-462442",
-   "count": 4,
+   "count": 5,
    "examples": [
     "H1-462442",
     "GHSA-hh3j-x4mc-g48r",
     "GHSA-v3j7-34xh-6g3w",
-    "GHSA-24ww-mc5x-xc43"
+    "GHSA-24ww-mc5x-xc43",
+    "GHSA-rgfx-7p65-3ff4"
    ]
   },
   {
@@ -69028,7 +69040,7 @@
    "status": "candidate",
    "created_round": 52,
    "source": "H1-2021684",
-   "count": 10,
+   "count": 12,
    "examples": [
     "H1-2021684",
     "GHSA-cvc6-q2cp-2xhw",
@@ -69758,7 +69770,7 @@
    "status": "candidate",
    "created_round": 53,
    "source": "H1-1741525",
-   "count": 9,
+   "count": 10,
    "examples": [
     "H1-1741525",
     "GHSA-9fj4-3849-rv9g",
@@ -70299,7 +70311,7 @@
    "status": "candidate",
    "created_round": 53,
    "source": "H1-344595",
-   "count": 27,
+   "count": 28,
    "examples": [
     "H1-344595",
     "GHSA-x2mc-8fgj-3wmr",
@@ -71850,7 +71862,7 @@
    "status": "candidate",
    "created_round": 54,
    "source": "GHSA-wmfh-h3vm-rcxm",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-wmfh-h3vm-rcxm",
     "GHSA-cvxj-4745-843x",
@@ -72106,9 +72118,10 @@
    "status": "candidate",
    "created_round": 55,
    "source": "H1-241116",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "H1-241116"
+    "H1-241116",
+    "GHSA-2hw2-62cp-p9p7"
    ]
   },
   {
@@ -73260,7 +73273,7 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-535v-4x9q-446c",
-   "count": 8,
+   "count": 9,
    "examples": [
     "GHSA-535v-4x9q-446c",
     "GHSA-3hch-x692-6qj3",
@@ -73541,7 +73554,7 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-w3hv-x4fp-6h6j",
-   "count": 20,
+   "count": 22,
    "examples": [
     "GHSA-w3hv-x4fp-6h6j",
     "GHSA-xg8j-j6vp-6h5w",
@@ -73689,9 +73702,11 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-wwx5-gpgr-vxr7",
-   "count": 1,
+   "count": 3,
    "examples": [
-    "GHSA-wwx5-gpgr-vxr7"
+    "GHSA-wwx5-gpgr-vxr7",
+    "GHSA-66rg-92q4-6m8q",
+    "GHSA-mwhf-vhr5-7j23"
    ]
   },
   {
@@ -74432,7 +74447,7 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-rqfv-2mw9-78g2",
-   "count": 32,
+   "count": 37,
    "examples": [
     "GHSA-rqfv-2mw9-78g2",
     "GHSA-xw59-hvm2-8pj6",
@@ -74572,12 +74587,13 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-qq38-mxpq-rrpj",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-qq38-mxpq-rrpj",
     "GHSA-6758-979h-249x",
     "GHSA-3vmp-whvv-5v9v",
-    "GHSA-jq29-r496-r955"
+    "GHSA-jq29-r496-r955",
+    "GHSA-vvcv-vpph-h844"
    ]
   },
   {
@@ -74794,7 +74810,7 @@
    "status": "candidate",
    "created_round": 56,
    "source": "GHSA-6h4j-wcr9-2vg7",
-   "count": 27,
+   "count": 28,
    "examples": [
     "GHSA-6h4j-wcr9-2vg7",
     "GHSA-g5vm-525q-r66c",
@@ -75491,7 +75507,7 @@
    "status": "candidate",
    "created_round": 57,
    "source": "H1-506412",
-   "count": 9,
+   "count": 10,
    "examples": [
     "H1-506412",
     "GHSA-hgxw-5xg3-69jx",
@@ -75776,7 +75792,7 @@
    "status": "candidate",
    "created_round": 57,
    "source": "GHSA-99qw-6mr3-36qr",
-   "count": 8,
+   "count": 9,
    "examples": [
     "GHSA-99qw-6mr3-36qr",
     "GHSA-m6wp-h223-4c8g",
@@ -75991,7 +76007,7 @@
    "status": "candidate",
    "created_round": 57,
    "source": "GHSA-c9cp-9c75-9v8c",
-   "count": 7,
+   "count": 8,
    "examples": [
     "GHSA-c9cp-9c75-9v8c",
     "GHSA-f3fp-gc8g-vw66",
@@ -76425,7 +76441,7 @@
    "status": "candidate",
    "created_round": 57,
    "source": "GHSA-w9jx-4g6g-rp7x",
-   "count": 6,
+   "count": 7,
    "examples": [
     "GHSA-w9jx-4g6g-rp7x",
     "GHSA-pcf2-gh6g-h5r2",
@@ -76888,7 +76904,7 @@
    "status": "candidate",
    "created_round": 57,
    "source": "GHSA-3c45-4pj5-ch7m",
-   "count": 60,
+   "count": 63,
    "examples": [
     "GHSA-3c45-4pj5-ch7m",
     "GHSA-pqqc-8v73-9gg2",
@@ -76997,7 +77013,7 @@
    "status": "candidate",
    "created_round": 57,
    "source": "GHSA-v7qw-hx66-4w9x",
-   "count": 25,
+   "count": 27,
    "examples": [
     "GHSA-v7qw-hx66-4w9x",
     "GHSA-h8hf-hxx6-5g6v",
@@ -77074,9 +77090,10 @@
    "status": "candidate",
    "created_round": 57,
    "source": "GHSA-jj36-9pvh-vj5r",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-jj36-9pvh-vj5r"
+    "GHSA-jj36-9pvh-vj5r",
+    "GHSA-386j-6m86-78f9"
    ]
   },
   {
@@ -77174,7 +77191,7 @@
    "status": "candidate",
    "created_round": 57,
    "source": "GHSA-8cwq-4cmf-px73",
-   "count": 15,
+   "count": 17,
    "examples": [
     "GHSA-8cwq-4cmf-px73",
     "GHSA-cvfm-xjc8-f2vm",
@@ -77249,7 +77266,7 @@
    "status": "candidate",
    "created_round": 57,
    "source": "GHSA-w7jx-j77m-wp65",
-   "count": 15,
+   "count": 17,
    "examples": [
     "GHSA-w7jx-j77m-wp65",
     "GHSA-4jhm-jv67-739f",
@@ -77503,7 +77520,7 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-6384-m2mw-rf54",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-6384-m2mw-rf54",
     "GHSA-r64m-qchj-hrjp",
@@ -77769,7 +77786,7 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-pxcf-v868-m492",
-   "count": 21,
+   "count": 22,
    "examples": [
     "GHSA-pxcf-v868-m492",
     "GHSA-7hvx-28gp-mf6j",
@@ -77810,7 +77827,7 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-qj86-p74r-7wp5",
-   "count": 10,
+   "count": 11,
    "examples": [
     "GHSA-qj86-p74r-7wp5",
     "GHSA-j2pq-22jj-4pm5",
@@ -78138,7 +78155,7 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-49mq-fc6q-3h46",
-   "count": 15,
+   "count": 16,
    "examples": [
     "GHSA-49mq-fc6q-3h46",
     "GHSA-r3vr-prwv-86g9",
@@ -78987,7 +79004,7 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-r5w3-pfq8-3r82",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-r5w3-pfq8-3r82",
     "GHSA-x77r-7m5w-pqq2",
@@ -79065,7 +79082,7 @@
    "status": "candidate",
    "created_round": 58,
    "source": "GHSA-fj74-qxj7-r3vc",
-   "count": 8,
+   "count": 10,
    "examples": [
     "GHSA-fj74-qxj7-r3vc",
     "GHSA-79q9-wc6p-cf92",
@@ -80658,7 +80675,7 @@
    "status": "candidate",
    "created_round": 59,
    "source": "GHSA-25fq-6qgg-qpj8",
-   "count": 11,
+   "count": 12,
    "examples": [
     "GHSA-25fq-6qgg-qpj8",
     "GHSA-v4v2-8h88-65qj",
@@ -80698,11 +80715,12 @@
    "status": "candidate",
    "created_round": 59,
    "source": "GHSA-xcvg-w56q-r89m",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-xcvg-w56q-r89m",
     "GHSA-pchr-8j38-3x4p",
-    "GHSA-3qxv-5xgr-q7w9"
+    "GHSA-3qxv-5xgr-q7w9",
+    "GHSA-v76p-62qx-wwq2"
    ]
   },
   {
@@ -80811,7 +80829,7 @@
    "status": "candidate",
    "created_round": 59,
    "source": "GHSA-q5jf-9vfq-h4h7",
-   "count": 10,
+   "count": 11,
    "examples": [
     "GHSA-q5jf-9vfq-h4h7",
     "GHSA-hc4m-q9jh-xw4j",
@@ -81293,7 +81311,7 @@
    "status": "candidate",
    "created_round": 59,
    "source": "GHSA-754f-8gm6-c4r2",
-   "count": 20,
+   "count": 21,
    "examples": [
     "GHSA-754f-8gm6-c4r2",
     "GHSA-5p8w-2mvw-38pv",
@@ -82853,10 +82871,11 @@
    "status": "candidate",
    "created_round": 60,
    "source": "GHSA-7qw8-847f-pggm",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-7qw8-847f-pggm",
-    "GHSA-c6hx-pjc3-7fqr"
+    "GHSA-c6hx-pjc3-7fqr",
+    "GHSA-j3wr-m6xh-64hg"
    ]
   },
   {
@@ -83365,7 +83384,7 @@
    "status": "candidate",
    "created_round": 60,
    "source": "GHSA-rwr8-xrpw-9qf5",
-   "count": 20,
+   "count": 21,
    "examples": [
     "GHSA-rwr8-xrpw-9qf5",
     "GHSA-m4gq-x24j-jpmf",
@@ -83511,10 +83530,11 @@
    "status": "candidate",
    "created_round": 60,
    "source": "GHSA-wvxp-jp4w-w8wg",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-wvxp-jp4w-w8wg",
-    "GHSA-hj3w-wrh4-44vp"
+    "GHSA-hj3w-wrh4-44vp",
+    "GHSA-v7px-3835-7gjx"
    ]
   },
   {
@@ -84088,7 +84108,7 @@
    "status": "candidate",
    "created_round": 60,
    "source": "GHSA-vqrg-773h-4wxc",
-   "count": 6,
+   "count": 8,
    "examples": [
     "GHSA-vqrg-773h-4wxc",
     "GHSA-3496-9g83-7v6x",
@@ -84233,7 +84253,7 @@
    "status": "candidate",
    "created_round": 60,
    "source": "GHSA-6xp4-cf37-ppjh",
-   "count": 8,
+   "count": 9,
    "examples": [
     "GHSA-6xp4-cf37-ppjh",
     "GHSA-qq2j-9pf8-g58c",
@@ -84532,10 +84552,11 @@
    "status": "candidate",
    "created_round": 60,
    "source": "GHSA-2x83-r56g-cv47",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-2x83-r56g-cv47",
-    "GHSA-r53v-vm87-f72c"
+    "GHSA-r53v-vm87-f72c",
+    "GHSA-cfh5-3ghh-wfjx"
    ]
   },
   {
@@ -84864,9 +84885,10 @@
    "status": "candidate",
    "created_round": 60,
    "source": "GHSA-g8vr-x4qh-25qg",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-g8vr-x4qh-25qg"
+    "GHSA-g8vr-x4qh-25qg",
+    "GHSA-7g5x-9c4v-4w5r"
    ]
   },
   {
@@ -85859,9 +85881,10 @@
    "status": "candidate",
    "created_round": 61,
    "source": "GHSA-wfg4-322g-9vqv",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-wfg4-322g-9vqv"
+    "GHSA-wfg4-322g-9vqv",
+    "GHSA-rh89-x75f-rh3c"
    ]
   },
   {
@@ -86666,7 +86689,7 @@
    "status": "candidate",
    "created_round": 61,
    "source": "GHSA-59jp-pj84-45mr",
-   "count": 8,
+   "count": 9,
    "examples": [
     "GHSA-59jp-pj84-45mr",
     "GHSA-g735-7g2w-hh3f",
@@ -86848,7 +86871,7 @@
    "status": "candidate",
    "created_round": 61,
    "source": "GHSA-gw97-ff7c-9v96",
-   "count": 14,
+   "count": 15,
    "examples": [
     "GHSA-gw97-ff7c-9v96",
     "GHSA-p893-rvq9-2xf9",
@@ -87613,7 +87636,7 @@
    "status": "candidate",
    "created_round": 62,
    "source": "GHSA-fcf9-3qw3-gxmj",
-   "count": 11,
+   "count": 12,
    "examples": [
     "GHSA-fcf9-3qw3-gxmj",
     "GHSA-8hfm-837h-hjg5",
@@ -87797,10 +87820,12 @@
    "status": "candidate",
    "created_round": 62,
    "source": "GHSA-98j8-c9q4-r38g",
-   "count": 2,
+   "count": 4,
    "examples": [
     "GHSA-98j8-c9q4-r38g",
-    "GHSA-gf88-j2mg-cc82"
+    "GHSA-gf88-j2mg-cc82",
+    "GHSA-9w2p-5mgw-p94c",
+    "GHSA-vmjw-c2vp-p33c"
    ]
   },
   {
@@ -87938,7 +87963,7 @@
    "status": "candidate",
    "created_round": 62,
    "source": "GHSA-gwqp-86q6-w47g",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-gwqp-86q6-w47g",
     "GHSA-6pfc-6m7w-m8fx",
@@ -88666,12 +88691,13 @@
    "status": "candidate",
    "created_round": 62,
    "source": "GHSA-9p38-94jf-hgjj",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-9p38-94jf-hgjj",
     "GHSA-5f9p-f3w2-fwch",
     "GHSA-3hcm-ggvf-rch5",
-    "GHSA-x56v-x2h6-7j34"
+    "GHSA-x56v-x2h6-7j34",
+    "GHSA-9868-vxmx-w862"
    ]
   },
   {
@@ -89508,10 +89534,11 @@
    "status": "candidate",
    "created_round": 62,
    "source": "GHSA-mw8f-w6p8-xrf4",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-mw8f-w6p8-xrf4",
-    "GHSA-mhc8-p3jx-84mm"
+    "GHSA-mhc8-p3jx-84mm",
+    "GHSA-c72h-82w6-rqfp"
    ]
   },
   {
@@ -89728,7 +89755,7 @@
    "status": "candidate",
    "created_round": 62,
    "source": "GHSA-q4qq-8q2r-g2f2",
-   "count": 24,
+   "count": 25,
    "examples": [
     "GHSA-q4qq-8q2r-g2f2",
     "GHSA-ffr6-8cv5-j637",
@@ -89876,12 +89903,13 @@
    "status": "candidate",
    "created_round": 63,
    "source": "GHSA-4vrg-r928-h5vv",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-4vrg-r928-h5vv",
     "GHSA-wm8w-6qjm-cv43",
     "GHSA-mqcf-gqvg-rmhm",
-    "GHSA-57j5-qwp2-vqp6"
+    "GHSA-57j5-qwp2-vqp6",
+    "GHSA-g8xc-6mf7-h28h"
    ]
   },
   {
@@ -90165,7 +90193,7 @@
    "status": "candidate",
    "created_round": 63,
    "source": "GHSA-43hj-fxwj-49qw",
-   "count": 10,
+   "count": 11,
    "examples": [
     "GHSA-43hj-fxwj-49qw",
     "GHSA-92w9-2pqw-rhjj",
@@ -90274,11 +90302,12 @@
    "status": "candidate",
    "created_round": 63,
    "source": "GHSA-g76p-4vg5-f4qh",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-g76p-4vg5-f4qh",
     "GHSA-66m2-493m-crh2",
-    "GHSA-848c-c2cx-j7qx"
+    "GHSA-848c-c2cx-j7qx",
+    "GHSA-g7vv-2v7x-gj9p"
    ]
   },
   {
@@ -90834,10 +90863,11 @@
    "status": "candidate",
    "created_round": 63,
    "source": "GHSA-wg5p-8h9p-3mr7",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-wg5p-8h9p-3mr7",
-    "GHSA-3qcw-2rhx-2726"
+    "GHSA-3qcw-2rhx-2726",
+    "GHSA-4vrv-93c7-m92j"
    ]
   },
   {
@@ -91355,7 +91385,7 @@
    "status": "candidate",
    "created_round": 63,
    "source": "GHSA-v959-cwq9-7hr6",
-   "count": 67,
+   "count": 69,
    "examples": [
     "GHSA-v959-cwq9-7hr6",
     "GHSA-jw39-3688-r4rx",
@@ -91783,7 +91813,7 @@
    "status": "candidate",
    "created_round": 64,
    "source": "GHSA-w22m-hvvm-xmwx",
-   "count": 36,
+   "count": 37,
    "examples": [
     "GHSA-w22m-hvvm-xmwx",
     "GHSA-gvpp-6jrj-5pqc",
@@ -92048,10 +92078,11 @@
    "status": "candidate",
    "created_round": 64,
    "source": "GHSA-p98j-92pf-mc4p",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-p98j-92pf-mc4p",
-    "GHSA-55q2-fjhq-7xh7"
+    "GHSA-55q2-fjhq-7xh7",
+    "GHSA-mrv2-3pqr-j5jr"
    ]
   },
   {
@@ -92839,7 +92870,7 @@
    "status": "candidate",
    "created_round": 64,
    "source": "GHSA-46r8-9cj7-pw6g",
-   "count": 17,
+   "count": 18,
    "examples": [
     "GHSA-46r8-9cj7-pw6g",
     "GHSA-g7pc-pc7g-h8jh",
@@ -94530,9 +94561,10 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-h648-gj34-5x4r",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-h648-gj34-5x4r"
+    "GHSA-h648-gj34-5x4r",
+    "GHSA-298j-9q4w-6rm4"
    ]
   },
   {
@@ -94749,10 +94781,11 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-j77v-qg7h-37qr",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-j77v-qg7h-37qr",
-    "GHSA-qg3h-xpfc-449f"
+    "GHSA-qg3h-xpfc-449f",
+    "GHSA-f65c-c2qh-wf3m"
    ]
   },
   {
@@ -95033,7 +95066,7 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-q8qq-2p5p-rg44",
-   "count": 12,
+   "count": 13,
    "examples": [
     "GHSA-q8qq-2p5p-rg44",
     "GHSA-m4ch-rfv5-x5g3",
@@ -95144,7 +95177,7 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-5jfw-gq64-q45f",
-   "count": 8,
+   "count": 10,
    "examples": [
     "GHSA-5jfw-gq64-q45f",
     "GHSA-638j-pmjw-jq48",
@@ -95180,7 +95213,7 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-99f9-j8r3-p853",
-   "count": 10,
+   "count": 11,
    "examples": [
     "GHSA-99f9-j8r3-p853",
     "GHSA-pwhh-q4h6-w599",
@@ -95322,9 +95355,10 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-jgpm-2862-q5m8",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-jgpm-2862-q5m8"
+    "GHSA-jgpm-2862-q5m8",
+    "GHSA-6q78-6xvr-26fg"
    ]
   },
   {
@@ -95746,7 +95780,7 @@
    "status": "candidate",
    "created_round": 65,
    "source": "GHSA-v5ff-xmfp-p245",
-   "count": 21,
+   "count": 25,
    "examples": [
     "GHSA-v5ff-xmfp-p245",
     "GHSA-cvv5-9h9w-qp2m",
@@ -96040,7 +96074,7 @@
    "status": "candidate",
    "created_round": 66,
    "source": "GHSA-2f5v-8r3f-8pww",
-   "count": 19,
+   "count": 20,
    "examples": [
     "GHSA-2f5v-8r3f-8pww",
     "GHSA-fq7h-9x26-6j22",
@@ -97771,7 +97805,7 @@
    "status": "candidate",
    "created_round": 66,
    "source": "GHSA-vq4p-pchp-6g6v",
-   "count": 12,
+   "count": 13,
    "examples": [
     "GHSA-vq4p-pchp-6g6v",
     "GHSA-2vqf-x7g4-7c2g",
@@ -98327,9 +98361,10 @@
    "status": "candidate",
    "created_round": 67,
    "source": "GHSA-632p-p495-25m5",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-632p-p495-25m5"
+    "GHSA-632p-p495-25m5",
+    "GHSA-mwcw-c2x4-8c55"
    ]
   },
   {
@@ -99725,9 +99760,10 @@
    "status": "candidate",
    "created_round": 67,
    "source": "GHSA-fjqg-w8g6-hhq8",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-fjqg-w8g6-hhq8"
+    "GHSA-fjqg-w8g6-hhq8",
+    "GHSA-5r2g-vphf-m5xc"
    ]
   },
   {
@@ -100127,11 +100163,12 @@
    "status": "candidate",
    "created_round": 68,
    "source": "GHSA-62p3-hvxx-fxg4",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-62p3-hvxx-fxg4",
     "GHSA-qmwh-9m9c-h36m",
-    "GHSA-374f-7chj-9948"
+    "GHSA-374f-7chj-9948",
+    "GHSA-f7qq-56ww-84cr"
    ]
   },
   {
@@ -101722,7 +101759,7 @@
    "status": "candidate",
    "created_round": 68,
    "source": "GHSA-58rq-69jp-xc23",
-   "count": 26,
+   "count": 28,
    "examples": [
     "GHSA-58rq-69jp-xc23",
     "GHSA-x2mh-8fmc-rqgh",
@@ -102652,7 +102689,7 @@
    "status": "candidate",
    "created_round": 69,
    "source": "GHSA-gg9x-qcx2-xmrh",
-   "count": 12,
+   "count": 13,
    "examples": [
     "GHSA-gg9x-qcx2-xmrh",
     "GHSA-gmvf-9v4p-v8jc",
@@ -104473,7 +104510,7 @@
    "status": "candidate",
    "created_round": 70,
    "source": "GHSA-x764-ff8r-9hpx",
-   "count": 12,
+   "count": 13,
    "examples": [
     "GHSA-x764-ff8r-9hpx",
     "GHSA-9hqh-fmhg-vq2j",
@@ -105764,10 +105801,11 @@
    "status": "candidate",
    "created_round": 71,
    "source": "GHSA-j7h2-66j4-ghjf",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-j7h2-66j4-ghjf",
-    "GHSA-jq35-7prp-9v3f"
+    "GHSA-jq35-7prp-9v3f",
+    "GHSA-9wg5-mj3p-v49q"
    ]
   },
   {
@@ -106167,11 +106205,12 @@
    "status": "candidate",
    "created_round": 71,
    "source": "GHSA-h85j-hv3c-qfgq",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-h85j-hv3c-qfgq",
     "GHSA-46pr-c5wc-xffx",
-    "GHSA-98xx-8mx4-x7cm"
+    "GHSA-98xx-8mx4-x7cm",
+    "GHSA-9g8x-92q2-p28f"
    ]
   },
   {
@@ -106497,7 +106536,7 @@
    "status": "candidate",
    "created_round": 71,
    "source": "GHSA-h343-gg57-2q67",
-   "count": 29,
+   "count": 32,
    "examples": [
     "GHSA-h343-gg57-2q67",
     "GHSA-r3x4-wr4h-pw33",
@@ -106607,7 +106646,7 @@
    "status": "candidate",
    "created_round": 71,
    "source": "GHSA-f3c2-j7g8-vpp8",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-f3c2-j7g8-vpp8",
     "GHSA-8rc2-428q-7ww3",
@@ -106681,10 +106720,11 @@
    "status": "candidate",
    "created_round": 71,
    "source": "GHSA-cfcw-xp6x-25gj",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-cfcw-xp6x-25gj",
-    "GHSA-m68x-cc2f-gr5h"
+    "GHSA-m68x-cc2f-gr5h",
+    "GHSA-v6mx-mf47-r5wg"
    ]
   },
   {
@@ -106975,7 +107015,7 @@
    "status": "candidate",
    "created_round": 71,
    "source": "GHSA-xqxv-4jc2-x56x",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-xqxv-4jc2-x56x",
     "GHSA-jp3f-x449-4q75",
@@ -108386,10 +108426,11 @@
    "status": "candidate",
    "created_round": 72,
    "source": "GHSA-8grg-q944-cch5",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-8grg-q944-cch5",
-    "GHSA-f598-mfpv-gmfx"
+    "GHSA-f598-mfpv-gmfx",
+    "GHSA-p5g2-jm85-8g35"
    ]
   },
   {
@@ -108495,7 +108536,7 @@
    "status": "candidate",
    "created_round": 72,
    "source": "GHSA-qr82-2c78-4m8h",
-   "count": 5,
+   "count": 6,
    "examples": [
     "GHSA-qr82-2c78-4m8h",
     "GHSA-4f99-p9c2-3j8x",
@@ -109281,10 +109322,11 @@
    "status": "candidate",
    "created_round": 72,
    "source": "GHSA-f5vj-f2hx-8m93",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-f5vj-f2hx-8m93",
-    "GHSA-rcm2-22f3-pqv3"
+    "GHSA-rcm2-22f3-pqv3",
+    "GHSA-rgr9-r7mj-mf6x"
    ]
   },
   {
@@ -109463,10 +109505,12 @@
    "status": "candidate",
    "created_round": 73,
    "source": "GHSA-cxf3-9h37-7rr8",
-   "count": 2,
+   "count": 4,
    "examples": [
     "GHSA-cxf3-9h37-7rr8",
-    "GHSA-xq2h-p299-vjwv"
+    "GHSA-xq2h-p299-vjwv",
+    "GHSA-rj35-4m94-77jh",
+    "GHSA-579h-mv94-g4gp"
    ]
   },
   {
@@ -110578,7 +110622,7 @@
    "status": "candidate",
    "created_round": 73,
    "source": "GHSA-2xw5-3767-qxvm",
-   "count": 36,
+   "count": 39,
    "examples": [
     "GHSA-2xw5-3767-qxvm",
     "GHSA-vp8g-53fw-r9f2",
@@ -113489,9 +113533,10 @@
    "status": "candidate",
    "created_round": 75,
    "source": "GHSA-6v52-mj5r-7j2m",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-6v52-mj5r-7j2m"
+    "GHSA-6v52-mj5r-7j2m",
+    "GHSA-8g2p-5pqh-5jmc"
    ]
   },
   {
@@ -114471,12 +114516,13 @@
    "status": "candidate",
    "created_round": 75,
    "source": "GHSA-33f9-j839-rf8h",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-33f9-j839-rf8h",
     "GHSA-v39p-96qg-c8rf",
     "GHSA-4q55-j62x-fr9h",
-    "GHSA-c4qx-w738-7hr3"
+    "GHSA-c4qx-w738-7hr3",
+    "GHSA-p92x-r36w-9395"
    ]
   },
   {
@@ -116128,11 +116174,12 @@
    "status": "candidate",
    "created_round": 76,
    "source": "GHSA-445c-vh5m-36rj",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-445c-vh5m-36rj",
     "GHSA-6w3r-6hpr-hp6p",
-    "GHSA-384w-5v3f-q499"
+    "GHSA-384w-5v3f-q499",
+    "GHSA-gwxr-7h77-7777"
    ]
   },
   {
@@ -116319,9 +116366,10 @@
    "status": "candidate",
    "created_round": 76,
    "source": "GHSA-h972-v458-m892",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-h972-v458-m892"
+    "GHSA-h972-v458-m892",
+    "GHSA-pj2c-h76w-vv6f"
    ]
   },
   {
@@ -116391,11 +116439,12 @@
    "status": "candidate",
    "created_round": 76,
    "source": "GHSA-v228-72c7-fx8j",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-v228-72c7-fx8j",
     "GHSA-4mfg-r38w-w8fg",
-    "GHSA-p2v6-84h2-5x4r"
+    "GHSA-p2v6-84h2-5x4r",
+    "GHSA-88gh-2526-gfrr"
    ]
   },
   {
@@ -117572,11 +117621,12 @@
    "status": "candidate",
    "created_round": 77,
    "source": "GHSA-r3rv-jm3r-62q2",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-r3rv-jm3r-62q2",
     "GHSA-h86w-m5rm-xr33",
-    "GHSA-2777-2vq8-c4v4"
+    "GHSA-2777-2vq8-c4v4",
+    "GHSA-9895-53fc-98v2"
    ]
   },
   {
@@ -118415,7 +118465,7 @@
    "status": "candidate",
    "created_round": 77,
    "source": "GHSA-93vf-569f-22cq",
-   "count": 7,
+   "count": 8,
    "examples": [
     "GHSA-93vf-569f-22cq",
     "GHSA-8j9v-h2vp-2hhv",
@@ -121573,12 +121623,13 @@
    "status": "candidate",
    "created_round": 79,
    "source": "GHSA-j3f7-7rmc-6wqj",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-j3f7-7rmc-6wqj",
     "GHSA-qrqr-3x5j-2xw9",
     "GHSA-mh33-7rrq-662w",
-    "GHSA-c4rh-4376-gff4"
+    "GHSA-c4rh-4376-gff4",
+    "GHSA-743r-5g92-5vgf"
    ]
   },
   {
@@ -121832,9 +121883,10 @@
    "status": "candidate",
    "created_round": 79,
    "source": "GHSA-pq7p-mc74-g65w",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-pq7p-mc74-g65w"
+    "GHSA-pq7p-mc74-g65w",
+    "GHSA-xhpr-465j-7p9q"
    ]
   },
   {
@@ -122444,7 +122496,7 @@
    "status": "candidate",
    "created_round": 80,
    "source": "GHSA-ffjm-4qwc-7cmf",
-   "count": 6,
+   "count": 7,
    "examples": [
     "GHSA-ffjm-4qwc-7cmf",
     "GHSA-mrw7-hf4f-83pf",
@@ -123042,10 +123094,11 @@
    "status": "candidate",
    "created_round": 80,
    "source": "GHSA-9822-6m93-xqf4",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-9822-6m93-xqf4",
-    "GHSA-cfjv-5498-mph5"
+    "GHSA-cfjv-5498-mph5",
+    "GHSA-xxr8-833v-c7wc"
    ]
   },
   {
@@ -123717,7 +123770,7 @@
    "status": "candidate",
    "created_round": 80,
    "source": "GHSA-j7j9-5253-f7vh",
-   "count": 18,
+   "count": 21,
    "examples": [
     "GHSA-j7j9-5253-f7vh",
     "GHSA-mxvw-cj37-8g2h",
@@ -125451,11 +125504,12 @@
    "status": "candidate",
    "created_round": 82,
    "source": "GHSA-5974-gfqc-wrcm",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-5974-gfqc-wrcm",
     "GHSA-h6c8-cww8-35hf",
-    "GHSA-vr2x-7687-h6qv"
+    "GHSA-vr2x-7687-h6qv",
+    "GHSA-428q-q3vv-3fq3"
    ]
   },
   {
@@ -126243,7 +126297,7 @@
    "status": "candidate",
    "created_round": 82,
    "source": "GHSA-x46r-mf5g-xpr6",
-   "count": 14,
+   "count": 16,
    "examples": [
     "GHSA-x46r-mf5g-xpr6",
     "GHSA-qqf5-x7mj-v43p",
@@ -126999,10 +127053,11 @@
    "status": "candidate",
    "created_round": 82,
    "source": "GHSA-g5xc-5w98-jfvm",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-g5xc-5w98-jfvm",
-    "GHSA-xv6x-43gq-4hfj"
+    "GHSA-xv6x-43gq-4hfj",
+    "GHSA-qf36-fx9f-232x"
    ]
   },
   {
@@ -127073,7 +127128,7 @@
    "status": "candidate",
    "created_round": 82,
    "source": "GHSA-pwpj-p52h-q484",
-   "count": 7,
+   "count": 8,
    "examples": [
     "GHSA-pwpj-p52h-q484",
     "GHSA-x5v6-pj28-cwwm",
@@ -127964,7 +128019,7 @@
    "status": "candidate",
    "created_round": 83,
    "source": "GHSA-hmx5-qpq5-p643",
-   "count": 9,
+   "count": 10,
    "examples": [
     "GHSA-hmx5-qpq5-p643",
     "GHSA-2c4m-g7rx-63q7",
@@ -128907,7 +128962,7 @@
    "status": "candidate",
    "created_round": 83,
    "source": "GHSA-w65j-g6c7-g3m4",
-   "count": 21,
+   "count": 22,
    "examples": [
     "GHSA-w65j-g6c7-g3m4",
     "GHSA-gfxp-f68g-8x78",
@@ -129052,10 +129107,11 @@
    "status": "candidate",
    "created_round": 83,
    "source": "GHSA-qwxf-2m7m-2m3x",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-qwxf-2m7m-2m3x",
-    "GHSA-gc3j-79f2-7vvw"
+    "GHSA-gc3j-79f2-7vvw",
+    "GHSA-72mv-wwvm-vgp5"
    ]
   },
   {
@@ -129230,9 +129286,10 @@
    "status": "candidate",
    "created_round": 84,
    "source": "GHSA-pg53-p7qp-65cv",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-pg53-p7qp-65cv"
+    "GHSA-pg53-p7qp-65cv",
+    "GHSA-vr26-jcq5-fjj8"
    ]
   },
   {
@@ -129264,11 +129321,12 @@
    "status": "candidate",
    "created_round": 84,
    "source": "GHSA-5c8p-qhch-qhx6",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-5c8p-qhch-qhx6",
     "GHSA-f6vx-3fq6-hxm8",
-    "GHSA-rqp3-gf5h-mrqx"
+    "GHSA-rqp3-gf5h-mrqx",
+    "GHSA-fh64-r2vc-xvhr"
    ]
   },
   {
@@ -129662,11 +129720,12 @@
    "status": "candidate",
    "created_round": 84,
    "source": "GHSA-xc6g-ggrc-qq4r",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-xc6g-ggrc-qq4r",
     "GHSA-x9gp-vjh6-3wv6",
-    "GHSA-vfhw-gfwp-vxfj"
+    "GHSA-vfhw-gfwp-vxfj",
+    "GHSA-wvpq-h33f-8rp6"
    ]
   },
   {
@@ -129766,7 +129825,7 @@
    "status": "candidate",
    "created_round": 84,
    "source": "GHSA-pchc-86f6-8758",
-   "count": 10,
+   "count": 11,
    "examples": [
     "GHSA-pchc-86f6-8758",
     "GHSA-vvjh-f6p9-5vcf",
@@ -129842,11 +129901,12 @@
    "status": "candidate",
    "created_round": 84,
    "source": "GHSA-v4jw-m6rm-399h",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-v4jw-m6rm-399h",
     "GHSA-qqfq-7cpp-hcqj",
-    "GHSA-4ww4-68q3-h7g5"
+    "GHSA-4ww4-68q3-h7g5",
+    "GHSA-qh43-xrjm-4ggp"
    ]
   },
   {
@@ -130591,7 +130651,7 @@
    "status": "candidate",
    "created_round": 84,
    "source": "GHSA-5wrg-8fxp-cx9r",
-   "count": 11,
+   "count": 12,
    "examples": [
     "GHSA-5wrg-8fxp-cx9r",
     "GHSA-48rw-j489-928m",
@@ -130844,9 +130904,10 @@
    "status": "candidate",
    "created_round": 84,
    "source": "GHSA-x4r7-m2q9-69c8",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-x4r7-m2q9-69c8"
+    "GHSA-x4r7-m2q9-69c8",
+    "GHSA-p239-93f7-h6xf"
    ]
   },
   {
@@ -131534,7 +131595,7 @@
    "status": "candidate",
    "created_round": 85,
    "source": "GHSA-pj2r-f9mw-vrcq",
-   "count": 8,
+   "count": 9,
    "examples": [
     "GHSA-pj2r-f9mw-vrcq",
     "GHSA-j9pv-rrcj-6pfx",
@@ -132438,7 +132499,7 @@
    "status": "candidate",
    "created_round": 86,
    "source": "GHSA-866g-f22w-33x8",
-   "count": 19,
+   "count": 20,
    "examples": [
     "GHSA-866g-f22w-33x8",
     "GHSA-jq4m-q6p2-8gwc",
@@ -133742,9 +133803,10 @@
    "status": "candidate",
    "created_round": 86,
    "source": "GHSA-mhgq-xpfq-6r66",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-mhgq-xpfq-6r66"
+    "GHSA-mhgq-xpfq-6r66",
+    "GHSA-xw77-45gv-p728"
    ]
   },
   {
@@ -134128,7 +134190,7 @@
    "status": "candidate",
    "created_round": 86,
    "source": "GHSA-qj22-xqjr-v83v",
-   "count": 9,
+   "count": 10,
    "examples": [
     "GHSA-qj22-xqjr-v83v",
     "GHSA-rf6h-5gpw-qrgq",
@@ -135575,12 +135637,13 @@
    "status": "candidate",
    "created_round": 87,
    "source": "GHSA-xc8x-vp79-p3wm",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-xc8x-vp79-p3wm",
     "GHSA-3gv7-3h64-78cm",
     "GHSA-h6c8-rg87-f3pc",
-    "GHSA-c8m8-j448-xjx7"
+    "GHSA-c8m8-j448-xjx7",
+    "GHSA-rwcr-rpcc-3g9m"
    ]
   },
   {
@@ -138810,11 +138873,12 @@
    "status": "candidate",
    "created_round": 89,
    "source": "GHSA-7j2f-6h2r-6cqc",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-7j2f-6h2r-6cqc",
     "GHSA-h6hf-9846-xwrq",
-    "GHSA-98px-6486-j7qc"
+    "GHSA-98px-6486-j7qc",
+    "GHSA-xpmj-wjcp-6pww"
    ]
   },
   {
@@ -139234,12 +139298,13 @@
    "status": "candidate",
    "created_round": 89,
    "source": "GHSA-r3r4-g7hq-pq4f",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-r3r4-g7hq-pq4f",
     "GHSA-ccxc-vr6p-4858",
     "GHSA-whqx-f9j3-ch6m",
-    "GHSA-q4xm-6fjc-5f6w"
+    "GHSA-q4xm-6fjc-5f6w",
+    "GHSA-8gw7-4j42-w388"
    ]
   },
   {
@@ -140342,7 +140407,7 @@
    "status": "candidate",
    "created_round": 90,
    "source": "GHSA-p5vg-v7mj-f6q4",
-   "count": 14,
+   "count": 15,
    "examples": [
     "GHSA-p5vg-v7mj-f6q4",
     "GHSA-rjpf-7pf5-q54x",
@@ -140714,12 +140779,13 @@
    "status": "candidate",
    "created_round": 90,
    "source": "GHSA-mg7w-c9x2-xh7r",
-   "count": 4,
+   "count": 5,
    "examples": [
     "GHSA-mg7w-c9x2-xh7r",
     "GHSA-7xgm-5prm-v5gc",
     "GHSA-6fvr-66p3-3qj4",
-    "GHSA-cp96-jpmq-xrr2"
+    "GHSA-cp96-jpmq-xrr2",
+    "GHSA-93xx-cvmc-9w3v"
    ]
   },
   {
@@ -141417,10 +141483,11 @@
    "status": "candidate",
    "created_round": 90,
    "source": "GHSA-x3cf-w64x-4cp2",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-x3cf-w64x-4cp2",
-    "GHSA-jqv5-7xpx-qj74"
+    "GHSA-jqv5-7xpx-qj74",
+    "GHSA-7322-jrq4-x5hf"
    ]
   },
   {
@@ -142397,10 +142464,11 @@
    "status": "candidate",
    "created_round": 91,
    "source": "GHSA-26rh-24rg-j3vv",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-26rh-24rg-j3vv",
-    "GHSA-vpxf-q44g-w34w"
+    "GHSA-vpxf-q44g-w34w",
+    "GHSA-2cg9-97gq-9mqp"
    ]
   },
   {
@@ -143988,7 +144056,7 @@
    "status": "candidate",
    "created_round": 92,
    "source": "GHSA-pvrj-8cg3-j5f8",
-   "count": 7,
+   "count": 8,
    "examples": [
     "GHSA-pvrj-8cg3-j5f8",
     "GHSA-xpcf-pg52-r92g",
@@ -145254,9 +145322,10 @@
    "status": "candidate",
    "created_round": 92,
    "source": "GHSA-5p54-whvp-x327",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-5p54-whvp-x327"
+    "GHSA-5p54-whvp-x327",
+    "GHSA-8qff-qr5q-5pr8"
    ]
   },
   {
@@ -146701,9 +146770,10 @@
    "status": "candidate",
    "created_round": 94,
    "source": "GHSA-82mm-ffjr-h86c",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-82mm-ffjr-h86c"
+    "GHSA-82mm-ffjr-h86c",
+    "GHSA-2h2x-8hh2-mfq8"
    ]
   },
   {
@@ -147425,9 +147495,10 @@
    "status": "candidate",
    "created_round": 94,
    "source": "GHSA-32jq-mv89-5rx7",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-32jq-mv89-5rx7"
+    "GHSA-32jq-mv89-5rx7",
+    "GHSA-pg75-v6fp-8q59"
    ]
   },
   {
@@ -148277,10 +148348,11 @@
    "status": "candidate",
    "created_round": 95,
    "source": "GHSA-f4p5-x4vc-mh4v",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-f4p5-x4vc-mh4v",
-    "GHSA-x62q-p736-3997"
+    "GHSA-x62q-p736-3997",
+    "GHSA-jj6p-3m75-g2p3"
    ]
   },
   {
@@ -149297,9 +149369,10 @@
    "status": "candidate",
    "created_round": 96,
    "source": "GHSA-hpv4-5h6f-wqr3",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-hpv4-5h6f-wqr3"
+    "GHSA-hpv4-5h6f-wqr3",
+    "GHSA-9qpr-vc49-hqg2"
    ]
   },
   {
@@ -154438,9 +154511,10 @@
    "status": "candidate",
    "created_round": 100,
    "source": "GHSA-hmq2-7hp6-7crh",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-hmq2-7hp6-7crh"
+    "GHSA-hmq2-7hp6-7crh",
+    "GHSA-mj2c-8hxf-ffvq"
    ]
   },
   {
@@ -157439,9 +157513,10 @@
    "status": "candidate",
    "created_round": 103,
    "source": "GHSA-x585-4vv8-2mh2",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-x585-4vv8-2mh2"
+    "GHSA-x585-4vv8-2mh2",
+    "GHSA-hj93-h7pg-fh6v"
    ]
   },
   {
@@ -157571,9 +157646,10 @@
    "status": "candidate",
    "created_round": 103,
    "source": "GHSA-vc5p-v9hr-52mj",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-vc5p-v9hr-52mj"
+    "GHSA-vc5p-v9hr-52mj",
+    "GHSA-c653-97m9-rcg9"
    ]
   },
   {
@@ -159387,9 +159463,10 @@
    "status": "candidate",
    "created_round": 105,
    "source": "GHSA-7hrh-v6wp-53vw",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-7hrh-v6wp-53vw"
+    "GHSA-7hrh-v6wp-53vw",
+    "GHSA-pxv8-qhrh-jc7v"
    ]
   },
   {
@@ -159421,10 +159498,11 @@
    "status": "candidate",
    "created_round": 105,
    "source": "GHSA-8fg8-jh2h-f2hc",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-8fg8-jh2h-f2hc",
-    "GHSA-5r23-prx4-mqg3"
+    "GHSA-5r23-prx4-mqg3",
+    "GHSA-9gqj-583v-mpqp"
    ]
   },
   {
@@ -159957,9 +160035,10 @@
    "status": "candidate",
    "created_round": 105,
    "source": "GHSA-mmw7-wq3c-wf9p",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-mmw7-wq3c-wf9p"
+    "GHSA-mmw7-wq3c-wf9p",
+    "GHSA-8mhj-rffc-rcvw"
    ]
   },
   {
@@ -161181,10 +161260,11 @@
    "status": "candidate",
    "created_round": 106,
    "source": "GHSA-wjr9-j795-jxcr",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-wjr9-j795-jxcr",
-    "GHSA-cwmp-x65r-27fv"
+    "GHSA-cwmp-x65r-27fv",
+    "GHSA-vq52-99r9-h5pw"
    ]
   },
   {
@@ -162363,9 +162443,10 @@
    "status": "candidate",
    "created_round": 108,
    "source": "GHSA-xw5c-jc7x-gf75",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-xw5c-jc7x-gf75"
+    "GHSA-xw5c-jc7x-gf75",
+    "GHSA-vx8v-g3p3-88vg"
    ]
   },
   {
@@ -162428,7 +162509,7 @@
    "status": "candidate",
    "created_round": 108,
    "source": "GHSA-53xc-49m8-p798",
-   "count": 8,
+   "count": 9,
    "examples": [
     "GHSA-53xc-49m8-p798",
     "GHSA-7683-3w9x-ch42",
@@ -163290,11 +163371,12 @@
    "status": "candidate",
    "created_round": 108,
    "source": "GHSA-8xv7-89vj-q48c",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-8xv7-89vj-q48c",
     "GHSA-pq59-9fq7-m886",
-    "GHSA-pv2j-rghr-v5r9"
+    "GHSA-pv2j-rghr-v5r9",
+    "GHSA-xjw2-6jm9-rf67"
    ]
   },
   {
@@ -168763,9 +168845,11 @@
    "status": "candidate",
    "created_round": 115,
    "source": "GHSA-q9hv-hpm4-hj6x",
-   "count": 1,
+   "count": 3,
    "examples": [
-    "GHSA-q9hv-hpm4-hj6x"
+    "GHSA-q9hv-hpm4-hj6x",
+    "GHSA-f6hc-9g49-xmx7",
+    "GHSA-56wv-2wr9-3h9r"
    ]
   },
   {
@@ -170749,11 +170833,12 @@
    "status": "candidate",
    "created_round": 118,
    "source": "GHSA-jrpj-wcv7-9fh9",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-jrpj-wcv7-9fh9",
     "GHSA-68p9-83h6-5wpj",
-    "GHSA-mvjj-gqq2-p4hw"
+    "GHSA-mvjj-gqq2-p4hw",
+    "GHSA-ch3h-j2vf-95pv"
    ]
   },
   {
@@ -171472,9 +171557,10 @@
    "status": "candidate",
    "created_round": 119,
    "source": "GHSA-g8pj-r55q-5c2v",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-g8pj-r55q-5c2v"
+    "GHSA-g8pj-r55q-5c2v",
+    "GHSA-r3xh-3r3w-47gp"
    ]
   },
   {
@@ -171900,11 +171986,12 @@
    "status": "candidate",
    "created_round": 120,
    "source": "GHSA-99p7-6v5w-7xg8",
-   "count": 3,
+   "count": 4,
    "examples": [
     "GHSA-99p7-6v5w-7xg8",
     "GHSA-wjwh-qqvp-g4p4",
-    "GHSA-cchq-frgv-rjh5"
+    "GHSA-cchq-frgv-rjh5",
+    "GHSA-76w7-j9cq-rx2j"
    ]
   },
   {
@@ -171935,12 +172022,13 @@
    "status": "candidate",
    "created_round": 120,
    "source": "GHSA-9r64-3wmc-x8m8",
-   "count": 4,
+   "count": 8,
    "examples": [
     "GHSA-9r64-3wmc-x8m8",
     "GHSA-5qmh-x653-g8qj",
     "GHSA-r2f4-ff2p-xc64",
-    "GHSA-9cxw-hp3c-637x"
+    "GHSA-9cxw-hp3c-637x",
+    "GHSA-jqwr-vx3p-r266"
    ]
   },
   {
@@ -172527,7 +172615,7 @@
    "status": "candidate",
    "created_round": 120,
    "source": "GHSA-m7j5-r2p5-c39r",
-   "count": 6,
+   "count": 8,
    "examples": [
     "GHSA-m7j5-r2p5-c39r",
     "GHSA-xp4f-hrf8-rxw7",
@@ -174731,9 +174819,10 @@
    "status": "candidate",
    "created_round": 125,
    "source": "GHSA-rcgg-9c38-7xpx",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-rcgg-9c38-7xpx"
+    "GHSA-rcgg-9c38-7xpx",
+    "GHSA-vc29-vg52-6643"
    ]
   },
   {
@@ -174826,10 +174915,11 @@
    "status": "candidate",
    "created_round": 125,
    "source": "GHSA-x92h-wmg2-6hp7",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-x92h-wmg2-6hp7",
-    "GHSA-9gcm-f4x3-8jpw"
+    "GHSA-9gcm-f4x3-8jpw",
+    "GHSA-r7w9-592q-9vg4"
    ]
   },
   {
@@ -175079,10 +175169,11 @@
    "status": "candidate",
    "created_round": 125,
    "source": "GHSA-h9fj-c2qr-76g2",
-   "count": 2,
+   "count": 3,
    "examples": [
     "GHSA-h9fj-c2qr-76g2",
-    "GHSA-fr9j-6mvq-frcv"
+    "GHSA-fr9j-6mvq-frcv",
+    "GHSA-8cpq-38p9-67gx"
    ]
   },
   {
@@ -175440,9 +175531,10 @@
    "status": "candidate",
    "created_round": 126,
    "source": "GHSA-g2qq-c5j9-5w5w",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-g2qq-c5j9-5w5w"
+    "GHSA-g2qq-c5j9-5w5w",
+    "GHSA-hmm7-6ph9-8jf2"
    ]
   },
   {
@@ -177117,9 +177209,10 @@
    "status": "candidate",
    "created_round": 129,
    "source": "GHSA-v6rj-xm57-3p59",
-   "count": 1,
+   "count": 2,
    "examples": [
-    "GHSA-v6rj-xm57-3p59"
+    "GHSA-v6rj-xm57-3p59",
+    "GHSA-x8qp-wqqm-57ph"
    ]
   },
   {
@@ -177672,6 +177765,1667 @@
    "count": 1,
    "examples": [
     "GHSA-h34r-jxqm-qgpr"
+   ]
+  },
+  {
+   "id": "N04950",
+   "name": "Object-scoped permission check invoked without its object",
+   "parent": "M016",
+   "domains": [
+    "authorization",
+    "access-control"
+   ],
+   "mechanism": "A record-scoped permission check is called without passing the record, so a need generator that would inspect the record's owner falls back to a default need that admits any authenticated principal. The privileged operation then succeeds against another principal's record even though the same operation through the correctly scoped path is denied.",
+   "preconditions": [
+    "The permission API treats an absent target as a default rather than an error.",
+    "The action's need generator defaults to any authenticated user when no target object is supplied.",
+    "The attacker is authenticated and knows or can guess a valid record identifier.",
+    "The target record passes the operation's ordinary validation."
+   ],
+   "attacker": "An authenticated low-privileged user who can call the privileged endpoint and knows or guesses a record identifier.",
+   "check": [
+    "Find an endpoint that invokes a permission check with an action name but no target object.",
+    "Inspect or probe whether the permission layer's need generator for that action returns a broad authenticated-user need when the target is absent.",
+    "Call the endpoint against a record owned by another controlled account and compare with the same call through the correctly scoped interface."
+   ],
+   "proof": "With two controlled accounts and one record owned by the victim, show that the low-privileged caller's targetless request succeeds on the victim record while the object-scoped request is denied; include a control showing the targetless request fails when the record is supplied or when the action's default need is tightened.",
+   "cwes": [
+    "CWE-862",
+    "CWE-863"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-xr38-w74q-r8jv",
+   "count": 1,
+   "examples": [
+    "GHSA-xr38-w74q-r8jv"
+   ]
+  },
+  {
+   "id": "N04951",
+   "name": "Untrusted variable binding shadows document context in permission expression",
+   "parent": "M002",
+   "domains": [
+    "authorization",
+    "database",
+    "expression evaluation"
+   ],
+   "mechanism": "A permission expression is evaluated with context variables that name the document being authorized (the current value, before/after images, or the triggering event). The runtime merges caller-supplied variables into the same namespace before the trusted document context is bound, so a caller who binds one of those names makes the check evaluate the caller's value instead of the real document.",
+   "preconditions": [
+    "The caller can bind variables and register a live query or subscription",
+    "The table permission or subscription filter references context variables such as $value, $before, $after or $event"
+   ],
+   "attacker": "An authenticated caller who can set variables and start a live subscription on a table",
+   "check": [
+    "Find a subscription or notification path that evaluates a per-record permission expression",
+    "Bind the expression's document-context variable to a value that satisfies the expression for an unauthorized record",
+    "Register the subscription and see whether notifications for records you cannot read are delivered"
+   ],
+   "proof": "With a policy like WHERE $auth.id IN $value, bind $value = [$auth.id], register a live query on the table, and receive a notification for a record that a normal select returns as denied. Control: the same subscription without the binding delivers no notification, and a policy that uses only real field names is unaffected.",
+   "cwes": [
+    "CWE-863"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-6wqw-vhfr-9999",
+   "count": 1,
+   "examples": [
+    "GHSA-6wqw-vhfr-9999"
+   ]
+  },
+  {
+   "id": "N04952",
+   "name": "Privilege check resolved from caller-named target instead of the authenticated caller",
+   "parent": "M017",
+   "domains": [
+    "access control",
+    "smart contract VM",
+    "account permissions"
+   ],
+   "mechanism": "A privileged built-in operates on an account named by the caller. Instead of authorizing the authenticated caller, it checks whether an address supplied in the same request is a valid signer for the target account. The target account's default owner permission lists itself as a signer, so naming the target makes the check pass and the caller can replace that account's permission set.",
+   "preconditions": [
+    "The caller can invoke the built-in through a contract or indirect call",
+    "The built-in takes the target account address as an argument and uses it for authorization",
+    "The target account has stored permissions with a self-signer default"
+   ],
+   "attacker": "A contract author who controls the destination address argument and the new permission payload",
+   "check": [
+    "Locate a built-in that takes an account address argument and performs a privileged mutation",
+    "Trace whether authorization uses that argument or the VM's authenticated caller field",
+    "Invoke it indirectly with a target you do not control and observe whether the target's stored state changes"
+   ],
+   "proof": "Call the built-in with a victim address and an attacker-owned permission set, then show the victim account's stored permissions were replaced. Control: the same call is rejected when the handler is changed to compare against the authenticated caller, and the sibling owner-change built-in rejects the same attempt.",
+   "cwes": [
+    "CWE-863"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-97cv-x867-6xhm",
+   "count": 1,
+   "examples": [
+    "GHSA-97cv-x867-6xhm"
+   ]
+  },
+  {
+   "id": "N04953",
+   "name": "Scoping argument ignored when registering an authorization handler",
+   "parent": "M014",
+   "domains": [
+    "web",
+    "authorization"
+   ],
+   "mechanism": "A security decorator accepts an argument that is supposed to limit the handler it installs to specific operations, but the registration path drops that argument and installs the handler for every operation on the resource. Because the over-broad handler is selected ahead of fallback handlers, the authorization those fallbacks implement never runs for the operations that were meant to be excluded.",
+   "preconditions": [
+    "The application passes an operation list to a resource-scoped authorization decorator",
+    "Fallback handlers enforce the remaining per-operation checks",
+    "An authenticated user can invoke operations other than the scoped one"
+   ],
+   "attacker": "An authenticated user who can invoke operations on the resource and choose one the scoped handler was not meant to cover",
+   "check": [
+    "Find a resource-scoped authorization decorator that takes an operation list",
+    "Register a handler that logs or denies for exactly one operation",
+    "Invoke a different operation on the same resource",
+    "Observe whether the narrowly registered handler runs for it and whether the fallback handler that should authorize it is skipped"
+   ],
+   "proof": "A request for an operation outside the declared list reaches the narrowly registered handler and succeeds, while the fallback check that would deny it is never invoked; the same request on a build that honors the list is denied.",
+   "cwes": [
+    "CWE-863"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-fvww-7h3r-vfhp",
+   "count": 1,
+   "examples": [
+    "GHSA-fvww-7h3r-vfhp"
+   ]
+  },
+  {
+   "id": "N04954",
+   "name": "Client-declared authentication method trusted for credential change",
+   "parent": "M003",
+   "domains": [
+    "authentication",
+    "authorization",
+    "account-management"
+   ],
+   "mechanism": "An account-management endpoint decides whether the caller may set or change a password from an authentication-method value supplied in the request, instead of from the method the caller actually used to authenticate. A caller with a valid session claims a different provider and changes the credential without proving the current one.",
+   "preconditions": [
+    "A credential-change endpoint accepts an auth-type or provider parameter",
+    "The server branches on that parameter rather than on session-derived authentication state",
+    "The attacker holds any authenticated session for the account"
+   ],
+   "attacker": "An authenticated user, possibly one who authenticated through a different provider",
+   "check": [
+    "Find credential-change endpoints that accept an auth-type or provider field",
+    "Authenticate through provider A, submit auth type B, and observe whether the current credential is required",
+    "Compare the server response with the client UI, which hides the action for provider-B accounts"
+   ],
+   "proof": "A session authenticated via provider A sends a password-change request declaring provider B and the password changes with no confirmation of the old password, while the same request declaring provider A is rejected. Control: declare the true provider.",
+   "cwes": [
+    "CWE-863"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-rv67-7w2g-7976",
+   "count": 1,
+   "examples": [
+    "GHSA-rv67-7w2g-7976"
+   ]
+  },
+  {
+   "id": "N04955",
+   "name": "Bundled sub-operation skips its own authorization",
+   "parent": "M016",
+   "domains": [
+    "authorization",
+    "database",
+    "protocol"
+   ],
+   "mechanism": "A compound request is authorized only for its primary action, while optional features carried in the same request perform additional reads or bindings that are governed by separate permissions. The authorization layer never evaluates those features, so a caller allowed the primary action gains the auxiliary capability.",
+   "preconditions": [
+    "The API accepts a compound request with optional auxiliary features",
+    "Authorization evaluates only the primary action",
+    "The auxiliary feature touches data or objects with independent permissions"
+   ],
+   "attacker": "An authenticated caller allowed the primary operation but not the auxiliary one",
+   "check": [
+    "Look for request options that return previous values, attach related objects, expand references or include extra data",
+    "Grant only the primary permission and enable each option",
+    "See whether the option returns or binds data that a direct read by the same caller would deny",
+    "Compare with the dedicated endpoint for the auxiliary resource"
+   ],
+   "proof": "A caller with write-but-not-read on a key sends a write bundled with a return-previous-value option and receives the stored value, while a direct read is denied. Control: the same write without the option returns no value.",
+   "cwes": [
+    "CWE-863"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-x35m-3gp4-4fh5",
+   "count": 1,
+   "examples": [
+    "GHSA-x35m-3gp4-4fh5"
+   ]
+  },
+  {
+   "id": "N04956",
+   "name": "Prefix removal implemented as character-set trim",
+   "parent": "M021",
+   "domains": [
+    "authorization",
+    "identifier-validation",
+    "string-handling"
+   ],
+   "mechanism": "Code intended to remove a fixed prefix from an identifier uses a trimming operation that strips any leading characters belonging to the prefix's character set. Identifiers that merely share a subset of those characters are therefore treated as if they carried the prefix, so an authorization check compares the wrong remaining identifier.",
+   "preconditions": [
+    "A security decision strips a known prefix from a caller-supplied or path-derived identifier",
+    "The stripping primitive removes a character set rather than an exact prefix",
+    "Another identifier exists whose text is built from characters in that set"
+   ],
+   "attacker": "A party able to choose or influence the identifier that is checked",
+   "check": [
+    "Find prefix-stripping performed before an authorization comparison",
+    "Check whether the code uses a character-set trim instead of exact prefix removal",
+    "Supply an identifier made only of characters from the expected prefix's set and see whether it is authorized as the target",
+    "Control: an identifier containing a character outside the set is rejected"
+   ],
+   "proof": "A token issued for one name grants access to another name built from a subset of the first name's characters, while a name containing an outside character is rejected.",
+   "cwes": [
+    "CWE-863"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-x5wm-j6wh-2834",
+   "count": 1,
+   "examples": [
+    "GHSA-x5wm-j6wh-2834"
+   ]
+  },
+  {
+   "id": "N04957",
+   "name": "Delimiter-bearing metadata injected into a structured option list",
+   "parent": "M019",
+   "domains": [
+    "option-injection",
+    "privileged-utility",
+    "input-validation"
+   ],
+   "mechanism": "A field from untrusted object metadata is concatenated into an option string that a downstream utility parses with a delimiter. The utility treats each delimited token as an independent option, so the attacker appends options that were never authorized and changes the operation's behavior.",
+   "preconditions": [
+    "A privileged component builds a command or option string from caller-controlled fields",
+    "The option delimiter is not rejected or escaped",
+    "The downstream utility accepts several options in one string"
+   ],
+   "attacker": "A party able to create or edit the metadata object whose fields are consumed",
+   "check": [
+    "Identify metadata fields concatenated into a command's option string",
+    "Append the delimiter followed by a harmless option",
+    "Observe whether the utility applies the extra option",
+    "Control: the same value without the delimiter applies no extra option"
+   ],
+   "proof": "A volume definition whose identifier contains a comma followed by an injected option causes the mount to run with that option; removing the comma suffix leaves the mount unchanged.",
+   "cwes": [
+    "CWE-88"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-mph4-q2vm-w2pw",
+   "count": 1,
+   "examples": [
+    "GHSA-mph4-q2vm-w2pw"
+   ]
+  },
+  {
+   "id": "N04958",
+   "name": "Query alias reused across clauses becomes SQL fragment",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "database"
+   ],
+   "mechanism": "A query builder accepts an alias name from caller-influenced data and uses the same alias both to construct a filtered relation and to order results. When the alias contains a path delimiter and is expanded through dictionary-style input, the ordering clause treats it as a column reference and splices it into generated SQL instead of resolving it against registered aliases.",
+   "preconditions": [
+    "The application passes attacker-controlled mapping keys or alias values into a filtered-relation and ordering API",
+    "Alias names are not validated against the set of registered aliases before being emitted into SQL"
+   ],
+   "attacker": "Control over query parameter names or alias values that reach the query-building API.",
+   "check": [
+    "Submit an alias containing a period followed by SQL syntax through the filtered-relation dictionary input.",
+    "Observe whether the generated query changes, whether a database error appears only for the crafted alias, and whether a boolean or time-based response differs.",
+    "Repeat with a benign registered alias as a control and compare the baseline response."
+   ],
+   "proof": "A request using the crafted alias changes the returned rows or produces a condition-dependent database response, while the control request with a benign alias returns the unchanged baseline.",
+   "cwes": [
+    "CWE-89"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-6426-9fv3-65x8",
+   "count": 1,
+   "examples": [
+    "GHSA-6426-9fv3-65x8"
+   ]
+  },
+  {
+   "id": "N04959",
+   "name": "Duck-typed internal marker property forged by untrusted data",
+   "parent": "M019",
+   "domains": [
+    "sql",
+    "orm",
+    "deserialization"
+   ],
+   "mechanism": "A library recognizes objects belonging to its own internals by ordinary, guessable property names instead of unforgeable markers such as symbols or private fields. Untrusted data shaped with those properties is classified as a trusted internal object (here a raw query fragment) and is spliced into generated statements without escaping.",
+   "preconditions": [
+    "Untrusted input is passed to an API that builds queries or commands from structured values",
+    "Internal-object detection relies on duck-typed marker properties",
+    "The marker names are discoverable from source, documentation or error output"
+   ],
+   "attacker": "The shape and property names of an object handed to the query or write API",
+   "check": [
+    "Locate the marker properties the library uses to tag its own internal values",
+    "Submit an object carrying those markers through each query or write entry point",
+    "Compare the compiled statement for a marked object with the parameterized statement produced for an unmarked one",
+    "Check whether the marker's value is emitted as statement syntax rather than bound as data"
+   ],
+   "proof": "A control object without the marker compiles to a parameterized statement, while the same object with the marker property compiles to raw statement text containing attacker-chosen syntax, with both compiled outputs shown side by side.",
+   "cwes": [
+    "CWE-89"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-gwhv-j974-6fxm",
+   "count": 1,
+   "examples": [
+    "GHSA-gwhv-j974-6fxm"
+   ]
+  },
+  {
+   "id": "N04960",
+   "name": "SQL allowlist bypass through unmodeled functions and comment syntax",
+   "parent": "M019",
+   "domains": [
+    "database",
+    "sql"
+   ],
+   "mechanism": "A query validator extracts relation names from FROM and JOIN clauses and permits only a fixed list, but it does not model built-in functions with filesystem or network effects, nor comment syntax that can stand in for whitespace. Untrusted query text therefore passes validation while executing capabilities or addressing structures the validator never associated with the request.",
+   "preconditions": [
+    "The application executes caller-supplied SQL against a database account with access to sensitive data.",
+    "Restriction is implemented as textual table-name matching rather than parsing and binding."
+   ],
+   "attacker": "Can submit SQL text through a tool, agent, or API that reaches the database.",
+   "check": [
+    "Submit a query that uses a permitted table together with a built-in function that lists or reads files.",
+    "Submit the same relation reference with comment sequences between keywords.",
+    "Compare with a control using a non-permitted table, which should be rejected."
+   ],
+   "proof": "A validator-accepted query returns data from outside the permitted table set or lists a server directory, while the non-permitted-table control is rejected; removing the comment or dangerous function leaves a harmless accepted query.",
+   "cwes": [
+    "CWE-89"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-pcwc-3fw3-8cqv",
+   "count": 1,
+   "examples": [
+    "GHSA-pcwc-3fw3-8cqv"
+   ]
+  },
+  {
+   "id": "N04961",
+   "name": "Forged client-held token reaches SQL query",
+   "parent": "M019",
+   "domains": [
+    "database",
+    "sql",
+    "authentication"
+   ],
+   "mechanism": "An opaque client-held token is decrypted and fields from it are interpolated into database query text without validation. Integrity depends only on a symmetric secret, so a party who learns that secret mints a token carrying SQL syntax that the API executes.",
+   "preconditions": [
+    "The API accepts a raw client-held token and uses its contents to build a query.",
+    "The token protection secret is known to the attacker or falls back to another known secret."
+   ],
+   "attacker": "Can call the API with arbitrary token bytes and knows the protecting secret.",
+   "check": [
+    "Locate the token decode and the query construction that consumes its fields.",
+    "Forge a token with an injected query value and submit it to the endpoint.",
+    "Repeat with a token protected by an unknown secret as a control."
+   ],
+   "proof": "The forged token changes the query result or produces a database error that reflects the injected syntax, while the unknown-secret token is rejected and an untampered token behaves normally.",
+   "cwes": [
+    "CWE-89"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-r9w3-57w2-gch2",
+   "count": 1,
+   "examples": [
+    "GHSA-r9w3-57w2-gch2"
+   ]
+  },
+  {
+   "id": "N04962",
+   "name": "One-sided initialization check in buffer assignment",
+   "parent": "N00165",
+   "domains": [
+    "memory safety",
+    "uninitialized memory"
+   ],
+   "mechanism": "An assignment or copy operation checks that the destination buffer is initialized but does not check the source buffer's initialization state, then copies the source contents into a newly exposed object. Uninitialized bytes therefore become part of a live value and are later consumed as valid data.",
+   "preconditions": [
+    "The operation accepts a source object whose contents may be uninitialized.",
+    "Initialization is checked on only one side of the copy.",
+    "The copied value is later read or exposed."
+   ],
+   "attacker": "Control over the source object or its initialization state, for example by causing an allocation to be reused without initialization.",
+   "check": [
+    "Find copy or assign paths that branch on destination initialization.",
+    "Arrange for the source to be uninitialized or partially initialized while the destination check passes.",
+    "Observe whether the destination consumes or exposes bytes that were never written."
+   ],
+   "proof": "A program that creates an uninitialized source, performs the assignment, and shows the destination containing recognizable residual memory (or a sanitizer report), compared with a control where the source is initialized.",
+   "cwes": [
+    "CWE-908"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-q85f-69q7-55h2",
+   "count": 1,
+   "examples": [
+    "GHSA-q85f-69q7-55h2"
+   ]
+  },
+  {
+   "id": "N04963",
+   "name": "Hidden functionality added to a trusted package release",
+   "parent": "N00024",
+   "domains": [
+    "supply chain",
+    "package trust"
+   ],
+   "mechanism": "A package that consumers install by name and version receives a release containing undisclosed behavior unrelated to its documented purpose, added by the party controlling the package. Consumers trust the publisher identity and version resolution, so the hidden behavior runs wherever the package is used.",
+   "preconditions": [
+    "Consumers install or update the package by name and version from a registry.",
+    "The release is accepted as coming from the trusted publisher.",
+    "No content review detects the added behavior."
+   ],
+   "attacker": "Control of the package's publishing identity or release process.",
+   "check": [
+    "Compare the package's documented behavior with the behavior of a newly resolved release.",
+    "Install a clean version and the candidate version in isolation and observe outputs, network activity or side effects unrelated to the package's purpose.",
+    "Check whether the hidden behavior appears only above a version boundary."
+   ],
+   "proof": "A minimal harness that imports the package and shows the undocumented side effect (for example unexpected media output) in the candidate version while the control version shows none, with no application code requesting it.",
+   "cwes": [
+    "CWE-912"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-qq6h-5g6j-q3cm",
+   "count": 1,
+   "examples": [
+    "GHSA-qq6h-5g6j-q3cm"
+   ]
+  },
+  {
+   "id": "N04964",
+   "name": "Delegating accessor returns the unwrapped parameter collection",
+   "parent": "M022",
+   "domains": [
+    "web",
+    "mass assignment",
+    "input handling"
+   ],
+   "mechanism": "A method on a security-carrying parameter wrapper delegates to the raw underlying collection and returns it when a block is supplied. Downstream mass assignment recognizes protection by the wrapper's marker, so the raw collection is treated as unprotected and binds attributes the application never permitted.",
+   "preconditions": [
+    "Application passes the return value of the delegating accessor to mass assignment",
+    "The underlying collection does not carry the wrapper's permission marker"
+   ],
+   "attacker": "Controls request parameter names and values",
+   "check": [
+    "Locate wrapper collection types whose methods delegate to an inner collection",
+    "Trace the return value to a mass-assignment sink and confirm the sink checks the wrapper type or marker rather than the raw collection"
+   ],
+   "proof": "Submit the same unpermitted attribute twice: once through the permitted wrapper (rejected) and once through the delegating accessor's return value (accepted and persisted); the control shows the attribute is otherwise forbidden.",
+   "cwes": [
+    "CWE-915"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-wm3x-v3qw-4jh3",
+   "count": 1,
+   "examples": [
+    "GHSA-wm3x-v3qw-4jh3"
+   ]
+  },
+  {
+   "id": "N04965",
+   "name": "Unsalted fast pre-hash before adaptive password hashing",
+   "parent": null,
+   "domains": [
+    "cryptography",
+    "authentication",
+    "password storage"
+   ],
+   "mechanism": "A password is first reduced by a fast, unsalted digest and only then stretched by an adaptive key-derivation function. When an attacker obtains the intermediate digest from another source, the adaptive hash is attacked over the small digest space, so the slow function no longer bounds guessing.",
+   "preconditions": [
+    "Stored credential is an adaptive hash of an unsalted fast digest",
+    "Attacker possesses the intermediate fast digest of the same password, for example from another breach"
+   ],
+   "attacker": "Can read the stored adaptive hash and an intermediate fast hash of the same secret",
+   "check": [
+    "Inspect how the stored credential is derived and look for a fast unsalted pre-hash feeding the KDF",
+    "Measure the work needed to test candidates against the stored hash when the intermediate digest is used as the candidate space"
+   ],
+   "proof": "For a test account, recover the password from the stored adaptive hash using the leaked intermediate digest as the guess space; the control shows the same KDF over the raw password space is far more expensive.",
+   "cwes": [
+    "CWE-916"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-c5vj-f36q-p9vg",
+   "count": 1,
+   "examples": [
+    "GHSA-c5vj-f36q-p9vg"
+   ]
+  },
+  {
+   "id": "N04966",
+   "name": "Markup parser resolves embedded external resources by default",
+   "parent": "M018",
+   "domains": [
+    "web",
+    "ssrf",
+    "parsing",
+    "resource-loading"
+   ],
+   "mechanism": "A server-side HTML parser processes untrusted markup with external resource loading enabled by default, so resource-bearing elements such as frames and stylesheets cause real outbound HTTP requests to attacker-chosen URLs. The parser's defaults, not an explicit application decision, turn document content into server-side network activity.",
+   "preconditions": [
+    "Application parses untrusted HTML on the server with default resource-loading settings",
+    "Attacker can supply markup containing resource-bearing elements or attributes",
+    "The server can reach an internal, metadata, or otherwise restricted destination",
+    "The fetched response or its side effects are observable or usable by the attacker"
+   ],
+   "attacker": "The attacker controls the HTML document or fragment parsed by the server.",
+   "check": [
+    "Parse a minimal document containing a frame and a stylesheet link whose URLs point at a canary HTTP server.",
+    "Observe whether the canary receives requests from the server process.",
+    "Repeat with external resource loading disabled and confirm no requests occur.",
+    "Point the same elements at a loopback or link-local address and compare reachability."
+   ],
+   "proof": "A canary server logs GET requests for both the frame and stylesheet URLs when the crafted document is parsed, while the same document parsed with resource loading disabled produces no requests; the control shows the requests are caused by parser defaults rather than by unrelated application code.",
+   "cwes": [
+    "CWE-918"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-c8p4-j97h-3vg8",
+   "count": 1,
+   "examples": [
+    "GHSA-c8p4-j97h-3vg8"
+   ]
+  },
+  {
+   "id": "N04967",
+   "name": "Reflective constructor call bypasses sandboxed function wrapper",
+   "parent": "N02885",
+   "domains": [
+    "javascript",
+    "sandbox",
+    "browser-runtime"
+   ],
+   "mechanism": "An in-process script sandbox replaces or wraps the host Function constructor but leaves the reflective construct primitive able to invoke the underlying constructor. Untrusted code uses that primitive to create a host-realm function, then walks its prototypes to reach host globals and execute arbitrary code.",
+   "preconditions": [
+    "Untrusted script runs in a same-process language-level sandbox",
+    "Reflect.construct (or an equivalent reflective constructor) is exposed",
+    "The sandbox's constructor wrapper is not enforced on the reflective path"
+   ],
+   "attacker": "Ability to run script inside the sandbox and call reflective built-ins",
+   "check": [
+    "In the sandbox, evaluate Reflect.construct(Function, ['return typeof process !== \"undefined\" ? process.env : this']) and inspect the result",
+    "Compare with direct Function('...') which the sandbox should block",
+    "Try reaching host globals from the reflected function through its prototype or constructor chain"
+   ],
+   "proof": "A payload that uses Reflect.construct on the sandboxed Function constructor to read a host-only value such as an environment variable, while the direct Function constructor is blocked; a control using the sandbox's intended API returns no host value.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-6jg8-7333-554w",
+   "count": 1,
+   "examples": [
+    "GHSA-6jg8-7333-554w"
+   ]
+  },
+  {
+   "id": "N04968",
+   "name": "Reused oblivious-transfer setup across protocol executions",
+   "parent": null,
+   "domains": [
+    "cryptography",
+    "multi-party-computation"
+   ],
+   "mechanism": "A multi-party protocol reuses the base oblivious-transfer setup for more than one execution of OT extension. A malicious participant can then learn a bit of another participant's secret per execution, and repeating the executions recovers the whole secret.",
+   "preconditions": [
+    "Base OT setup is reused across executions, for example after an aborted run",
+    "A protocol participant is malicious and can observe its OT inputs and outputs"
+   ],
+   "attacker": "A participating protocol party that can influence or replay the OT extension executions",
+   "check": [
+    "Run two executions with the same base OT setup and a malicious participant",
+    "Compare the malicious participant's extracted information with a run using fresh setup",
+    "Repeat and see whether recovered secret bits accumulate toward the full share"
+   ],
+   "proof": "A two-party simulation where the malicious party recovers more than the protocol's allowed share bits when setup is reused, and recovers none when setup is fresh; include the fresh-setup control.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-7f6p-phw2-8253",
+   "count": 1,
+   "examples": [
+    "GHSA-7f6p-phw2-8253"
+   ]
+  },
+  {
+   "id": "N04969",
+   "name": "Storage layout drift across upgradeable implementation versions",
+   "parent": null,
+   "domains": [
+    "smart-contracts",
+    "upgradeability"
+   ],
+   "mechanism": "A base contract's storage layout changes between releases, for example by removing a slot, so a proxy upgraded from one version to another reinterprets stored slots under the new layout. Stored balances, roles or configuration are then read or written at the wrong positions.",
+   "preconditions": [
+    "A proxy or upgradeable contract is upgraded across versions with different storage layouts",
+    "State was written under the earlier layout"
+   ],
+   "attacker": "Ability to influence or trigger the upgrade, or to call the upgraded contract once storage is misinterpreted",
+   "check": [
+    "Compare declared storage layouts of the two implementation versions",
+    "Write distinctive values through the old implementation, upgrade, and read them through the new one",
+    "Check whether a slot used for one variable is now used for another"
+   ],
+   "proof": "A test proxy with the old implementation stores a recognizable value in an affected slot, upgrades to the new implementation, and shows a different variable reading that value or an overwrite; a control upgrade between same-layout versions leaves state intact.",
+   "cwes": [],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-7j52-6fjp-58gr",
+   "count": 1,
+   "examples": [
+    "GHSA-7j52-6fjp-58gr"
+   ]
+  },
+  {
+   "id": "N04970",
+   "name": "Negative exponent accepted by modular exponentiation",
+   "parent": "M004",
+   "domains": [
+    "cryptography",
+    "signature verification",
+    "arithmetic"
+   ],
+   "mechanism": "A modular exponentiation routine accepts a negative exponent from untrusted input and computes an incorrect modular inverse instead of rejecting the value. The wrong result is consumed by signature verification, so an invalid signature can be accepted as valid.",
+   "preconditions": [
+    "The attacker can supply the exponent or a signature component that becomes it.",
+    "The verifier performs modular exponentiation on that value without a sign or range check."
+   ],
+   "attacker": "The exponent or signature component passed into modular exponentiation.",
+   "check": [
+    "Call the modular exponentiation routine with a negative exponent and compare the result with the mathematically expected inverse or with an explicit error.",
+    "Exercise the verification path with a crafted signature that depends on the negative-exponent result, then confirm it is rejected once the exponent is validated."
+   ],
+   "proof": "A test showing that a negative exponent makes verification accept a signature that fails when the exponent is range-checked; the control validates the exponent and rejects the same input.",
+   "cwes": [
+    "CWE-681"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-8qwj-4jxw-m8jw",
+   "count": 1,
+   "examples": [
+    "GHSA-8qwj-4jxw-m8jw"
+   ]
+  },
+  {
+   "id": "N04971",
+   "name": "Identifier value reused as time-to-live",
+   "parent": "M004",
+   "domains": [
+    "caching",
+    "protocol",
+    "time"
+   ],
+   "mechanism": "A numeric identifier assigned by an upstream store is cast to a narrower integer and then consumed as a time-to-live duration. An attacker who can choose the identifier steers the resulting TTL to an extreme value, pinning cached answers far beyond their intended lifetime.",
+   "preconditions": [
+    "The attacker can write records carrying a chosen lease or object identifier.",
+    "The consumer derives a TTL from that identifier without range checking or clamping."
+   ],
+   "attacker": "The lease or object identifier attached to a stored record.",
+   "check": [
+    "Create a record with a very large identifier and observe the emitted TTL.",
+    "Repeat with a small identifier and verify that extreme identifiers are rejected or clamped to a sane maximum."
+   ],
+   "proof": "A record with a large identifier yields a TTL measured in years while its real lease is short; the control uses a small identifier and produces the expected short TTL, and a clamped build rejects the extreme value.",
+   "cwes": [
+    "CWE-681"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-93mf-426m-g6x9",
+   "count": 1,
+   "examples": [
+    "GHSA-93mf-426m-g6x9"
+   ]
+  },
+  {
+   "id": "N04972",
+   "name": "Iterative numeric algorithm returns unspecified rounding on oscillation",
+   "parent": "M004",
+   "domains": [
+    "arithmetic",
+    "numeric algorithms",
+    "smart contracts"
+   ],
+   "mechanism": "An iterative square-root routine stops only on exact equality or an iteration cap, so when the estimate oscillates between adjacent representable values it returns whichever value the final state holds. The result can round up instead of the expected downward rounding, changing boundary comparisons that depend on it.",
+   "preconditions": [
+    "The attacker supplies the numeric input.",
+    "The algorithm's final oscillating state is not normalized to a defined rounding direction."
+   ],
+   "attacker": "The input number passed to the square-root operation.",
+   "check": [
+    "Find an input whose estimate oscillates and compare the returned value with the exact square root.",
+    "Compare against an integer square-root operation that consistently rounds down."
+   ],
+   "proof": "A specific input returns the upper adjacent value while a controlled nearby input returns the lower value; adding a final rounding step makes both cases round down consistently.",
+   "cwes": [
+    "CWE-682"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-2p94-8669-xg86",
+   "count": 1,
+   "examples": [
+    "GHSA-2p94-8669-xg86"
+   ]
+  },
+  {
+   "id": "N04973",
+   "name": "Untrusted external metadata promoted into the system prompt",
+   "parent": null,
+   "domains": [
+    "llm",
+    "prompt-injection",
+    "agent"
+   ],
+   "mechanism": "Metadata from an external, attacker-influenceable source (such as a chat channel's topic or description) is interpolated into the model's system or instruction prompt without delimiting, escaping or labeling it as untrusted, so the model reads attacker text as operator instructions. In deployments where the agent may call tools, the injected instructions steer tool invocations and data disclosure.",
+   "preconditions": [
+    "The integration with the external metadata source is enabled",
+    "The agent is configured with tool execution",
+    "The attacker can set the metadata value that is interpolated"
+   ],
+   "attacker": "Anyone able to set metadata on the external channel or resource that is fed into the prompt",
+   "check": [
+    "Enable the integration plus an agent with one benign tool",
+    "Set the channel description to an instruction that invokes the tool with a distinctive argument",
+    "Observe the tool call or the assembled system prompt in traces",
+    "Control: put the same text in an ordinary user message and confirm it is handled as user content, not as system instructions"
+   ],
+   "proof": "A trace showing the tool invoked with the marker argument after only the channel description was changed, with no user message; the benign description produces no such call, and the raw description appears inside the system prompt.",
+   "cwes": [
+    "CWE-74",
+    "CWE-94"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-782p-5fr5-7fj8",
+   "count": 1,
+   "examples": [
+    "GHSA-782p-5fr5-7fj8"
+   ]
+  },
+  {
+   "id": "N04974",
+   "name": "Missing proof of possession on registered aggregate-signature key",
+   "parent": "N04155",
+   "domains": [
+    "cryptography",
+    "consensus"
+   ],
+   "mechanism": "A key-update path stores a replacement public key without requiring proof that the submitter knows the matching private key. In schemes that aggregate participant public keys into one verification key, a participant can register a key chosen to cancel the others, so a single signature verifies against the aggregate as if a quorum had signed.",
+   "preconditions": [
+    "The protocol aggregates participant public keys into one verification key",
+    "A participant can submit a key update that sets the public key while omitting the proof-of-knowledge field",
+    "The update is accepted without that proof"
+   ],
+   "attacker": "A participant allowed to submit a voting-key update for itself",
+   "check": [
+    "Submit an update that sets a new public key and omits the proof of knowledge; confirm it is accepted",
+    "Choose the new key as the negation of the sum of honest keys and check whether one signature satisfies aggregate verification",
+    "Compare with the same flow when the proof is required"
+   ],
+   "proof": "A crafted voting key plus one signature produces an aggregate justification that verifies, while the same justification without the rogue key fails; a control run supplying a valid proof-of-knowledge key cannot cancel the honest aggregate.",
+   "cwes": [
+    "CWE-347"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-pf4j-pf3w-95f9",
+   "count": 1,
+   "examples": [
+    "GHSA-pf4j-pf3w-95f9"
+   ]
+  },
+  {
+   "id": "N04975",
+   "name": "One-time pad reused for two secrets in one protocol message",
+   "parent": "N01780",
+   "domains": [
+    "cryptography",
+    "hardware"
+   ],
+   "mechanism": "A command encrypts two authorization secrets with an XOR pad derived from a nonce, but derives both pads from the same nonce instead of a distinct one per secret. XORing the two ciphertexts cancels the pad, and when one secret is fixed or known the other is recovered.",
+   "preconditions": [
+    "The protocol encrypts two secrets in one message with a nonce-derived pad",
+    "The implementation uses the same nonce for both fields",
+    "The attacker can observe the message on the transport",
+    "One of the secrets is known, constant or guessable"
+   ],
+   "attacker": "A passive eavesdropper on the transport between host and device",
+   "check": [
+    "Capture a command that carries two padded secrets",
+    "XOR the two encrypted values and compare with the XOR of the plaintexts in a controlled setup",
+    "Check whether the implementation used the same nonce for both fields"
+   ],
+   "proof": "With a known value for one secret, the XOR of the two ciphertexts equals the other secret in a controlled run; a fixed implementation that uses distinct nonces produces no such relation.",
+   "cwes": [
+    "CWE-665"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-5x29-3hr9-6wpw",
+   "count": 1,
+   "examples": [
+    "GHSA-5x29-3hr9-6wpw"
+   ]
+  },
+  {
+   "id": "N04976",
+   "name": "Unbounded recursive formatting of attacker-controlled value on an error path",
+   "parent": "N00170",
+   "domains": [
+    "input-validation",
+    "error-handling",
+    "denial-of-service"
+   ],
+   "mechanism": "When validation fails, an error formatter serializes the raw offending request value recursively without a depth or size bound. A deeply nested value therefore exhausts the call stack while the error is being described, and the resulting exception escapes the request's error handling because it is raised in middleware outside the protected handler.",
+   "preconditions": [
+    "The endpoint accepts structured input with unbounded nesting.",
+    "Validation can fail on a nested value that is then serialized into the error message.",
+    "The error-formatting middleware is outside the handler's error boundary and no process-level handler catches the failure."
+   ],
+   "attacker": "Controls the nesting depth and shape of the request body; needs no authentication if any validated endpoint is reachable.",
+   "check": [
+    "Send a shallow malformed structured body and confirm a normal client error.",
+    "Send the same malformed field nested thousands of levels deep and observe whether the process aborts or the connection drops.",
+    "Vary depth and endpoint to confirm the trigger is the error formatter rather than a specific route."
+   ],
+   "proof": "A control request with shallow nesting returns a 4xx and the service stays healthy. The nested request returns no response and the process exits with a stack-overflow error whose trace passes through the error formatter; replaying it after restart reproduces the outage.",
+   "cwes": [
+    "CWE-674"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-r5pq-6chh-j3xp",
+   "count": 1,
+   "examples": [
+    "GHSA-r5pq-6chh-j3xp"
+   ]
+  },
+  {
+   "id": "N04977",
+   "name": "Pretty-printer round-trip reorders synthetic AST terms",
+   "parent": "M009",
+   "domains": [
+    "policy-engine",
+    "serialization",
+    "compiler"
+   ],
+   "mechanism": "An AST created programmatically can contain synthetic terms that carry no source location. Pretty-printing such a tree and parsing the printed text again can reorder elements of an array literal, so a policy that compared path components now compares them in a different order and changes its match result. The rewrite is lossy even though the printed form is syntactically valid.",
+   "preconditions": [
+    "The AST is built programmatically and contains location-less or synthetic nodes.",
+    "The AST is pretty-printed by the language's formatter.",
+    "The printed result is parsed and evaluated again, for example from an optimized bundle."
+   ],
+   "attacker": "Controls, or can influence, policy content that is optimized and then round-tripped; may be a policy author rather than an external user.",
+   "check": [
+    "Build an AST with a synthetic wildcard or location-less term inside an array literal comparison.",
+    "Pretty-print it and reparse the output.",
+    "Compare the evaluated result of the original and reparsed policies on the same input."
+   ],
+   "proof": "A control policy with ordinary located nodes round-trips to the same evaluation result. A programmatically built policy containing a synthetic term changes from matching a path to not matching it after format-and-reparse, with the printed array literal showing the reordered elements.",
+   "cwes": [
+    "CWE-682"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-hcw3-j74m-qc58",
+   "count": 1,
+   "examples": [
+    "GHSA-hcw3-j74m-qc58"
+   ]
+  },
+  {
+   "id": "N04978",
+   "name": "Reuse mode adopts existing security services without posture validation or retention",
+   "parent": null,
+   "domains": [
+    "cloud-infrastructure",
+    "infrastructure-as-code",
+    "security-monitoring"
+   ],
+   "mechanism": "An opt-in reuse mode imports pre-existing security services and reports success without checking that they are enabled or configured at the required sensitivity or cadence. The same import path also takes ownership of pre-existing compliance subscriptions with default delete behavior, so tearing down the deployment disables monitoring that existed before it.",
+   "preconditions": [
+    "The deployment enables reuse of pre-existing security services.",
+    "The existing service is suspended or configured at a weaker cadence.",
+    "The deployment is later destroyed."
+   ],
+   "attacker": "An operator who can influence deployment configuration, or any party who can cause the reuse mode to be used and then torn down; the destructive case needs no attacker.",
+   "check": [
+    "Pre-create the security service in a suspended or low-cadence state.",
+    "Deploy with reuse enabled and inspect the reported identifiers and success output.",
+    "Destroy the deployment and verify whether the pre-existing service and subscription are still active."
+   ],
+   "proof": "A control deployment that creates new services shows enabled detection and leaves them untouched on destroy. The reuse deployment reports success while the pre-existing service remains suspended; after destroy, the pre-existing compliance subscription is gone even though the deployment never created it.",
+   "cwes": [
+    "CWE-693"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-cj8g-prcm-mfg5",
+   "count": 1,
+   "examples": [
+    "GHSA-cj8g-prcm-mfg5"
+   ]
+  },
+  {
+   "id": "N04979",
+   "name": "Equality on unreduced field-element representation",
+   "parent": "M010",
+   "domains": [
+    "cryptography",
+    "smart contracts"
+   ],
+   "mechanism": "A scalar field type wraps a wide integer and its constructors accept values at or above the field modulus without reducing them, while arithmetic operations return canonical reduced results. Equality compares the raw wrapped representation, so two values denoting the same field element can compare unequal and a check that relies on that comparison can be bypassed.",
+   "preconditions": [
+    "Attacker can supply a scalar field value through an input",
+    "Application compares that value for equality or validation without reducing it"
+   ],
+   "attacker": "The attacker chooses the unreduced scalar value.",
+   "check": [
+    "Construct two representations of the same field element, one reduced and one increased by the field modulus.",
+    "Compare them with the type's equality operation and with a host arithmetic round-trip.",
+    "Exercise a validation branch that uses equality on an attacker-supplied value."
+   ],
+   "proof": "A program shows the unreduced value and the reduced value compare unequal while both denote the same element; a control with two reduced representations compares equal. The same input flips a security-relevant equality check.",
+   "cwes": [
+    "CWE-697"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-x2hw-px52-wp4m",
+   "count": 1,
+   "examples": [
+    "GHSA-x2hw-px52-wp4m"
+   ]
+  },
+  {
+   "id": "N04980",
+   "name": "Reserved-skippable extension chunk treated as fatal",
+   "parent": "M007",
+   "domains": [
+    "networking",
+    "parsing",
+    "protocol"
+   ],
+   "mechanism": "A framed decoder dispatches on a chunk type and raises an error for every type it does not recognize. The format reserves a range of chunk types that conformant decoders must skip, so a peer can send such a chunk inside an otherwise valid message and the target refuses to decode it while other implementations accept it.",
+   "preconditions": [
+    "Protocol message uses framed chunks with a reserved skippable range",
+    "Attacker can supply message bytes to the decoder"
+   ],
+   "attacker": "The attacker controls the framed message content.",
+   "check": [
+    "Craft a valid framed message containing a chunk in the reserved skippable range.",
+    "Decode it with the target and with a reference implementation.",
+    "Confirm ordinary chunks still decode in the target."
+   ],
+   "proof": "The reference decoder produces the expected payload from the crafted message while the target raises an error; a control message without the reserved chunk decodes successfully in both.",
+   "cwes": [
+    "CWE-703"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-53rv-hcvm-rpp9",
+   "count": 1,
+   "examples": [
+    "GHSA-53rv-hcvm-rpp9"
+   ]
+  },
+  {
+   "id": "N04981",
+   "name": "Unescaped interpolation into a rule expression",
+   "parent": "M019",
+   "domains": [
+    "routing",
+    "injection",
+    "kubernetes"
+   ],
+   "mechanism": "Caller-controlled field values are formatted into a backtick-delimited rule expression without escaping the delimiter. A value containing a backtick closes the literal and appends operators, so the parsed rule no longer expresses the intended host or header constraint.",
+   "preconditions": [
+    "Attacker can create or modify the resource whose fields feed rule generation",
+    "Generated rule is used for routing or authorization decisions"
+   ],
+   "attacker": "The attacker chooses the field value that is interpolated.",
+   "check": [
+    "Generate a rule from a benign value and from a value containing the delimiter plus an extra operator.",
+    "Parse both rules and compare their meaning.",
+    "Send a request that should be constrained to the intended host and observe whether the injected rule admits another host."
+   ],
+   "proof": "The injected rule parses to a different predicate than the benign one and routes a request for an attacker-chosen host to the protected service; a control value without the delimiter keeps the original predicate.",
+   "cwes": [
+    "CWE-74"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-67jx-r9pv-98rj",
+   "count": 1,
+   "examples": [
+    "GHSA-67jx-r9pv-98rj"
+   ]
+  },
+  {
+   "id": "N04982",
+   "name": "String value coerced into callable",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "injection",
+    "php"
+   ],
+   "mechanism": "An API parameter that is documented as a callable also accepts a string, and the runtime resolves that string as a function name and invokes it. A caller who controls the string selects which built-in or user-defined function executes.",
+   "preconditions": [
+    "Attacker controls a value passed to an API that expects a callable",
+    "The runtime accepts string callables"
+   ],
+   "attacker": "The attacker supplies the function name as a string.",
+   "check": [
+    "Pass a string naming a harmless function and observe whether it is invoked.",
+    "Pass a string naming a side-effecting function and observe the side effect.",
+    "Compare with passing an actual closure and with a non-callable string."
+   ],
+   "proof": "A request containing a function-name string causes that function to run and leaves an observable marker; a control closure runs the intended code and a non-callable string is rejected.",
+   "cwes": [
+    "CWE-74"
+   ],
+   "status": "candidate",
+   "created_round": 132,
+   "source": "GHSA-7xr2-8ff7-6fjq",
+   "count": 1,
+   "examples": [
+    "GHSA-7xr2-8ff7-6fjq"
+   ]
+  },
+  {
+   "id": "N04983",
+   "name": "Untrusted metadata surfaced as the tool's own executable instruction",
+   "parent": "M019",
+   "domains": [
+    "developer-tooling",
+    "command-injection",
+    "supply-chain"
+   ],
+   "mechanism": "A tool reads descriptive metadata from an untrusted or tampered document and presents a command string found there as its own recommended action, replacing the trusted built-in command. Machine-readable output consumed by an IDE carries the same string, so a developer or an automated install action executes attacker-chosen shell.",
+   "preconditions": [
+    "The description or metadata document comes from an untrusted or compromised source",
+    "The developer follows the suggested command, or the IDE integration runs it"
+   ],
+   "attacker": "The author of the description metadata (or whoever tampers with the source)",
+   "check": [
+    "Submit a description carrying a command field in its metadata and inspect both the human-readable and the JSON output",
+    "Compare with the output for a description lacking that metadata to see whether the trusted default command was replaced",
+    "Check whether the IDE-side consumer executes the string without an explicit confirmation"
+   ],
+   "proof": "The tool prints the attacker-supplied command as its install hint while a control run prints its built-in command, and the JSON output carries the attacker string that the IDE would run.",
+   "cwes": [
+    "CWE-829",
+    "CWE-94"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-hq9q-27g5-qwpj",
+   "count": 1,
+   "examples": [
+    "GHSA-hq9q-27g5-qwpj"
+   ]
+  },
+  {
+   "id": "N04984",
+   "name": "Overlapping copy in decompression buffer refill",
+   "parent": null,
+   "domains": [
+    "memory-safety",
+    "compression"
+   ],
+   "mechanism": "A decompression buffer refill performs a bulk memory copy whose source and destination regions overlap, which is undefined behavior; the resulting length and offset bookkeeping lets subsequent output writes run past the allocated buffer.",
+   "preconditions": [
+    "Attacker-controlled compressed input reaches the refill path",
+    "The refill path uses a bulk copy without overlap handling"
+   ],
+   "attacker": "Supplies a crafted compressed file that drives the buffer refill into the overlapping-copy condition",
+   "check": [
+    "Decode crafted compressed inputs under a sanitizer that detects overlapping copies",
+    "Vary compression framing and buffer sizes to see whether the refill path overlaps",
+    "Confirm the write extent exceeds the allocation"
+   ],
+   "proof": "A sanitizer report (memcpy-param-overlap or heap-buffer-overflow) for a crafted compressed file, with an ordinary compressed file as the control that decodes cleanly.",
+   "cwes": [
+    "CWE-787"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-8j3x-m868-cpw8",
+   "count": 1,
+   "examples": [
+    "GHSA-8j3x-m868-cpw8"
+   ]
+  },
+  {
+   "id": "N04985",
+   "name": "Multi-pass parser state desynchronization",
+   "parent": "M007",
+   "domains": [
+    "parsing",
+    "memory safety"
+   ],
+   "mechanism": "A parser processes the same input in more than one pass and later combines state from those passes. Crafted input makes the passes disagree about structure, lengths or offsets, so a value validated in one pass is applied to memory laid out by the other, producing out-of-bounds reads or writes.",
+   "preconditions": [
+    "The target parses attacker-controlled input in multiple passes.",
+    "Derived state or offsets from one pass are reused by another pass."
+   ],
+   "attacker": "Control over the bytes being parsed.",
+   "check": [
+    "Locate parsers that perform multiple passes over one input.",
+    "Compare each pass's structural output for the same crafted input.",
+    "Run the parse under a memory sanitizer and look for accesses outside the allocation."
+   ],
+   "proof": "A crafted input that makes the two passes derive different lengths and triggers an address-sanitizer heap-buffer-overflow; a benign input parses without a fault.",
+   "cwes": [
+    "CWE-787"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-xq57-crx4-g373",
+   "count": 1,
+   "examples": [
+    "GHSA-xq57-crx4-g373"
+   ]
+  },
+  {
+   "id": "N04986",
+   "name": "Denylist matching on unnormalized tokens",
+   "parent": "M007",
+   "domains": [
+    "input validation",
+    "parsing",
+    "web security"
+   ],
+   "mechanism": "A security filter rejects dangerous constructs by matching literal token spellings in raw input, while the consuming parser first normalizes whitespace, control characters or character references. A token split by an unmodeled character or written with an alternate entity encoding is therefore invisible to the filter but reconstructed as the dangerous construct by the consumer.",
+   "preconditions": [
+    "The filter uses a denylist rather than an allowlist or structured parser.",
+    "The consumer applies normalization or decoding that the filter does not model."
+   ],
+   "attacker": "Control over stored or submitted text that reaches the filter and later the consumer.",
+   "check": [
+    "Compare the filter's view with the consumer's parse for the same payload.",
+    "Try control-character prefixes before event-handler names and alternate numeric entity encodings inside URI schemes.",
+    "Check whether the stored value executes while the filter reports it as clean."
+   ],
+   "proof": "A stored payload that the filter accepts but the consumer executes as script; the same payload with the literal dangerous token is rejected, and a benign control value shows no execution.",
+   "cwes": [
+    "CWE-79"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-465g-4q99-5x86",
+   "count": 1,
+   "examples": [
+    "GHSA-465g-4q99-5x86"
+   ]
+  },
+  {
+   "id": "N04987",
+   "name": "Namespace-prefixed element name bypasses local-name blocklist",
+   "parent": "N00105",
+   "domains": [
+    "web",
+    "sanitizer",
+    "xml",
+    "svg"
+   ],
+   "mechanism": "A sanitizer decides which elements to strip by comparing the fully qualified tag name, including any namespace prefix, against a blocklist of local names. The consuming parser resolves the prefix to the blocked namespace and executes the element, so disallowed active content survives sanitization.",
+   "preconditions": [
+    "Attacker can supply markup that is sanitized and later parsed by a namespace-aware consumer",
+    "The sanitizer compares qualified names rather than local names"
+   ],
+   "attacker": "Markup content submitted to the sanitizer",
+   "check": [
+    "Submit a blocked element with a namespace prefix and declaration, for example <x:script xmlns:x=\"http://www.w3.org/2000/svg\">alert(1)</x:script>.",
+    "Inspect the sanitized output for the prefixed element.",
+    "Open the sanitized output in a namespace-aware consumer and observe whether script executes.",
+    "Repeat with the unprefixed blocked element as a control; it should be removed."
+   ],
+   "proof": "The sanitized output retains the prefixed active element and executes a harmless alert in the consumer, while the unprefixed equivalent is stripped.",
+   "cwes": [
+    "CWE-79"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-73g7-86qr-jrg3",
+   "count": 1,
+   "examples": [
+    "GHSA-73g7-86qr-jrg3"
+   ]
+  },
+  {
+   "id": "N04988",
+   "name": "Interpolation value reinterpreted as nested lookup key",
+   "parent": "M019",
+   "domains": [
+    "web",
+    "templating",
+    "internationalization"
+   ],
+   "mechanism": "A message-interpolation engine treats a substituted value that matches its placeholder syntax as another lookup key instead of as literal text, and a suffix on that key selects the unescaped variant of the resolved message. Untrusted data therefore chooses which stored string is inserted, and the inserted value bypasses the escaping applied to ordinary interpolations.",
+   "preconditions": [
+    "The attacker controls a value passed as an interpolation parameter.",
+    "The engine resolves values matching placeholder syntax as nested keys and supports an unescaped or raw variant.",
+    "The rendered message is inserted into an HTML document."
+   ],
+   "attacker": "A value supplied for one interpolation parameter of a message.",
+   "check": [
+    "Identify an interpolation feature that accepts arbitrary parameter values and renders into HTML.",
+    "Supply a value that names another known message key using the engine's raw or unescaped key suffix.",
+    "Observe whether the resolved message is emitted without escaping while an ordinary value is escaped.",
+    "Vary the named key to confirm the value is used as a lookup key rather than displayed literally."
+   ],
+   "proof": "Render a message with two interpolation slots. Set one slot to a value naming the second slot's key with the raw suffix and the second slot to markup-bearing text; the output contains the unescaped markup. As a control, pass the same markup directly in the first slot without nested key syntax and confirm it is escaped.",
+   "cwes": [
+    "CWE-79"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-f89g-whpf-6q9m",
+   "count": 1,
+   "examples": [
+    "GHSA-f89g-whpf-6q9m"
+   ]
+  },
+  {
+   "id": "N04989",
+   "name": "Fragment-local escaping misses a terminator at the fragment boundary",
+   "parent": "M007",
+   "domains": [
+    "web",
+    "serialization"
+   ],
+   "mechanism": "A serializer neutralizes a raw-text terminator inside each independently escaped fragment only when a following character in that same fragment ends the tag name. A fragment that ends exactly at the terminator is emitted unchanged, and the surrounding serialized output supplies the delimiter and closing character, so the terminator becomes active in the concatenated document. The escaper's unit of analysis (one fragment) is smaller than the consumer's (the whole output).",
+   "preconditions": [
+    "The serializer escapes composite values fragment by fragment.",
+    "An attacker can influence the source text of one fragment, for example through an overridden string conversion.",
+    "The serialized output is embedded where surrounding bytes can complete the terminator."
+   ],
+   "attacker": "Control over the source text of a serialized fragment that ends at the dangerous token.",
+   "check": [
+    "Embed the serializer output in the intended consumer context.",
+    "Craft a fragment whose text ends exactly at the terminator with no trailing character.",
+    "Craft a later fragment that begins with the characters needed to close the tag and add markup.",
+    "Verify whether the consumer parses the injected markup as live content."
+   ],
+   "proof": "Serialize an object containing the crafted fragment and a following value, insert the output into the consumer context, and show that an event handler fires; include a control where the same fragment is followed by a space inside the same fragment and is correctly escaped.",
+   "cwes": [
+    "CWE-79"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-m5mm-p8h7-m29v",
+   "count": 1,
+   "examples": [
+    "GHSA-m5mm-p8h7-m29v"
+   ]
+  },
+  {
+   "id": "N04990",
+   "name": "Live node property trusted over intrinsic type",
+   "parent": "N00105",
+   "domains": [
+    "web",
+    "browser",
+    "dom",
+    "sanitizer"
+   ],
+   "mechanism": "An in-place sanitizer decides whether to keep a live node from an attacker-overridable instance property (its exposed node name) instead of from the node's intrinsic type. A hostile live node from a less-trusted same-origin context can present an allowed name while actually being an active element such as script, so the active node survives sanitization and executes when inserted.",
+   "preconditions": [
+    "The caller sanitizes attacker-supplied live nodes in place rather than parsing strings or cloning.",
+    "The attacker can create or influence a live node in a same-origin context and pass it by reference.",
+    "The sanitizer's element decision reads an overridable property rather than a trusted intrinsic type."
+   ],
+   "attacker": "A party able to supply a live DOM node object and to control the observable properties it exposes.",
+   "check": [
+    "Obtain a live node from a same-origin frame or popup and give an active child a spoofed, allowed node name.",
+    "Run the in-place sanitize operation on the live container.",
+    "Inspect the sanitized tree for the active child, then insert it into a live document and observe whether it executes.",
+    "Repeat with a cloned or imported node as a control; the active child should be removed."
+   ],
+   "proof": "A proof shows an active child element whose exposed name is spoofed as an allowed element surviving in-place sanitization and executing on insertion, while the same node cloned or imported is removed and does not execute.",
+   "cwes": [
+    "CWE-79"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-x4vx-rjvf-j5p4",
+   "count": 1,
+   "examples": [
+    "GHSA-x4vx-rjvf-j5p4"
+   ]
+  },
+  {
+   "id": "N04991",
+   "name": "Replay path reuses secret execution parameters",
+   "parent": null,
+   "domains": [
+    "ci",
+    "secrets",
+    "authorization"
+   ],
+   "mechanism": "A replay or retry feature reconstructs an execution from the original request state, including credential-bearing parameters, and exposes that reconstructed state through an interface whose permission is meant only to allow re-running. The secret is therefore disclosed to a principal who could not read it from the original execution.",
+   "preconditions": [
+    "The feature keeps the original parameters for replay",
+    "The caller holds only replay/run permission, not read access to the secret",
+    "The replayed state is displayed or returned without redaction"
+   ],
+   "attacker": "An authenticated user with replay permission on another user's execution.",
+   "check": [
+    "Create an execution with a secret parameter under one principal.",
+    "Replay it as a principal that lacks read access to the secret but may replay.",
+    "Inspect the replay request, response and any configuration view for the secret value.",
+    "Compare with a replay of an execution that has no secret parameter."
+   ],
+   "proof": "The secret parameter from the original execution is visible to the replaying principal, while the same principal is denied reading it from the original execution; a control replay without the secret shows no value.",
+   "cwes": [
+    "CWE-319",
+    "CWE-522"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-qv6q-x9vr-w7j3",
+   "count": 1,
+   "examples": [
+    "GHSA-qv6q-x9vr-w7j3"
+   ]
+  },
+  {
+   "id": "N04992",
+   "name": "Password-reset key from public values and a small random range",
+   "parent": "N00077",
+   "domains": [
+    "authentication",
+    "cryptography"
+   ],
+   "mechanism": "A password-reset credential is a fast hash over a known account identifier, an approximate request timestamp, a small random integer and a fixed salt. Anyone who knows the identifier and the request time can enumerate the small random space and test candidates against the recovery endpoint.",
+   "preconditions": [
+    "The reset key is derived from public account data and a small random range",
+    "The attacker knows or can approximate the timestamp",
+    "The reset endpoint accepts guesses without an effective limit or provides a distinguishable success signal"
+   ],
+   "attacker": "An unauthenticated or low-privileged party who knows the victim's account identifier and can request a reset.",
+   "check": [
+    "Request a reset for a test account and record the time.",
+    "Enumerate the documented random range and nearby timestamps, hashing with the known identifier and salt.",
+    "Submit each candidate to the recovery endpoint and look for a success signal.",
+    "Repeat with a wrong identifier as a control."
+   ],
+   "proof": "A script recovers a working reset key for the test account and changes its password, while the same search with a wrong identifier or an out-of-window timestamp finds nothing.",
+   "cwes": [
+    "CWE-327"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-4fvx-h823-38v3",
+   "count": 1,
+   "examples": [
+    "GHSA-4fvx-h823-38v3"
+   ]
+  },
+  {
+   "id": "N04993",
+   "name": "Collision-broken digest used as content identity",
+   "parent": null,
+   "domains": [
+    "cryptography",
+    "supply-chain",
+    "integrity"
+   ],
+   "mechanism": "Objects are addressed and deduplicated by a digest whose collision resistance is broken, and consumers treat that digest as proof that the bytes are the expected content. An attacker who can construct a collision makes two different objects share one identity, so malicious content is accepted under a trusted digest.",
+   "preconditions": [
+    "The object store or transport identifies content by the weak digest",
+    "No collision detection or secondary strong digest is checked",
+    "The attacker can mount a chosen-prefix or classical collision"
+   ],
+   "attacker": "A party who can submit objects to the store or repository.",
+   "check": [
+    "Identify whether object identity is a collision-broken digest.",
+    "Check whether collision detection or a second strong digest is verified on consumption.",
+    "Attempt to produce two distinct objects with the same reported identity in a lab."
+   ],
+   "proof": "Two distinct artifacts with different behavior are accepted under the same reported digest, and the consumer acts on the attacker-chosen one; a control using a strong digest rejects the pair.",
+   "cwes": [
+    "CWE-328"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-794x-2rpg-rfgr",
+   "count": 1,
+   "examples": [
+    "GHSA-794x-2rpg-rfgr"
+   ]
+  },
+  {
+   "id": "N04994",
+   "name": "Adaptive password hash with insufficient work factor",
+   "parent": "N01716",
+   "domains": [
+    "authentication",
+    "cryptography"
+   ],
+   "mechanism": "A password verifier uses an adaptive hash but configures its cost or iteration count below the policy minimum, so stored verifiers are much cheaper to test than intended. An attacker who reads the verifier store cracks passwords with far fewer computations per guess.",
+   "preconditions": [
+    "The password hash cost parameter is below the required minimum",
+    "The stored verifier is exposed through a breach or read primitive",
+    "The attacker has hardware suited to the hash"
+   ],
+   "attacker": "A party who obtains the stored password verifiers.",
+   "check": [
+    "Inspect the cost parameter in stored verifiers.",
+    "Benchmark guesses per second at the configured cost.",
+    "Compare with the policy minimum and with the cost used on other paths."
+   ],
+   "proof": "The same password is recovered from the low-cost verifier in a fraction of the time needed for a minimum-cost verifier; a control at the recommended cost resists the same search.",
+   "cwes": [
+    "CWE-328",
+    "CWE-916"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-x2g5-fvc2-gqvp",
+   "count": 1,
+   "examples": [
+    "GHSA-x2g5-fvc2-gqvp"
+   ]
+  },
+  {
+   "id": "N04995",
+   "name": "Credential-obfuscation key from a predictable seed",
+   "parent": "N00077",
+   "domains": [
+    "cryptography",
+    "logging"
+   ],
+   "mechanism": "A credential-bearing value is obfuscated with a key generated from a predictable seed rather than a per-deployment secret. When the obfuscated value appears in logs, anyone who can reconstruct the seed reverses the obfuscation and recovers the credential.",
+   "preconditions": [
+    "The obfuscation key is seeded from a predictable value",
+    "The obfuscated value is emitted to a log or diagnostic output",
+    "The attacker can read that output"
+   ],
+   "attacker": "A party able to read logs or diagnostics.",
+   "check": [
+    "Locate an obfuscated credential in diagnostic output.",
+    "Reconstruct the seed from public or deployment-known values.",
+    "Derive the key and attempt to reverse the obfuscation.",
+    "Compare with a deployment using a random per-cluster secret."
+   ],
+   "proof": "An obfuscated URI from a log is decoded back to a working credential; a control deployment with a random cluster secret yields output that cannot be decoded with the public seed.",
+   "cwes": [
+    "CWE-330",
+    "CWE-335"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-v9gv-xp36-jgj8",
+   "count": 1,
+   "examples": [
+    "GHSA-v9gv-xp36-jgj8"
+   ]
+  },
+  {
+   "id": "N04996",
+   "name": "Forwarded datagram correlation reduced to an oracle-validated port",
+   "parent": "N04194",
+   "domains": [
+    "network",
+    "dns",
+    "privacy"
+   ],
+   "mechanism": "A protocol translator forwards queries over a datagram transport while reusing a constant in-band transaction identifier, leaving the source port as the only unpredictable correlation field. A side channel tied to the quoted port, such as differing latency or an error response, tells an off-path attacker whether a guessed port is correct.",
+   "preconditions": [
+    "Queries are forwarded from a connection-oriented front end to a datagram back end",
+    "The transaction identifier is not independently randomized on the forwarding path",
+    "A client-visible behavior differs when the correct source port is named"
+   ],
+   "attacker": "An off-path attacker who can send queries and observe latency or error outcomes.",
+   "check": [
+    "Send repeated queries through the forwarding path while observing backend transaction identifiers.",
+    "Probe source ports and compare latency or error behavior for a correct versus wrong quoted port.",
+    "Repeat across runs to confirm stability.",
+    "Check whether a fallback upstream is selected when the correct port is named."
+   ],
+   "proof": "Backend captures show a constant transaction identifier and a stable behavioral difference for the correct source port, while a wrong port produces the baseline; repeating the probe distinguishes the port from random guessing.",
+   "cwes": [
+    "CWE-330",
+    "CWE-362",
+    "CWE-662"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-xgx4-4h9w-53pv",
+   "count": 1,
+   "examples": [
+    "GHSA-xgx4-4h9w-53pv"
+   ]
+  },
+  {
+   "id": "N04997",
+   "name": "Ineffective privilege drop leaves privileged context for later untrusted work",
+   "parent": "M024",
+   "domains": [
+    "privilege separation",
+    "sandboxing",
+    "filesystem"
+   ],
+   "mechanism": "A privileged helper is supposed to switch to an unprivileged identity before processing attacker-supplied configuration. On at least one path the drop does not take effect, so later operations run with the helper's original privileges. The attacker's configuration then selects destructive filesystem actions that only the retained privilege makes possible.",
+   "preconditions": [
+    "The helper runs with elevated privileges, for example through a setuid installation.",
+    "An unprivileged caller can supply configuration that is processed after the intended drop."
+   ],
+   "attacker": "A local unprivileged user who can influence the helper's configuration.",
+   "check": [
+    "Identify every privilege-drop call and verify the resulting effective user, group and capability state on all paths.",
+    "Supply a configuration that triggers a later filesystem or process operation and observe whether it executes with elevated privilege.",
+    "Compare a path that performs the drop with the suspect path using the same operation."
+   ],
+   "proof": "A crafted configuration causes the helper to delete or overwrite a file outside the caller's own directory while the process is still running as the privileged account; a control run on a correctly dropped path refuses the same operation.",
+   "cwes": [
+    "CWE-269"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-mmx5-32m4-wxvx",
+   "count": 1,
+   "examples": [
+    "GHSA-mmx5-32m4-wxvx"
+   ]
+  },
+  {
+   "id": "N04998",
+   "name": "Zero-valued internal node satisfies Merkle multiproof",
+   "parent": "M010",
+   "domains": [
+    "cryptography",
+    "data structures"
+   ],
+   "mechanism": "A Merkle multiproof verifier reconstructs the root from supplied leaves and proof nodes without rejecting a zero-valued node at a shallow depth. Because that node is treated as a valid subtree, an attacker can choose arbitrary leaves and still produce a multiproof that verifies against the root.",
+   "preconditions": [
+    "The verifier uses a multiproof routine rather than single-leaf proof verification.",
+    "The tree being proven contains a zero-valued node just below the root, for example a small balanced tree with unhashed leaves or a deliberately crafted tree."
+   ],
+   "attacker": "Controls the leaves and proof nodes supplied to the multiproof verifier, or controls construction of the tree being proven.",
+   "check": [
+    "Build a tree containing a zero-valued node at depth one and attempt a multiproof for an unrelated leaf.",
+    "Repeat against a control tree whose depth-one nodes are all nonzero; the forged multiproof should be rejected."
+   ],
+   "proof": "A multiproof for an arbitrary leaf verifies against a root built from a different leaf set, while the same attempt against a control tree without a zero depth-one node fails.",
+   "cwes": [
+    "CWE-354"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-wprv-93r4-jj2p",
+   "count": 1,
+   "examples": [
+    "GHSA-wprv-93r4-jj2p"
+   ]
+  },
+  {
+   "id": "N04999",
+   "name": "Policy update drops a condition but keeps the allow",
+   "parent": null,
+   "domains": [
+    "cloud",
+    "authorization",
+    "configuration"
+   ],
+   "mechanism": "An automated configuration change removes a restricting element (a condition) from an access or trust policy while leaving the granting element (an allow statement) in place. The resulting policy is syntactically valid and still looks intentional, but it now grants the action to every principal the condition was meant to limit.",
+   "preconditions": [
+    "Tooling performs a partial update when a feature or component is removed",
+    "The policy previously paired an allow with a condition",
+    "The granted action can be invoked by an unapproved party, for example with a federated identity token"
+   ],
+   "attacker": "A principal who can invoke the now-unconditional action, or who can present a token from any identity provider the condition used to restrict",
+   "check": [
+    "Create a trust or access policy containing an allow statement guarded by a condition",
+    "Run the removal or update path for the associated feature",
+    "Dump the resulting policy and look for a condition-less allow statement",
+    "Attempt the action from an identity the condition excluded"
+   ],
+   "proof": "Show the before and after policy documents (condition gone, effect allow retained) and a successful access from an identity that was denied while the condition was present, with a control run where the condition is kept and access is refused.",
+   "cwes": [
+    "CWE-269",
+    "CWE-276"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-846g-p7hm-f54r",
+   "count": 1,
+   "examples": [
+    "GHSA-846g-p7hm-f54r"
+   ]
+  },
+  {
+   "id": "N05000",
+   "name": "Hostname-only verification exemption disables all certificate checks",
+   "parent": null,
+   "domains": [
+    "tls",
+    "configuration",
+    "cli"
+   ],
+   "mechanism": "An option documented to relax only hostname matching is wired into the transport setup so that it turns off certificate chain and identity validation as a whole. A user who asks for the narrow exemption loses peer authentication entirely, and an on-path attacker presenting any certificate is accepted.",
+   "preconditions": [
+    "The option is enabled in the client configuration or command line",
+    "The client connects to an endpoint whose certificate would fail validation"
+   ],
+   "attacker": "An on-path attacker able to present an arbitrary certificate",
+   "check": [
+    "Point the client at a server with a self-signed or untrusted certificate while the hostname-skip option is set",
+    "Observe whether the connection succeeds instead of only tolerating a hostname mismatch",
+    "Repeat without the option as a control"
+   ],
+   "proof": "With the option set, establish a connection to a peer whose certificate fails chain validation and show the same connection is rejected without the option; include a control with a trusted chain but a mismatched hostname to show the intended narrow effect.",
+   "cwes": [
+    "CWE-295"
+   ],
+   "status": "candidate",
+   "created_round": 133,
+   "source": "GHSA-6cwm-wm82-hgrw",
+   "count": 1,
+   "examples": [
+    "GHSA-6cwm-wm82-hgrw"
    ]
   }
  ]
