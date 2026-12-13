@@ -1,51 +1,51 @@
 # Ledger build progress
 
-Updated 2026-12-13 12:48 UTC, round 114, phase B (Snap settles its confident matches). Imported 74 new entries from the batched Savant workers.
+Updated 2026-12-13 13:22 UTC, round 116, phase B (Snap settles its confident matches). Imported 44 new entries from the batched Savant workers.
 
-- Advisories done: 26,157 of 33,448 (78.2%), 0 per hour this run
-- Registry: 24 starting entries + 4,668 new
-- Outcomes: 12,806 decided by Savant, 905 settled by Snap, 8,109 decided by subq-savant-1.4, 2,500 decided by Claude Haiku 5.5, 605 decided by GPT-6.1-Terra, 301 decided by Claude Haiku, 931 too vague, 23 failed (retried on the next start)
+- Advisories done: 26,671 of 33,448 (79.7%), 0 per hour this run
+- Registry: 24 starting entries + 4,712 new
+- Outcomes: 12,806 decided by Savant, 905 settled by Snap, 8,610 decided by subq-savant-1.4, 2,500 decided by Claude Haiku 5.5, 605 decided by GPT-6.1-Terra, 301 decided by Claude Haiku, 944 too vague, 21 failed (retried on the next start)
 - Last 600 advisories Savant decided: 27% needed a new entry; Savant agreed with 93% of the last 100 confident Snap matches it also decided
 - Savant tokens: 2,644.2M in, 51.6M out ($290.24 at list price; SubQ lists it as free until December 13)
 - Decided by batched SubQ Savant workers (tools/sav_batches.py); imported with tools/import_inbox.py
 
 ## Most-used entries
 
-- N00001 (1098): Unnormalized user-controlled path component reaches a filesystem operation
+- N00001 (1099): Unnormalized user-controlled path component reaches a filesystem operation
 - N00044 (557): Request parameter reflected into HTML without context-aware encoding
 - M019 (474): Attacker data reaches an interpreter
-- N00223 (466): Protection applied on one entry point to an operation but missing on a sibling entry point
-- M017 (403): Object reference not checked against the caller (IDOR)
-- N00062 (337): Privileged endpoint omits caller permission check
+- N00223 (473): Protection applied on one entry point to an operation but missing on a sibling entry point
+- M017 (420): Object reference not checked against the caller (IDOR)
+- N00062 (341): Privileged endpoint omits caller permission check
+- N00050 (323): State-changing action authorized only by ambient session credential
 - N00018 (321): Catastrophic backtracking in pattern matching on attacker-controlled input
-- N00050 (315): State-changing action authorized only by ambient session credential
-- N00154 (274): Raw sensitive value copied into a secondary output
-- N00206 (189): External entity resolved from untrusted XML
+- N00154 (292): Raw sensitive value copied into a secondary output
+- N00206 (207): External entity resolved from untrusted XML
 - M018 (185): Server fetches an attacker-influenced URL (SSRF)
-- N00034 (180): Special key in dynamic assignment reaches prototype accessor
-- N00010 (165): Code or resource fetched over an unauthenticated channel
-- N00205 (164): Open redirect through an unvalidated destination parameter
+- N00034 (181): Special key in dynamic assignment reaches prototype accessor
+- N00205 (170): Open redirect through an unvalidated destination parameter
+- N00010 (166): Code or resource fetched over an unauthenticated channel
 - N01471 (161): Persisted form fields rendered as live HTML
+- N00203 (157): Malicious package published under a name consumers install
 - N00215 (136): Framing character in attacker value splits an output record
-- N00203 (132): Malicious package published under a name consumers install
 - N00309 (126): Dangling delegation to an unclaimed third-party namespace
 - N00335 (118): Stored author content rendered unescaped in an administrative listing
 - N00227 (116): Untrusted URL emitted as link target without scheme restriction
 
 ## Newest entries
 
-- N04668 (under N00214) **Unquoted executable path in a persisted launch command**: A launch command is persisted as a single command-line string, and the executable path is written without quotes. The platform's command-line parser treats the first space as the end of the program name and tries progressively shorter prefixes, so an executable placed in an ancestor directory runs in place of the intended one.
-- N04667 (under M011) **Unauthenticated datagram responder enables reflection amplification**: A network discovery service accepts minimal unauthenticated datagrams and answers with a much larger payload without validating that the source address belongs to the actual requester. Spoofing a victim's source address makes the service amplify traffic toward that victim, and two instances can be made to answer each other indefinitely.
-- N04666 (under M003) **Catchable signal used to enforce a hard timeout**: A sandbox or service enforces a mandatory execution timeout by sending a signal that the confined process can catch or ignore, instead of an uncatchable termination. Code under the timeout installs a handler or ignores the signal, so the process keeps running past its configured bound.
-- N04665 **Shared parse registry entry replaced while outer parser holds it**: A recursive parse of an included document shares a mutable registry of named objects with the parse that invoked it. The included document redefines a name, and registering the replacement drops and frees the previous object even though the outer parser still holds and later uses it, yielding a use-after-free.
-- N04664 (under N01136) **Internal drain path decompresses a response outside the caller's streaming limits**: When a client using a streaming API receives a redirect response, the code that drains the connection for reuse reads the whole body and decodes its content encoding. The caller's streaming contract and read limits are not applied to that internal drain, so a small highly compressed redirect body is fully decompressed and allocated before the caller reads anything.
-- N04663 (under M011) **Tenant workload without a process-count limit exhausts the shared host**: A service launches per-tenant workloads without defining a limit on the number of processes each may create. A tenant that runs code inside its workload starts processes without bound, so the process table, memory and CPU of the shared physical host are consumed and other tenants on the same hardware are degraded or stopped.
-- N04662 (under M011) **Unbounded iteration over attacker-specified span**: A computation iterates once per unit between two attacker-supplied bounds and does expensive work per iteration, with only the ordering of the bounds validated and no maximum on the span. One ordinary read request can therefore force tens of thousands of expensive iterations, and repeated requests exhaust all workers.
-- N04661 (under M011) **Front removal from a list inside a loop**: A loop builds its result by repeatedly removing the first element of a list; each removal shifts all remaining elements, so N iterations cost quadratic time. An equivalent loop that removes from the end is linear, which isolates the shift as the cause.
-- N04660 (under M011) **Repeated remainder scan per parsed element**: A loop that splits an attacker-supplied delimited value recounts the delimiters in the whole remaining input on every iteration, so each element pays for a full scan of what is left. Total work grows quadratically with the element count, and parsing runs synchronously on a shared worker.
-- N04659 (under N01777) **One-time setup repeated inside a request handler**: A request handler performs a registration or initialization step that is meant to run once, appending a new handler or middleware to a process-lifetime structure on every request. The structure keeps a permanent strong reference to each appended entry, so retained memory grows with the request count and is never reclaimed by the collector.
-- N04658 (under N00454) **Rejected image dimensions retained after limit check fails**: An image parser enlarges the object's reported dimensions before checking them against a pixel-area limit. When the check rejects the frame, the error path does not restore the previous dimensions, so the object reports the rejected size while its pixel storage is still the small earlier frame. Later ordinary operations size their allocations from the reported size, exhausting memory.
-- N04657 (under M004) **Out-of-range integer retyped as arbitrary-precision numeric**: A numeric value supplied to a query adapter is accepted even when it lies outside the adapter's native signed integer range, and the adapter infers a wider arbitrary-precision numeric type for the comparison. Comparing an indexed integer column against that wider type cannot use the index, so the database scans the whole table and a small request consumes disproportionate CPU and I/O.
-- N04656 **Timestamp unit mismatch in token validation**: A token carries a timestamp that one path encodes or compares in one time unit while another path interprets it in a different unit. A fresh valid token is therefore compared as if it were far in the past and rejected, denying legitimate peers.
-- N04655 (under M016) **Child resource associated without unique identifier check**: A controller associates a child run's status or results with a parent task using only the child's name and owner reference. A principal allowed to create child objects supplies a same-named child with a matching owner reference, and the controller accepts its results as the trusted child's.
-- N04654 (under N03011) **Stale-lock verdict trusts writable owner record**: A soft lock decides whether its marker's owner is dead by parsing the process identity recorded in the marker, without checking that the marker is owned by that owner or is not writable by another principal. A local user who can write but not remove the marker forges a dead-owner record, and a contender then breaks the live lock.
+- N04712 (under M024) **Untrusted document in an embedded browser reaches the host filesystem**: An embedded browser engine executes attacker-supplied markup while its request layer still honors local-file URLs for script-initiated requests. Document script can therefore read files that are available to the process and return their contents through the rendered output or a generated artifact.
+- N04711 (under M024) **Untrusted content chooses privileged child-window options**: An embedded browser lets the content it renders open a child window and supply the options that configure it. Some options grant the child host capabilities such as local filesystem access, so untrusted content obtains a privileged browsing context without any validation of the request.
+- N04710 (under M022) **Caller manifest metadata overwrites reserved security labels**: A deployment agent applies a label map taken from a caller-supplied manifest onto a managed object such as a namespace, without filtering keys that belong to reserved security namespaces. A caller who can write the manifest overwrites the labels that drive admission policy, weakening enforcement for workloads placed in that object.
+- N04709 (under N00154) **Full client configuration serialized into peer handshake**: A client serializes its entire connection-options object into an in-band handshake message to the peer instead of sending only the fields the protocol defines. Optional members of that object can hold secret material, such as a transport-layer client private key, so the peer receives credentials it never needs to complete the connection.
+- N04708 (under N00020) **Deserialization of attacker-writable cache file**: A program loads a cache or state file with a native object deserializer from a predictable location that other local principals can write. No integrity check, signature or ownership verification happens before reconstruction, so planted serialized content executes during load.
+- N04707 (under M019) **Request header selects unsafe deserializer**: A service keeps several serializers for request bodies and chooses one from a client-supplied content-type or serializer header. The safe default applies only when the header is absent; naming a native object-serialization format routes the body to a deserializer that reconstructs arbitrary objects and runs their hooks.
+- N04706 (under M019) **Archive stream metadata deserialization**: A file-inspection or stream operation is given an attacker-influenced path that uses an archive stream wrapper. Merely accessing the archive makes the runtime deserialize stored metadata, instantiating objects and invoking lifecycle methods before the caller validates anything.
+- N04705 **Development-only destructive path shipped in release**: A code path intended only for development is included in release builds and, when its command runs, removes and recreates a fixed system directory. The destructive operation is not gated by the environment, so ordinary use of the command wipes shared system data.
+- N04704 (under N00437) **Unowned path collision with pre-write metadata commit**: A lifecycle tool derives a file path from a mutable entity name and mutates its metadata store before materializing the file. If the path already belongs to a different owner or the write is refused, the stored relation or status is still committed while the foreign file body is overwritten, so the metadata graph and the filesystem diverge.
+- N04703 (under M007) **Interim response consumes a pipelined request's pairing slot**: A client-side protocol codec pairs each inbound response with the next queued outbound request, and it does so for informational (1xx) responses that carry no final status, so later pairings shift by one. When a body-less request method sits behind a method that has a body, the body-less rule is applied to the wrong response and the earlier entity bytes stay on the stream, where they are parsed as the start of the next message.
+- N04702 (under N00024) **Unbounded dependency range admits a later compromised release**: A dependency is declared with a lower bound only (or another unbounded range), so a fresh resolution may select any later release. When a later release of that dependency is compromised, installation pulls and executes the malicious version even though the application's own code and reviewed dependency version did not change.
+- N04701 (under N03013) **Callback payload aliases module-level default configuration**: A per-event data object handed to an application callback is not a copy but a direct reference to the library's live default configuration set, which itself aliases a module-level constant. Mutating it during the callback permanently widens the defaults used by every later operation, and removing the callback or resetting configuration does not restore them.
+- N04700 **Empty in-band name accepted by structured converter**: A converter for an untrusted structured document reads a caller-supplied name field and derives an identifier from it without rejecting an empty value. The derived identifier is handed to a component that assumes a non-empty name and dereferences state keyed by it, aborting the process.
+- N04699 (under N00632) **Options mapping mutated in place with permissive verification defaults**: A library mutates a caller-supplied options mapping in place when a weaker verification mode is selected, adding explicit false values for individual checks. A later call reuses the same mapping and enables only the top-level verification switch, so the stale per-check false values silently keep claim validation disabled.
+- N04698 **Proxy selector collision shadows implementation function**: A forwarding proxy dispatches on the leading selector of calldata using its own administrative function set before delegating to an implementation. An implementation function that shares a selector with a proxy function is handled by the proxy instead; if the calldata was encoded for the implementation's different signature, the proxy's argument decoding fails and the call reverts without reaching the implementation.
