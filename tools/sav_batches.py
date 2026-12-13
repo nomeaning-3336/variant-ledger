@@ -77,16 +77,22 @@ def prepare(args) -> int:
     file carries the advisory texts, so a worker never has to read the 45,000 advisory files itself."""
     corpus = load_corpus(args)
     done = load_done(pathlib.Path(args.ledger))
-    pending = [f for f in corpus if f["id"] not in done]
     work = pathlib.Path(args.work)
     work.mkdir(parents=True, exist_ok=True)
+    busy = set()
+    for name in [s for s in args.exclude.split(",") if s]:  # slices a worker is still on: leave them to it
+        for f in json.loads((work / f"{name}.json").read_text(encoding="utf-8"))["findings"]:
+            if f["id"] not in done:
+                busy.add(f["id"])
+    pending = [f for f in corpus if f["id"] not in done and f["id"] not in busy]
     for k in range(args.prepare):
         part = pending[k::args.prepare]
-        path = work / f"slice_{k:02d}.json"
+        path = work / f"{args.prefix}_{k:02d}.json"
         path.write_text(json.dumps({"made": now().isoformat(timespec="seconds"), "findings": part},
                                    ensure_ascii=False), encoding="utf-8")
         print(f"{path}: {len(part):,} advisories", flush=True)
-    print(f"{len(pending):,} of {len(corpus):,} advisories still to do, in {args.prepare} slices", flush=True)
+    print(f"{len(pending):,} of {len(corpus):,} advisories still to do, in {args.prepare} slices"
+          + (f"; {len(busy):,} left to the workers on {args.exclude}" if busy else ""), flush=True)
     return 0
 
 
@@ -267,6 +273,8 @@ def main() -> None:
     ap.add_argument("--ledger", default=str(HERE.parent / "ledger"))
     ap.add_argument("--work", required=True, help="folder for slice files, per-slice state and logs")
     ap.add_argument("--prepare", type=int, default=0, help="write this many disjoint slice files into --work and exit")
+    ap.add_argument("--prefix", default="slice", help="name of the slice files --prepare writes (slice_00.json, ...)")
+    ap.add_argument("--exclude", default="", help="comma-separated slice names whose remaining advisories a worker is still on")
     ap.add_argument("--slice-file", help="the slice this worker takes")
     ap.add_argument("--inbox", help="folder the build imports decisions from")
     ap.add_argument("--model", default="subq-savant-1.4")
