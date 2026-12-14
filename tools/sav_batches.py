@@ -1,19 +1,9 @@
-"""Finish the ledger's remaining advisories with batched SubQ Savant calls, one slice of the queue per worker.
-
-tools/ingest.py decides one advisory per Savant call and sends the whole registry index every time: at 3,990
-entries that is about 405k input tokens per advisory, so the ~15,800 advisories left would cost roughly $700-1,000
-at SubQ's list price. This script sends the same index once per batch of advisories instead, the way the inbox
-workers in tools/sub_inbox.py already work, which brings the same work to a few tens of dollars.
+"""Batch worker used for the second stage of the published snapshot, after round 92.
 
 A run works one slice of the queue: --prepare N writes N disjoint slice files into the work folder, and a worker
 takes one of them with --slice-file. Decisions go to the build's inbox in the format sub_inbox.py writes, so
 tools/ingest.py imports them, checks them against the registry and records them as one round. This script never
-writes to the ledger itself and never pushes.
-
-Usage:
-  python -I -X utf8 -u tools/sav_batches.py --prepare 10 --corpus <h1 reports>,<github-reviewed> --work D:/Downloads/sav-work
-  python -I -X utf8 -u tools/sav_batches.py --slice-file D:/Downloads/sav-work/slice_03.json \
-      --inbox D:/Downloads/inbox --work D:/Downloads/sav-work [--size 20] [--effort high] [--max-batches 0]
+writes to the ledger itself and never pushes. The work directory contains source text and should stay local.
 """
 
 import argparse

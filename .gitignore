@@ -1,7 +1,31 @@
-*.tmp
-ledger/STOP
+# Local environments and credentials
+.venv/
 __pycache__/
-ledger/run.log
-ledger/pending.jsonl
-ledger/PAUSE
-ledger/watchdog.log
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+.subqkey
+.pi/
+
+# Working copies of upstream data and unpublished batches
+/advisory-database/
+/hackerone-dataset/
+/inbox/
+/sav-work/
+/sub-work/
+corpus.json
+
+# Runtime state; the published decision and merge logs are JSONL
+*.tmp
+*.log
+/ledger/STOP
+/ledger/PAUSE
+/ledger/pending.jsonl
+/ledger/consolidation_prompt.txt
+
+# Desktop metadata
+.DS_Store
+Thumbs.db
