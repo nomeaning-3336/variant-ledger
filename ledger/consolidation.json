@@ -1,151 +1,107 @@
 {
- "when": "2026-12-11 22:52 UTC",
- "round": 75,
- "entries": 3142,
- "prompt_tokens": 1334942,
+ "when": "2026-12-14 07:53 UTC",
+ "round": 142,
+ "entries": 5135,
+ "prompt_tokens": 2026434,
  "attempts": 1,
- "tokens_in": 1334942,
- "tokens_out": 15386,
- "seconds": 1270.6,
+ "tokens_in": 2026434,
+ "tokens_out": 12289,
+ "seconds": 251.9,
  "effort": "high",
- "chunks": 7,
+ "chunks": 10,
  "chunk_tokens": 200000,
- "groups_split_across_chunks": 5,
- "groups_with_no_shared_cwe": 3,
- "groups_spanning_rounds": 7,
+ "groups_split_across_chunks": 1,
+ "groups_with_no_shared_cwe": 2,
+ "groups_spanning_rounds": 2,
  "duplicates": [
   {
    "ids": [
-    "N00924",
-    "N01372",
-    "N01401"
+    "N00061",
+    "N00077"
    ],
-   "keep": "N00924",
-   "why": "Both interpolate caller values unquoted into a shell command string."
+   "keep": "N00061",
+   "why": "Both use predictable non-cryptographic PRNG output as a security value."
   },
   {
    "ids": [
-    "N00736",
-    "N02109"
+    "N00099",
+    "N00157"
    ],
-   "keep": "N00736",
-   "why": "Both check a path, then reopen it by name, allowing a symlink swap."
+   "keep": "N00099",
+   "why": "Both compare a secret with short-circuit equality, recoverable byte by byte from timing."
   },
   {
    "ids": [
-    "N00861",
-    "N02153"
+    "N00474",
+    "N05019"
    ],
-   "keep": "N02153",
-   "why": "Both are prefix containment checks bypassed by a sibling sharing the base's name prefix."
-  },
-  {
-   "ids": [
-    "N01082",
-    "N01433"
-   ],
-   "keep": "N01433",
-   "why": "Both free a shared buffer during self-aliased mutation, leaving source pointers dangling."
-  },
-  {
-   "ids": [
-    "N01094",
-    "N01245"
-   ],
-   "keep": "N01094",
-   "why": "Both mishandle drive-relative paths so validation and filesystem resolution disagree."
-  },
-  {
-   "ids": [
-    "N01115",
-    "N03049"
-   ],
-   "keep": "N01115",
-   "why": "Both return a raw pointer after releasing the only owning reference."
-  },
-  {
-   "ids": [
-    "N02266",
-    "N03096"
-   ],
-   "keep": "N03096",
-   "why": "Both index fixed shape offsets without validating rank or extent first."
+   "keep": "N00474",
+   "why": "Both test a non-boolean result for truthiness instead of exact success."
   }
  ],
- "reparent": [],
- "dropped": {
-  "re-parentings that name unknown ids or change nothing": 2
- },
+ "reparent": [
+  {
+   "id": "N05049",
+   "from": "M011",
+   "parent": "N00015",
+   "why": "A frame-reader retry loop is a scan loop lacking a progress guarantee."
+  },
+  {
+   "id": "N04283",
+   "from": "M011",
+   "parent": "N00015",
+   "why": "A half-close retry loop is a read loop lacking a progress guarantee."
+  },
+  {
+   "id": "N05063",
+   "from": "N02760",
+   "parent": "N01263",
+   "why": "Numeric-reference expansion is one way entity expansion exhausts memory."
+  }
+ ],
+ "dropped": {},
  "raw": {
   "duplicates": [
    {
     "ids": [
-     "N00861",
-     "N02153"
+     "N00099",
+     "N00157"
     ],
-    "keep": "N02153",
-    "why": "Both are prefix containment checks bypassed by a sibling sharing the base's name prefix."
+    "keep": "N00099",
+    "why": "Both compare a secret with short-circuit equality, recoverable byte by byte from timing."
    },
    {
     "ids": [
-     "N01082",
-     "N01433"
+     "N00061",
+     "N00077"
     ],
-    "keep": "N01433",
-    "why": "Both free a shared buffer during self-aliased mutation, leaving source pointers dangling."
+    "keep": "N00061",
+    "why": "Both use predictable non-cryptographic PRNG output as a security value."
    },
    {
     "ids": [
-     "N01094",
-     "N01245"
+     "N00474",
+     "N05019"
     ],
-    "keep": "N01094",
-    "why": "Both mishandle drive-relative paths so validation and filesystem resolution disagree."
-   },
-   {
-    "ids": [
-     "N01115",
-     "N03049"
-    ],
-    "keep": "N01115",
-    "why": "Both return a raw pointer after releasing the only owning reference."
-   },
-   {
-    "ids": [
-     "N00924",
-     "N01372",
-     "N01401"
-    ],
-    "keep": "N00924",
-    "why": "Both interpolate caller values unquoted into a shell command string."
-   },
-   {
-    "ids": [
-     "N02266",
-     "N03096"
-    ],
-    "keep": "N03096",
-    "why": "Both index fixed shape offsets without validating rank or extent first."
-   },
-   {
-    "ids": [
-     "N00736",
-     "N02109"
-    ],
-    "keep": "N00736",
-    "why": "Both check a path, then reopen it by name, allowing a symlink swap."
+    "keep": "N00474",
+    "why": "Both test a non-boolean result for truthiness instead of exact success."
    }
   ],
   "reparent": [
    {
-    "id": "N01534",
-    "parent": "M010",
-    "why": "Empty code is a degenerate input that makes second-factor verification pass."
+    "id": "N05049",
+    "parent": "N00015",
+    "why": "A frame-reader retry loop is a scan loop lacking a progress guarantee."
    },
    {
-    "id": "N02779",
-    "parent": "M010",
-    "why": "Empty key is a degenerate input that makes MAC verification pass."
+    "id": "N04283",
+    "parent": "N00015",
+    "why": "A half-close retry loop is a read loop lacking a progress guarantee."
+   },
+   {
+    "id": "N05063",
+    "parent": "N01263",
+    "why": "Numeric-reference expansion is one way entity expansion exhausts memory."
    }
   ]
  }
