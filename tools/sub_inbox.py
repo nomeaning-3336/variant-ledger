@@ -15,10 +15,6 @@ After three failed batches in a row (for example when a subscription's usage lim
 minutes and tries again. Everything stops at --until, and no new batch starts while a file named PAUSE or STOP
 exists in the work folder. Advisories handed out are listed in claimed.txt there, and those a model declined in
 declined_<model>.txt, so a restart doesn't hand them out again; a failed batch is released for a later try.
-
-Usage: python -I -X utf8 -u sub_inbox.py
-           --models "claude:claude-haiku-5-5|threads=3|size=10,codex:gpt-6.1-terra@high|threads=2|existing=1"
-           --corpus <h1 reports>,<github-reviewed> --inbox D:/Downloads/inbox --work D:/Downloads/sub-work
 """
 
 import argparse

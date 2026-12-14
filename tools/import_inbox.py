@@ -3,16 +3,12 @@
 tools/ingest.py imports the inbox at the start of its next round, but it then needs SubQ for the round itself.
 This does the same import on its own: it reads the inbox files in chunks and folds each chunk in as one round
 (tools/ingest.py's import_inbox does the checking, and merges new entries of that round that describe the same
-mechanism, which needs a working SubQ key: see _ensure_subq_key). Counts and examples are rebuilt from the log
-afterwards.
+mechanism). A live import needs an explicit SUBQ_API_KEY. Counts and examples are rebuilt from the log.
 
 Entries written in different rounds can still describe the same mechanism; tools/consolidate.py finds those
 across the whole registry and tools/apply_consolidation.py folds them in.
 
 Nothing is pushed unless --push is given.
-
-Usage: python -I -X utf8 -u tools/import_inbox.py --inbox D:/Downloads/inbox \
-           --corpus-cache D:/Downloads/sav-work/corpus.json [--chunk 20] [--push] [--dry-run]
 """
 
 import argparse
@@ -26,22 +22,6 @@ import sys
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-
-
-def _ensure_subq_key() -> None:
-    """ingest.py reads SUBQ_API_KEY when it is imported and otherwise sends a placeholder, so its merge calls
-    fail with 401 and merge_groups quietly keeps every candidate apart. Give it the key pi's subq provider is
-    signed in with, the same one tools/sub_worker.py uses. It only ever goes into a request header."""
-    if os.environ.get("SUBQ_API_KEY"):
-        return
-    try:
-        key = json.loads((pathlib.Path.home() / ".pi" / "agent" / "auth.json").read_text(encoding="utf-8"))["subq"]["key"]
-    except (OSError, ValueError, KeyError, TypeError):
-        return
-    os.environ["SUBQ_API_KEY"] = key
-
-
-_ensure_subq_key()
 _spec = importlib.util.spec_from_file_location("ingest", HERE / "ingest.py")
 ingest = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ingest)
@@ -103,6 +83,9 @@ def main() -> None:
     args = ap.parse_args()
     if not args.corpus and not args.corpus_cache:
         ap.error("one of --corpus or --corpus-cache is needed")
+
+    if not args.dry_run and not os.environ.get("SUBQ_API_KEY"):
+        ap.error("SUBQ_API_KEY is required for a live import")
 
     led = ingest.Ledger(pathlib.Path(args.ledger))
     corpus = load_corpus(args)

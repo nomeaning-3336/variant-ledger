@@ -1,16 +1,16 @@
-"""Decide a batch of advisories with a model from the user's own subscriptions, for the ledger's inbox.
+"""Model backends used for the ledger's batch imports and benchmark.
 
 Three backends; the first two run through the vendor's CLI on the user's existing login, never an API key or
 OpenRouter:
   codex:<model>[@effort]   Codex CLI (`codex exec`) on the ChatGPT login, e.g. codex:gpt-6.2-sol@high
   claude:<model>[@effort]  Claude Code CLI (`claude -p`) on the claude.ai login, e.g. claude:claude-haiku-5-5
-  subq:<model>[@effort]    SubQ's own API (the same endpoint and key the build uses), e.g. subq:subq-savant-1.4@high
+  subq:<model>[@effort]    SubQ's API, using only the explicitly supplied SUBQ_API_KEY environment variable
 
 Each call sends the instructions, the registry index and the advisories in one prompt and gets back one JSON
 object: {"decisions": [{"ghsa", "decision", "id", "same_as", "confidence", "entry"}]}, the format the build's
-inbox import reads. The models get no tools they need: Claude runs with no tools at all, Codex in a read-only
-sandbox in an empty folder, and the child processes get no API keys or tokens in their environment. Output that
-contains a credential known to this machine is rejected, because inbox decisions end up in a public repository.
+inbox import reads. Claude runs without tools and Codex runs in a read-only sandbox in an empty folder.
+The wrapper filters the child environment and checks output against token patterns and sensitive environment
+values. It does not open local credential stores. Check model output before publishing it.
 
 Used by bench/sub_bench.py (benchmark) and tools/sub_inbox.py (production batches).
 """
@@ -99,39 +99,10 @@ def _child_env() -> dict:
     return {k: v for k, v in os.environ.items() if not _DROP_ENV.search(k)}
 
 
-def _known_secrets() -> list[str]:
-    """Credential strings stored on this machine, held in memory only, to check model output against."""
-    found, home = set(), pathlib.Path.home()
-
-    def walk(o):
-        if isinstance(o, dict):
-            for v in o.values():
-                walk(v)
-        elif isinstance(o, list):
-            for v in o:
-                walk(v)
-        elif isinstance(o, str) and len(o) >= 20 and " " not in o:
-            found.add(o)
-
-    for p in (home / ".pi" / "agent" / "auth.json", home / ".codex" / "auth.json"):
-        try:
-            walk(json.loads(p.read_text(encoding="utf-8")))
-        except (OSError, ValueError):
-            pass
-    for k, v in os.environ.items():
-        if _DROP_ENV.search(k) and v and len(v) >= 20:
-            found.add(v)
-    return sorted(found)
-
-
-_SECRETS = None
-
-
 def leaks_secret(text: str) -> bool:
-    global _SECRETS
-    if _SECRETS is None:
-        _SECRETS = _known_secrets()
-    return bool(_TOKEN_SHAPES.search(text)) or any(s in text for s in _SECRETS)
+    return bool(_TOKEN_SHAPES.search(text)) or any(
+        value in text for key, value in os.environ.items() if _DROP_ENV.search(key) and len(value) >= 20
+    )
 
 
 def _parse_json(text: str) -> dict:
@@ -188,16 +159,9 @@ def _claude(model: str, effort: str | None, prompt: str, timeout: int) -> tuple[
 
 
 def _subq_key() -> str:
-    """The SubQ key: SUBQ_API_KEY when the build's environment has one, otherwise the key pi's subq provider
-    is signed in with. It is only ever put in a request header, never printed or written anywhere."""
     key = os.environ.get("SUBQ_API_KEY")
     if not key:
-        try:
-            key = json.loads((pathlib.Path.home() / ".pi" / "agent" / "auth.json").read_text(encoding="utf-8"))["subq"]["key"]
-        except (OSError, ValueError, KeyError, TypeError):
-            key = None
-    if not key:
-        raise RuntimeError("no SubQ key: set SUBQ_API_KEY or sign pi's subq provider in")
+        raise RuntimeError("SUBQ_API_KEY is not set")
     return key
 
 

@@ -7,8 +7,6 @@ safely: unknown ids, a group whose keep is not a member, a re-parenting that wou
 
 Entries created after the report was made are left alone, but anything that pointed at a folded entry (a parent
 link, an advisory's final entry) is repointed at the entry that was kept.
-
-Usage: python -I -X utf8 -u tools/apply_consolidation.py --corpus-cache D:/Downloads/sav-work/corpus.json [--push] [--dry-run]
 """
 
 import argparse

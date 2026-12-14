@@ -2,7 +2,7 @@
 
 Runs on SubQ alone (Snap and Savant), with no one watching. Each round takes the next batch of advisories:
 
-  1. Snap (Decisions API) picks the closest registry entry, or "new", with a confidence. Free and fast.
+  1. Snap (Decisions API) picks the closest registry entry, or "new", with a confidence.
   2. Savant decides: the advisory maps to an existing entry, needs a new one (possibly under a broader
      "parent" entry), or is too vague to use.
        Phase A, the cold start: Savant decides every advisory. Snap's answers are only recorded, to measure
@@ -14,8 +14,7 @@ Runs on SubQ alone (Snap and Savant), with no one watching. Each round takes the
   4. The round's log lines, then the registry, are saved. A rerun resumes after the last saved round and
      retries advisories that failed.
 
-Stops when the corpus is done, at --until (SubQ lists Savant as free until December 13), after three
-failed rounds in a row, or when a file named STOP appears in the ledger directory.
+Historical builder. The default cutoff has passed. This script can write to the ledger and push to Git.
 
 Input: GitHub-reviewed advisories (github/advisory-database, CC-BY 4.0). Only public advisory text and the
 registry's names and mechanisms are sent; the registry's instance lists are never sent, because some
@@ -43,7 +42,7 @@ import urllib.request
 import yaml
 
 SUBQ = "https://api.subq.ai/v1"
-# On GitHub Actions the key comes from the SUBQ_API_KEY secret; in a Claude cloud session the network proxy adds it
+# The original hosted environment supplied credentials through a network proxy.
 API_KEY = os.environ.get("SUBQ_API_KEY") or "proxy-injected"
 SNAP_MODEL = "subq-snap-1.3"
 SAVANT_MODEL = "subq-savant-1.4"
@@ -55,8 +54,6 @@ WRITE_BUDGET = 900  # seconds for one advisory, retries included; past that it f
 # so 20,000 is about 2M tokens, half of Savant's 4M context. Past it, a CWE-ranked shortlist (see shortlist()).
 SAVANT_INDEX = 20000
 BASE_REGISTRY = pathlib.Path(__file__).resolve().parent / "base_registry.yaml"  # the hand-written starting entries
-ATTRIBUTION = ("Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
-               "Claude-Session: https://claude.ai/code/session_01CSZBUDuy1jUsCoEL6kk7tV")
 
 WRITER = """You maintain a registry of reusable vulnerability mechanisms. Each entry describes one root mechanism
 in target-independent terms, so a tester can look for the same kind of bug in an unrelated product.
@@ -589,7 +586,7 @@ def write_progress(led: Ledger, st: dict, total: int, started: dt.datetime, done
         f"- Last {st['window']} advisories Savant decided: {pct(st['new_rate'])} needed a new entry; "
         f"Savant agreed with {pct(st['snap_agree'])} of the last {st['snap_confident']} confident Snap matches it also decided",
         f"- Savant tokens: {tin / 1e6:,.1f}M in, {tout / 1e6:,.1f}M out "
-        f"(${tin / 1e6 * 0.10 + tout / 1e6 * 0.50:,.2f} at list price; SubQ lists it as free until December 13)",
+        f"(${tin / 1e6 * 0.10 + tout / 1e6 * 0.50:,.2f} at historical list prices; excludes batch imports)",
         f"- Stops at {args.until} UTC, or when a file named STOP is created in this folder", "",
         "## Most-used entries", "",
     ]
@@ -613,7 +610,7 @@ def push(led: Ledger, rnd: int, branch: str) -> None:
     git("add", "-A", ".")
     if git("diff", "--cached", "--quiet").returncode == 0:
         return  # nothing new since the last push
-    git("commit", "-qm", f"Ledger round {rnd}\n\n{ATTRIBUTION}")
+    git("commit", "-qm", f"Ledger round {rnd}")
     out = git("-c", "push.negotiate=true", "push", "-q", "-u", "origin", branch)
     if out.returncode != 0:  # the next push sends everything since
         print(f"{now():%H:%M} push failed: {out.stderr.strip()[-300:]}", flush=True)
