@@ -64,8 +64,12 @@ starting entries always included. This is lexical (TF-IDF) similarity; an embedd
   score close to Savant on it (Savant 1.4 at max effort: 95/100). What the build depends on is reading thousands of
   entries at once, which the benchmark doesn't test.
 
-Counts are in `ledger/progress.md`, updated every round. At round 76 (December 11): 13,908 of 33,448 advisories,
-3,179 new entries, 1.70B Savant input tokens ($190 at SubQ's list price; free during the preview).
+Counts are in `ledger/progress.md`, updated every round. At round 144 (December 14) the corpus is finished: all 33,448
+advisories decided, 5,150 entries (24 starting + 5,126 new), 1,249 too vague to identify. After round 92 the remainder
+was worked by batched Savant calls (`tools/sav_batches.py`, about 20 advisories per call against the whole registry)
+that the build imports from its inbox (`tools/import_inbox.py`), because one call per advisory cost about 405k input
+tokens each at this registry size; a whole-registry duplicate check (`tools/consolidate.py`, applied with
+`tools/apply_consolidation.py`) folded the entries that still described the same mechanism.
 
 ## Running on GitHub Actions
 
